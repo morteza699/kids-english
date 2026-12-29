@@ -1,5 +1,5 @@
 /* انگلیسی بازی — Service Worker آفلاین‌اول (بدون هیچ درخواست خارجی) */
-const CACHE_NAME = 'kids-english-v2';
+const CACHE_NAME = 'kids-english-v2.1';
 const APP_SHELL = [
   './',
   './index.html',
