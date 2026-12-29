@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="انگلیسینو">
 <style>
 /* =====================================================================
-   انگلیسینو — نسخهٔ ۲ (v2)
+   انگلیسینو — نسخهٔ ۲.۲ (v2.2)
    استایل کتاب‌قصه‌ای کودکانه، راست‌به‌چپ، موبایل‌اول
    سازگار با Android 9 (WebView/Chrome 69+):
    - کارت‌ها با fade + pop/scale (بدون چرخش سه‌بعدی، سازگار با Safari آیفون)
@@ -1458,12 +1458,24 @@ h1, h2, h3, p {
   color: var(--muted);
 }
 
+.ex-fa.long {
+  font-size: 13.5px;
+  line-height: 1.6;
+  padding: 0 8px;
+}
+
 .ex-fa-big {
   display: block;
   font-size: 34px;
   font-weight: 900;
   line-height: 1.3;
   color: var(--ink);
+}
+
+.ex-fa-big.long {
+  font-size: 21px;
+  line-height: 1.55;
+  padding: 0 8px;
 }
 
 .ex-small-en {
@@ -1542,9 +1554,8 @@ h1, h2, h3, p {
 }
 
 .explore-nav .nav-pill {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
+  display: -webkit-inline-flex;
+  display: inline-flex;
   -webkit-box-align: center;
   -webkit-align-items: center;
   align-items: center;
@@ -1569,6 +1580,25 @@ h1, h2, h3, p {
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
+/* v2.2: فلش‌های SVG درون‌خطی — مصون از آینه‌شدن RTL در Safari آیفون و Android 9 */
+.explore-nav .nav-chev {
+  display: block;
+  width: 16px;
+  height: 16px;
+  -webkit-flex: none;
+  flex: none;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.explore-nav .nav-prev .nav-chev {
+  margin-right: 5px;
+}
+
+.explore-nav .nav-next .nav-chev {
+  margin-left: 5px;
+}
+
 .explore-nav .nav-pill:active {
   -webkit-transform: translateY(3px);
   transform: translateY(3px);
@@ -1584,6 +1614,78 @@ h1, h2, h3, p {
   -webkit-flex: 1;
   flex: 1;
   padding: 0 4px;
+}
+
+/* ------------------------------------------------ v2.2: 👁️ نمایش جمله (parent transcript reveal) */
+.reveal-box {
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+.reveal-btn {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 4px 12px 5px;
+  border-radius: 999px;
+  background: #FFFDF8;
+  border: 2px solid #F0E2CC;
+  color: #8B7561;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: 0 2px 0 #EBD9C2;
+  opacity: 0.92;
+}
+
+.reveal-btn:active {
+  -webkit-transform: translateY(2px);
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #EBD9C2;
+}
+
+.reveal-btn.open {
+  background: #FFF3D6;
+  border-color: #FFD98A;
+  color: #7A5312;
+  opacity: 1;
+}
+
+.reveal-pill {
+  display: block;
+  margin: 8px auto 0;
+  max-width: 100%;
+  padding: 7px 14px 8px;
+  border-radius: 18px;
+  background: #FFFBF2;
+  border: 2px solid #F2DDB8;
+  box-shadow: 0 3px 0 #F0E2CC;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.reveal-pill .rp-en {
+  display: block;
+  direction: ltr;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.reveal-pill .rp-fa {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
 }
 
 /* ------------------------------------------------ quiz (listen & tap) */
@@ -4083,9 +4185,9 @@ body.no-scroll {
       </div>
 
       <div class="explore-nav">
-        <button class="nav-pill nav-prev" id="explorePrev" type="button" aria-label="کارت قبلی">‹ قبلی</button>
+        <button class="nav-pill nav-prev" id="explorePrev" type="button" dir="ltr" aria-label="کارت قبلی"><svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5 L7.5 12 L14.5 19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>قبلی</span></button>
         <span class="nav-hint">با دکمه‌ها ورق بزن</span>
-        <button class="nav-pill nav-next" id="exploreNext" type="button" aria-label="کارت بعدی">بعدی ›</button>
+        <button class="nav-pill nav-next" id="exploreNext" type="button" dir="ltr" aria-label="کارت بعدی"><span>بعدی</span><svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5 L16.5 12 L9.5 19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </section>
 
@@ -4112,6 +4214,13 @@ body.no-scroll {
         <div class="quiz-replay-row">
           <button class="soft-btn" id="quizReplayBtn" type="button"><span class="emoji">🔊</span> دوباره</button>
           <button class="soft-btn" id="quizSlowBtn" type="button"><span class="emoji">🐢</span> آهسته</button>
+        </div>
+        <div class="reveal-box">
+          <button class="reveal-btn" id="quizRevealBtn" type="button" aria-expanded="false" aria-controls="quizRevealPill">👁️ نمایش جمله</button>
+          <div class="reveal-pill hidden" id="quizRevealPill" role="status" aria-live="polite">
+            <span class="rp-en" id="quizRevealEn" dir="ltr" lang="en"></span>
+            <span class="rp-fa" id="quizRevealFa"></span>
+          </div>
         </div>
         <div class="quiz-options" id="quizOptions"></div>
         <div class="quiz-feedback" id="quizFeedback">گوش کن و تصویر درست را بزن! 👇</div>
@@ -4186,6 +4295,13 @@ body.no-scroll {
           </div>
           <span class="balloon-round" id="balloonRound">۱ از ۵</span>
         </div>
+        <div class="reveal-box">
+          <button class="reveal-btn" id="balloonRevealBtn" type="button" aria-expanded="false" aria-controls="balloonRevealPill">👁️ نمایش جمله</button>
+          <div class="reveal-pill hidden" id="balloonRevealPill" role="status" aria-live="polite">
+            <span class="rp-en" id="balloonRevealEn" dir="ltr" lang="en"></span>
+            <span class="rp-fa" id="balloonRevealFa"></span>
+          </div>
+        </div>
         <div class="balloon-sky" id="balloonSky"></div>
       </div>
 
@@ -4248,6 +4364,13 @@ body.no-scroll {
           <span class="feed-round" id="feedRound">۱ از ۵</span>
         </div>
         <div class="feed-options" id="feedOptions"></div>
+        <div class="reveal-box">
+          <button class="reveal-btn" id="feedRevealBtn" type="button" aria-expanded="false" aria-controls="feedRevealPill">👁️ نمایش جمله</button>
+          <div class="reveal-pill hidden" id="feedRevealPill" role="status" aria-live="polite">
+            <span class="rp-en" id="feedRevealEn" dir="ltr" lang="en"></span>
+            <span class="rp-fa" id="feedRevealFa"></span>
+          </div>
+        </div>
       </div>
 
       <div class="finish-card hidden" id="feedDone">
@@ -4316,6 +4439,13 @@ body.no-scroll {
         <button class="candy-btn btn-mint" id="sayNext" type="button"><span>‹ بعدی</span></button>
       </div>
       <div class="garden-count" id="sayRound" style="margin-top:8px;">۱ از ۳</div>
+      <div class="reveal-box">
+        <button class="reveal-btn" id="sayRevealBtn" type="button" aria-expanded="false" aria-controls="sayRevealPill">👁️ نمایش جمله</button>
+        <div class="reveal-pill hidden" id="sayRevealPill" role="status" aria-live="polite">
+          <span class="rp-en" id="sayRevealEn" dir="ltr" lang="en"></span>
+          <span class="rp-fa" id="sayRevealFa"></span>
+        </div>
+      </div>
     </section>
 
     <!-- ======================= STICKER GARDEN ======================= -->
@@ -4467,9 +4597,9 @@ body.no-scroll {
       <div class="pd-toggle-row">
         <div class="pt-text">
           <b>باز کردن همه (حالت تست)</b>
-          <span id="pdUnlockState">خاموش — دنیاهای ۲ تا ۸ فقط ۳ کلمهٔ نمونه باز دارند.</span>
+          <span id="pdUnlockState">روشن — همهٔ ۸ دنیا و ۶۴ کلمه برای تست باز است (پیش‌فرض حالت تست).</span>
         </div>
-        <button class="switch" id="pdUnlockAll" type="button" role="switch" aria-checked="false" aria-label="باز کردن همه (حالت تست)"></button>
+        <button class="switch" id="pdUnlockAll" type="button" role="switch" aria-checked="true" aria-label="باز کردن همه (حالت تست)"></button>
       </div>
       <div class="pd-toggle-row">
         <div class="pt-text">
@@ -4526,12 +4656,19 @@ body.no-scroll {
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* =====================================================================
-   انگلیسینو — نسخهٔ ۲ (v2)
+   انگلیسینو — نسخهٔ ۲.۲ (v2.2)
    منطق بازی (vanilla JS، بدون هیچ کتابخانهٔ خارجی)
    سازگار با Android 9 WebView (ES2015/ES2019-safe) — بدون متغیرهای جست‌وجوی پیشرفته
    ===================================================================== */
 (function () {
   'use strict';
+
+  /* ---------------------------------------------------------------- release switch (v2.2) */
+  /* RELEASE_FREEMIUM = false → حالت تستِ کاملاً باز: همهٔ ۸ دنیا و ۶۴ کلمه از همان اول باز است.
+     برای انتشار در کافه‌بازار (قفل طلایی فری‌میوم روی دنیاهای ۲ تا ۸) این مقدار را true کنید؛
+     با true شدن، پیش‌فرض هر دستگاه «دنیای ۱ رایگان + دنیاهای ۲–۸ سه کلمهٔ اول باز و ۵ کلمهٔ بعدی قفل طلایی» می‌شود.
+     کلید «باز کردن همه (حالت تست)» در داشبورد والدین همچنان برای پیش‌نمایش قفل یا باز کردن موقت کار می‌کند. */
+  var RELEASE_FREEMIUM = false;
 
   /* ---------------------------------------------------------------- helpers */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -4585,14 +4722,14 @@ body.no-scroll {
       en: 'Colors & Shapes',
       wa: '#FFE3E7', wb: '#FFD9C2', wd: '#F2B9A6', ink: '#CF4A5E',
       items: [
-        { id: 'red', emoji: '🔴', word: 'Red', chunk: 'Red ball!', phrase: "It's a red ball!", phraseFa: 'یه توپ قرمزه!', fa: 'قرمز' },
-        { id: 'blue', emoji: '🔵', word: 'Blue', chunk: 'Blue star!', phrase: 'I see a blue star!', phraseFa: 'یه ستارهٔ آبی می‌بینم!', fa: 'آبی' },
-        { id: 'yellow', emoji: '🟡', word: 'Yellow', chunk: 'Yellow sun!', phrase: 'The sun is yellow!', phraseFa: 'خورشید زرده!', fa: 'زرد' },
-        { id: 'green', emoji: '🟢', word: 'Green', chunk: 'Green apple!', phrase: 'I like green apples!', phraseFa: 'سیب‌های سبز رو دوست دارم!', fa: 'سبز' },
-        { id: 'star', emoji: '⭐', word: 'Star', chunk: 'Little star!', phrase: "It's a little star!", phraseFa: 'یه ستارهٔ کوچولوئه!', fa: 'ستاره' },
-        { id: 'heart', emoji: '❤️', word: 'Heart', chunk: 'Big heart!', phrase: 'I love you with all my heart!', phraseFa: 'با تمام قلبم دوستت دارم!', fa: 'قلب' },
-        { id: 'circle', emoji: '⭕', word: 'Circle', chunk: 'Big circle!', phrase: 'Draw a big circle!', phraseFa: 'یه دایرهٔ بزرگ بکش!', fa: 'دایره' },
-        { id: 'triangle', emoji: '🔺', word: 'Triangle', chunk: 'Little triangle!', phrase: 'This is a triangle!', phraseFa: 'این یه مثلثه!', fa: 'مثلث' }
+        { id: 'red', emoji: '🔴', word: 'Red', chunk: 'Red ball!', phrase: "It's a red ball!", fa1: 'قرمز', fa2: 'توپ قرمز!', fa3: 'یه توپ قرمزه!' },
+        { id: 'blue', emoji: '🔵', word: 'Blue', chunk: 'Blue star!', phrase: 'I see a blue star!', fa1: 'آبی', fa2: 'ستارهٔ آبی!', fa3: 'یه ستارهٔ آبی می‌بینم!' },
+        { id: 'yellow', emoji: '🟡', word: 'Yellow', chunk: 'Yellow sun!', phrase: 'The sun is yellow!', fa1: 'زرد', fa2: 'خورشید زرد!', fa3: 'خورشید زرده!' },
+        { id: 'green', emoji: '🟢', word: 'Green', chunk: 'Green apple!', phrase: 'I like green apples!', fa1: 'سبز', fa2: 'سیب سبز!', fa3: 'سیب‌های سبز رو دوست دارم!' },
+        { id: 'star', emoji: '⭐', word: 'Star', chunk: 'Little star!', phrase: "It's a little star!", fa1: 'ستاره', fa2: 'ستارهٔ کوچولو!', fa3: 'یه ستارهٔ کوچولوئه!' },
+        { id: 'heart', emoji: '❤️', word: 'Heart', chunk: 'Big heart!', phrase: 'I love you with all my heart!', fa1: 'قلب', fa2: 'قلب بزرگ!', fa3: 'با تمام قلبم دوستت دارم!' },
+        { id: 'circle', emoji: '⭕', word: 'Circle', chunk: 'Big circle!', phrase: 'Draw a big circle!', fa1: 'دایره', fa2: 'دایرهٔ بزرگ!', fa3: 'یه دایرهٔ بزرگ بکش!' },
+        { id: 'triangle', emoji: '🔺', word: 'Triangle', chunk: 'Little triangle!', phrase: 'This is a triangle!', fa1: 'مثلث', fa2: 'مثلث کوچولو!', fa3: 'این یه مثلثه!' }
       ]
     },
     {
@@ -4602,14 +4739,14 @@ body.no-scroll {
       en: 'Happy Animals',
       wa: '#DFF8EC', wb: '#C9F2DA', wd: '#8FD9B4', ink: '#1E8A63',
       items: [
-        { id: 'cat', emoji: '🐱', word: 'Cat', chunk: 'Sleepy cat!', phrase: 'The cat is sleepy!', phraseFa: 'گربه خوابش میاد!', fa: 'گربه' },
-        { id: 'dog', emoji: '🐶', word: 'Dog', chunk: 'Happy dog!', phrase: 'The dog says woof!', phraseFa: 'سگ می‌گه ووف!', fa: 'سگ' },
-        { id: 'duck', emoji: '🦆', word: 'Duck', chunk: 'Yellow duck!', phrase: 'The duck can swim!', phraseFa: 'اردک می‌تونه شنا کنه!', fa: 'اردک' },
-        { id: 'rabbit', emoji: '🐰', word: 'Rabbit', chunk: 'Fast rabbit!', phrase: 'Hop like a rabbit!', phraseFa: 'مثل خرگوش بپر!', fa: 'خرگوش' },
-        { id: 'fish', emoji: '🐟', word: 'Fish', chunk: 'Little fish!', phrase: 'The fish can swim fast!', phraseFa: 'ماهی خیلی سریع شنا می‌کنه!', fa: 'ماهی' },
-        { id: 'bird', emoji: '🐦', word: 'Bird', chunk: 'Singing bird!', phrase: 'The bird can sing!', phraseFa: 'پرنده می‌تونه آواز بخونه!', fa: 'پرنده' },
-        { id: 'cow', emoji: '🐮', word: 'Cow', chunk: 'Big cow!', phrase: 'The cow says moo!', phraseFa: 'گاو می‌گه موو!', fa: 'گاو' },
-        { id: 'bear', emoji: '🐻', word: 'Bear', chunk: 'Brown bear!', phrase: 'I like my brown bear!', phraseFa: 'خرس قهوه‌ای‌ام رو دوست دارم!', fa: 'خرس' }
+        { id: 'cat', emoji: '🐱', word: 'Cat', chunk: 'Sleepy cat!', phrase: 'The cat is sleepy!', fa1: 'گربه', fa2: 'گربهٔ خواب‌آلود!', fa3: 'گربه خوابش میاد!' },
+        { id: 'dog', emoji: '🐶', word: 'Dog', chunk: 'Happy dog!', phrase: 'The dog says woof!', fa1: 'سگ', fa2: 'سگ شاد!', fa3: 'سگ می‌گه ووف!' },
+        { id: 'duck', emoji: '🦆', word: 'Duck', chunk: 'Yellow duck!', phrase: 'The duck can swim!', fa1: 'اردک', fa2: 'اردک زرد!', fa3: 'اردک می‌تونه شنا کنه!' },
+        { id: 'rabbit', emoji: '🐰', word: 'Rabbit', chunk: 'Fast rabbit!', phrase: 'Hop like a rabbit!', fa1: 'خرگوش', fa2: 'خرگوش تندرو!', fa3: 'مثل خرگوش بپر!' },
+        { id: 'fish', emoji: '🐟', word: 'Fish', chunk: 'Little fish!', phrase: 'The fish can swim fast!', fa1: 'ماهی', fa2: 'ماهی کوچولو!', fa3: 'ماهی خیلی سریع شنا می‌کنه!' },
+        { id: 'bird', emoji: '🐦', word: 'Bird', chunk: 'Singing bird!', phrase: 'The bird can sing!', fa1: 'پرنده', fa2: 'پرندهٔ آوازخوان!', fa3: 'پرنده می‌تونه آواز بخونه!' },
+        { id: 'cow', emoji: '🐮', word: 'Cow', chunk: 'Big cow!', phrase: 'The cow says moo!', fa1: 'گاو', fa2: 'گاو بزرگ!', fa3: 'گاو می‌گه موو!' },
+        { id: 'bear', emoji: '🐻', word: 'Bear', chunk: 'Brown bear!', phrase: 'I like my brown bear!', fa1: 'خرس', fa2: 'خرس قهوه‌ای!', fa3: 'خرس قهوه‌ای‌ام رو دوست دارم!' }
       ]
     },
     {
@@ -4619,14 +4756,14 @@ body.no-scroll {
       en: 'Food & Drinks',
       wa: '#E1F3FF', wb: '#FFEFC2', wd: '#EBCB8A', ink: '#2B78B8',
       items: [
-        { id: 'apple', emoji: '🍎', word: 'Apple', chunk: 'Yummy apple!', phrase: 'I like red apples!', phraseFa: 'سیب‌های قرمز رو دوست دارم!', fa: 'سیب' },
-        { id: 'milk', emoji: '🥛', word: 'Milk', chunk: 'Cold milk!', phrase: 'I want milk, please!', phraseFa: 'لطفاً شیر می‌خوام!', fa: 'شیر' },
-        { id: 'bread', emoji: '🍞', word: 'Bread', chunk: 'Warm bread!', phrase: 'I eat bread for breakfast!', phraseFa: 'صبحونه نان می‌خورم!', fa: 'نان' },
-        { id: 'water', emoji: '💧', word: 'Water', chunk: 'Cool water!', phrase: 'May I have water, please?', phraseFa: 'می‌شه لطفاً آب بدی؟', fa: 'آب' },
-        { id: 'egg', emoji: '🥚', word: 'Egg', chunk: 'Boiled egg!', phrase: 'I want a boiled egg!', phraseFa: 'یه تخم‌مرغ آب‌پز می‌خوام!', fa: 'تخم‌مرغ' },
-        { id: 'banana', emoji: '🍌', word: 'Banana', chunk: 'Yummy banana!', phrase: 'The banana is yellow!', phraseFa: 'موز زرده!', fa: 'موز' },
-        { id: 'juice', emoji: '🧃', word: 'Juice', chunk: 'Orange juice!', phrase: 'I like orange juice!', phraseFa: 'آب‌پرتقال رو دوست دارم!', fa: 'آب‌میوه' },
-        { id: 'cake', emoji: '🎂', word: 'Cake', chunk: 'Birthday cake!', phrase: "It's a birthday cake!", phraseFa: 'این کیک تولده!', fa: 'کیک' }
+        { id: 'apple', emoji: '🍎', word: 'Apple', chunk: 'Yummy apple!', phrase: 'I like red apples!', fa1: 'سیب', fa2: 'سیب خوشمزه!', fa3: 'سیب‌های قرمز رو دوست دارم!' },
+        { id: 'milk', emoji: '🥛', word: 'Milk', chunk: 'Cold milk!', phrase: 'I want milk, please!', fa1: 'شیر', fa2: 'شیر سرد!', fa3: 'لطفاً شیر می‌خوام!' },
+        { id: 'bread', emoji: '🍞', word: 'Bread', chunk: 'Warm bread!', phrase: 'I eat bread for breakfast!', fa1: 'نان', fa2: 'نان گرم!', fa3: 'صبحونه نان می‌خورم!' },
+        { id: 'water', emoji: '💧', word: 'Water', chunk: 'Cool water!', phrase: 'May I have water, please?', fa1: 'آب', fa2: 'آب خنک!', fa3: 'می‌شه لطفاً آب بدی؟' },
+        { id: 'egg', emoji: '🥚', word: 'Egg', chunk: 'Boiled egg!', phrase: 'I want a boiled egg!', fa1: 'تخم‌مرغ', fa2: 'تخم‌مرغ آب‌پز!', fa3: 'یه تخم‌مرغ آب‌پز می‌خوام!' },
+        { id: 'banana', emoji: '🍌', word: 'Banana', chunk: 'Yummy banana!', phrase: 'The banana is yellow!', fa1: 'موز', fa2: 'موز خوشمزه!', fa3: 'موز زرده!' },
+        { id: 'juice', emoji: '🧃', word: 'Juice', chunk: 'Orange juice!', phrase: 'I like orange juice!', fa1: 'آب‌میوه', fa2: 'آب‌پرتقال!', fa3: 'آب‌پرتقال رو دوست دارم!' },
+        { id: 'cake', emoji: '🎂', word: 'Cake', chunk: 'Birthday cake!', phrase: "It's a birthday cake!", fa1: 'کیک', fa2: 'کیک تولد!', fa3: 'این کیک تولده!' }
       ]
     },
     {
@@ -4636,14 +4773,14 @@ body.no-scroll {
       en: 'Park & Playground',
       wa: '#FFF0B8', wb: '#BDEBFF', wd: '#E6C67C', ink: '#A86200',
       items: [
-        { id: 'slide', art: 'slide', emoji: '🛝', word: 'Slide', chunk: 'Fast slide!', phrase: "Let's go down the slide!", phraseFa: 'بیا از سرسره سر بخوریم!', fa: 'سرسره' },
-        { id: 'swing', art: 'swing', emoji: '🪀', word: 'Swing', chunk: 'High swing!', phrase: 'I swing very high!', phraseFa: 'من خیلی بالا تاب می‌خورم!', fa: 'تاب' },
-        { id: 'seesaw', art: 'seesaw', emoji: '⚖️', word: 'Seesaw', chunk: 'Fun seesaw!', phrase: "Let's play on the seesaw!", phraseFa: 'بیا روی الاکلنگ بازی کنیم!', fa: 'الاکلنگ' },
-        { id: 'balloon', emoji: '🎈', word: 'Balloon', chunk: 'Red balloon!', phrase: 'I have a red balloon!', phraseFa: 'یه بادکنک قرمز دارم!', fa: 'بادکنک' },
-        { id: 'carousel', emoji: '🎠', word: 'Carousel', chunk: 'Merry carousel!', phrase: 'I ride the merry-go-round!', phraseFa: 'سوار چرخ‌فلک می‌شم!', fa: 'چرخ‌فلک' },
-        { id: 'kite', art: 'kite', emoji: '🪁', word: 'Kite', chunk: 'High kite!', phrase: 'My kite flies high!', phraseFa: 'بادبادکم بالا می‌پره!', fa: 'بادبادک' },
-        { id: 'icecream', emoji: '🍦', word: 'Ice cream', chunk: 'Ice cream!', phrase: 'I love ice cream!', phraseFa: 'بستنی رو دوست دارم!', fa: 'بستنی' },
-        { id: 'sandbox', emoji: '🏖️', word: 'Sandbox', chunk: 'Big sandbox!', phrase: 'I play in the sandbox!', phraseFa: 'توی جعبه‌شنی بازی می‌کنم!', fa: 'جعبه‌شنی' }
+        { id: 'slide', art: 'slide', emoji: '🛝', word: 'Slide', chunk: 'Fast slide!', phrase: "Let's go down the slide!", fa1: 'سرسره', fa2: 'سرسرهٔ تند!', fa3: 'بیا از سرسره سُر بخوریم!' },
+        { id: 'swing', art: 'swing', emoji: '🪀', word: 'Swing', chunk: 'High swing!', phrase: 'I swing very high!', fa1: 'تاب', fa2: 'تاب بلند!', fa3: 'من خیلی بالا تاب می‌خورم!' },
+        { id: 'seesaw', art: 'seesaw', emoji: '⚖️', word: 'Seesaw', chunk: 'Fun seesaw!', phrase: "Let's play on the seesaw!", fa1: 'الاکلنگ', fa2: 'الاکلنگ بامزه!', fa3: 'بیا روی الاکلنگ بازی کنیم!' },
+        { id: 'balloon', emoji: '🎈', word: 'Balloon', chunk: 'Red balloon!', phrase: 'I have a red balloon!', fa1: 'بادکنک', fa2: 'بادکنک قرمز!', fa3: 'یه بادکنک قرمز دارم!' },
+        { id: 'carousel', emoji: '🎠', word: 'Carousel', chunk: 'Merry carousel!', phrase: 'I ride the merry-go-round!', fa1: 'چرخ‌فلک', fa2: 'چرخ‌فلک شاد!', fa3: 'سوار چرخ‌فلک می‌شم!' },
+        { id: 'kite', art: 'kite', emoji: '🪁', word: 'Kite', chunk: 'High kite!', phrase: 'My kite flies high!', fa1: 'بادبادک', fa2: 'بادبادک بلند!', fa3: 'بادبادکم بالا می‌پره!' },
+        { id: 'icecream', emoji: '🍦', word: 'Ice cream', chunk: 'Ice cream!', phrase: 'I love ice cream!', fa1: 'بستنی', fa2: 'بستنی خوشمزه!', fa3: 'بستنی رو دوست دارم!' },
+        { id: 'sandbox', emoji: '🏖️', word: 'Sandbox', chunk: 'Big sandbox!', phrase: 'I play in the sandbox!', fa1: 'جعبه‌شنی', fa2: 'جعبه‌شنی بزرگ!', fa3: 'توی جعبه‌شنی بازی می‌کنم!' }
       ]
     },
     {
@@ -4653,14 +4790,14 @@ body.no-scroll {
       en: 'Feelings & Actions',
       wa: '#EFE8FF', wb: '#FFDFF0', wd: '#CDB5EE', ink: '#7452C8',
       items: [
-        { id: 'happy', emoji: '😄', word: 'Happy', chunk: 'Happy face!', phrase: "I'm happy!", phraseFa: 'من خوشحالم!', fa: 'خوشحال' },
-        { id: 'sleepy', emoji: '😴', word: 'Sleepy', chunk: 'So sleepy!', phrase: "I'm sleepy now!", phraseFa: 'الان خوابم میاد!', fa: 'خواب‌آلود' },
-        { id: 'sad', emoji: '😢', word: 'Sad', chunk: 'Sad face!', phrase: "Don't be sad!", phraseFa: 'غمگین نباش!', fa: 'غمگین' },
-        { id: 'laugh', emoji: '😂', word: 'Laugh', chunk: 'Funny laugh!', phrase: 'We laugh out loud!', phraseFa: 'ما بلند می‌خندیم!', fa: 'خندیدن' },
-        { id: 'jump', emoji: '🤸', word: 'Jump', chunk: 'Jump high!', phrase: "Let's jump high!", phraseFa: 'بیا بلند بپریم!', fa: 'پریدن' },
-        { id: 'dance', emoji: '💃', word: 'Dance', chunk: 'Dance party!', phrase: "Let's dance and sing!", phraseFa: 'بیا برقصیم و بخونیم!', fa: 'رقصیدن' },
-        { id: 'run', emoji: '🏃', word: 'Run', chunk: 'Run fast!', phrase: 'I can run fast!', phraseFa: 'من می‌تونم سریع بدوم!', fa: 'دویدن' },
-        { id: 'hug', emoji: '🤗', word: 'Hug', chunk: 'Big hug!', phrase: 'I need a big hug!', phraseFa: 'یه بغل بزرگ لازم دارم!', fa: 'بغل کردن' }
+        { id: 'happy', emoji: '😄', word: 'Happy', chunk: 'Happy face!', phrase: "I'm happy!", fa1: 'خوشحال', fa2: 'صورت خندان!', fa3: 'من خوشحالم!' },
+        { id: 'sleepy', emoji: '😴', word: 'Sleepy', chunk: 'So sleepy!', phrase: "I'm sleepy now!", fa1: 'خواب‌آلود', fa2: 'خیلی خواب‌آلود!', fa3: 'الان خوابم میاد!' },
+        { id: 'sad', emoji: '😢', word: 'Sad', chunk: 'Sad face!', phrase: "Don't be sad!", fa1: 'غمگین', fa2: 'صورت غمگین!', fa3: 'غمگین نباش!' },
+        { id: 'laugh', emoji: '😂', word: 'Laugh', chunk: 'Funny laugh!', phrase: 'We laugh out loud!', fa1: 'خندیدن', fa2: 'خندهٔ بامزه!', fa3: 'ما بلند می‌خندیم!' },
+        { id: 'jump', emoji: '🤸', word: 'Jump', chunk: 'Jump high!', phrase: "Let's jump high!", fa1: 'پریدن', fa2: 'بلند بپر!', fa3: 'بیا بلند بپریم!' },
+        { id: 'dance', emoji: '💃', word: 'Dance', chunk: 'Dance party!', phrase: "Let's dance and sing!", fa1: 'رقصیدن', fa2: 'جشن رقص!', fa3: 'بیا برقصیم و بخونیم!' },
+        { id: 'run', emoji: '🏃', word: 'Run', chunk: 'Run fast!', phrase: 'I can run fast!', fa1: 'دویدن', fa2: 'تند بدو!', fa3: 'من می‌تونم سریع بدوم!' },
+        { id: 'hug', emoji: '🤗', word: 'Hug', chunk: 'Big hug!', phrase: 'I need a big hug!', fa1: 'بغل کردن', fa2: 'بغل بزرگ!', fa3: 'یه بغل بزرگ لازم دارم!' }
       ]
     },
     {
@@ -4670,14 +4807,14 @@ body.no-scroll {
       en: 'Home & Toys',
       wa: '#FFEAD9', wb: '#FFF6D9', wd: '#EBCBAE', ink: '#B0602C',
       items: [
-        { id: 'house', emoji: '🏠', word: 'House', chunk: 'Happy house!', phrase: 'This is my happy house!', phraseFa: 'این خونهٔ شاد منه!', fa: 'خانه' },
-        { id: 'bed', emoji: '🛏️', word: 'Bed', chunk: 'Soft bed!', phrase: 'I jump into my bed!', phraseFa: 'می‌پرم روی تخت‌خوابم!', fa: 'تخت‌خواب' },
-        { id: 'door', emoji: '🚪', word: 'Door', chunk: 'Open door!', phrase: 'Please open the door!', phraseFa: 'لطفاً در رو باز کن!', fa: 'در' },
-        { id: 'chair', emoji: '🪑', word: 'Chair', chunk: 'Little chair!', phrase: 'Sit on the chair!', phraseFa: 'روی صندلی بشین!', fa: 'صندلی' },
-        { id: 'ball', emoji: '⚽', word: 'Ball', chunk: 'Big ball!', phrase: 'Throw the ball to me!', phraseFa: 'توپ رو به من بنداز!', fa: 'توپ' },
-        { id: 'teddy', emoji: '🧸', word: 'Teddy', chunk: 'Soft teddy!', phrase: 'I hug my teddy bear!', phraseFa: 'عروسک خرسمو بغل می‌کنم!', fa: 'عروسک خرس' },
-        { id: 'train', emoji: '🚂', word: 'Train', chunk: 'Choo train!', phrase: 'The train goes choo-choo!', phraseFa: 'قطار می‌گه چوچو!', fa: 'قطار' },
-        { id: 'blocks', emoji: '🧱', word: 'Blocks', chunk: 'Build blocks!', phrase: "Let's build with blocks!", phraseFa: 'بیا با مکعب‌ها بسازیم!', fa: 'مکعب‌ها' }
+        { id: 'house', emoji: '🏠', word: 'House', chunk: 'Happy house!', phrase: 'This is my happy house!', fa1: 'خانه', fa2: 'خانهٔ شاد!', fa3: 'این خونهٔ شاد منه!' },
+        { id: 'bed', emoji: '🛏️', word: 'Bed', chunk: 'Soft bed!', phrase: 'I jump into my bed!', fa1: 'تخت‌خواب', fa2: 'تخت نرم!', fa3: 'می‌پرم روی تخت‌خوابم!' },
+        { id: 'door', emoji: '🚪', word: 'Door', chunk: 'Open door!', phrase: 'Please open the door!', fa1: 'در', fa2: 'درِ باز!', fa3: 'لطفاً در رو باز کن!' },
+        { id: 'chair', emoji: '🪑', word: 'Chair', chunk: 'Little chair!', phrase: 'Sit on the chair!', fa1: 'صندلی', fa2: 'صندلی کوچولو!', fa3: 'روی صندلی بشین!' },
+        { id: 'ball', emoji: '⚽', word: 'Ball', chunk: 'Big ball!', phrase: 'Throw the ball to me!', fa1: 'توپ', fa2: 'توپ بزرگ!', fa3: 'توپ رو به من بنداز!' },
+        { id: 'teddy', emoji: '🧸', word: 'Teddy', chunk: 'Soft teddy!', phrase: 'I hug my teddy bear!', fa1: 'عروسک خرس', fa2: 'خرس نرم و ناز!', fa3: 'عروسک خرسمو بغل می‌کنم!' },
+        { id: 'train', emoji: '🚂', word: 'Train', chunk: 'Choo train!', phrase: 'The train goes choo-choo!', fa1: 'قطار', fa2: 'قطار چوچو!', fa3: 'قطار می‌گه چوچو!' },
+        { id: 'blocks', emoji: '🧱', word: 'Blocks', chunk: 'Build blocks!', phrase: "Let's build with blocks!", fa1: 'مکعب‌ها', fa2: 'مکعب‌چینی!', fa3: 'بیا با مکعب‌ها بسازیم!' }
       ]
     },
     {
@@ -4687,14 +4824,14 @@ body.no-scroll {
       en: 'Numbers & Counting',
       wa: '#DFF3FF', wb: '#E4F8E8', wd: '#9FD4E8', ink: '#2670A8',
       items: [
-        { id: 'one', emoji: '1️⃣', word: 'One', chunk: 'One sun!', phrase: 'I see one sun!', phraseFa: 'یه خورشید می‌بینم!', fa: 'یک' },
-        { id: 'two', emoji: '2️⃣', word: 'Two', chunk: 'Two cats!', phrase: 'I see two cats!', phraseFa: 'دو گربه می‌بینم!', fa: 'دو' },
-        { id: 'three', emoji: '3️⃣', word: 'Three', chunk: 'Three ducks!', phrase: 'I see three ducks!', phraseFa: 'سه اردک می‌بینم!', fa: 'سه' },
-        { id: 'four', emoji: '4️⃣', word: 'Four', chunk: 'Four stars!', phrase: 'I see four stars!', phraseFa: 'چهار ستاره می‌بینم!', fa: 'چهار' },
-        { id: 'five', emoji: '5️⃣', word: 'Five', chunk: 'Five fingers!', phrase: 'I have five fingers!', phraseFa: 'پنج تا انگشت دارم!', fa: 'پنج' },
-        { id: 'six', emoji: '6️⃣', word: 'Six', chunk: 'Six balloons!', phrase: 'I count six balloons!', phraseFa: 'شش بادکنک می‌شمارم!', fa: 'شش' },
-        { id: 'seven', emoji: '7️⃣', word: 'Seven', chunk: 'Seven candies!', phrase: 'I count seven candies!', phraseFa: 'هفت شکلات می‌شمارم!', fa: 'هفت' },
-        { id: 'eight', emoji: '8️⃣', word: 'Eight', chunk: 'Eight apples!', phrase: 'I count eight apples!', phraseFa: 'هشت سیب می‌شمارم!', fa: 'هشت' }
+        { id: 'one', emoji: '1️⃣', word: 'One', chunk: 'One sun!', phrase: 'I see one sun!', fa1: 'یک', fa2: 'یک خورشید!', fa3: 'یه خورشید می‌بینم!' },
+        { id: 'two', emoji: '2️⃣', word: 'Two', chunk: 'Two cats!', phrase: 'I see two cats!', fa1: 'دو', fa2: 'دو گربه!', fa3: 'دو گربه می‌بینم!' },
+        { id: 'three', emoji: '3️⃣', word: 'Three', chunk: 'Three ducks!', phrase: 'I see three ducks!', fa1: 'سه', fa2: 'سه اردک!', fa3: 'سه اردک می‌بینم!' },
+        { id: 'four', emoji: '4️⃣', word: 'Four', chunk: 'Four stars!', phrase: 'I see four stars!', fa1: 'چهار', fa2: 'چهار ستاره!', fa3: 'چهار ستاره می‌بینم!' },
+        { id: 'five', emoji: '5️⃣', word: 'Five', chunk: 'Five fingers!', phrase: 'I have five fingers!', fa1: 'پنج', fa2: 'پنج انگشت!', fa3: 'پنج تا انگشت دارم!' },
+        { id: 'six', emoji: '6️⃣', word: 'Six', chunk: 'Six balloons!', phrase: 'I count six balloons!', fa1: 'شش', fa2: 'شش بادکنک!', fa3: 'شش بادکنک می‌شمارم!' },
+        { id: 'seven', emoji: '7️⃣', word: 'Seven', chunk: 'Seven candies!', phrase: 'I count seven candies!', fa1: 'هفت', fa2: 'هفت شکلات!', fa3: 'هفت شکلات می‌شمارم!' },
+        { id: 'eight', emoji: '8️⃣', word: 'Eight', chunk: 'Eight apples!', phrase: 'I count eight apples!', fa1: 'هشت', fa2: 'هشت سیب!', fa3: 'هشت سیب می‌شمارم!' }
       ]
     },
     {
@@ -4704,14 +4841,14 @@ body.no-scroll {
       en: 'Clothes & Body',
       wa: '#FFE5EF', wb: '#E8E9FF', wd: '#D8B6D6', ink: '#9A4A86',
       items: [
-        { id: 'hat', emoji: '🧢', word: 'Hat', chunk: 'Red hat!', phrase: 'I wear a red hat!', phraseFa: 'من یه کلاه قرمز می‌ذارم!', fa: 'کلاه' },
-        { id: 'shoes', emoji: '👟', word: 'Shoes', chunk: 'New shoes!', phrase: 'I put on my shoes!', phraseFa: 'کفش‌هام رو می‌پوشم!', fa: 'کفش' },
-        { id: 'shirt', emoji: '👕', word: 'Shirt', chunk: 'Blue shirt!', phrase: 'I wear a blue shirt!', phraseFa: 'من یه پیراهن آبی می‌پوشم!', fa: 'پیراهن' },
-        { id: 'socks', emoji: '🧦', word: 'Socks', chunk: 'Warm socks!', phrase: 'These socks are warm!', phraseFa: 'این جوراب‌ها گرم‌اند!', fa: 'جوراب' },
-        { id: 'dress', emoji: '👗', word: 'Dress', chunk: 'Pretty dress!', phrase: 'She wears a pretty dress!', phraseFa: 'او یه لباس قشنگ پوشیده!', fa: 'لباس' },
-        { id: 'hand', emoji: '✋', word: 'Hand', chunk: 'Two hands!', phrase: 'Wash your hands!', phraseFa: 'دست‌هات رو بشور!', fa: 'دست' },
-        { id: 'eyes', emoji: '👀', word: 'Eyes', chunk: 'Big eyes!', phrase: 'I see with my eyes!', phraseFa: 'با چشم‌هام می‌بینم!', fa: 'چشم‌ها' },
-        { id: 'nose', emoji: '👃', word: 'Nose', chunk: 'Little nose!', phrase: 'Touch your nose!', phraseFa: 'بینیت رو لمس کن!', fa: 'بینی' }
+        { id: 'hat', emoji: '🧢', word: 'Hat', chunk: 'Red hat!', phrase: 'I wear a red hat!', fa1: 'کلاه', fa2: 'کلاه قرمز!', fa3: 'من یه کلاه قرمز می‌ذارم!' },
+        { id: 'shoes', emoji: '👟', word: 'Shoes', chunk: 'New shoes!', phrase: 'I put on my shoes!', fa1: 'کفش', fa2: 'کفش نو!', fa3: 'کفش‌هام رو می‌پوشم!' },
+        { id: 'shirt', emoji: '👕', word: 'Shirt', chunk: 'Blue shirt!', phrase: 'I wear a blue shirt!', fa1: 'پیراهن', fa2: 'پیراهن آبی!', fa3: 'من یه پیراهن آبی می‌پوشم!' },
+        { id: 'socks', emoji: '🧦', word: 'Socks', chunk: 'Warm socks!', phrase: 'These socks are warm!', fa1: 'جوراب', fa2: 'جوراب گرم!', fa3: 'این جوراب‌ها گرم‌اند!' },
+        { id: 'dress', emoji: '👗', word: 'Dress', chunk: 'Pretty dress!', phrase: 'She wears a pretty dress!', fa1: 'لباس', fa2: 'لباس قشنگ!', fa3: 'او یه لباس قشنگ پوشیده!' },
+        { id: 'hand', emoji: '✋', word: 'Hand', chunk: 'Two hands!', phrase: 'Wash your hands!', fa1: 'دست', fa2: 'دو دست!', fa3: 'دست‌هات رو بشور!' },
+        { id: 'eyes', emoji: '👀', word: 'Eyes', chunk: 'Big eyes!', phrase: 'I see with my eyes!', fa1: 'چشم‌ها', fa2: 'چشم‌های بزرگ!', fa3: 'با چشم‌هام می‌بینم!' },
+        { id: 'nose', emoji: '👃', word: 'Nose', chunk: 'Little nose!', phrase: 'Touch your nose!', fa1: 'بینی', fa2: 'بینی کوچولو!', fa3: 'بینیت رو لمس کن!' }
       ]
     }
   ];
@@ -4766,7 +4903,8 @@ body.no-scroll {
       practiced: [],
       soundOn: true,
       level: 1,
-      unlockAll: false,
+      unlockAll: !RELEASE_FREEMIUM,
+      unlockManual: false,
       reviewDismissed: false,
       reviewClicked: false,
       hints: {},
@@ -4808,7 +4946,15 @@ body.no-scroll {
         }
         if (p && typeof p.soundOn === 'boolean') st.soundOn = p.soundOn;
         if (p && (p.level === 1 || p.level === 2 || p.level === 3)) st.level = p.level;
-        if (p && typeof p.unlockAll === 'boolean') st.unlockAll = p.unlockAll;
+        /* v2.2: پیش‌فرض بر اساس RELEASE_FREEMIUM است. localStorage نسخه‌های v2/v2.1 (که unlockManual ندارد)
+           در حالت تست (RELEASE_FREEMIUM === false) خودکار کاملاً باز می‌شود؛ فقط اگر والدین خودشان
+           کلید «باز کردن همه» را زده باشند (unlockManual === true) همان انتخاب حفظ می‌شود. */
+        if (p && p.unlockManual === true && typeof p.unlockAll === 'boolean') {
+          st.unlockManual = true;
+          st.unlockAll = p.unlockAll;
+        } else {
+          st.unlockAll = !RELEASE_FREEMIUM;
+        }
         if (p && typeof p.reviewDismissed === 'boolean') st.reviewDismissed = p.reviewDismissed;
         if (p && typeof p.reviewClicked === 'boolean') st.reviewClicked = p.reviewClicked;
         if (p && p.hints && typeof p.hints === 'object') {
@@ -4838,6 +4984,14 @@ body.no-scroll {
     if (state.level === 1) return item.word + '!';
     if (state.level === 2) return item.chunk;
     return item.phrase;
+  }
+
+  /* v2.2: ترجمهٔ فارسی هم‌سطح — سطح ۱ تک‌کلمه (fa1)، سطح ۲ دوکلمه (fa2)، سطح ۳ جملهٔ کامل (fa3) */
+  function levelFa(item) {
+    if (!item) return '';
+    if (state.level === 1) return item.fa1;
+    if (state.level === 2) return item.fa2;
+    return item.fa3;
   }
 
   function speechKey(item) {
@@ -5466,10 +5620,10 @@ body.no-scroll {
     w.items.forEach(function (it, i) {
       var locked = isLocked(wi, i);
       var done = state.practiced.indexOf(it.id) !== -1;
-      chips += '<button class="word-chip' + (done ? ' done' : '') + (locked ? ' locked' : '') + '" type="button" data-idx="' + i + '" title="' + escapeHtml(it.phraseFa) + '">'
+      chips += '<button class="word-chip' + (done ? ' done' : '') + (locked ? ' locked' : '') + '" type="button" data-idx="' + i + '" title="' + escapeHtml(it.fa3) + '">'
         + '<span class="wc-emoji">' + artInner(it) + '</span>'
         + '<span class="wc-word" dir="ltr" lang="en">' + it.word + '</span>'
-        + '<span class="wc-fa">' + it.fa + '</span>'
+        + '<span class="wc-fa">' + it.fa1 + '</span>'
         + (locked ? '<span class="wc-lock" aria-hidden="true">🔒</span>' : '')
         + '</button>';
     });
@@ -5563,19 +5717,27 @@ body.no-scroll {
       exText.textContent = '';
       exText.classList.remove('long');
       exFa.textContent = 'در نسخهٔ کامل باز می‌شود';
+      exFa.classList.remove('long');
+      exFaB.textContent = '🔒';
+      exFaB.classList.remove('long');
+      exTextB.textContent = '';
       card.setAttribute('aria-label', 'کلمهٔ قفل — بزن تا ببینی');
       return;
     }
 
     tag.textContent = 'سطح ' + faNum(state.level) + ' · ' + LEVEL_NAMES[state.level];
     var txt = levelText(item);
+    var faTxt = levelFa(item);
     var art = artInner(item);
     exArt.innerHTML = art;
     exArtB.innerHTML = art;
     exText.textContent = txt;
     exText.classList.toggle('long', txt.length > 16);
-    exFa.textContent = item.fa;
-    exFaB.textContent = item.fa;
+    /* v2.2: Explore ترجمهٔ هم‌سطح نشان می‌دهد — سطح ۱ fa1، سطح ۲ fa2، سطح ۳ fa3 */
+    exFa.textContent = faTxt;
+    exFaB.textContent = faTxt;
+    exFa.classList.toggle('long', faTxt.length > 18);
+    exFaB.classList.toggle('long', faTxt.length > 12);
     exTextB.textContent = txt;
     card.setAttribute('aria-label', 'کارت ' + item.word + ' — بزن تا معنی را ببینی');
     if (autoSpeak) {
@@ -5635,6 +5797,29 @@ body.no-scroll {
     renderExplore(true);
   }
 
+  /* ---------------------------------------------------------------- v2.2: parent transcript reveal (👁️ نمایش جمله) */
+  /* کلید کوچک و آرام در ۴ بازی صوتی؛ پیش‌فرض بسته است و با رفتن به سؤال/دور بعدی خودکار بسته می‌شود.
+     وقتی باز شود، همان متن انگلیسیِ سطح فعال + ترجمهٔ طبیعی فارسیِ همان سطح (fa1 / fa2 / fa3) را نشان می‌دهد. */
+  var revealOpen = { quiz: false, balloon: false, feed: false, say: false };
+
+  function setReveal(game, show) {
+    var btn = document.getElementById(game + 'RevealBtn');
+    var pill = document.getElementById(game + 'RevealPill');
+    if (!btn || !pill) return;
+    revealOpen[game] = !!show;
+    btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    btn.classList.toggle('open', !!show);
+    pill.classList.toggle('hidden', !show);
+  }
+
+  function resetReveal(game, item) {
+    var en = document.getElementById(game + 'RevealEn');
+    var fa = document.getElementById(game + 'RevealFa');
+    if (en) en.textContent = item ? levelText(item) : '';
+    if (fa) fa.textContent = item ? levelFa(item) : '';
+    setReveal(game, false);
+  }
+
   /* ---------------------------------------------------------------- quiz (listen & tap) */
   var quiz = { world: null, pool: [], order: [], qIndex: 0, target: null, locked: false, finished: false, options: [] };
 
@@ -5663,6 +5848,7 @@ body.no-scroll {
     quiz.target = pool[quiz.order[quiz.qIndex % pool.length]];
     var others = pool.filter(function (it) { return it.id !== quiz.target.id; });
     quiz.options = shuffleArr([quiz.target].concat(shuffleArr(others).slice(0, 2)));
+    resetReveal('quiz', quiz.target);
 
     document.getElementById('quizStep').textContent = 'سؤال ' + faNum(quiz.qIndex + 1) + ' از ' + faNum(pool.length);
     document.getElementById('quizModeHint').innerHTML = state.level === 1
@@ -5900,6 +6086,7 @@ body.no-scroll {
     balloon.locked = false;
     var target = pool[Math.floor(Math.random() * pool.length)];
     balloon.target = target;
+    resetReveal('balloon', target);
     var others = shuffleArr(pool.filter(function (it) { return it.id !== target.id; }));
     var count = Math.min(5, pool.length);
     var chosen = shuffleArr([target].concat(others.slice(0, count - 1)));
@@ -5999,6 +6186,7 @@ body.no-scroll {
     feed.locked = false;
     var target = pool[Math.floor(Math.random() * pool.length)];
     feed.target = target;
+    resetReveal('feed', target);
     var others = shuffleArr(pool.filter(function (it) { return it.id !== target.id; }));
     var count = Math.min(3, pool.length);
     var opts = shuffleArr([target].concat(others.slice(0, count - 1)));
@@ -6012,7 +6200,7 @@ body.no-scroll {
       return '<button class="feed-option" type="button" data-item-id="' + it.id + '">'
         + '<span class="fo-art">' + artInner(it) + '</span>'
         + '<span class="fo-word" dir="ltr" lang="en">' + it.word + '</span>'
-        + '<span class="fo-fa">' + it.fa + '</span></button>';
+        + '<span class="fo-fa">' + it.fa1 + '</span></button>';
     }).join('');
     $$('.feed-option', box).forEach(function (b) {
       b.addEventListener('click', function () { feedPick(b); });
@@ -6124,6 +6312,7 @@ body.no-scroll {
     if (!say.world || !say.pool.length) return;
     var item = say.pool[say.index % say.pool.length];
     var txt = levelText(item);
+    resetReveal('say', item);
     var bubble = document.getElementById('sayBubble');
     document.getElementById('sayText').textContent = txt;
     bubble.classList.toggle('long', txt.length > 16);
@@ -6508,8 +6697,8 @@ body.no-scroll {
     var sw = document.getElementById('pdUnlockAll');
     sw.setAttribute('aria-checked', state.unlockAll ? 'true' : 'false');
     document.getElementById('pdUnlockState').textContent = state.unlockAll
-      ? 'روشن — همهٔ ۸ دنیا و ۶۴ کلمه برای تست باز است.'
-      : 'خاموش — دنیاهای ۲ تا ۸ فقط ۳ کلمهٔ نمونه باز دارند.';
+      ? 'روشن — همهٔ ۸ دنیا و ۶۴ کلمه برای تست باز است' + (RELEASE_FREEMIUM ? '.' : ' (پیش‌فرض حالت تست).')
+      : 'خاموش — پیش‌نمایش قفل فری‌میوم: دنیاهای ۲ تا ۸ فقط ۳ کلمهٔ نمونه باز دارند.';
   }
 
   function renderReviewCard() {
@@ -6546,7 +6735,7 @@ body.no-scroll {
         lh += '<span class="pd-chip' + (done ? ' done' : '') + '">'
           + '<span class="pc-emoji" aria-hidden="true">' + it.emoji + '</span> '
           + '<span class="pc-word" dir="ltr" lang="en">' + it.word + '</span>'
-          + ' <span class="pc-fa">' + it.fa + '</span></span>';
+          + ' <span class="pc-fa">' + it.fa1 + '</span></span>';
       });
       lh += '</div></div>';
     });
@@ -6649,9 +6838,21 @@ body.no-scroll {
     document.getElementById('flipCard').addEventListener('click', toggleExploreCard);
     document.getElementById('exploreSpeak').addEventListener('click', function () { exploreListen(false); });
     document.getElementById('exploreSlow').addEventListener('click', function () { exploreListen(true); });
-    /* v2.1: چیدمان LTR — دکمهٔ چپ (‹ قبلی) = قبلی، دکمهٔ راست (بعدی ›) = بعدی */
+    /* v2.1/v2.2: چیدمان LTR — دکمهٔ چپ (فلش SVG رو به چپ + «قبلی») = قبلی، دکمهٔ راست («بعدی» + فلش SVG رو به راست) = بعدی */
     document.getElementById('explorePrev').addEventListener('click', function () { exploreStep(-1); });
     document.getElementById('exploreNext').addEventListener('click', function () { exploreStep(1); });
+
+    /* v2.2: کلید «👁️ نمایش جمله» در ۴ بازی صوتی */
+    ['quiz', 'balloon', 'feed', 'say'].forEach(function (game) {
+      var btn = document.getElementById(game + 'RevealBtn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var pill = document.getElementById(game + 'RevealPill');
+        var open = pill ? pill.classList.contains('hidden') : false;
+        Sfx.tap();
+        setReveal(game, open);
+      });
+    });
 
     /* quiz */
     document.getElementById('quizBack').addEventListener('click', function () {
@@ -6844,13 +7045,14 @@ body.no-scroll {
     });
     document.getElementById('pdUnlockAll').addEventListener('click', function () {
       state.unlockAll = !state.unlockAll;
+      state.unlockManual = true; /* v2.2: انتخاب دستی والدین ماندگار است و مهاجرت خودکار آن را بازنویسی نمی‌کند */
       saveState();
       renderUnlockToggle();
       if (state.unlockAll) Sfx.unlock(); else Sfx.tap();
       renderWorlds();
       if (currentWorld) renderWorldScreen();
       renderParent();
-      showToast(state.unlockAll ? 'همهٔ دنیاها و کلمه‌ها باز شد (حالت تست)' : 'قفل‌ها برگشتند');
+      showToast(state.unlockAll ? 'همهٔ دنیاها و کلمه‌ها باز شد (حالت تست)' : 'پیش‌نمایش قفل فری‌میوم روشن شد');
     });
     document.getElementById('pdSoundToggle').addEventListener('click', function () {
       state.soundOn = !state.soundOn;
@@ -6926,7 +7128,18 @@ body.no-scroll {
       getExplore: function () {
         if (!explore.world) return null;
         var it = explore.world.items[explore.index];
-        return { worldId: explore.world.id, index: explore.index, itemId: it.id, text: levelText(it), showB: explore.showB, locked: isLocked(WORLDS.indexOf(explore.world), explore.index) };
+        return { worldId: explore.world.id, index: explore.index, itemId: it.id, text: levelText(it), fa: levelFa(it), showB: explore.showB, locked: isLocked(WORLDS.indexOf(explore.world), explore.index) };
+      },
+      getReveal: function (game) {
+        var pill = document.getElementById(game + 'RevealPill');
+        var en = document.getElementById(game + 'RevealEn');
+        var fa = document.getElementById(game + 'RevealFa');
+        return {
+          open: !!(pill && !pill.classList.contains('hidden')),
+          en: en ? en.textContent : '',
+          fa: fa ? fa.textContent : '',
+          expanded: document.getElementById(game + 'RevealBtn') ? document.getElementById(game + 'RevealBtn').getAttribute('aria-expanded') : null
+        };
       },
       getQuiz: function () {
         return quiz.target ? {
