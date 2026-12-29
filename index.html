@@ -1,0 +1,4632 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF3DF">
+<meta name="description" content="انگلیسی بازی — بازی شاد و کاملاً آفلاین یادگیری انگلیسی برای کودکان ۳ تا ۷ سال؛ ۴ دنیا، ۳۲ کلمه و ۳۲ جملهٔ کاربردی با تلفظ عادی و آهسته.">
+<title>انگلیسی بازی — بازی شاد انگلیسی برای کودکان</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="انگلیسی بازی">
+<style>
+/* =====================================================================
+   انگلیسی بازی — نسخهٔ ۱
+   استایل کتاب‌قصه‌ای کودکانه، راست‌به‌چپ، موبایل‌اول
+   سازگار با Android 9 (WebView/Chrome 69+) — بدون بلور پس‌زمینه و بدون سلکتورهای جدید
+   ===================================================================== */
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url("assets/fonts/Vazirmatn-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --cream: #FFF8EC;
+  --cream-2: #FFF1DC;
+  --ink: #3E2C1D;
+  --muted: #8B7561;
+  --coral: #FF7B8A;
+  --coral-d: #E45A6C;
+  --mint: #5ED6A0;
+  --mint-d: #35AE7E;
+  --sky: #5BB8FF;
+  --sky-d: #2F8BD4;
+  --butter: #FFC94D;
+  --butter-d: #DB8F14;
+  --lav: #A78BFA;
+  --lav-d: #7159D4;
+  --peach: #FF9F68;
+  --white: #FFFFFF;
+  --line: #EBD9C2;
+  --font-en: 'Vazirmatn', 'Arial Rounded MT Bold', ui-rounded, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  direction: rtl;
+  background-color: #FFEACF;
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(circle at 92% 12%, rgba(200, 236, 255, 0.8) 0, rgba(200, 236, 255, 0) 30%),
+    radial-gradient(circle at 88% 88%, rgba(226, 214, 255, 0.75) 0, rgba(226, 214, 255, 0) 36%),
+    radial-gradient(circle at 8% 90%, rgba(206, 246, 226, 0.8) 0, rgba(206, 246, 226, 0) 34%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+
+button:focus {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #7CC8FF;
+  outline-offset: 2px;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ایموجی‌ها همیشه با فونت رنگی ایموجی (تا فونت فارسی گلیف تک‌رنگ آن‌ها را قُرص نکند) */
+.emoji,
+.star-ico,
+.big-emoji,
+.world-orb,
+.gc-ico,
+.opt-emoji,
+.orb-ico,
+.wc-emoji,
+.mini-ico,
+.ps-ico,
+.b-emoji,
+.pc-emoji,
+.mw-emoji,
+.pw-ico {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Android Emoji', 'EmojiOne Color', sans-serif;
+}
+
+/* ------------------------------------------------------------ stage/phone */
+.stage {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  -webkit-box-align: start;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.phone {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 760px) {
+  .stage {
+    padding: 26px 16px 40px;
+  }
+  .phone {
+    min-height: calc(100vh - 66px);
+    border-radius: 46px;
+    box-shadow: 0 0 0 9px #FFFDF8, 0 0 0 13px #F2DFC5, 0 34px 70px rgba(120, 80, 30, 0.22);
+  }
+}
+
+/* ------------------------------------------------------------ screens */
+.screen {
+  display: none;
+  padding: 16px 16px 18px;
+}
+
+.screen.active {
+  display: block;
+  -webkit-animation: screenIn 0.26s ease both;
+  animation: screenIn 0.26s ease both;
+}
+
+@-webkit-keyframes screenIn {
+  from { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); }
+  to { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
+}
+@keyframes screenIn {
+  from { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); }
+  to { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------ home header */
+.home-top {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.brand {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.brand-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #FFE38A, #FFB84D);
+  box-shadow: 0 4px 0 #E7A02A, 0 8px 14px rgba(231, 160, 42, 0.3);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-left: 10px;
+  overflow: hidden;
+  -webkit-flex: none;
+  flex: none;
+}
+
+.brand-badge svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+.brand h1 {
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.star-pill {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 14px 6px;
+  background: #fff;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 18px;
+  color: #8A5A00;
+  border: 2px solid #FFE9B0;
+  box-shadow: 0 4px 0 #F0CE85, 0 8px 14px rgba(200, 150, 30, 0.16);
+  -webkit-flex: none;
+  flex: none;
+  margin-right: 6px;
+}
+
+.star-pill .star-ico {
+  font-size: 19px;
+  margin-left: 5px;
+  display: inline-block;
+}
+
+.star-pill.bump .star-ico {
+  -webkit-animation: starBump 0.5s ease;
+  animation: starBump 0.5s ease;
+}
+
+@-webkit-keyframes starBump {
+  0% { -webkit-transform: scale(1) rotate(0); transform: scale(1) rotate(0); }
+  40% { -webkit-transform: scale(1.45) rotate(-14deg); transform: scale(1.45) rotate(-14deg); }
+  100% { -webkit-transform: scale(1) rotate(0); transform: scale(1) rotate(0); }
+}
+@keyframes starBump {
+  0% { -webkit-transform: scale(1) rotate(0); transform: scale(1) rotate(0); }
+  40% { -webkit-transform: scale(1.45) rotate(-14deg); transform: scale(1.45) rotate(-14deg); }
+  100% { -webkit-transform: scale(1) rotate(0); transform: scale(1) rotate(0); }
+}
+
+/* ------------------------------------------------------------ hero */
+.hero {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #D9F1FF;
+  box-shadow: 0 9px 0 #EAD6BC, 0 16px 26px rgba(120, 85, 40, 0.16);
+  margin-bottom: 11px;
+}
+
+.hero-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-bubble {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  max-width: 60%;
+  background: #fff;
+  border-radius: 18px 18px 6px 18px;
+  padding: 7px 11px 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  color: var(--ink);
+  box-shadow: 0 4px 0 rgba(120, 85, 40, 0.12);
+}
+
+.hero-bubble b {
+  color: #E0652F;
+}
+
+.cloud {
+  -webkit-animation: cloudDrift 7s ease-in-out infinite;
+  animation: cloudDrift 7s ease-in-out infinite;
+}
+.cloud.c2 {
+  -webkit-animation-duration: 9s;
+  animation-duration: 9s;
+  -webkit-animation-delay: -2.5s;
+  animation-delay: -2.5s;
+}
+.cloud.c3 {
+  -webkit-animation-duration: 8s;
+  animation-duration: 8s;
+  -webkit-animation-delay: -4s;
+  animation-delay: -4s;
+}
+
+@-webkit-keyframes cloudDrift {
+  0%, 100% { -webkit-transform: translateX(0); transform: translateX(0); }
+  50% { -webkit-transform: translateX(-9px); transform: translateX(-9px); }
+}
+@keyframes cloudDrift {
+  0%, 100% { -webkit-transform: translateX(0); transform: translateX(0); }
+  50% { -webkit-transform: translateX(-9px); transform: translateX(-9px); }
+}
+
+.sun-rays {
+  -webkit-animation: sunSpin 34s linear infinite;
+  animation: sunSpin 34s linear infinite;
+}
+
+@-webkit-keyframes sunSpin {
+  from { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+@keyframes sunSpin {
+  from { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+
+.twinkle {
+  -webkit-animation: twinkle 2.4s ease-in-out infinite;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.twinkle.t2 { -webkit-animation-delay: -0.8s; animation-delay: -0.8s; }
+.twinkle.t3 { -webkit-animation-delay: -1.6s; animation-delay: -1.6s; }
+
+@-webkit-keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.mascot-bob {
+  -webkit-animation: mascotBob 3.2s ease-in-out infinite;
+  animation: mascotBob 3.2s ease-in-out infinite;
+}
+
+@-webkit-keyframes mascotBob {
+  0%, 100% { -webkit-transform: translateY(0); transform: translateY(0); }
+  50% { -webkit-transform: translateY(-4px); transform: translateY(-4px); }
+}
+@keyframes mascotBob {
+  0%, 100% { -webkit-transform: translateY(0); transform: translateY(0); }
+  50% { -webkit-transform: translateY(-4px); transform: translateY(-4px); }
+}
+
+.mascot-wave {
+  -webkit-transform-origin: 110px 82px;
+  transform-origin: 110px 82px;
+  -webkit-animation: mascotWave 2.2s ease-in-out infinite;
+  animation: mascotWave 2.2s ease-in-out infinite;
+}
+
+@-webkit-keyframes mascotWave {
+  0%, 100% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  50% { -webkit-transform: rotate(13deg); transform: rotate(13deg); }
+}
+@keyframes mascotWave {
+  0%, 100% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  50% { -webkit-transform: rotate(13deg); transform: rotate(13deg); }
+}
+
+/* ------------------------------------------------------------ quick row */
+.quick-row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  margin: 0 -4px 11px;
+}
+
+.quick-row > * {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  margin: 0 4px;
+  min-width: 0;
+}
+
+.mini-card {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  min-height: 60px;
+  padding: 8px 10px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 5px 0 var(--line), 0 8px 16px rgba(120, 85, 40, 0.08);
+  text-align: right;
+  -webkit-transition: -webkit-transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.mini-card:active {
+  -webkit-transform: translateY(4px);
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.mini-card .mini-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-left: 8px;
+  -webkit-flex: none;
+  flex: none;
+}
+
+.album-mini .mini-ico { background: #FFF3C4; }
+.parent-mini .mini-ico { background: #E3F4FF; }
+
+.mini-card b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.mini-card span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ section head */
+.section-head {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin: 0 4px 8px;
+}
+
+.section-head h2 {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.section-note {
+  font-size: 10.5px;
+  color: var(--muted);
+  background: #fff;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 2px 0 #EFDFC8;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ world cards */
+.worlds {
+  display: block;
+}
+
+.world-card {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: 26px;
+  min-height: 95px;
+  text-align: right;
+  overflow: hidden;
+  color: var(--w-ink);
+  background: linear-gradient(135deg, var(--wa), var(--wb));
+  box-shadow: 0 7px 0 var(--wd), 0 12px 20px rgba(80, 50, 20, 0.12);
+  -webkit-transition: -webkit-transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.world-card::before {
+  content: '';
+  position: absolute;
+  top: -36px;
+  left: -30px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.world-card::after {
+  content: '';
+  position: absolute;
+  bottom: -28px;
+  right: 34%;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.world-card:active {
+  -webkit-transform: translateY(5px);
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--wd);
+}
+
+.world-art {
+  position: relative;
+  width: 84px;
+  height: 80px;
+  -webkit-flex: none;
+  flex: none;
+  margin-left: 10px;
+  z-index: 1;
+}
+
+.world-art svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.world-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 5px 0 rgba(80, 50, 20, 0.14), 0 8px 12px rgba(80, 50, 20, 0.1);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.world-info {
+  position: relative;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  z-index: 1;
+  display: block;
+}
+
+.world-toprow {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.world-title {
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--ink);
+  display: inline-block;
+}
+
+.world-go {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--w-ink);
+  background: rgba(255, 255, 255, 0.75);
+  padding: 2px 9px 3px;
+  border-radius: 999px;
+  white-space: nowrap;
+  -webkit-flex: none;
+  flex: none;
+  margin-right: 6px;
+}
+
+.world-en {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.72;
+  direction: ltr;
+  text-align: right;
+  margin-top: -1px;
+  color: var(--w-ink);
+  font-family: var(--font-en);
+}
+
+.world-progress {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.wp-bar {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  max-width: 110px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  margin-left: 8px;
+  box-shadow: inset 0 1px 2px rgba(70, 40, 10, 0.1);
+}
+
+.wp-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--w-ink);
+  opacity: 0.6;
+  -webkit-transition: width 0.3s ease;
+  transition: width 0.3s ease;
+}
+
+.wp-text {
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+.home-footer {
+  text-align: center;
+  padding: 2px 0 0;
+}
+
+.credit-subtle {
+  font-size: 10.5px;
+  color: #B7A18A;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+/* ------------------------------------------------------------ game top bar */
+.game-top {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-bottom: 11px;
+}
+
+.round-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 0 var(--line), 0 6px 12px rgba(120, 85, 40, 0.1);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--ink);
+  -webkit-flex: none;
+  flex: none;
+  -webkit-transition: -webkit-transform 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.round-btn:active {
+  -webkit-transform: translateY(3px);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.round-btn.big {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  font-size: 26px;
+}
+
+.game-head {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+  padding: 0 6px;
+}
+
+.game-head h2 {
+  font-size: 16.5px;
+  font-weight: 900;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-head small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------------------------------------ world screen */
+.world-banner {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--wa), var(--wb));
+  box-shadow: 0 7px 0 var(--wd), 0 12px 20px rgba(80, 50, 20, 0.12);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.wb-art {
+  position: relative;
+  width: 88px;
+  height: 86px;
+  -webkit-flex: none;
+  flex: none;
+  margin-left: 10px;
+}
+
+.wb-art svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.world-orb.big {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  font-size: 34px;
+}
+
+.wb-info {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  display: block;
+}
+
+.wb-title {
+  display: block;
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.wb-en {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--w-ink, var(--muted));
+  opacity: 0.8;
+  direction: ltr;
+  text-align: right;
+  font-family: var(--font-en);
+}
+
+.wb-meta {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.wb-bar {
+  display: block;
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  margin-top: 6px;
+  max-width: 190px;
+  box-shadow: inset 0 1px 2px rgba(70, 40, 10, 0.1);
+}
+
+.wb-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--w-ink, var(--mint));
+  opacity: 0.65;
+  -webkit-transition: width 0.3s ease;
+  transition: width 0.3s ease;
+}
+
+.game-cards {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.game-card {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border-radius: 24px;
+  margin-bottom: 11px;
+  text-align: right;
+  -webkit-transition: -webkit-transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.game-card:active {
+  -webkit-transform: translateY(5px);
+  transform: translateY(5px);
+}
+
+.gc-explore {
+  background: linear-gradient(135deg, #FFF4D6, #FFE7B8);
+  box-shadow: 0 7px 0 #EBCB90, 0 12px 18px rgba(190, 140, 40, 0.14);
+}
+.gc-explore:active { box-shadow: 0 2px 0 #EBCB90; }
+
+.gc-quiz {
+  background: linear-gradient(135deg, #E4F5FF, #CFEBFF);
+  box-shadow: 0 7px 0 #A9D2EE, 0 12px 18px rgba(47, 139, 212, 0.14);
+}
+.gc-quiz:active { box-shadow: 0 2px 0 #A9D2EE; }
+
+.gc-memory {
+  background: linear-gradient(135deg, #F0EAFF, #E4DAFF);
+  box-shadow: 0 7px 0 #C3B2EC, 0 12px 18px rgba(113, 89, 212, 0.14);
+}
+.gc-memory:active { box-shadow: 0 2px 0 #C3B2EC; }
+
+.gc-ico {
+  width: 62px;
+  height: 62px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.82);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 32px;
+  margin-left: 12px;
+  -webkit-flex: none;
+  flex: none;
+  box-shadow: 0 3px 0 rgba(80, 50, 20, 0.08);
+}
+
+.gc-text {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  display: block;
+}
+
+.gc-title {
+  display: block;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.gc-desc {
+  display: block;
+  font-size: 11.5px;
+  color: #7C6852;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.gc-go {
+  -webkit-flex: none;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: #9B8469;
+}
+
+.word-chips {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -webkit-flex-wrap: wrap;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -3px;
+}
+
+.word-chip {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  min-height: 46px;
+  padding: 5px 10px 6px 12px;
+  margin: 0 3px 7px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--line);
+  -webkit-transition: -webkit-transform 0.1s ease;
+  transition: transform 0.1s ease;
+}
+
+.word-chip:active {
+  -webkit-transform: translateY(2px);
+  transform: translateY(2px);
+}
+
+.word-chip.done {
+  background: #EFFBF5;
+  box-shadow: 0 3px 0 #BFEAD8;
+}
+
+.wc-emoji {
+  font-size: 20px;
+  margin-left: 5px;
+  line-height: 1;
+}
+
+.wc-word {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  direction: ltr;
+  font-family: var(--font-en);
+}
+
+.wc-fa {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-right: 5px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------ explore */
+.world-chip-progress-note {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.explore-progress {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin: 0 2px 9px;
+}
+
+.dots {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #E8D5BD;
+  margin-left: 5px;
+  -webkit-transition: -webkit-transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.dot.done { background: var(--mint); }
+.dot.active {
+  background: var(--coral);
+  -webkit-transform: scale(1.35);
+  transform: scale(1.35);
+}
+
+.explore-count {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.flip-wrap {
+  -webkit-perspective: 1200px;
+  perspective: 1200px;
+  margin-bottom: 13px;
+}
+
+.flip-card {
+  display: block;
+  width: 100%;
+  height: 342px;
+  position: relative;
+}
+
+.flip-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-transition: -webkit-transform 0.55s cubic-bezier(0.25, 0.8, 0.3, 1.15);
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.3, 1.15);
+}
+
+.flip-card.is-flipped .flip-inner {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 32px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.flip-front {
+  background: linear-gradient(160deg, #FFFFFF, #FFF1D2);
+  border: 3px solid #fff;
+  box-shadow: 0 9px 0 #EAD3AF, 0 16px 26px rgba(120, 85, 40, 0.16);
+}
+
+.flip-front::before {
+  content: '';
+  position: absolute;
+  top: -46px;
+  right: -40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(255, 201, 77, 0.28);
+}
+
+.flip-front::after {
+  content: '';
+  position: absolute;
+  bottom: -56px;
+  left: -34px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(94, 214, 160, 0.2);
+}
+
+.big-emoji {
+  position: relative;
+  z-index: 1;
+  font-size: 116px;
+  line-height: 1.05;
+  margin-bottom: 2px;
+  -webkit-animation: floaty 3s ease-in-out infinite;
+  animation: floaty 3s ease-in-out infinite;
+}
+
+@-webkit-keyframes floaty {
+  0%, 100% { -webkit-transform: translateY(0); transform: translateY(0); }
+  50% { -webkit-transform: translateY(-7px); transform: translateY(-7px); }
+}
+@keyframes floaty {
+  0%, 100% { -webkit-transform: translateY(0); transform: translateY(0); }
+  50% { -webkit-transform: translateY(-7px); transform: translateY(-7px); }
+}
+
+.word-en {
+  position: relative;
+  z-index: 1;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: 0.3px;
+  direction: ltr;
+  font-family: var(--font-en);
+}
+
+.word-fa {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  color: var(--muted);
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.flip-hint {
+  position: absolute;
+  bottom: 13px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 2;
+}
+
+.flip-hint span {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #A9803F;
+  background: #FFF6E0;
+  padding: 4px 12px 5px;
+  border-radius: 999px;
+}
+
+.flip-back {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #FFFFFF, #EFF9FF);
+  border: 3px solid #fff;
+  box-shadow: 0 9px 0 #CFE2EE, 0 16px 26px rgba(60, 110, 150, 0.16);
+}
+
+.flip-back::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  left: -40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(91, 184, 255, 0.16);
+}
+
+.flip-back::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  right: -36px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(167, 139, 250, 0.14);
+}
+
+.frame-chip {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--w-ink, #2F8BD4);
+  background: #fff;
+  border: 2px dashed currentColor;
+  padding: 3px 12px 4px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  direction: ltr;
+  font-family: var(--font-en);
+}
+
+.phrase-en {
+  position: relative;
+  z-index: 1;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ink);
+  margin-bottom: 10px;
+  max-width: 320px;
+  direction: ltr;
+  font-family: var(--font-en);
+}
+
+.phrase-fa {
+  position: relative;
+  z-index: 1;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 13px;
+}
+
+.mini-word {
+  position: relative;
+  z-index: 1;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: #fff;
+  padding: 4px 13px 5px;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 rgba(80, 50, 20, 0.08);
+}
+
+.mini-word .mw-emoji {
+  font-size: 17px;
+  margin-left: 5px;
+}
+
+.mini-word b {
+  color: var(--ink);
+  font-weight: 800;
+  direction: ltr;
+  font-family: var(--font-en);
+  margin-left: 3px;
+}
+
+/* ------------------------------------------------------------ candy buttons */
+.sound-row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  margin: 0 -5px 11px;
+}
+
+.sound-row .candy-btn {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  margin: 0 5px;
+}
+
+.candy-btn {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 9px 12px 10px;
+  border-radius: 22px;
+  font-size: 17px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.3;
+  overflow: hidden;
+  -webkit-transition: -webkit-transform 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.candy-btn::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 12%;
+  right: 12%;
+  height: 32%;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.02));
+  pointer-events: none;
+}
+
+.candy-btn small {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.92;
+  position: relative;
+  z-index: 1;
+}
+
+.candy-btn > span {
+  position: relative;
+  z-index: 1;
+}
+
+.candy-btn:active {
+  -webkit-transform: translateY(4px);
+  transform: translateY(4px);
+}
+
+.candy-btn.wide {
+  width: 100%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+}
+
+.btn-sky {
+  background: linear-gradient(180deg, #7EC9FF, #4BA9F5);
+  box-shadow: 0 6px 0 #2F8BD4, 0 10px 16px rgba(47, 139, 212, 0.26);
+}
+.btn-sky:active { box-shadow: 0 2px 0 #2F8BD4; }
+
+.btn-butter {
+  background: linear-gradient(180deg, #FFDB74, #FFB52E);
+  box-shadow: 0 6px 0 #DB8F14, 0 10px 16px rgba(219, 143, 20, 0.26);
+  color: #6B4200;
+}
+.btn-butter:active { box-shadow: 0 2px 0 #DB8F14; }
+
+.btn-mint {
+  background: linear-gradient(180deg, #78E3B4, #3EC78E);
+  box-shadow: 0 6px 0 #2A9E6D, 0 10px 16px rgba(42, 158, 109, 0.26);
+}
+.btn-mint:active { box-shadow: 0 2px 0 #2A9E6D; }
+
+.btn-coral {
+  background: linear-gradient(180deg, #FF97A3, #F56A7C);
+  box-shadow: 0 6px 0 #D74E60, 0 10px 16px rgba(215, 78, 96, 0.26);
+  color: #fff;
+}
+.btn-coral:active { box-shadow: 0 2px 0 #D74E60; }
+
+.nav-row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.nav-hint {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  padding: 0 8px;
+}
+
+/* ------------------------------------------------------------ quiz */
+.quiz-prompt {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.listen-orb {
+  position: relative;
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #8FD4FF, #53AEF7);
+  color: #fff;
+  font-size: 44px;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  box-shadow: 0 8px 0 #2F8BD4, 0 16px 24px rgba(47, 139, 212, 0.25);
+  margin: 5px 0 10px;
+  -webkit-transition: -webkit-transform 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.listen-orb:active {
+  -webkit-transform: translateY(4px);
+  transform: translateY(4px);
+  box-shadow: 0 4px 0 #2F8BD4;
+}
+
+.listen-orb .orb-ico {
+  position: relative;
+  z-index: 1;
+}
+
+.listen-orb .ring {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border-radius: 50%;
+  border: 3px solid rgba(91, 184, 255, 0.5);
+  pointer-events: none;
+  -webkit-animation: ringPulse 1.9s ease-out infinite;
+  animation: ringPulse 1.9s ease-out infinite;
+}
+
+.listen-orb .ring.r2 {
+  -webkit-animation-delay: 0.95s;
+  animation-delay: 0.95s;
+}
+
+@-webkit-keyframes ringPulse {
+  0% { -webkit-transform: scale(0.94); transform: scale(0.94); opacity: 0.9; }
+  100% { -webkit-transform: scale(1.35); transform: scale(1.35); opacity: 0; }
+}
+@keyframes ringPulse {
+  0% { -webkit-transform: scale(0.94); transform: scale(0.94); opacity: 0.9; }
+  100% { -webkit-transform: scale(1.35); transform: scale(1.35); opacity: 0; }
+}
+
+.quiz-mode-hint {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--w-ink, #2F8BD4);
+  background: #fff;
+  padding: 3px 12px 4px;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--line);
+  margin-bottom: 4px;
+}
+
+.quiz-q {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.listen-mini-row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+
+.soft-btn {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 5px 16px 6px;
+  margin: 0 4px;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 800;
+  font-size: 12.5px;
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--line);
+  -webkit-transition: -webkit-transform 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.soft-btn:active {
+  -webkit-transform: translateY(3px);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.quiz-options {
+  display: -ms-grid;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 9px;
+  margin-bottom: 11px;
+}
+
+.quiz-option {
+  position: relative;
+  min-height: 126px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 6px 0 #EAD6BC, 0 10px 16px rgba(120, 85, 40, 0.1);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  padding: 8px 4px 9px;
+  -webkit-transition: -webkit-transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+}
+
+.quiz-option:active {
+  -webkit-transform: translateY(4px);
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #EAD6BC;
+}
+
+.opt-emoji {
+  font-size: 48px;
+  line-height: 1.12;
+}
+
+.opt-word {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-top: 3px;
+  direction: ltr;
+  font-family: var(--font-en);
+}
+
+.quiz-option.correct {
+  background: #E9FBF4;
+  box-shadow: 0 0 0 4px #5ED6A0, 0 6px 0 #35AE7E;
+  -webkit-animation: popBounce 0.45s ease;
+  animation: popBounce 0.45s ease;
+}
+
+.quiz-option.wrong {
+  background: #FFF7E3;
+  box-shadow: 0 6px 0 #E7C27D;
+  -webkit-animation: wiggle 0.45s ease;
+  animation: wiggle 0.45s ease;
+}
+
+.quiz-option.dim {
+  opacity: 0.4;
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+@-webkit-keyframes popBounce {
+  0% { -webkit-transform: scale(1); transform: scale(1); }
+  40% { -webkit-transform: scale(1.1); transform: scale(1.1); }
+  70% { -webkit-transform: scale(0.96); transform: scale(0.96); }
+  100% { -webkit-transform: scale(1); transform: scale(1); }
+}
+@keyframes popBounce {
+  0% { -webkit-transform: scale(1); transform: scale(1); }
+  40% { -webkit-transform: scale(1.1); transform: scale(1.1); }
+  70% { -webkit-transform: scale(0.96); transform: scale(0.96); }
+  100% { -webkit-transform: scale(1); transform: scale(1); }
+}
+
+@-webkit-keyframes wiggle {
+  0%, 100% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  25% { -webkit-transform: rotate(-3.5deg); transform: rotate(-3.5deg); }
+  75% { -webkit-transform: rotate(3.5deg); transform: rotate(3.5deg); }
+}
+@keyframes wiggle {
+  0%, 100% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  25% { -webkit-transform: rotate(-3.5deg); transform: rotate(-3.5deg); }
+  75% { -webkit-transform: rotate(3.5deg); transform: rotate(3.5deg); }
+}
+
+.quiz-feedback {
+  min-height: 44px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+  padding: 0 6px;
+}
+
+.quiz-feedback.ok {
+  color: #1E8A63;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.quiz-feedback.try {
+  color: #B47A1E;
+}
+
+/* ------------------------------------------------------------ memory */
+.memory-meta {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin-bottom: 11px;
+}
+
+.mm-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.memory-grid {
+  display: -ms-grid;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 10px;
+  margin-bottom: 13px;
+}
+
+.mem-card {
+  position: relative;
+  height: 116px;
+  -webkit-perspective: 900px;
+  perspective: 900px;
+  display: block;
+}
+
+.mem-card.matched {
+  pointer-events: none;
+}
+
+@media (min-height: 780px) {
+  .mem-card {
+    height: 132px;
+  }
+}
+
+.mem-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-transition: -webkit-transform 0.45s ease;
+  transition: transform 0.45s ease;
+}
+
+.mem-card.is-open .mem-inner {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+}
+
+.mem-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 22px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mem-back {
+  background: linear-gradient(160deg, #B9A8FF, #8B78E8);
+  box-shadow: 0 6px 0 #6D5AC8, 0 8px 14px rgba(109, 90, 200, 0.22);
+  color: #fff;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.mem-back::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  right: 7px;
+  bottom: 7px;
+  border-radius: 16px;
+  border: 2px dashed rgba(255, 255, 255, 0.55);
+}
+
+.mem-front {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+  background: #fff;
+  box-shadow: 0 6px 0 #E7D4BC, 0 8px 14px rgba(120, 85, 40, 0.1);
+}
+
+.mem-front.pic {
+  font-size: 52px;
+  background: linear-gradient(160deg, #FFFDF6, #FFF0D2);
+}
+
+.mem-front.word {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--ink);
+  padding: 6px;
+  text-align: center;
+  word-break: break-word;
+  font-family: var(--font-en);
+}
+
+.mem-card.matched .mem-front {
+  box-shadow: 0 0 0 4px #5ED6A0, 0 6px 0 #35AE7E;
+  -webkit-animation: popBounce 0.45s ease;
+  animation: popBounce 0.45s ease;
+}
+
+.mem-hint {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.8;
+  padding: 0 10px;
+  margin-top: 2px;
+}
+
+/* صفحه‌های بلند (مثل 390×844): کمی بزرگ‌تر تا قاب خوش‌تر پر شود */
+@media (min-height: 780px) {
+  .flip-card { height: 430px; }
+  .sound-row { margin-bottom: 14px; }
+  .listen-orb { width: 118px; height: 118px; font-size: 48px; margin: 8px 0 12px; }
+  .quiz-prompt { margin-bottom: 15px; }
+  .quiz-option { min-height: 140px; }
+  .opt-emoji { font-size: 54px; }
+  .memory-grid { grid-gap: 12px; margin-bottom: 16px; }
+  .world-banner { padding: 14px 14px; }
+  .game-card { min-height: 88px; }
+}
+
+
+.mem-card:active .mem-inner {
+  -webkit-transform: scale(0.97);
+  transform: scale(0.97);
+}
+
+.mem-card.is-open:active .mem-inner {
+  -webkit-transform: rotateY(180deg) scale(0.97);
+  transform: rotateY(180deg) scale(0.97);
+}
+
+.finish-card {
+  text-align: center;
+  background: #fff;
+  border-radius: 28px;
+  padding: 16px 14px 18px;
+  box-shadow: 0 8px 0 #EAD6BC, 0 14px 22px rgba(120, 85, 40, 0.12);
+}
+
+.finish-mascot {
+  width: 92px;
+  height: 98px;
+  display: block;
+  margin: 0 auto 2px;
+}
+
+.finish-title {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.finish-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+.finish-bonus {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  color: #8A5A00;
+  background: #FFF3C4;
+  padding: 4px 14px 5px;
+  border-radius: 999px;
+  margin-bottom: 13px;
+}
+
+.finish-actions {
+  display: block;
+}
+
+.finish-actions .candy-btn {
+  margin-bottom: 10px;
+  min-height: 56px;
+  font-size: 16px;
+}
+
+/* ------------------------------------------------------------ overlays */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: none;
+  -webkit-box-align: end;
+  -webkit-align-items: flex-end;
+  align-items: flex-end;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  background: rgba(62, 44, 29, 0.5);
+}
+
+.overlay.open {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+}
+
+@media (min-width: 760px) {
+  .overlay {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    padding: 24px;
+  }
+}
+
+.sheet {
+  width: 100%;
+  max-width: 430px;
+  max-height: 92vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--cream);
+  border-radius: 30px 30px 0 0;
+  padding: 16px 16px 24px;
+  box-shadow: 0 -10px 40px rgba(60, 40, 20, 0.25);
+  -webkit-animation: sheetUp 0.3s cubic-bezier(0.2, 0.8, 0.3, 1.08) both;
+  animation: sheetUp 0.3s cubic-bezier(0.2, 0.8, 0.3, 1.08) both;
+}
+
+@media (min-width: 760px) {
+  .sheet {
+    border-radius: 34px;
+    box-shadow: 0 24px 50px rgba(60, 40, 20, 0.3);
+  }
+}
+
+@-webkit-keyframes sheetUp {
+  from { opacity: 0; -webkit-transform: translateY(30px); transform: translateY(30px); }
+  to { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
+}
+@keyframes sheetUp {
+  from { opacity: 0; -webkit-transform: translateY(30px); transform: translateY(30px); }
+  to { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
+}
+
+.sheet-head {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sheet-head h2 {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.sheet-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+.close-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--line);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--muted);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  -webkit-flex: none;
+  flex: none;
+  margin-right: 8px;
+}
+
+/* ------------------------------------------------------------ album */
+.album-progress-card {
+  background: #FFF3D4;
+  border-radius: 22px;
+  padding: 11px 14px 13px;
+  margin-bottom: 12px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 4px 0 #EBD3A0;
+}
+
+.ap-top {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #8A5A00;
+  margin-bottom: 7px;
+}
+
+.ap-bar {
+  height: 12px;
+  border-radius: 99px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+  margin-bottom: 7px;
+}
+
+.ap-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #FFC94D, #FF9F68);
+  -webkit-transition: width 0.35s ease;
+  transition: width 0.35s ease;
+}
+
+.ap-next {
+  font-size: 11px;
+  font-weight: 600;
+  color: #A0763A;
+}
+
+.badges-grid {
+  display: -ms-grid;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 9px;
+}
+
+.badge {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 9px 9px 9px 10px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 0 var(--line);
+  min-height: 76px;
+}
+
+.badge .b-emoji {
+  width: 46px;
+  height: 46px;
+  -webkit-flex: none;
+  flex: none;
+  border-radius: 16px;
+  background: #FFF3D4;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 25px;
+  margin-left: 8px;
+  line-height: 1;
+}
+
+.badge .b-text {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  display: block;
+}
+
+.badge b {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.badge .b-text > span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.badge .b-text > span .emoji {
+  display: inline;
+  font-size: 11px;
+}
+
+.badge.unlocked {
+  background: linear-gradient(160deg, #FFFFFF, #FFFBEA);
+  box-shadow: 0 4px 0 #F0D48F;
+}
+
+.badge.unlocked .b-emoji {
+  background: linear-gradient(160deg, #FFE9A8, #FFD06B);
+  box-shadow: 0 2px 0 rgba(180, 120, 20, 0.25);
+}
+
+.badge.locked {
+  background: #F7F1E8;
+  box-shadow: 0 4px 0 #E6DAC9;
+}
+
+.badge.locked .b-emoji {
+  background: #EFE6D8;
+  font-size: 19px;
+}
+
+.badge.locked b {
+  color: #9A8874;
+}
+
+/* ------------------------------------------------------------ parent gate */
+.sheet-gate {
+  text-align: center;
+}
+
+.gate-mascot {
+  width: 80px;
+  height: 86px;
+  display: block;
+  margin: 0 auto -2px;
+}
+
+.gate-title {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.gate-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 10px;
+}
+
+.gate-q {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--ink);
+  direction: ltr;
+  margin: 2px 0 12px;
+  letter-spacing: 1px;
+  font-family: var(--font-en);
+}
+
+.gate-answer {
+  height: 56px;
+  margin: 0 auto 13px;
+  max-width: 170px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.07), 0 4px 0 var(--line);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--ink);
+  direction: ltr;
+  font-family: var(--font-en);
+}
+
+.gate-answer.empty {
+  color: #D9C7B0;
+}
+
+.keypad {
+  display: -ms-grid;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 8px;
+  max-width: 300px;
+  margin: 0 auto 4px;
+}
+
+.key {
+  min-height: 54px;
+  border-radius: 18px;
+  background: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+  box-shadow: 0 4px 0 #E7D4BC, 0 6px 10px rgba(120, 85, 40, 0.08);
+  -webkit-transition: -webkit-transform 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.key:active {
+  -webkit-transform: translateY(3px);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #E7D4BC;
+}
+
+.key.key-ok {
+  background: linear-gradient(180deg, #74E0B0, #3EC78E);
+  color: #fff;
+  box-shadow: 0 4px 0 #2A9E6D;
+}
+
+.key.key-del {
+  background: #FFF4DA;
+}
+
+.gate-msg {
+  min-height: 22px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #B47A1E;
+  margin-top: 7px;
+}
+
+.gate-shake {
+  -webkit-animation: wiggle 0.4s ease;
+  animation: wiggle 0.4s ease;
+}
+
+/* ------------------------------------------------------------ parent dashboard */
+.pd-stats {
+  display: -ms-grid;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pd-stat {
+  background: #fff;
+  border-radius: 20px;
+  padding: 9px 5px 10px;
+  text-align: center;
+  box-shadow: 0 4px 0 var(--line);
+}
+
+.pd-stat .ps-ico {
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.pd-stat b {
+  display: block;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.pd-stat span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.pd-card {
+  background: #fff;
+  border-radius: 22px;
+  padding: 12px 13px 13px;
+  margin-bottom: 11px;
+  box-shadow: 0 4px 0 var(--line);
+}
+
+.pd-card h3 {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.pd-world-row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pd-world-row:last-child {
+  margin-bottom: 0;
+}
+
+.pd-world-row .pw-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 11px;
+  background: #FFF3D4;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 17px;
+  margin-left: 8px;
+  -webkit-flex: none;
+  flex: none;
+}
+
+.pd-world-row .pw-name {
+  font-size: 12px;
+  font-weight: 800;
+  width: 106px;
+  -webkit-flex: none;
+  flex: none;
+}
+
+.pd-world-row .pw-bar {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  height: 9px;
+  border-radius: 99px;
+  background: #F3E8D8;
+  overflow: hidden;
+  margin-left: 8px;
+}
+
+.pd-world-row .pw-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #FFD36B, #5ED6A0);
+}
+
+.pd-world-row .pw-count {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  width: 40px;
+  text-align: left;
+  -webkit-flex: none;
+  flex: none;
+  direction: ltr;
+}
+
+.pd-words-group {
+  margin-bottom: 9px;
+}
+
+.pd-words-group:last-child {
+  margin-bottom: 0;
+}
+
+.pd-words-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.pd-chip {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  font-size: 10.5px;
+  padding: 2px 8px 3px;
+  margin: 0 0 5px 5px;
+  border-radius: 999px;
+  background: #F6EEE2;
+  color: #B4A28F;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pd-chip.done {
+  background: #E4F9EF;
+  color: #1E8A63;
+}
+
+.pd-chip .pc-emoji {
+  font-size: 13px;
+  margin-left: 3px;
+}
+
+.pd-chip .pc-word {
+  direction: ltr;
+  font-family: var(--font-en);
+  font-weight: 800;
+}
+
+.pd-chip .pc-fa {
+  margin-right: 4px;
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+.switch-row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.sw-label {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  display: block;
+  padding-left: 10px;
+}
+
+.sw-label b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.sw-label span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.switch {
+  width: 58px;
+  height: 34px;
+  border-radius: 99px;
+  background: #E7D9C6;
+  position: relative;
+  -webkit-flex: none;
+  flex: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  -webkit-transition: background 0.2s ease;
+  transition: background 0.2s ease;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  -webkit-transition: -webkit-transform 0.2s ease;
+  transition: transform 0.2s ease;
+}
+
+.switch[aria-checked="true"] {
+  background: #5ED6A0;
+}
+
+.switch[aria-checked="true"]::after {
+  -webkit-transform: translateX(24px);
+  transform: translateX(24px);
+}
+
+.btn-soft-danger {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 18px;
+  background: #FFF0EE;
+  color: #C94B5A;
+  font-weight: 800;
+  font-size: 13.5px;
+  box-shadow: 0 4px 0 #F3C7C4;
+  -webkit-transition: -webkit-transform 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-soft-danger:active {
+  -webkit-transform: translateY(3px);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #F3C7C4;
+}
+
+.confirm-box {
+  background: #FFF4E5;
+  border-radius: 16px;
+  padding: 10px 12px 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8A5A2A;
+  line-height: 1.7;
+}
+
+.confirm-actions {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  margin: 10px -4px 0;
+}
+
+.confirm-actions button {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  margin: 0 4px;
+  min-height: 46px;
+  border-radius: 15px;
+  font-size: 12.5px;
+  font-weight: 800;
+  -webkit-transition: -webkit-transform 0.1s ease;
+  transition: transform 0.1s ease;
+}
+
+.confirm-actions button:active {
+  -webkit-transform: translateY(2px);
+  transform: translateY(2px);
+}
+
+.btn-yes-danger {
+  background: #F56A7C;
+  color: #fff;
+  box-shadow: 0 4px 0 #D74E60;
+}
+
+.btn-no {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--line);
+}
+
+.pd-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.85;
+  margin: 0;
+}
+
+.pd-credit {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #FFF3D4, #FFE6E9);
+  box-shadow: 0 4px 0 #EED6A8;
+  margin-bottom: 6px;
+}
+
+.pd-credit .pd-heart {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: #F56A7C;
+  font-size: 20px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-left: 10px;
+  -webkit-flex: none;
+  flex: none;
+  box-shadow: 0 3px 0 rgba(180, 120, 60, 0.16);
+}
+
+.pd-credit b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #7A4A16;
+  line-height: 1.5;
+}
+
+.pd-credit small {
+  display: block;
+  font-size: 10.5px;
+  color: #A0763A;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------ toast & confetti */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 90;
+  max-width: 86vw;
+  padding: 9px 18px 10px;
+  border-radius: 999px;
+  background: #3E2C1D;
+  color: #FFF8EC;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(40, 25, 10, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  -webkit-transform: translate(-50%, 16px);
+  transform: translate(-50%, 16px);
+  -webkit-transition: opacity 0.25s ease, -webkit-transform 0.25s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#toast.show {
+  opacity: 1;
+  -webkit-transform: translate(-50%, 0);
+  transform: translate(-50%, 0);
+}
+
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 70;
+  pointer-events: none;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------ reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    -webkit-animation-duration: 0.001s !important;
+    animation-duration: 0.001s !important;
+    -webkit-animation-iteration-count: 1 !important;
+    animation-iteration-count: 1 !important;
+    -webkit-transition-duration: 0.001s !important;
+    transition-duration: 0.001s !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<!-- ---------- shared SVG symbols (mascot & cloud) ---------- -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="mascotGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE680"/>
+      <stop offset="1" stop-color="#FFB93E"/>
+    </linearGradient>
+    <symbol id="mascot" viewBox="0 0 140 150">
+      <ellipse cx="70" cy="140" rx="42" ry="8" fill="#3E2C1D" opacity="0.12"/>
+      <ellipse cx="50" cy="122" rx="12" ry="7.5" fill="#F3A92B"/>
+      <ellipse cx="90" cy="122" rx="12" ry="7.5" fill="#F3A92B"/>
+      <path d="M30 82 Q12 76 8 60" fill="none" stroke="#F3A92B" stroke-width="11" stroke-linecap="round"/>
+      <g class="mascot-wave">
+        <path d="M110 82 Q128 74 130 56" fill="none" stroke="#F3A92B" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="131" cy="52" r="8" fill="#FFC94D"/>
+      </g>
+      <polygon points="70,14 86.6,44.2 119.8,51 96.2,76.6 100,109.8 70,95.6 40,109.8 43.8,76.6 20.2,51 53.4,44.2"
+               fill="url(#mascotGrad)" stroke="url(#mascotGrad)" stroke-width="18" stroke-linejoin="round"/>
+      <ellipse cx="46" cy="42" rx="6" ry="3.5" fill="#fff" opacity="0.55" transform="rotate(-30 46 42)"/>
+      <ellipse cx="55" cy="63" rx="8.6" ry="10.6" fill="#fff"/>
+      <ellipse cx="85" cy="63" rx="8.6" ry="10.6" fill="#fff"/>
+      <circle cx="56.5" cy="65" r="5.1" fill="#3E2C1D"/>
+      <circle cx="83.5" cy="65" r="5.1" fill="#3E2C1D"/>
+      <circle cx="58.2" cy="63" r="1.8" fill="#fff"/>
+      <circle cx="85.2" cy="63" r="1.8" fill="#fff"/>
+      <ellipse cx="42" cy="79" rx="7.5" ry="4.5" fill="#FF8FA3" opacity="0.6"/>
+      <ellipse cx="98" cy="79" rx="7.5" ry="4.5" fill="#FF8FA3" opacity="0.6"/>
+      <path d="M60 78 Q70 91 80 78 Z" fill="#7A3B26"/>
+      <path d="M65 85 Q70 90 75 85 Q70 88 65 85 Z" fill="#FF8FA3"/>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 120 46">
+      <g fill="#FFFFFF">
+        <ellipse cx="34" cy="30" rx="26" ry="14"/>
+        <ellipse cx="62" cy="22" rx="24" ry="16"/>
+        <ellipse cx="88" cy="31" rx="22" ry="12"/>
+        <rect x="20" y="26" width="86" height="14" rx="7"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+  <div class="phone" id="app">
+
+    <!-- ======================= HOME ======================= -->
+    <section class="screen active" id="screen-home" data-screen="home">
+      <header class="home-top">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 140 150"><use href="#mascot"></use></svg>
+          </div>
+          <div>
+            <h1>انگلیسی بازی</h1>
+            <p class="brand-sub">بازی شادِ انگلیسی برای بچه‌های باهوش</p>
+          </div>
+        </div>
+        <button class="star-pill" id="homeStarsBtn" type="button" aria-label="دیدن آلبوم برچسب‌ها">
+          <span class="star-ico">⭐</span><span id="homeStars" class="js-stars">۰</span>
+        </button>
+      </header>
+
+      <div class="hero">
+        <svg class="hero-scene" viewBox="0 0 400 200" role="img" aria-label="ستارهٔ بازی در دشت سبز با ابر و خورشید و رنگین‌کمان">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#BFE9FF"/>
+              <stop offset="0.65" stop-color="#E8F7FF"/>
+              <stop offset="1" stop-color="#FFF2C4"/>
+            </linearGradient>
+            <linearGradient id="hillBackGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#A9EBC9"/>
+              <stop offset="1" stop-color="#7CD9AC"/>
+            </linearGradient>
+            <linearGradient id="hillFrontGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6FD3A0"/>
+              <stop offset="1" stop-color="#52BC88"/>
+            </linearGradient>
+            <radialGradient id="sunFaceGrad" cx="0.4" cy="0.35" r="0.8">
+              <stop offset="0" stop-color="#FFF3AE"/>
+              <stop offset="1" stop-color="#FFC14D"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="400" height="200" fill="url(#skyGrad)"/>
+          <!-- rainbow -->
+          <g fill="none" stroke-linecap="round" opacity="0.5">
+            <path d="M 2 196 A 100 100 0 0 1 202 196" stroke="#FF9BAA" stroke-width="8"/>
+            <path d="M 15 196 A 87 87 0 0 1 189 196" stroke="#FFD36B" stroke-width="8"/>
+            <path d="M 28 196 A 74 74 0 0 1 176 196" stroke="#8FE2BC" stroke-width="8"/>
+            <path d="M 41 196 A 61 61 0 0 1 163 196" stroke="#8FCFFF" stroke-width="8"/>
+            <path d="M 54 196 A 48 48 0 0 1 150 196" stroke="#C9B4FF" stroke-width="8"/>
+          </g>
+          <!-- twinkling stars -->
+          <g fill="#FFFFFF" class="twinkle">
+            <path d="M92 22 l2.6 5.4 5.9 0.9 -4.3 4.1 1 5.8 -5.2 -2.8 -5.2 2.8 1 -5.8 -4.3 -4.1 5.9 -0.9z"/>
+          </g>
+          <g fill="#FFFFFF" class="twinkle t2">
+            <path d="M252 16 l2 4.2 4.6 0.7 -3.3 3.2 0.8 4.5 -4.1 -2.1 -4.1 2.1 0.8 -4.5 -3.3 -3.2 4.6 -0.7z"/>
+          </g>
+          <g fill="#FFFFFF" class="twinkle t3">
+            <path d="M168 44 l1.7 3.5 3.9 0.6 -2.8 2.7 0.7 3.8 -3.5 -1.8 -3.5 1.8 0.7 -3.8 -2.8 -2.7 3.9 -0.6z"/>
+          </g>
+          <!-- sun -->
+          <g transform="translate(44,42)">
+            <g class="sun-rays" stroke="#FFC94D" stroke-width="4" stroke-linecap="round">
+              <line x1="0" y1="-27" x2="0" y2="-35"/>
+              <line x1="19" y1="-19" x2="25" y2="-25"/>
+              <line x1="27" y1="0" x2="35" y2="0"/>
+              <line x1="19" y1="19" x2="25" y2="25"/>
+              <line x1="0" y1="27" x2="0" y2="35"/>
+              <line x1="-19" y1="19" x2="-25" y2="25"/>
+              <line x1="-27" y1="0" x2="-35" y2="0"/>
+              <line x1="-19" y1="-19" x2="-25" y2="-25"/>
+            </g>
+            <circle cx="0" cy="0" r="23" fill="url(#sunFaceGrad)" stroke="#FFD877" stroke-width="3"/>
+            <circle cx="-7" cy="-3" r="2.3" fill="#B36A1C"/>
+            <circle cx="7" cy="-3" r="2.3" fill="#B36A1C"/>
+            <path d="M-6 5 Q0 10 6 5" fill="none" stroke="#B36A1C" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <!-- clouds -->
+          <g class="cloud c1"><use href="#cloud" x="118" y="24" width="76" height="29"></use></g>
+          <g class="cloud c2"><use href="#cloud" x="296" y="98" width="70" height="27"></use></g>
+          <g class="cloud c3"><use href="#cloud" x="158" y="72" width="46" height="18" opacity="0.8"></use></g>
+          <!-- hills -->
+          <path d="M0 152 Q 70 104 150 138 T 400 132 L 400 200 L 0 200 Z" fill="url(#hillBackGrad)"/>
+          <path d="M0 176 Q 110 136 230 168 T 400 158 L 400 200 L 0 200 Z" fill="url(#hillFrontGrad)"/>
+          <!-- little flowers -->
+          <g>
+            <line x1="62" y1="176" x2="62" y2="190" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="62" cy="173" r="4" fill="#FFF4B8"/>
+            <circle cx="62" cy="173" r="1.6" fill="#FFB34D"/>
+            <line x1="336" y1="172" x2="336" y2="186" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="336" cy="169" r="4" fill="#FFD3DC"/>
+            <circle cx="336" cy="169" r="1.6" fill="#FF7B8A"/>
+            <line x1="358" y1="182" x2="358" y2="192" stroke="#3FA97A" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="358" cy="179" r="3.4" fill="#FFFFFF"/>
+            <circle cx="358" cy="179" r="1.4" fill="#FFC94D"/>
+          </g>
+          <!-- mascot -->
+          <g class="mascot-bob">
+            <use href="#mascot" x="138" y="60" width="124" height="133"></use>
+          </g>
+        </svg>
+        <div class="hero-bubble">سلام! بیا با هم <b>انگلیسی بازی</b> کنیم! <span class="emoji">⭐</span></div>
+      </div>
+
+      <div class="quick-row">
+        <button class="mini-card album-mini" id="openAlbumBtn" type="button">
+          <span class="mini-ico" aria-hidden="true">🏅</span>
+          <span>
+            <b>آلبوم برچسب‌ها</b>
+            <span id="albumMiniSub">۰ از ۱۰ برچسب</span>
+          </span>
+        </button>
+        <button class="mini-card parent-mini" id="openParentBtn" type="button">
+          <span class="mini-ico" aria-hidden="true">🔐</span>
+          <span>
+            <b>بخش والدین</b>
+            <span>پیشرفت و تنظیمات</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2>دنیاهای بازی</h2>
+        <span class="section-note">۴ دنیا · ۳۲ کلمه</span>
+      </div>
+      <div class="worlds" id="worldsGrid"></div>
+
+      <footer class="home-footer">
+        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار</p>
+      </footer>
+    </section>
+
+    <!-- ======================= WORLD ======================= -->
+    <section class="screen" id="screen-world" data-screen="world">
+      <div class="game-top">
+        <button class="round-btn" id="worldBack" type="button" aria-label="بازگشت به خانه">›</button>
+        <div class="game-head">
+          <h2 id="worldTitle">دنیا</h2>
+          <small id="worldEn" dir="ltr" lang="en">World</small>
+        </div>
+        <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
+      </div>
+
+      <div class="world-banner" id="worldBanner"></div>
+
+      <div class="game-cards">
+        <button class="game-card gc-explore" data-game="explore" type="button">
+          <span class="gc-ico" aria-hidden="true">🎴</span>
+          <span class="gc-text">
+            <span class="gc-title">کشف کن</span>
+            <span class="gc-desc">کارت‌ها را برگردان، کلمه و جمله را ببین و بشنو!</span>
+          </span>
+          <span class="gc-go" aria-hidden="true">‹</span>
+        </button>
+        <button class="game-card gc-quiz" data-game="quiz" type="button">
+          <span class="gc-ico" aria-hidden="true">👂</span>
+          <span class="gc-text">
+            <span class="gc-title">بشنو و بزن</span>
+            <span class="gc-desc">گوش کن، تصویر درست را پیدا کن و ستاره بگیر!</span>
+          </span>
+          <span class="gc-go" aria-hidden="true">‹</span>
+        </button>
+        <button class="game-card gc-memory" data-game="memory" type="button">
+          <span class="gc-ico" aria-hidden="true">🧠</span>
+          <span class="gc-text">
+            <span class="gc-title">حافظهٔ جفتی</span>
+            <span class="gc-desc">تصویر و کلمه را جفت کن و ستاره بگیر!</span>
+          </span>
+          <span class="gc-go" aria-hidden="true">‹</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2>کلمه‌های این دنیا</h2>
+        <span class="section-note">بزن تا ببینی</span>
+      </div>
+      <div class="word-chips" id="worldChips"></div>
+    </section>
+
+    <!-- ======================= EXPLORE ======================= -->
+    <section class="screen" id="screen-explore" data-screen="explore">
+      <div class="game-top">
+        <button class="round-btn" id="exploreBack" type="button" aria-label="بازگشت به دنیا">›</button>
+        <div class="game-head">
+          <h2><span class="emoji">🎴</span> کشف کن</h2>
+          <small id="exploreWorldName">دنیا</small>
+        </div>
+        <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
+      </div>
+
+      <div class="explore-progress">
+        <div class="dots" id="exploreDots" aria-hidden="true"></div>
+        <span class="explore-count" id="exploreCount">۱ از ۸</span>
+      </div>
+
+      <div class="flip-wrap">
+        <button class="flip-card" id="flipCard" type="button" aria-label="کارت کلمه؛ برای دیدن جمله بزن">
+          <span class="flip-inner">
+            <span class="flip-face flip-front">
+              <span class="big-emoji" id="exEmoji">🔴</span>
+              <span class="word-en" id="exWord" dir="ltr" lang="en">Red</span>
+              <span class="word-fa" id="exWordFa">قرمز</span>
+              <span class="flip-hint"><span>👆 بزن تا جمله را ببینی</span></span>
+            </span>
+            <span class="flip-face flip-back">
+              <span class="frame-chip" id="exFrame" dir="ltr" lang="en">It's a…</span>
+              <span class="phrase-en" id="exPhrase" dir="ltr" lang="en">It's a red ball!</span>
+              <span class="phrase-fa" id="exPhraseFa">یه توپ قرمزه!</span>
+              <span class="mini-word">
+                <span class="mw-emoji" id="exMiniEmoji">🔴</span>
+                <b id="exMiniWord" dir="ltr" lang="en">Red</b>
+                <span id="exMiniFa">قرمز</span>
+              </span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="sound-row">
+        <button class="candy-btn btn-sky" id="exploreSpeak" type="button">
+          <span><span class="emoji">🔊</span> گوش کن</span><small>عادی</small>
+        </button>
+        <button class="candy-btn btn-butter" id="exploreSlow" type="button">
+          <span><span class="emoji">🐢</span> آهسته</span><small>آرام و شمرده</small>
+        </button>
+      </div>
+
+      <div class="nav-row">
+        <button class="round-btn big" id="explorePrev" type="button" aria-label="کارت قبلی">›</button>
+        <span class="nav-hint">با دکمه‌ها برو جلو یا عقب</span>
+        <button class="round-btn big" id="exploreNext" type="button" aria-label="کارت بعدی">‹</button>
+      </div>
+    </section>
+
+    <!-- ======================= QUIZ ======================= -->
+    <section class="screen" id="screen-quiz" data-screen="quiz">
+      <div class="game-top">
+        <button class="round-btn" id="quizBack" type="button" aria-label="بازگشت به دنیا">›</button>
+        <div class="game-head">
+          <h2><span class="emoji">👂</span> بشنو و بزن</h2>
+          <small id="quizWorldName">دنیا</small>
+        </div>
+        <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
+      </div>
+
+      <div id="quizPlay">
+        <div class="quiz-prompt">
+          <button class="listen-orb" id="quizReplay" type="button" aria-label="پخش دوباره">
+            <span class="ring"></span>
+            <span class="ring r2"></span>
+            <span class="orb-ico">🔊</span>
+          </button>
+          <div>
+            <span class="quiz-mode-hint" id="quizModeHint">🎧 یک کلمه گوش کن</span>
+          </div>
+          <p class="quiz-q" id="quizStep">سؤال ۱ از ۸</p>
+          <div class="listen-mini-row">
+            <button class="soft-btn" id="quizReplayBtn" type="button"><span class="emoji">🔊</span> دوباره</button>
+            <button class="soft-btn" id="quizSlowBtn" type="button"><span class="emoji">🐢</span> آهسته</button>
+          </div>
+        </div>
+
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback">گوش کن و تصویر درست را بزن! 👇</div>
+        <button class="candy-btn btn-mint wide hidden" id="quizNext" type="button">سؤال بعدی ‹</button>
+      </div>
+
+      <div class="finish-card hidden" id="quizFinish">
+        <svg class="finish-mascot" viewBox="0 0 140 150" aria-hidden="true"><use href="#mascot"></use></svg>
+        <p class="finish-title"><span class="emoji">🎉</span> آفرین! دور کامل شد!</p>
+        <p class="finish-text" id="quizFinishText">۸ سؤال را درست جواب دادی!</p>
+        <span class="finish-bonus">+۱ <span class="emoji">⭐</span> جایزهٔ دور کامل</span>
+        <div class="finish-actions">
+          <button class="candy-btn btn-mint wide" id="quizAgain" type="button">🔁 یک بار دیگه بازی کن</button>
+          <button class="candy-btn btn-sky wide" id="quizFinishBack" type="button">برگرد به دنیا</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= MEMORY ======================= -->
+    <section class="screen" id="screen-memory" data-screen="memory">
+      <div class="game-top">
+        <button class="round-btn" id="memoryBack" type="button" aria-label="بازگشت به دنیا">›</button>
+        <div class="game-head">
+          <h2><span class="emoji">🧠</span> حافظهٔ جفتی</h2>
+          <small id="memoryWorldName">دنیا</small>
+        </div>
+        <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
+      </div>
+
+      <div class="memory-meta">
+        <span class="mm-text" id="memoryMoves">۰ از ۳ جفت پیدا شد</span>
+        <span class="mm-text">تصویر ↔ کلمه</span>
+      </div>
+
+      <div class="memory-grid" id="memoryGrid"></div>
+      <p class="mem-hint" id="memHint">یکی‌یکی کارت‌ها را برگردان؛ دو کارتِ هم‌جفت باز می‌مانند!</p>
+
+      <div class="finish-card hidden" id="memoryDone">
+        <svg class="finish-mascot" viewBox="0 0 140 150" aria-hidden="true"><use href="#mascot"></use></svg>
+        <p class="finish-title"><span class="emoji">🎉</span> آفرین! همهٔ جفت‌ها را پیدا کردی!</p>
+        <p class="finish-text" id="memoryDoneMoves">با ۶ حرکت، همه را پیدا کردی!</p>
+        <span class="finish-bonus">+۱ <span class="emoji">⭐</span> جایزهٔ حافظه</span>
+        <div class="finish-actions">
+          <button class="candy-btn btn-mint wide" id="memoryAgain" type="button">🔁 یک دور دیگه</button>
+          <button class="candy-btn btn-sky wide" id="memoryDoneBack" type="button">برگرد به دنیا</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ======================= ALBUM OVERLAY ======================= -->
+<div class="overlay" id="albumOverlay">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2><span class="emoji">🏅</span> آلبوم برچسب‌ها</h2>
+      <button class="close-btn" type="button" data-close="albumOverlay" aria-label="بستن">×</button>
+    </div>
+    <p class="sheet-sub">هر ستاره‌ای که می‌گیری تو را به یک برچسب تازه نزدیک‌تر می‌کند. همهٔ برچسب‌ها را جمع کن! ✨</p>
+    <div class="album-progress-card">
+      <div class="ap-top">
+        <span><span class="emoji">⭐</span> <span id="albumStars">۰</span> ستاره</span>
+        <span id="albumCount">۰ از ۱۰ برچسب</span>
+      </div>
+      <div class="ap-bar"><i id="albumBar" style="width:0%"></i></div>
+      <p class="ap-next" id="albumNextText"></p>
+    </div>
+    <div class="badges-grid" id="badgesGrid"></div>
+  </div>
+</div>
+
+<!-- ======================= PARENT GATE OVERLAY ======================= -->
+<div class="overlay" id="gateOverlay">
+  <div class="sheet sheet-gate" id="gateSheet">
+    <div class="sheet-head">
+      <h2>بخش والدین</h2>
+      <button class="close-btn" type="button" data-close="gateOverlay" aria-label="بستن">×</button>
+    </div>
+    <svg class="gate-mascot" viewBox="0 0 140 150" aria-hidden="true"><use href="#mascot"></use></svg>
+    <p class="gate-title">این بخش برای بزرگ‌ترهاست <span class="emoji">🔐</span></p>
+    <p class="gate-sub">برای ورود، جواب این مسئله را حساب کن و روی صفحه‌کلید بزن:</p>
+    <p class="gate-q" id="gateQuestion" dir="ltr">۷ + ۵ = ?</p>
+    <div class="gate-answer empty" id="gateAnswer" dir="ltr" aria-live="polite">؟</div>
+    <div class="keypad" id="gateKeypad" dir="ltr">
+      <button class="key" type="button" data-key="1">۱</button>
+      <button class="key" type="button" data-key="2">۲</button>
+      <button class="key" type="button" data-key="3">۳</button>
+      <button class="key" type="button" data-key="4">۴</button>
+      <button class="key" type="button" data-key="5">۵</button>
+      <button class="key" type="button" data-key="6">۶</button>
+      <button class="key" type="button" data-key="7">۷</button>
+      <button class="key" type="button" data-key="8">۸</button>
+      <button class="key" type="button" data-key="9">۹</button>
+      <button class="key key-del" type="button" data-key="del" aria-label="پاک کردن">⌫</button>
+      <button class="key" type="button" data-key="0">۰</button>
+      <button class="key key-ok" type="button" data-key="ok" aria-label="تأیید">✓</button>
+    </div>
+    <p class="gate-msg" id="gateMsg" aria-live="polite">برای ورود، جواب مسئله را روی صفحه‌کلید بزن:</p>
+  </div>
+</div>
+
+<!-- ======================= PARENT DASHBOARD OVERLAY ======================= -->
+<div class="overlay" id="parentOverlay">
+  <div class="sheet" id="parentSheet">
+    <div class="sheet-head">
+      <h2><span class="emoji">👨‍👩‍👧</span> بخش والدین</h2>
+      <button class="close-btn" type="button" data-close="parentOverlay" aria-label="بستن">×</button>
+    </div>
+    <p class="sheet-sub">پیشرفت کودک، صدا، تنظیمات و بازنشانی. همهٔ اطلاعات فقط روی همین دستگاه ذخیره می‌شود.</p>
+
+    <div class="pd-stats">
+      <div class="pd-stat">
+        <div class="ps-ico">⭐</div>
+        <b id="pdStars">۰</b>
+        <span>ستاره‌ها</span>
+      </div>
+      <div class="pd-stat">
+        <div class="ps-ico">📚</div>
+        <b id="pdWords">۰ از ۳۲</b>
+        <span>کلمهٔ تمرین‌شده</span>
+      </div>
+      <div class="pd-stat">
+        <div class="ps-ico">🏅</div>
+        <b id="pdBadges">۰ از ۱۰</b>
+        <span>برچسب</span>
+      </div>
+    </div>
+
+    <div class="pd-card">
+      <h3><span class="emoji">📊</span> پیشرفت در هر دنیا</h3>
+      <div id="pdWorlds"></div>
+    </div>
+
+    <div class="pd-card">
+      <h3><span class="emoji">📚</span> کلمه‌های تمرین‌شده</h3>
+      <div id="pdWordsList"></div>
+    </div>
+
+    <div class="pd-card">
+      <div class="switch-row">
+        <span class="sw-label">
+          <b><span class="emoji">🔊</span> صدا و گفتار انگلیسی</b>
+          <span id="pdSoundState">روشن — با خاموش کردن، همهٔ صداها و تلفظ قطع می‌شود.</span>
+        </span>
+        <button class="switch" id="pdSoundToggle" type="button" role="switch" aria-checked="true" aria-label="صدا و گفتار انگلیسی"></button>
+      </div>
+    </div>
+
+    <div class="pd-card">
+      <h3><span class="emoji">♻️</span> بازنشانی پیشرفت</h3>
+      <p class="pd-note">با این کار همهٔ ستاره‌ها، برچسب‌ها و کلمه‌های تمرین‌شده پاک می‌شوند و بازی از اول شروع می‌شود.</p>
+      <button class="btn-soft-danger" id="pdResetBtn" type="button" style="margin-top:8px;">🗑️ پاک کردن همهٔ پیشرفت</button>
+      <div class="confirm-box hidden" id="pdResetConfirm">
+        مطمئنی؟ همهٔ ستاره‌ها، برچسب‌ها و کلمه‌های تمرین‌شده پاک می‌شوند و دیگر برنمی‌گردند.
+        <div class="confirm-actions">
+          <button class="btn-yes-danger" id="pdResetConfirmBtn" type="button">بله، پاک کن</button>
+          <button class="btn-no" id="pdResetCancel" type="button">نه، بی‌خیال</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pd-card">
+      <h3><span class="emoji">📘</span> ساختار آموزشی</h3>
+      <p class="pd-note">
+        این بازی بر اساس چارچوب <b>Cambridge Pre-A1 Starters</b> و یادگیری طبیعی زبان کودک ساخته شده است:
+        از مفاهیم عینی (رنگ‌ها و شکل‌ها) شروع می‌کند، به حیوانات، زندگی روزمره (خوراکی و خانه) و سپس احساسات و حرکت می‌رسد.
+        هر کلمه با یک <b>قالب جملهٔ پرکاربرد</b> تمرین می‌شود — مثل
+        <span dir="ltr" lang="en">It's a…</span>،
+        <span dir="ltr" lang="en">I see a…</span>،
+        <span dir="ltr" lang="en">I like…</span>،
+        <span dir="ltr" lang="en">I'm…</span>،
+        <span dir="ltr" lang="en">Let's…</span> و
+        <span dir="ltr" lang="en">May I have…?</span> —
+        تا کودک از همان ابتدا با جملهٔ کامل انگلیسی آشنا شود، نه فقط کلمهٔ تنها.
+      </p>
+    </div>
+
+    <div class="pd-card">
+      <h3><span class="emoji">🔒</span> حریم خصوصی کودک</h3>
+      <p class="pd-note">بدون تبلیغات، بدون اینترنت، بدون جمع‌آوری اطلاعات و بدون حساب کاربری. همهٔ پیشرفت فقط در حافظهٔ همین دستگاه (localStorage) می‌ماند و هیچ داده‌ای از دستگاه خارج نمی‌شود.</p>
+    </div>
+
+    <div class="pd-credit">
+      <span class="pd-heart" aria-hidden="true">♥</span>
+      <div>
+        <b>طراح و برنامه‌نویس: مرتضی زیار</b>
+        <small>ساخته‌شده با عشق برای یادگیری بازی‌گونهٔ کودکان</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   انگلیسی بازی — منطق بازی (vanilla JS، بدون هیچ کتابخانهٔ خارجی)
+   سازگار با Android 9 WebView (ES2015/ES2019-safe)
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------- helpers */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  var FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+  function faNum(n) {
+    var s = String(n);
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      var d = c.charCodeAt(0) - 48;
+      out += (d >= 0 && d <= 9) ? FA_DIGITS[d] : c;
+    }
+    return out;
+  }
+
+  function enDigit(ch) {
+    if (!ch || ch.length !== 1) return null;
+    var idx = FA_DIGITS.indexOf(ch);
+    if (idx !== -1) return String(idx);
+    idx = AR_DIGITS.indexOf(ch);
+    if (idx !== -1) return String(idx);
+    if (ch >= '0' && ch <= '9') return ch;
+    return null;
+  }
+
+  function shuffleArr(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------------------------------------------------------------- world data */
+  var WORLD_ART = {
+    colors:
+      '<svg viewBox="0 0 100 100" aria-hidden="true">'
+      + '<circle cx="17" cy="24" r="11" fill="#FF7B8A" opacity=".9"/>'
+      + '<path d="M77 6 l5.8 11.8 13 1.9 -9.4 9.2 2.2 13 -11.6 -6.1 -11.6 6.1 2.2 -13 -9.4 -9.2 13 -1.9z" fill="#FFC94D"/>'
+      + '<rect x="66" y="58" width="22" height="22" rx="6" fill="#5BB8FF" opacity=".9" transform="rotate(14 77 69)"/>'
+      + '<path d="M8 80 L19 58 L30 80 Z" fill="#5ED6A0" stroke="#5ED6A0" stroke-width="4" stroke-linejoin="round"/>'
+      + '<circle cx="39" cy="90" r="6" fill="#A78BFA"/>'
+      + '</svg>',
+    animals:
+      '<svg viewBox="0 0 100 100" aria-hidden="true">'
+      + '<ellipse cx="72" cy="74" rx="16" ry="13" fill="#2E9E74" opacity=".5"/>'
+      + '<circle cx="55" cy="59" r="7.5" fill="#2E9E74" opacity=".5"/>'
+      + '<circle cx="69" cy="50" r="7.5" fill="#2E9E74" opacity=".5"/>'
+      + '<circle cx="84" cy="52" r="7.5" fill="#2E9E74" opacity=".5"/>'
+      + '<circle cx="95" cy="63" r="6.5" fill="#2E9E74" opacity=".5"/>'
+      + '<path d="M18 26 l2.4 5 5.4 0.8 -4 3.8 1 5.4 -4.8 -2.6 -4.8 2.6 1 -5.4 -4 -3.8 5.4 -0.8z" fill="#FFC94D"/>'
+      + '<circle cx="22" cy="82" r="10" fill="#8FE2BC" opacity=".75"/>'
+      + '</svg>',
+    food:
+      '<svg viewBox="0 0 100 100" aria-hidden="true">'
+      + '<circle cx="76" cy="32" r="14" fill="#FF7B8A" opacity=".88"/>'
+      + '<path d="M76 18 q 2 -9 10 -10 q -1 9 -10 10z" fill="#5ED6A0"/>'
+      + '<path d="M60 66 L74 52 L88 66 Z" fill="#FF9F68" opacity=".9"/>'
+      + '<rect x="64" y="65" width="20" height="17" rx="4" fill="#5BB8FF" opacity=".7"/>'
+      + '<circle cx="20" cy="78" r="10" fill="#FFC94D" opacity=".88"/>'
+      + '<path d="M12 30 q 8 8 16 0" stroke="#5ED6A0" stroke-width="5" stroke-linecap="round" fill="none"/>'
+      + '<circle cx="46" cy="20" r="5" fill="#A78BFA" opacity=".7"/>'
+      + '</svg>',
+    feelings:
+      '<svg viewBox="0 0 100 100" aria-hidden="true">'
+      + '<circle cx="74" cy="30" r="16" fill="#FFC94D" opacity=".92"/>'
+      + '<circle cx="68" cy="26" r="2" fill="#7A4A16"/>'
+      + '<circle cx="80" cy="26" r="2" fill="#7A4A16"/>'
+      + '<path d="M67 34 q 7 7 14 0" stroke="#7A4A16" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+      + '<path d="M22 58 l3 6 6.6 1 -4.8 4.6 1.2 6.6 -6 -3.2 -6 3.2 1.2 -6.6 -4.8 -4.6 6.6 -1z" fill="#A78BFA" opacity=".85"/>'
+      + '<circle cx="24" cy="24" r="8" fill="#FF7B8A" opacity=".72"/>'
+      + '<circle cx="52" cy="86" r="7" fill="#5BB8FF" opacity=".68"/>'
+      + '<circle cx="14" cy="86" r="5" fill="#5ED6A0" opacity=".75"/>'
+      + '</svg>'
+  };
+
+  var WORLDS = [
+    {
+      id: 'colors',
+      emoji: '🎨',
+      title: 'رنگ‌ها و شکل‌ها',
+      en: 'Colors & Shapes',
+      wa: '#FFE3E7',
+      wb: '#FFD9C2',
+      wd: '#F2B9A6',
+      ink: '#CF4A5E',
+      art: WORLD_ART.colors,
+      items: [
+        { id: 'red', word: 'Red', fa: 'قرمز', emoji: '🔴', phrase: "It's a red ball!", phraseFa: 'یه توپ قرمزه!', frame: "It's a…" },
+        { id: 'blue', word: 'Blue', fa: 'آبی', emoji: '🔵', phrase: 'I see a blue star!', phraseFa: 'یه ستارهٔ آبی می‌بینم!', frame: 'I see a…' },
+        { id: 'yellow', word: 'Yellow', fa: 'زرد', emoji: '🟡', phrase: 'The sun is yellow!', phraseFa: 'خورشید زرده!', frame: 'The … is …' },
+        { id: 'green', word: 'Green', fa: 'سبز', emoji: '🟢', phrase: 'I like green apples!', phraseFa: 'سیب‌های سبز رو دوست دارم!', frame: 'I like…' },
+        { id: 'star', word: 'Star', fa: 'ستاره', emoji: '⭐', phrase: "It's a little star!", phraseFa: 'یه ستارهٔ کوچولوئه!', frame: "It's a…" },
+        { id: 'heart', word: 'Heart', fa: 'قلب', emoji: '❤️', phrase: 'I love you with all my heart!', phraseFa: 'با تمام قلبم دوستت دارم!', frame: 'I love…' },
+        { id: 'circle', word: 'Circle', fa: 'دایره', emoji: '⭕', phrase: 'Draw a big circle!', phraseFa: 'یه دایرهٔ بزرگ بکش!', frame: 'Draw a…' },
+        { id: 'triangle', word: 'Triangle', fa: 'مثلث', emoji: '🔺', phrase: 'This is a triangle!', phraseFa: 'این یه مثلثه!', frame: 'This is a…' }
+      ]
+    },
+    {
+      id: 'animals',
+      emoji: '🐾',
+      title: 'حیوانات شاد',
+      en: 'Happy Animals',
+      wa: '#DFF8EC',
+      wb: '#C9F2DA',
+      wd: '#8FD9B4',
+      ink: '#1E8A63',
+      art: WORLD_ART.animals,
+      items: [
+        { id: 'cat', word: 'Cat', fa: 'گربه', emoji: '🐱', phrase: 'The cat is sleepy!', phraseFa: 'گربه خوابش میاد!', frame: 'The … is …' },
+        { id: 'dog', word: 'Dog', fa: 'سگ', emoji: '🐶', phrase: 'The dog says woof!', phraseFa: 'سگ می‌گه ووف!', frame: 'The … says …' },
+        { id: 'duck', word: 'Duck', fa: 'اردک', emoji: '🦆', phrase: 'The duck can swim!', phraseFa: 'اردک می‌تونه شنا کنه!', frame: 'The … can …' },
+        { id: 'rabbit', word: 'Rabbit', fa: 'خرگوش', emoji: '🐰', phrase: 'Hop like a rabbit!', phraseFa: 'مثل خرگوش بپر!', frame: 'Hop like a…' },
+        { id: 'fish', word: 'Fish', fa: 'ماهی', emoji: '🐟', phrase: 'The fish can swim fast!', phraseFa: 'ماهی خیلی سریع شنا می‌کنه!', frame: 'The … can …' },
+        { id: 'bird', word: 'Bird', fa: 'پرنده', emoji: '🐦', phrase: 'The bird can sing!', phraseFa: 'پرنده می‌تونه آواز بخونه!', frame: 'The … can …' },
+        { id: 'cow', word: 'Cow', fa: 'گاو', emoji: '🐮', phrase: 'The cow says moo!', phraseFa: 'گاو می‌گه موو!', frame: 'The … says …' },
+        { id: 'bear', word: 'Bear', fa: 'خرس', emoji: '🐻', phrase: 'I like my brown bear!', phraseFa: 'خرس قهوه‌ای‌ام رو دوست دارم!', frame: 'I like…' }
+      ]
+    },
+    {
+      id: 'food',
+      emoji: '🍎',
+      title: 'خوراکی و خانه',
+      en: 'Food & Home',
+      wa: '#E1F3FF',
+      wb: '#FFEFC2',
+      wd: '#EBCB8A',
+      ink: '#2B78B8',
+      art: WORLD_ART.food,
+      items: [
+        { id: 'apple', word: 'Apple', fa: 'سیب', emoji: '🍎', phrase: 'I like red apples!', phraseFa: 'سیب‌های قرمز رو دوست دارم!', frame: 'I like…' },
+        { id: 'milk', word: 'Milk', fa: 'شیر', emoji: '🥛', phrase: 'May I have milk, please?', phraseFa: 'می‌شه لطفاً شیر بدی؟', frame: 'May I have…?' },
+        { id: 'bread', word: 'Bread', fa: 'نان', emoji: '🍞', phrase: 'I eat bread for breakfast!', phraseFa: 'صبحونه نان می‌خورم!', frame: 'I eat…' },
+        { id: 'water', word: 'Water', fa: 'آب', emoji: '💧', phrase: 'May I have water, please?', phraseFa: 'می‌شه لطفاً آب بدی؟', frame: 'May I have…?' },
+        { id: 'egg', word: 'Egg', fa: 'تخم‌مرغ', emoji: '🥚', phrase: 'I want a boiled egg!', phraseFa: 'یه تخم‌مرغ آب‌پز می‌خوام!', frame: 'I want…' },
+        { id: 'banana', word: 'Banana', fa: 'موز', emoji: '🍌', phrase: 'The banana is yellow!', phraseFa: 'موز زرده!', frame: 'The … is …' },
+        { id: 'house', word: 'House', fa: 'خانه', emoji: '🏠', phrase: 'This is my happy house!', phraseFa: 'این خونهٔ شاد منه!', frame: 'This is my…' },
+        { id: 'bed', word: 'Bed', fa: 'تخت‌خواب', emoji: '🛏️', phrase: 'I jump into my bed!', phraseFa: 'می‌پرم روی تخت‌خوابم!', frame: 'I jump into…' }
+      ]
+    },
+    {
+      id: 'feelings',
+      emoji: '😊',
+      title: 'احساسات و بازی',
+      en: 'Feelings & Play',
+      wa: '#EFE8FF',
+      wb: '#FFDFF0',
+      wd: '#CDB5EE',
+      ink: '#7452C8',
+      art: WORLD_ART.feelings,
+      items: [
+        { id: 'happy', word: 'Happy', fa: 'خوشحال', emoji: '😄', phrase: "I'm happy!", phraseFa: 'من خوشحالم!', frame: "I'm…" },
+        { id: 'sleepy', word: 'Sleepy', fa: 'خواب‌آلود', emoji: '😴', phrase: "I'm sleepy now!", phraseFa: 'الان خوابم میاد!', frame: "I'm…" },
+        { id: 'play', word: 'Play', fa: 'بازی کردن', emoji: '🧸', phrase: "Let's play together!", phraseFa: 'بیا با هم بازی کنیم!', frame: "Let's…" },
+        { id: 'jump', word: 'Jump', fa: 'پریدن', emoji: '🤸', phrase: "Let's jump high!", phraseFa: 'بیا بلند بپریم!', frame: "Let's…" },
+        { id: 'dance', word: 'Dance', fa: 'رقصیدن', emoji: '💃', phrase: "Let's dance and sing!", phraseFa: 'بیا برقصیم و بخونیم!', frame: "Let's…" },
+        { id: 'laugh', word: 'Laugh', fa: 'خندیدن', emoji: '😂', phrase: 'We laugh out loud!', phraseFa: 'ما بلند می‌خندیم!', frame: 'We…' },
+        { id: 'hug', word: 'Hug', fa: 'بغل کردن', emoji: '🤗', phrase: 'I need a big hug!', phraseFa: 'یه بغل بزرگ لازم دارم!', frame: 'I need a…' },
+        { id: 'sad', word: 'Sad', fa: 'غمگین', emoji: '😢', phrase: "Don't be sad, my friend!", phraseFa: 'غمگین نباش دوستم!', frame: "Don't be…" }
+      ]
+    }
+  ];
+
+  var ALL_ITEMS = [];
+  WORLDS.forEach(function (w) {
+    w.items.forEach(function (it) { ALL_ITEMS.push(it); });
+  });
+  var TOTAL_WORDS = ALL_ITEMS.length; /* 32 */
+
+  var BADGES = [
+    { id: 'first', stars: 1, emoji: '⭐', title: 'اولین ستاره', desc: 'اولین ستاره‌ات را گرفتی!' },
+    { id: 'colors', stars: 3, emoji: '🎨', title: 'ذوق رنگ‌ها', desc: '۳ ستاره گرفتی!' },
+    { id: 'ears', stars: 5, emoji: '👂', title: 'گوشِ تیز', desc: '۵ ستاره گرفتی!' },
+    { id: 'animals', stars: 8, emoji: '🐾', title: 'دوست حیوونا', desc: '۸ ستاره گرفتی!' },
+    { id: 'food', stars: 12, emoji: '🍎', title: 'شکموی کوچولو', desc: '۱۲ ستاره گرفتی!' },
+    { id: 'memory', stars: 16, emoji: '🧩', title: 'استاد حافظه', desc: '۱۶ ستاره گرفتی!' },
+    { id: 'rainbow', stars: 22, emoji: '🌈', title: 'ستارهٔ رنگین‌کمان', desc: '۲۲ ستاره گرفتی!' },
+    { id: 'champion', stars: 30, emoji: '🏆', title: 'قهرمان انگلیسی', desc: '۳۰ ستاره گرفتی!' },
+    { id: 'crown', stars: 40, emoji: '👑', title: 'تاج طلایی', desc: '۴۰ ستاره گرفتی!' },
+    { id: 'galaxy', stars: 55, emoji: '🚀', title: 'ستارهٔ کهکشان', desc: '۵۵ ستاره گرفتی!' }
+  ];
+
+  /* ---------------------------------------------------------------- state */
+  var STORAGE_KEY = 'kids-english-v1-state';
+  var state = { stars: 0, practiced: [], soundOn: true };
+
+  function loadState() {
+    var st = { stars: 0, practiced: [], soundOn: true };
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && typeof p.stars === 'number' && p.stars >= 0 && isFinite(p.stars)) st.stars = Math.floor(p.stars);
+        if (p && Array.isArray(p.practiced)) {
+          p.practiced.forEach(function (id) {
+            if (typeof id === 'string' && st.practiced.indexOf(id) === -1) st.practiced.push(id);
+          });
+        }
+        if (p && typeof p.soundOn === 'boolean') st.soundOn = p.soundOn;
+      }
+    } catch (e) {}
+    return st;
+  }
+
+  function saveState() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function badgesFor(stars) {
+    return BADGES.filter(function (b) { return stars >= b.stars; });
+  }
+
+  function worldProgress(w) {
+    var count = 0;
+    w.items.forEach(function (it) {
+      if (state.practiced.indexOf(it.id) !== -1) count++;
+    });
+    return count;
+  }
+
+  function practicedCount() {
+    var c = 0;
+    ALL_ITEMS.forEach(function (it) {
+      if (state.practiced.indexOf(it.id) !== -1) c++;
+    });
+    return c;
+  }
+
+  /* ---------------------------------------------------------------- sound FX (Web Audio, xylophone / marimba - pentatonic) */
+  var Sfx = {
+    ctx: null,
+    log: [],
+    ensure: function () {
+      if (!state.soundOn) return null;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try {
+        if (!this.ctx) this.ctx = new AC();
+        if (this.ctx.state === 'suspended' && this.ctx.resume) {
+          var p = this.ctx.resume();
+          if (p && p.catch) p.catch(function () {});
+        }
+        return this.ctx;
+      } catch (e) { return null; }
+    },
+    noteAt: function (freq, start, dur, vol, type) {
+      var ctx = this.ensure();
+      if (!ctx) return;
+      try {
+        var t0 = ctx.currentTime + (start || 0);
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, t0);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol || 0.1, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.22));
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + (dur || 0.22) + 0.04);
+      } catch (e) {}
+    },
+    slideAt: function (f1, f2, start, dur, vol) {
+      var ctx = this.ensure();
+      if (!ctx) return;
+      try {
+        var t0 = ctx.currentTime + (start || 0);
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f1, t0);
+        osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol || 0.1, t0 + 0.018);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.04);
+      } catch (e) {}
+    },
+    tap: function () { this.log.push('tap'); this.noteAt(659.25, 0, 0.14, 0.07); },
+    pop: function () { this.log.push('pop'); this.slideAt(520, 980, 0, 0.09, 0.1); },
+    flip: function () { this.log.push('flip'); this.noteAt(587.33, 0, 0.15, 0.08); this.noteAt(783.99, 0.07, 0.2, 0.08); },
+    chime: function () {
+      this.log.push('chime');
+      this.noteAt(523.25, 0, 0.26, 0.1);
+      this.noteAt(659.25, 0.07, 0.26, 0.1);
+      this.noteAt(783.99, 0.14, 0.28, 0.09);
+      this.noteAt(1046.5, 0.21, 0.4, 0.09);
+    },
+    boing: function () {
+      this.log.push('boing');
+      this.slideAt(392, 310, 0, 0.14, 0.09);
+      this.slideAt(310, 440, 0.13, 0.18, 0.08);
+    },
+    sparkle: function () {
+      this.log.push('sparkle');
+      this.noteAt(659.25, 0, 0.16, 0.07);
+      this.noteAt(783.99, 0.05, 0.16, 0.07);
+      this.noteAt(880, 0.1, 0.18, 0.07);
+      this.noteAt(1046.5, 0.15, 0.26, 0.07);
+    },
+    fanfare: function () {
+      this.log.push('fanfare');
+      this.noteAt(523.25, 0, 0.22, 0.1);
+      this.noteAt(659.25, 0.1, 0.22, 0.1);
+      this.noteAt(783.99, 0.2, 0.24, 0.1);
+      this.noteAt(1046.5, 0.3, 0.4, 0.1);
+      this.noteAt(783.99, 0.48, 0.2, 0.08);
+      this.noteAt(1046.5, 0.48, 0.45, 0.09);
+    },
+    unlock: function () {
+      this.log.push('unlock');
+      this.noteAt(880, 0, 0.18, 0.08);
+      this.noteAt(1046.5, 0.08, 0.18, 0.08);
+      this.noteAt(1318.5, 0.16, 0.34, 0.08);
+    }
+  };
+
+  /* ---------------------------------------------------------------- speech synthesis */
+  var Speech = {
+    voices: [],
+    loaded: false,
+    loadVoices: function () {
+      try {
+        var synth = window.speechSynthesis;
+        var list = synth && synth.getVoices ? synth.getVoices() : [];
+        this.voices = list ? Array.prototype.slice.call(list) : [];
+        if (this.voices.length) this.loaded = true;
+      } catch (e) { this.voices = []; }
+    },
+    init: function () {
+      this.loadVoices();
+      try {
+        var synth = window.speechSynthesis;
+        if (synth) {
+          if (synth.addEventListener) synth.addEventListener('voiceschanged', this.loadVoices.bind(this));
+          else synth.onvoiceschanged = this.loadVoices.bind(this);
+        }
+      } catch (e) {}
+      var self = this;
+      setTimeout(function () { self.loadVoices(); }, 350);
+      setTimeout(function () { self.loadVoices(); }, 1400);
+    },
+    scoreVoice: function (v) {
+      var lang = String(v.lang || '').toLowerCase().replace(/_/g, '-');
+      var name = String(v.name || '').toLowerCase();
+      var s = 0;
+      if (lang === 'en-us') s += 6;
+      else if (lang === 'en-gb') s += 5;
+      else if (lang.indexOf('en') === 0) s += 3;
+      else return -1;
+      if (name.indexOf('samantha') !== -1 || name.indexOf('google us english') !== -1 ||
+          name.indexOf('natural') !== -1 || name.indexOf('neural') !== -1 ||
+          name.indexOf('jenny') !== -1 || name.indexOf('aria') !== -1 ||
+          name.indexOf('karen') !== -1 || name.indexOf('moira') !== -1 ||
+          name.indexOf('zira') !== -1) s += 2;
+      if (v.localService) s += 1;
+      if (v.default) s += 1;
+      return s;
+    },
+    pickVoice: function () {
+      if (!this.voices.length) this.loadVoices();
+      var best = null;
+      var bestScore = -1;
+      for (var i = 0; i < this.voices.length; i++) {
+        var sc = this.scoreVoice(this.voices[i]);
+        if (sc > bestScore) { bestScore = sc; best = this.voices[i]; }
+      }
+      return bestScore >= 0 ? best : null;
+    },
+    speak: function (text, slow) {
+      if (!state.soundOn) return false;
+      var synth = window.speechSynthesis;
+      if (!synth || typeof window.SpeechSynthesisUtterance === 'undefined') return false;
+      try { synth.cancel(); } catch (e) {}
+      try {
+        var u = new window.SpeechSynthesisUtterance(String(text));
+        var v = this.pickVoice();
+        if (v) {
+          u.voice = v;
+          u.lang = v.lang || 'en-US';
+        } else {
+          u.lang = 'en-US';
+        }
+        u.rate = slow ? 0.58 : 0.92;
+        u.pitch = 1.05;
+        u.volume = 1;
+        synth.speak(u);
+        return true;
+      } catch (e) { return false; }
+    }
+  };
+
+  /* ---------------------------------------------------------------- confetti */
+  var Confetti = {
+    canvas: null,
+    ctx: null,
+    parts: [],
+    raf: 0,
+    w: 0,
+    h: 0,
+    colors: ['#FF7B8A', '#FFC94D', '#5ED6A0', '#5BB8FF', '#A78BFA', '#FF9F68'],
+    init: function () {
+      this.canvas = document.getElementById('confettiCanvas');
+      if (!this.canvas || !this.canvas.getContext) return;
+      this.ctx = this.canvas.getContext('2d');
+    },
+    resize: function () {
+      if (!this.ctx) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.w = window.innerWidth;
+      this.h = window.innerHeight;
+      this.canvas.width = Math.floor(this.w * dpr);
+      this.canvas.height = Math.floor(this.h * dpr);
+      this.canvas.style.width = this.w + 'px';
+      this.canvas.style.height = this.h + 'px';
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    },
+    burst: function (x, y, count, power) {
+      if (!this.ctx) return;
+      if (!this.w || !this.h) this.resize();
+      var p = power || 1;
+      for (var i = 0; i < count; i++) {
+        var ang = (-Math.PI / 2) + (Math.random() - 0.5) * (Math.PI * 1.25);
+        var sp = (2.2 + Math.random() * 4.4) * p;
+        this.parts.push({
+          x: x,
+          y: y,
+          vx: Math.cos(ang) * sp,
+          vy: Math.sin(ang) * sp - 1.2,
+          size: 5 + Math.random() * 6,
+          color: this.colors[Math.floor(Math.random() * this.colors.length)],
+          shape: Math.random() < 0.35 ? 1 : 0,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.25,
+          life: 0,
+          ttl: 56 + Math.random() * 30
+        });
+      }
+      if (this.parts.length > 160) this.parts = this.parts.slice(this.parts.length - 160);
+      this.start();
+    },
+    start: function () {
+      if (this.raf) return;
+      var self = this;
+      function tick() {
+        var ctx = self.ctx;
+        self.raf = 0;
+        if (!ctx) return;
+        ctx.clearRect(0, 0, self.w, self.h);
+        var alive = [];
+        for (var i = 0; i < self.parts.length; i++) {
+          var q = self.parts[i];
+          q.life++;
+          q.vy += 0.13;
+          q.vx *= 0.99;
+          q.x += q.vx;
+          q.y += q.vy;
+          q.rot += q.vr;
+          if (q.life < q.ttl) alive.push(q);
+          var a = Math.max(0, 1 - q.life / q.ttl);
+          ctx.save();
+          ctx.globalAlpha = a;
+          ctx.translate(q.x, q.y);
+          ctx.rotate(q.rot);
+          ctx.fillStyle = q.color;
+          if (q.shape === 1) {
+            ctx.beginPath();
+            ctx.arc(0, 0, q.size * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-q.size / 2, -q.size / 3, q.size, q.size * 0.66);
+          }
+          ctx.restore();
+        }
+        self.parts = alive;
+        if (alive.length) {
+          self.raf = window.requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, self.w, self.h);
+        }
+      }
+      this.raf = window.requestAnimationFrame(tick);
+    }
+  };
+
+  function confettiAtEl(el, count) {
+    try {
+      var r = el.getBoundingClientRect();
+      Confetti.burst(r.left + r.width / 2, r.top + r.height / 2, count || 28, 1);
+    } catch (e) {}
+  }
+
+  function confettiFullBurst() {
+    try {
+      Confetti.resize();
+      var w = window.innerWidth;
+      var h = window.innerHeight;
+      Confetti.burst(w / 2, h * 0.36, 60, 2.2);
+      Confetti.burst(w * 0.18, h * 0.3, 22, 1.5);
+      Confetti.burst(w * 0.82, h * 0.3, 22, 1.5);
+    } catch (e) {}
+  }
+
+  /* ---------------------------------------------------------------- toast */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.innerHTML = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2000);
+  }
+
+  /* ---------------------------------------------------------------- stars & badges */
+  function updateStars() {
+    $$('.js-stars').forEach(function (el) { el.textContent = faNum(state.stars); });
+    var ub = badgesFor(state.stars).length;
+    var sub = document.getElementById('albumMiniSub');
+    if (sub) sub.textContent = faNum(ub) + ' از ' + faNum(BADGES.length) + ' برچسب';
+  }
+
+  function bumpStarPills() {
+    $$('.star-pill').forEach(function (p) {
+      p.classList.add('bump');
+      setTimeout(function () { p.classList.remove('bump'); }, 520);
+    });
+  }
+
+  function addStar(n, toastText) {
+    var before = badgesFor(state.stars).length;
+    state.stars += n;
+    saveState();
+    updateStars();
+    bumpStarPills();
+    var after = badgesFor(state.stars).length;
+    if (after > before) {
+      var nb = badgesFor(state.stars)[after - 1];
+      showToast('<span class="emoji">🏅</span> برچسب تازه: ' + nb.title);
+      Sfx.unlock();
+    } else if (toastText) {
+      showToast(toastText);
+    }
+  }
+
+  function markPracticed(itemId) {
+    if (state.practiced.indexOf(itemId) === -1) {
+      state.practiced.push(itemId);
+      saveState();
+      return true;
+    }
+    return false;
+  }
+
+  /* ---------------------------------------------------------------- screens */
+  var currentWorld = null;
+
+  function showScreen(name) {
+    $$('.screen').forEach(function (s) {
+      s.classList.toggle('active', s.id === 'screen-' + name);
+    });
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function worldById(id) {
+    for (var i = 0; i < WORLDS.length; i++) {
+      if (WORLDS[i].id === id) return WORLDS[i];
+    }
+    return null;
+  }
+
+  function applyWorldVars(el, w) {
+    if (!el || !w) return;
+    el.style.setProperty('--wa', w.wa);
+    el.style.setProperty('--wb', w.wb);
+    el.style.setProperty('--wd', w.wd);
+    el.style.setProperty('--w-ink', w.ink);
+  }
+
+  /* ---------------------------------------------------------------- home */
+  function renderWorlds() {
+    var grid = document.getElementById('worldsGrid');
+    if (!grid) return;
+    var html = '';
+    WORLDS.forEach(function (w) {
+      var p = worldProgress(w);
+      var pct = Math.round((p / w.items.length) * 100);
+      html += '<button class="world-card" type="button" data-world="' + w.id + '" '
+        + 'style="--wa:' + w.wa + ';--wb:' + w.wb + ';--wd:' + w.wd + ';--w-ink:' + w.ink + ';">'
+        + '<span class="world-art" aria-hidden="true">' + w.art + '<span class="world-orb">' + w.emoji + '</span></span>'
+        + '<span class="world-info">'
+        + '<span class="world-toprow"><span class="world-title">' + w.title + '</span><span class="world-go">بازی کن</span></span>'
+        + '<span class="world-en" dir="ltr" lang="en">' + w.en + '</span>'
+        + '<span class="world-progress"><span class="wp-bar"><i style="width:' + pct + '%"></i></span>'
+        + '<span class="wp-text">' + faNum(p) + ' از ' + faNum(w.items.length) + ' کلمه</span></span>'
+        + '</span>'
+        + '</button>';
+    });
+    grid.innerHTML = html;
+    $$('.world-card', grid).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        Sfx.tap();
+        openWorld(btn.getAttribute('data-world'));
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------- world screen */
+  function openWorld(id) {
+    var w = worldById(id);
+    if (!w) return;
+    currentWorld = w;
+    var scr = document.getElementById('screen-world');
+    applyWorldVars(scr, w);
+    scr.setAttribute('data-world', w.id);
+    document.getElementById('worldTitle').textContent = w.emoji + ' ' + w.title;
+    document.getElementById('worldEn').textContent = w.en;
+    renderWorldScreen();
+    showScreen('world');
+  }
+
+  function renderWorldScreen() {
+    var w = currentWorld;
+    if (!w) return;
+    var p = worldProgress(w);
+    var pct = Math.round((p / w.items.length) * 100);
+    var banner = document.getElementById('worldBanner');
+    banner.innerHTML =
+      '<span class="wb-art" aria-hidden="true">' + w.art + '<span class="world-orb big">' + w.emoji + '</span></span>'
+      + '<span class="wb-info">'
+      + '<span class="wb-title">' + w.title + '</span>'
+      + '<span class="wb-en" dir="ltr" lang="en">' + w.en + '</span>'
+      + '<span class="wb-meta">' + faNum(w.items.length) + ' کلمه · ' + faNum(w.items.length) + ' جمله · ' + faNum(p) + ' تمرین‌شده</span>'
+      + '<span class="wb-bar"><i style="width:' + pct + '%"></i></span>'
+      + '</span>';
+    var chips = '';
+    w.items.forEach(function (it, i) {
+      var done = state.practiced.indexOf(it.id) !== -1;
+      chips += '<button class="word-chip' + (done ? ' done' : '') + '" type="button" data-idx="' + i + '">'
+        + '<span class="wc-emoji" aria-hidden="true">' + it.emoji + '</span>'
+        + '<span class="wc-word" dir="ltr" lang="en">' + it.word + '</span>'
+        + '<span class="wc-fa">' + it.fa + '</span></button>';
+    });
+    var box = document.getElementById('worldChips');
+    box.innerHTML = chips;
+    $$('.word-chip', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        Sfx.tap();
+        openExplore(parseInt(b.getAttribute('data-idx'), 10));
+      });
+    });
+    document.getElementById('worldTitle').textContent = w.emoji + ' ' + w.title;
+    document.getElementById('worldEn').textContent = w.en;
+    applyWorldVars(document.getElementById('screen-world'), w);
+  }
+
+  /* ---------------------------------------------------------------- explore */
+  var explore = { world: null, index: 0, flipped: false };
+
+  function openExplore(idx) {
+    if (!currentWorld) return;
+    explore.world = currentWorld;
+    var n = explore.world.items.length;
+    var i = typeof idx === 'number' && idx >= 0 && idx < n ? idx : 0;
+    explore.index = i;
+    var scr = document.getElementById('screen-explore');
+    applyWorldVars(scr, currentWorld);
+    document.getElementById('exploreWorldName').textContent = currentWorld.title;
+    showScreen('explore');
+    renderExplore();
+  }
+
+  function renderExploreDots() {
+    var w = explore.world;
+    if (!w) return;
+    var dots = '';
+    w.items.forEach(function (it, i) {
+      var cls = 'dot' + (i === explore.index ? ' active' : '') + (state.practiced.indexOf(it.id) !== -1 ? ' done' : '');
+      dots += '<span class="' + cls + '"></span>';
+    });
+    document.getElementById('exploreDots').innerHTML = dots;
+  }
+
+  function renderExplore() {
+    var w = explore.world;
+    if (!w) return;
+    var item = w.items[explore.index];
+    explore.flipped = false;
+    document.getElementById('flipCard').classList.remove('is-flipped');
+    document.getElementById('exEmoji').textContent = item.emoji;
+    document.getElementById('exWord').textContent = item.word;
+    document.getElementById('exWordFa').textContent = item.fa;
+    document.getElementById('exFrame').textContent = item.frame;
+    document.getElementById('exPhrase').textContent = item.phrase;
+    document.getElementById('exPhraseFa').textContent = item.phraseFa;
+    document.getElementById('exMiniEmoji').textContent = item.emoji;
+    document.getElementById('exMiniWord').textContent = item.word;
+    document.getElementById('exMiniFa').textContent = item.fa;
+    document.getElementById('exploreCount').textContent = faNum(explore.index + 1) + ' از ' + faNum(w.items.length);
+    document.getElementById('exploreWorldName').textContent = w.title;
+    document.getElementById('flipCard').setAttribute('aria-label', 'کارت ' + item.word);
+    renderExploreDots();
+  }
+
+  function setExploreFlipped(v) {
+    explore.flipped = !!v;
+    document.getElementById('flipCard').classList.toggle('is-flipped', !!v);
+  }
+
+  function awardExplore(item) {
+    var fresh = markPracticed(item.id);
+    if (fresh) {
+      addStar(1, '<span class="emoji">⭐</span> آفرین! یک کلمهٔ تازه یاد گرفتی');
+      renderExploreDots();
+      renderWorlds();
+      renderWorldScreen();
+    }
+  }
+
+  function toggleExploreFlip() {
+    if (!explore.world) return;
+    var item = explore.world.items[explore.index];
+    if (!explore.flipped) {
+      setExploreFlipped(true);
+      Sfx.flip();
+      awardExplore(item);
+      Speech.speak(item.phrase, false);
+    } else {
+      setExploreFlipped(false);
+      Sfx.tap();
+      Speech.speak(item.word, false);
+    }
+  }
+
+  function exploreListen(slow) {
+    if (!explore.world) return;
+    var item = explore.world.items[explore.index];
+    if (!explore.flipped) {
+      setExploreFlipped(true);
+      Sfx.flip();
+      awardExplore(item);
+    } else {
+      Sfx.tap();
+    }
+    Speech.speak(item.phrase, slow);
+  }
+
+  function exploreStep(delta) {
+    if (!explore.world) return;
+    var n = explore.world.items.length;
+    explore.index = (explore.index + delta + n) % n;
+    Sfx.tap();
+    renderExplore();
+  }
+
+  /* ---------------------------------------------------------------- quiz (listen & tap) */
+  var quiz = { world: null, order: [], qIndex: 0, target: null, mode: 'word', locked: false, finished: false, optionItems: [] };
+
+  function startQuiz() {
+    if (!currentWorld) return;
+    quiz.world = currentWorld;
+    quiz.order = shuffleArr(currentWorld.items.map(function (_, i) { return i; }));
+    quiz.qIndex = 0;
+    quiz.finished = false;
+    var scr = document.getElementById('screen-quiz');
+    applyWorldVars(scr, currentWorld);
+    document.getElementById('quizWorldName').textContent = currentWorld.title;
+    document.getElementById('quizFinish').classList.add('hidden');
+    document.getElementById('quizPlay').classList.remove('hidden');
+    showScreen('quiz');
+    loadQuizQuestion(true);
+  }
+
+  function quizPromptText() {
+    if (!quiz.target) return '';
+    return quiz.mode === 'word' ? quiz.target.word : quiz.target.phrase;
+  }
+
+  function loadQuizQuestion(autoSpeak) {
+    var w = quiz.world;
+    if (!w) return;
+    quiz.locked = false;
+    quiz.target = w.items[quiz.order[quiz.qIndex % w.items.length]];
+    quiz.mode = (quiz.qIndex % 2 === 0) ? 'word' : 'phrase';
+    var others = w.items.filter(function (it) { return it.id !== quiz.target.id; });
+    quiz.optionItems = shuffleArr([quiz.target].concat(shuffleArr(others).slice(0, 2)));
+
+    document.getElementById('quizStep').textContent = 'سؤال ' + faNum(quiz.qIndex + 1) + ' از ' + faNum(w.items.length);
+    document.getElementById('quizModeHint').innerHTML = quiz.mode === 'word'
+      ? '<span class="emoji">🎧</span> یک کلمه گوش کن'
+      : '<span class="emoji">🎧</span> یک جمله گوش کن';
+
+    var opts = '';
+    quiz.optionItems.forEach(function (it) {
+      opts += '<button class="quiz-option" type="button" data-item-id="' + it.id + '"'
+        + (it.id === quiz.target.id ? ' data-correct="true"' : '') + '>'
+        + '<span class="opt-emoji" aria-hidden="true">' + it.emoji + '</span>'
+        + '<span class="opt-word" dir="ltr" lang="en">' + it.word + '</span></button>';
+    });
+    var box = document.getElementById('quizOptions');
+    box.innerHTML = opts;
+    $$('.quiz-option', box).forEach(function (b) {
+      b.addEventListener('click', function () { quizPick(b); });
+    });
+
+    var fb = document.getElementById('quizFeedback');
+    fb.className = 'quiz-feedback';
+    fb.textContent = 'گوش کن و تصویر درست را بزن! 👇';
+    document.getElementById('quizNext').classList.add('hidden');
+
+    if (autoSpeak) {
+      setTimeout(function () {
+        if (quiz.target && !quiz.locked && !quiz.finished) Speech.speak(quizPromptText(), false);
+      }, 320);
+    }
+  }
+
+  function quizReplay(slow) {
+    if (!quiz.target || quiz.finished) return;
+    Sfx.tap();
+    Speech.speak(quizPromptText(), slow);
+  }
+
+  function quizPick(btn) {
+    if (quiz.locked || quiz.finished) return;
+    var id = btn.getAttribute('data-item-id');
+    var fb = document.getElementById('quizFeedback');
+    if (id === quiz.target.id) {
+      quiz.locked = true;
+      btn.classList.add('correct');
+      $$('.quiz-option').forEach(function (b) {
+        if (b !== btn) b.classList.add('dim');
+        b.disabled = true;
+      });
+      Sfx.chime();
+      confettiAtEl(btn, 26);
+      markPracticed(quiz.target.id);
+      addStar(1);
+      renderWorlds();
+      renderWorldScreen();
+      fb.className = 'quiz-feedback ok';
+      fb.innerHTML = 'آفرین! درست بود! <span class="emoji">⭐</span>';
+      var next = document.getElementById('quizNext');
+      var last = quiz.qIndex >= quiz.world.items.length - 1;
+      next.innerHTML = last ? 'دیدن نتیجه <span class="emoji">🎉</span>' : 'سؤال بعدی ‹';
+      next.classList.remove('hidden');
+    } else {
+      btn.classList.add('wrong');
+      Sfx.boing();
+      fb.className = 'quiz-feedback try';
+      fb.textContent = 'اوه، نزدیک بود! دوباره گوش کن و امتحان کن 😊';
+      setTimeout(function () { btn.classList.remove('wrong'); }, 620);
+    }
+  }
+
+  function finishQuiz() {
+    quiz.finished = true;
+    quiz.locked = true;
+    document.getElementById('quizPlay').classList.add('hidden');
+    document.getElementById('quizFinish').classList.remove('hidden');
+    document.getElementById('quizFinishText').textContent = '۸ سؤال دنیای «' + quiz.world.title + '» را درست جواب دادی!';
+    Sfx.fanfare();
+    confettiFullBurst();
+    addStar(1, '<span class="emoji">🎉</span> دور کامل شد! +۱ <span class="emoji">⭐</span>');
+    renderWorlds();
+    renderWorldScreen();
+  }
+
+  /* ---------------------------------------------------------------- memory match */
+  var mem = { world: null, cards: [], first: null, lock: false, matched: 0, moves: 0 };
+
+  function startMemory() {
+    if (!currentWorld) return;
+    var w = currentWorld;
+    mem.world = w;
+    mem.first = null;
+    mem.lock = false;
+    mem.matched = 0;
+    mem.moves = 0;
+    var picks = shuffleArr(w.items).slice(0, 3);
+    var cards = [];
+    picks.forEach(function (it) {
+      cards.push({ key: it.id + '-pic', itemId: it.id, kind: 'pic', item: it });
+      cards.push({ key: it.id + '-word', itemId: it.id, kind: 'word', item: it });
+    });
+    mem.cards = shuffleArr(cards);
+    var scr = document.getElementById('screen-memory');
+    applyWorldVars(scr, w);
+    document.getElementById('memoryWorldName').textContent = w.title;
+    document.getElementById('memoryDone').classList.add('hidden');
+    document.getElementById('memHint').classList.remove('hidden');
+    var grid = document.getElementById('memoryGrid');
+    grid.classList.remove('hidden');
+    renderMemoryGrid();
+    document.getElementById('memoryMoves').textContent = '۰ از ۳ جفت پیدا شد';
+    showScreen('memory');
+  }
+
+  function renderMemoryGrid() {
+    var html = '';
+    mem.cards.forEach(function (c, i) {
+      html += '<button class="mem-card" type="button" data-idx="' + i + '" data-item-id="' + c.itemId + '" data-kind="' + c.kind + '" aria-label="کارت حافظه">'
+        + '<span class="mem-inner">'
+        + '<span class="mem-face mem-back" aria-hidden="true">★</span>'
+        + '<span class="mem-face mem-front ' + (c.kind === 'pic' ? 'pic' : 'word') + '">'
+        + (c.kind === 'pic' ? c.item.emoji : '<span dir="ltr" lang="en">' + c.item.word + '</span>')
+        + '</span>'
+        + '</span></button>';
+    });
+    var grid = document.getElementById('memoryGrid');
+    grid.innerHTML = html;
+    $$('.mem-card', grid).forEach(function (b) {
+      b.addEventListener('click', function () { memoryPick(b); });
+    });
+  }
+
+  function memoryPick(btn) {
+    if (mem.lock) return;
+    if (btn.classList.contains('is-open') || btn.classList.contains('matched')) return;
+    var idx = parseInt(btn.getAttribute('data-idx'), 10);
+    var card = mem.cards[idx];
+    btn.classList.add('is-open');
+    Sfx.flip();
+    if (!mem.first) {
+      mem.first = { btn: btn, card: card };
+      return;
+    }
+    var first = mem.first;
+    mem.first = null;
+    mem.moves++;
+    if (first.card.itemId === card.itemId) {
+      setTimeout(function () {
+        first.btn.classList.add('matched');
+        btn.classList.add('matched');
+        Sfx.sparkle();
+        markPracticed(card.itemId);
+        mem.matched++;
+        document.getElementById('memoryMoves').textContent = faNum(mem.matched) + ' از ۳ جفت پیدا شد';
+        if (mem.matched === 3) {
+          setTimeout(memoryComplete, 650);
+        }
+      }, 280);
+    } else {
+      mem.lock = true;
+      setTimeout(function () { Sfx.boing(); }, 260);
+      setTimeout(function () {
+        first.btn.classList.remove('is-open');
+        btn.classList.remove('is-open');
+        mem.lock = false;
+      }, 950);
+    }
+  }
+
+  function memoryComplete() {
+    Sfx.fanfare();
+    confettiFullBurst();
+    addStar(1, '<span class="emoji">🧠</span> آفرین! حافظه‌ات عالی است! +۱ <span class="emoji">⭐</span>');
+    document.getElementById('memoryGrid').classList.add('hidden');
+    document.getElementById('memHint').classList.add('hidden');
+    var done = document.getElementById('memoryDone');
+    document.getElementById('memoryDoneMoves').textContent = 'با ' + faNum(mem.moves) + ' حرکت، همهٔ جفت‌ها را پیدا کردی!';
+    done.classList.remove('hidden');
+    renderWorlds();
+    renderWorldScreen();
+  }
+
+  /* ---------------------------------------------------------------- overlays */
+  function anyOverlayOpen() {
+    return $$('.overlay.open').length > 0;
+  }
+
+  function openOverlay(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('open');
+    document.body.classList.add('no-scroll');
+  }
+
+  function closeOverlay(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('open');
+    if (!anyOverlayOpen()) document.body.classList.remove('no-scroll');
+  }
+
+  /* ---------------------------------------------------------------- album */
+  function renderAlbum() {
+    var unlocked = badgesFor(state.stars).length;
+    document.getElementById('albumStars').textContent = faNum(state.stars);
+    document.getElementById('albumCount').textContent = faNum(unlocked) + ' از ' + faNum(BADGES.length) + ' برچسب';
+    var next = null;
+    for (var i = 0; i < BADGES.length; i++) {
+      if (state.stars < BADGES[i].stars) { next = BADGES[i]; break; }
+    }
+    var prevStars = unlocked > 0 ? BADGES[unlocked - 1].stars : 0;
+    var nextStars = next ? next.stars : BADGES[BADGES.length - 1].stars;
+    var pct = next ? Math.round(((state.stars - prevStars) / (nextStars - prevStars)) * 100) : 100;
+    pct = Math.max(0, Math.min(100, pct));
+    document.getElementById('albumNextText').textContent = next
+      ? ('تا برچسب «' + next.title + '» فقط ' + faNum(next.stars - state.stars) + ' ستاره مانده!')
+      : 'همهٔ برچسب‌ها را گرفتی! تو یک قهرمانی! 🏆';
+    document.getElementById('albumBar').style.width = pct + '%';
+    var html = '';
+    BADGES.forEach(function (b) {
+      var on = state.stars >= b.stars;
+      html += '<div class="badge ' + (on ? 'unlocked' : 'locked') + '">'
+        + '<span class="b-emoji" aria-hidden="true">' + (on ? b.emoji : '🔒') + '</span>'
+        + '<span class="b-text"><b>' + b.title + '</b>'
+        + '<span>' + (on ? b.desc : ('با ' + faNum(b.stars) + ' <span class="emoji">⭐</span> باز می‌شود')) + '</span></span>'
+        + '</div>';
+    });
+    document.getElementById('badgesGrid').innerHTML = html;
+  }
+
+  function openAlbum() {
+    renderAlbum();
+    openOverlay('albumOverlay');
+    Sfx.pop();
+  }
+
+  /* ---------------------------------------------------------------- parent gate */
+  var gate = { a: 0, b: 0, input: '' };
+
+  function renderGate() {
+    document.getElementById('gateQuestion').textContent = faNum(gate.a) + ' + ' + faNum(gate.b) + ' = ?';
+    var ans = document.getElementById('gateAnswer');
+    if (gate.input) {
+      ans.textContent = faNum(gate.input);
+      ans.classList.remove('empty');
+    } else {
+      ans.textContent = '؟';
+      ans.classList.add('empty');
+    }
+  }
+
+  function openGate() {
+    gate.a = 2 + Math.floor(Math.random() * 8);
+    gate.b = 2 + Math.floor(Math.random() * 8);
+    gate.input = '';
+    document.getElementById('gateMsg').textContent = 'برای ورود، جواب مسئله را روی صفحه‌کلید بزن:';
+    renderGate();
+    openOverlay('gateOverlay');
+    Sfx.pop();
+  }
+
+  function shakeGate(msg) {
+    document.getElementById('gateMsg').textContent = msg;
+    var sh = document.getElementById('gateSheet');
+    sh.classList.remove('gate-shake');
+    void sh.offsetWidth;
+    sh.classList.add('gate-shake');
+  }
+
+  function gatePress(key) {
+    if (key === 'del') {
+      gate.input = gate.input.slice(0, -1);
+      Sfx.tap();
+      renderGate();
+      return;
+    }
+    if (key === 'ok') {
+      gateCheck();
+      return;
+    }
+    if (/^[0-9]$/.test(key)) {
+      if (gate.input.length < 2) {
+        gate.input += key;
+        Sfx.tap();
+        renderGate();
+      }
+    }
+  }
+
+  function gateCheck() {
+    if (gate.input === '') {
+      shakeGate('اول جواب را وارد کن 😊');
+      return;
+    }
+    if (parseInt(gate.input, 10) === gate.a + gate.b) {
+      Sfx.unlock();
+      closeOverlay('gateOverlay');
+      openParent();
+    } else {
+      Sfx.boing();
+      gate.input = '';
+      renderGate();
+      shakeGate('جواب درست نیست، دوباره حساب کن 😊');
+    }
+  }
+
+  /* ---------------------------------------------------------------- parent dashboard */
+  function renderSoundToggle() {
+    var sw = document.getElementById('pdSoundToggle');
+    sw.setAttribute('aria-checked', state.soundOn ? 'true' : 'false');
+    document.getElementById('pdSoundState').textContent = state.soundOn
+      ? 'روشن — با خاموش کردن، همهٔ صداها و تلفظ قطع می‌شود.'
+      : 'خاموش — صداها و تلفظ انگلیسی پخش نمی‌شود.';
+  }
+
+  function renderParent() {
+    var wordsCount = practicedCount();
+    var ub = badgesFor(state.stars).length;
+    document.getElementById('pdStars').textContent = faNum(state.stars);
+    document.getElementById('pdWords').textContent = faNum(wordsCount) + ' از ' + faNum(TOTAL_WORDS);
+    document.getElementById('pdBadges').textContent = faNum(ub) + ' از ' + faNum(BADGES.length);
+
+    var wh = '';
+    WORLDS.forEach(function (w) {
+      var p = worldProgress(w);
+      wh += '<div class="pd-world-row">'
+        + '<span class="pw-ico" aria-hidden="true">' + w.emoji + '</span>'
+        + '<span class="pw-name">' + w.title + '</span>'
+        + '<span class="pw-bar"><i style="width:' + Math.round((p / w.items.length) * 100) + '%"></i></span>'
+        + '<span class="pw-count">' + faNum(p) + '/' + faNum(w.items.length) + '</span>'
+        + '</div>';
+    });
+    document.getElementById('pdWorlds').innerHTML = wh;
+
+    var lh = '';
+    WORLDS.forEach(function (w) {
+      lh += '<div class="pd-words-group"><span class="pd-words-title">' + w.emoji + ' ' + w.title + '</span><div>';
+      w.items.forEach(function (it) {
+        var done = state.practiced.indexOf(it.id) !== -1;
+        lh += '<span class="pd-chip' + (done ? ' done' : '') + '">'
+          + '<span class="pc-emoji" aria-hidden="true">' + it.emoji + '</span>'
+          + '<span class="pc-word" dir="ltr" lang="en">' + it.word + '</span>'
+          + '<span class="pc-fa">' + it.fa + '</span></span>';
+      });
+      lh += '</div></div>';
+    });
+    document.getElementById('pdWordsList').innerHTML = lh;
+    renderSoundToggle();
+  }
+
+  function openParent() {
+    renderParent();
+    document.getElementById('pdResetConfirm').classList.add('hidden');
+    document.getElementById('pdResetBtn').classList.remove('hidden');
+    openOverlay('parentOverlay');
+  }
+
+  function resetProgress() {
+    state.stars = 0;
+    state.practiced = [];
+    saveState();
+    updateStars();
+    renderWorlds();
+    renderWorldScreen();
+    renderParent();
+    document.getElementById('pdResetConfirm').classList.add('hidden');
+    document.getElementById('pdResetBtn').classList.remove('hidden');
+    showToast('پیشرفت پاک شد');
+    Sfx.pop();
+  }
+
+  /* ---------------------------------------------------------------- events */
+  function bindEvents() {
+    /* home */
+    document.getElementById('homeStarsBtn').addEventListener('click', openAlbum);
+    document.getElementById('openAlbumBtn').addEventListener('click', openAlbum);
+    document.getElementById('openParentBtn').addEventListener('click', function () {
+      Sfx.tap();
+      openGate();
+    });
+
+    /* world */
+    document.getElementById('worldBack').addEventListener('click', function () {
+      Sfx.tap();
+      showScreen('home');
+      renderWorlds();
+      updateStars();
+    });
+    $$('.game-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        Sfx.tap();
+        var game = card.getAttribute('data-game');
+        if (game === 'explore') openExplore(0);
+        else if (game === 'quiz') startQuiz();
+        else if (game === 'memory') startMemory();
+      });
+    });
+
+    /* explore */
+    document.getElementById('exploreBack').addEventListener('click', function () {
+      Sfx.tap();
+      if (currentWorld) openWorld(currentWorld.id);
+    });
+    document.getElementById('flipCard').addEventListener('click', toggleExploreFlip);
+    document.getElementById('exploreSpeak').addEventListener('click', function () { exploreListen(false); });
+    document.getElementById('exploreSlow').addEventListener('click', function () { exploreListen(true); });
+    document.getElementById('explorePrev').addEventListener('click', function () { exploreStep(-1); });
+    document.getElementById('exploreNext').addEventListener('click', function () { exploreStep(1); });
+
+    /* quiz */
+    document.getElementById('quizBack').addEventListener('click', function () {
+      Sfx.tap();
+      if (currentWorld) openWorld(currentWorld.id);
+    });
+    document.getElementById('quizReplay').addEventListener('click', function () { quizReplay(false); });
+    document.getElementById('quizReplayBtn').addEventListener('click', function () { quizReplay(false); });
+    document.getElementById('quizSlowBtn').addEventListener('click', function () { quizReplay(true); });
+    document.getElementById('quizNext').addEventListener('click', function () {
+      Sfx.tap();
+      if (!quiz.world) return;
+      if (quiz.qIndex >= quiz.world.items.length - 1) {
+        finishQuiz();
+        return;
+      }
+      quiz.qIndex++;
+      loadQuizQuestion(true);
+    });
+    document.getElementById('quizAgain').addEventListener('click', function () {
+      Sfx.tap();
+      startQuiz();
+    });
+    document.getElementById('quizFinishBack').addEventListener('click', function () {
+      Sfx.tap();
+      if (quiz.world) openWorld(quiz.world.id);
+    });
+
+    /* memory */
+    document.getElementById('memoryBack').addEventListener('click', function () {
+      Sfx.tap();
+      if (currentWorld) openWorld(currentWorld.id);
+    });
+    document.getElementById('memoryAgain').addEventListener('click', function () {
+      Sfx.tap();
+      startMemory();
+    });
+    document.getElementById('memoryDoneBack').addEventListener('click', function () {
+      Sfx.tap();
+      if (mem.world) openWorld(mem.world.id);
+    });
+
+    /* overlays close buttons + backdrop */
+    $$('[data-close]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        Sfx.tap();
+        closeOverlay(b.getAttribute('data-close'));
+      });
+    });
+    $$('.overlay').forEach(function (ov) {
+      ov.addEventListener('click', function (e) {
+        if (e.target === ov) closeOverlay(ov.id);
+      });
+    });
+
+    /* gate keypad + keyboard */
+    $$('#gateKeypad .key').forEach(function (k) {
+      k.addEventListener('click', function () {
+        gatePress(k.getAttribute('data-key'));
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      var ov = document.getElementById('gateOverlay');
+      if (!ov.classList.contains('open')) return;
+      var k = e.key;
+      if (k === 'Backspace') {
+        gatePress('del');
+        e.preventDefault();
+        return;
+      }
+      if (k === 'Enter') {
+        gatePress('ok');
+        e.preventDefault();
+        return;
+      }
+      var d = enDigit(k);
+      if (d !== null) {
+        gatePress(d);
+        e.preventDefault();
+      }
+    });
+
+    /* parent dashboard */
+    document.getElementById('pdSoundToggle').addEventListener('click', function () {
+      state.soundOn = !state.soundOn;
+      saveState();
+      renderSoundToggle();
+      if (state.soundOn) Sfx.pop();
+    });
+    document.getElementById('pdResetBtn').addEventListener('click', function () {
+      Sfx.tap();
+      document.getElementById('pdResetBtn').classList.add('hidden');
+      document.getElementById('pdResetConfirm').classList.remove('hidden');
+    });
+    document.getElementById('pdResetCancel').addEventListener('click', function () {
+      Sfx.tap();
+      document.getElementById('pdResetConfirm').classList.add('hidden');
+      document.getElementById('pdResetBtn').classList.remove('hidden');
+    });
+    document.getElementById('pdResetConfirmBtn').addEventListener('click', resetProgress);
+  }
+
+  /* ---------------------------------------------------------------- init */
+  function init() {
+    state = loadState();
+    Speech.init();
+    Confetti.init();
+    bindEvents();
+    renderWorlds();
+    updateStars();
+    showScreen('home');
+
+    /* service worker (فقط روی https یا localhost برای تست آفلاین) */
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      try {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      } catch (e) {}
+    }
+
+    window.addEventListener('resize', function () {
+      if (Confetti.parts && Confetti.parts.length) Confetti.resize();
+    });
+
+    /* read-only test / debug hook */
+    window.KidsEnglish = {
+      WORLDS: WORLDS,
+      BADGES: BADGES,
+      getState: function () { return JSON.parse(JSON.stringify(state)); },
+      badgesFor: badgesFor,
+      getSfxLog: function () { return Sfx.log.slice(); },
+      getQuiz: function () {
+        return quiz.target ? {
+          targetId: quiz.target.id,
+          mode: quiz.mode,
+          index: quiz.qIndex,
+          locked: quiz.locked,
+          finished: quiz.finished
+        } : null;
+      },
+      confettiActive: function () { return Confetti.parts.length > 0; }
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE27A"/>
+      <stop offset="0.55" stop-color="#FFB05C"/>
+      <stop offset="1" stop-color="#FF8A9A"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF2A8"/>
+      <stop offset="1" stop-color="#FFC33D"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#bg)"/>
+  <circle cx="86" cy="96" r="58" fill="#ffffff" opacity="0.22"/>
+  <circle cx="438" cy="430" r="88" fill="#ffffff" opacity="0.18"/>
+  <circle cx="98" cy="408" r="14" fill="#ffffff" opacity="0.5"/>
+  <circle cx="452" cy="214" r="10" fill="#ffffff" opacity="0.55"/>
+  <!-- star mascot -->
+  <g transform="translate(81,84) scale(2.5)">
+    <ellipse cx="50" cy="122" rx="12" ry="7.5" fill="#E8981F"/>
+    <ellipse cx="90" cy="122" rx="12" ry="7.5" fill="#E8981F"/>
+    <path d="M30 82 Q12 76 8 60" fill="none" stroke="#E8981F" stroke-width="11" stroke-linecap="round"/>
+    <path d="M110 82 Q128 74 130 56" fill="none" stroke="#E8981F" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="131" cy="52" r="8" fill="#FFD25E"/>
+    <polygon points="70,14 86.6,44.2 119.8,51 96.2,76.6 100,109.8 70,95.6 40,109.8 43.8,76.6 20.2,51 53.4,44.2"
+             fill="url(#star)" stroke="url(#star)" stroke-width="18" stroke-linejoin="round"/>
+    <ellipse cx="46" cy="42" rx="6" ry="3.5" fill="#ffffff" opacity="0.6" transform="rotate(-30 46 42)"/>
+    <ellipse cx="55" cy="63" rx="8.6" ry="10.6" fill="#ffffff"/>
+    <ellipse cx="85" cy="63" rx="8.6" ry="10.6" fill="#ffffff"/>
+    <circle cx="56.5" cy="65" r="5.1" fill="#3E2C1D"/>
+    <circle cx="83.5" cy="65" r="5.1" fill="#3E2C1D"/>
+    <circle cx="58.2" cy="63" r="1.8" fill="#ffffff"/>
+    <circle cx="85.2" cy="63" r="1.8" fill="#ffffff"/>
+    <ellipse cx="42" cy="79" rx="7.5" ry="4.5" fill="#FF8FA3" opacity="0.65"/>
+    <ellipse cx="98" cy="79" rx="7.5" ry="4.5" fill="#FF8FA3" opacity="0.65"/>
+    <path d="M60 78 Q70 91 80 78 Z" fill="#7A3B26"/>
+    <path d="M65 85 Q70 90 75 85 Q70 88 65 85 Z" fill="#FF8FA3"/>
+  </g>
+  <!-- ABC speech bubble -->
+  <g>
+    <path d="M318 170 L300 214 L356 176 Z" fill="#ffffff"/>
+    <rect x="292" y="76" width="164" height="102" rx="44" fill="#ffffff"/>
+    <text x="374" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="56" fill="#7452C8" letter-spacing="1">ABC</text>
+  </g>
+  <circle cx="112" cy="148" r="12" fill="#FFD25E"/>
+</svg>
