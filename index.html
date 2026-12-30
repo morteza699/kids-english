@@ -17,7 +17,7 @@
 /* قفل کامل زوم و پرش دبل‌تپ در iOS Safari — touch-action سراسری (دکمه‌ها و بادکنک‌ها در JS برای لمس تند مستثنا شده‌اند) */
 *, *::before, *::after { touch-action: manipulation; }
 /* =====================================================================
-   انگلیسینو — نسخهٔ ۲.۳ (v2.3)
+   انگلیسینو — نسخهٔ ۳ (v3) — با ۵ برگ برندهٔ کافه‌بازار
    استایل کتاب‌قصه‌ای کودکانه، راست‌به‌چپ، موبایل‌اول و تبلت‌محور
    سازگار با Android 9 (WebView/Chrome 69+):
    - کارت‌ها با fade + pop/scale (بدون چرخش سه‌بعدی، سازگار با Safari آیفون)
@@ -1143,6 +1143,7 @@ input, select, textarea {
 .gc-balloon .gc-ico { background: #FFE8F2; }
 .gc-feed .gc-ico { background: #E3F8E8; }
 .gc-say .gc-ico { background: #FFF3C4; }
+.gc-color .gc-ico { background: #FFE3F1; }
 
 .gc-title {
   display: block;
@@ -4011,6 +4012,661 @@ body.no-scroll {
   overflow: hidden;
 }
 
+/* =====================================================================
+   v3 — ۵ برگ برندهٔ کافه‌بازار (۱۰۰٪ اصلی و دست‌ساز)
+   ۱) نوار اعتماد (آفلاین / بدون تبلیغ / بدون ثبت‌نام)
+   ۲) نشان Aa (حرف بزرگ و کوچک) + تلفظ فارسی هر کلمه
+   ۳) بازی رنگ‌آمیزی سخنگو (Color & Hear)
+   ۴) شعرک دوخطی هر دنیا + ترجمهٔ فارسی
+   ۵) کلید سریع قطع صدا (🔊/🔇) در نوار بالا + کارنامهٔ پیشرفت والدین
+   ===================================================================== */
+
+/* ------------------------------------------------ v3: trust strip */
+.trust-strip {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin: 0 -3px 10px;
+}
+
+.trust-pill {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 2px 7px 3px;
+  margin: 0 3px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 2px solid #FFE9B0;
+  color: #6B5540;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 #F0DFC2;
+}
+
+.trust-pill .tp-ico {
+  font-size: 12px;
+  margin-left: 3px;
+  line-height: 1;
+}
+
+.trust-pill.tp-mint { border-color: #BFEBD5; box-shadow: 0 2px 0 #D5EFE1; }
+.trust-pill.tp-sky { border-color: #C5E4FF; box-shadow: 0 2px 0 #D9ECFB; }
+.trust-pill.tp-lav { border-color: #DCCEFF; box-shadow: 0 2px 0 #E7DEFB; }
+
+/* ------------------------------------------------ v3: home coloring card */
+.color-home-card {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  width: 100%;
+  padding: 9px 11px;
+  margin-bottom: 11px;
+  border-radius: 22px;
+  text-align: right;
+  background: linear-gradient(135deg, #FFE3F1, #E8E3FF 55%, #DFF4FF);
+  box-shadow: 0 5px 0 #E0C6E0, 0 8px 16px rgba(120, 85, 40, 0.1);
+  -webkit-transition: -webkit-transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.color-home-card:active {
+  -webkit-transform: translateY(3px);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #E0C6E0;
+}
+
+.color-home-card .chc-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: #FFFFFF;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-left: 9px;
+  -webkit-flex: none;
+  flex: none;
+  box-shadow: 0 2px 0 rgba(120, 85, 40, 0.12);
+}
+
+.color-home-card .chc-copy {
+  display: block;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.color-home-card .chc-copy b {
+  display: block;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.color-home-card .chc-copy b .en-sub {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7A628A;
+  margin-right: 5px;
+}
+
+.color-home-card .chc-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #7D6853;
+  line-height: 1.45;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.color-home-card .chc-dots {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex: none;
+  flex: none;
+  margin-right: 7px;
+  direction: ltr;
+}
+
+.color-home-card .chc-dots i {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  margin-left: -3px;
+  border: 2px solid #FFFFFF;
+}
+
+/* ------------------------------------------------ v3: quick mute toggle */
+.mute-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #F0E2CC;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  color: var(--ink);
+  -webkit-flex: none;
+  flex: none;
+  box-shadow: 0 3px 0 #EBD9C2;
+  -webkit-transition: -webkit-transform 0.12s ease, background 0.15s ease;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.mute-btn:active {
+  -webkit-transform: translateY(2px);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #EBD9C2;
+}
+
+.mute-btn.muted {
+  background: #F1EAE0;
+  color: #9B8264;
+  border-color: #E5D5BE;
+}
+
+.home-tools {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex: none;
+  flex: none;
+}
+
+.home-tools .star-pill {
+  margin-right: 5px;
+  margin-left: 0;
+}
+
+.home-tools .mute-btn {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+  box-shadow: 0 2px 0 #EBD9C2;
+}
+
+.game-top .mute-btn {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+  margin-right: 5px;
+  margin-left: 0;
+  box-shadow: 0 2px 0 #EBD9C2;
+}
+
+/* ------------------------------------------------ v3: Aa badge + Persian pronunciation */
+.ex-word-row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  direction: ltr;
+  max-width: 100%;
+}
+
+.ex-aa {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  direction: ltr;
+  height: 32px;
+  min-width: 42px;
+  padding: 0 7px;
+  margin-left: 8px;
+  border-radius: 12px;
+  background: #FFF3C4;
+  border: 2px solid #F3D27A;
+  color: #7A5312;
+  font-family: 'Vazirmatn', 'Arial Rounded MT Bold', ui-rounded, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  box-shadow: 0 2px 0 #E7C66D;
+  -webkit-flex: none;
+  flex: none;
+}
+
+.ex-word-row .ex-text {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 1 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.ex-pron {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 2px 11px 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid #F0DFC4;
+  font-size: 12px;
+  font-weight: 800;
+  color: #6B5540;
+  line-height: 1.5;
+}
+
+.ex-pron .en-sub {
+  font-size: 9px;
+  font-weight: 700;
+  color: #99846F;
+}
+
+.flip-card.no-guide .ex-aa,
+.flip-card.no-guide .ex-pron {
+  display: none;
+}
+
+.rp-pron {
+  display: block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #8B7561;
+}
+
+/* ------------------------------------------------ v3: world mini-rhyme */
+.world-rhyme {
+  border-radius: 24px;
+  padding: 10px 12px 11px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #F3EEFF, #E4F3FF);
+  box-shadow: 0 6px 0 #D7CEEF, 0 10px 18px rgba(80, 50, 20, 0.08);
+  text-align: center;
+}
+
+.world-rhyme .wr-head {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-bottom: 3px;
+}
+
+.world-rhyme .wr-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 16px;
+  margin-left: 6px;
+  -webkit-flex: none;
+  flex: none;
+  box-shadow: 0 2px 0 rgba(120, 85, 40, 0.1);
+}
+
+.world-rhyme .wr-title b {
+  display: block;
+  font-size: 12px;
+  font-weight: 900;
+  color: #5B4A85;
+  line-height: 1.35;
+}
+
+.world-rhyme .wr-title .en-sub {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  color: #7D6E9A;
+  line-height: 1.2;
+}
+
+.world-rhyme .wr-line {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #3E2C1D;
+  line-height: 1.6;
+  direction: ltr;
+  border-radius: 12px;
+  padding: 1px 6px;
+  -webkit-transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.world-rhyme .wr-line.active {
+  background: #FFE99A;
+  color: #6B3E08;
+}
+
+.world-rhyme .wr-fa {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6B5B7A;
+  line-height: 1.85;
+  margin: 3px 0 8px;
+}
+
+.world-rhyme .wr-note {
+  font-size: 9px;
+  font-weight: 700;
+  color: #8B7CA6;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.world-rhyme .wr-btn {
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------ v3: Color & Hear game */
+.color-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 7px;
+  margin-bottom: 10px;
+}
+
+.color-tab {
+  min-height: 58px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 2px solid #F0E2CC;
+  box-shadow: 0 3px 0 #EBD9C2;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  padding: 4px 2px;
+  text-align: center;
+}
+
+.color-tab .ct-emoji {
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.color-tab .ct-name {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #7D6853;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.color-tab.active {
+  background: linear-gradient(180deg, #FFE99A, #FFC94D);
+  border-color: #FFC94D;
+  box-shadow: 0 3px 0 #DB8F14;
+}
+
+.color-tab.active .ct-name {
+  color: #6B3E08;
+}
+
+.color-stage {
+  position: relative;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #FFFFFF, #FFF7E6);
+  box-shadow: 0 7px 0 #EBD9C2, 0 14px 24px rgba(120, 85, 40, 0.12);
+  border: 3px solid #FFFFFF;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+}
+
+.color-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.clr-region {
+  fill: #FFFFFF;
+  stroke: #4A3B66;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  cursor: pointer;
+  -webkit-transition: fill 0.22s ease;
+  transition: fill 0.22s ease;
+}
+
+.clr-region.filled {
+  stroke: #3E2C1D;
+}
+
+.clr-deco {
+  pointer-events: none;
+}
+
+.color-count {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.color-palette {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 8px;
+  margin-bottom: 10px;
+}
+
+.swatch {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  min-height: 66px;
+  padding: 5px 2px 4px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 2px solid #F0E2CC;
+  box-shadow: 0 3px 0 #EBD9C2;
+}
+
+.swatch .sw-dot {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 0 rgba(120, 85, 40, 0.16);
+  -webkit-transition: -webkit-transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.swatch .sw-fa {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #6B5540;
+  margin-top: 3px;
+  line-height: 1.25;
+}
+
+.swatch .sw-en {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #99846F;
+  direction: ltr;
+  line-height: 1.15;
+}
+
+.swatch.active {
+  border-color: #FFC94D;
+  background: #FFF7DD;
+  box-shadow: 0 3px 0 #DB8F14;
+}
+
+.swatch.active .sw-dot {
+  -webkit-transform: scale(1.12);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 3px #FFE08A;
+}
+
+.color-actions {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  margin: 0 -4px 10px;
+}
+
+.color-actions > * {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  margin: 0 4px;
+}
+
+/* ------------------------------------------------ v3: parent report card + support note */
+.pd-report {
+  background: linear-gradient(160deg, #FFFFFF, #FFF8E6);
+  border: 2px solid #FFE9B0;
+}
+
+.pr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 7px;
+}
+
+.pr-item {
+  background: #FFF9EA;
+  border-radius: 14px;
+  padding: 6px 3px 5px;
+  text-align: center;
+  box-shadow: 0 2px 0 #F0E0BC;
+}
+
+.pr-item .pr-ico {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.pr-item b {
+  display: block;
+  font-size: 13px;
+  font-weight: 900;
+  color: #6B3E08;
+  line-height: 1.35;
+}
+
+.pr-item span {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #8B7561;
+  line-height: 1.35;
+}
+
+.pr-note {
+  margin-top: 7px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #8B7561;
+  line-height: 1.75;
+  text-align: center;
+}
+
+.pd-support {
+  background: #EEF8FF;
+  box-shadow: 0 4px 0 #CFE6F5;
+}
+
+.pd-support-text {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #46637A;
+  line-height: 1.85;
+  margin: 0;
+}
+
 /* ------------------------------------------------ v2.3: responsive phones & tablets */
 @media (min-width: 760px) {
   .stage {
@@ -4150,6 +4806,61 @@ body.no-scroll {
   }
   .finish-praise-en {
     font-size: 27px;
+  }
+  .trust-pill {
+    font-size: 11px;
+    min-height: 32px;
+    padding: 3px 10px 4px;
+  }
+  .trust-pill .tp-ico {
+    font-size: 13px;
+  }
+  .color-tabs {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+    grid-gap: 10px;
+  }
+  .color-tab {
+    min-height: 66px;
+  }
+  .color-tab .ct-emoji {
+    font-size: 25px;
+  }
+  .color-tab .ct-name {
+    font-size: 10.5px;
+  }
+  .color-palette {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+    grid-gap: 10px;
+  }
+  .swatch {
+    min-height: 74px;
+  }
+  .swatch .sw-dot {
+    width: 36px;
+    height: 36px;
+  }
+  .color-stage {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .color-count, .color-actions, .world-rhyme {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .color-actions {
+    margin-bottom: 12px;
+  }
+  .trust-strip, .color-home-card {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 
@@ -4389,9 +5100,12 @@ body.no-scroll {
             <p class="brand-sub">آموزش دوزبانه جذاب و کاربردی کودکان</p>
           </div>
         </div>
-        <button class="star-pill" id="homeStarsBtn" type="button" aria-label="دیدن باغچهٔ من">
-          <span class="star-ico">⭐</span><span id="homeStars" class="js-stars">۰</span>
-        </button>
+        <div class="home-tools">
+          <button class="mute-btn js-mute" id="homeMuteBtn" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
+          <button class="star-pill" id="homeStarsBtn" type="button" aria-label="دیدن باغچهٔ من">
+            <span class="star-ico">⭐</span><span id="homeStars" class="js-stars">۰</span>
+          </button>
+        </div>
       </header>
 
       <div class="levels" id="homeLevels" role="group" aria-label="سطح آموزشی">
@@ -4497,6 +5211,12 @@ body.no-scroll {
         <div class="hero-bubble">سلام! امروز چی یاد بگیریم؟ <span class="emoji">🎈</span></div>
       </div>
 
+      <div class="trust-strip" id="trustStrip" role="list" aria-label="ویژگی‌های انگلیسینو">
+        <span class="trust-pill tp-mint" role="listitem"><span class="tp-ico" aria-hidden="true">📴</span>آفلاین</span>
+        <span class="trust-pill tp-sky" role="listitem"><span class="tp-ico" aria-hidden="true">🚫</span>بدون تبلیغ</span>
+        <span class="trust-pill tp-lav" role="listitem"><span class="tp-ico" aria-hidden="true">🔒</span>بدون ثبت‌نام</span>
+      </div>
+
       <div class="quick-row">
         <button class="mini-card garden-mini" id="openGardenBtn" type="button">
           <span class="mini-ico" aria-hidden="true">🌷</span>
@@ -4515,6 +5235,15 @@ body.no-scroll {
           </span>
         </button>
       </div>
+
+      <button class="color-home-card" id="openColorHomeBtn" type="button">
+        <span class="chc-ico" aria-hidden="true">🎨</span>
+        <span class="chc-copy">
+          <b>رنگ‌آمیزی سخنگو<span class="en-sub" dir="ltr" lang="en">Color &amp; Hear</span></b>
+          <span class="chc-sub">رنگ را بردار، تصویر را رنگ کن و انگلیسی بشنو!</span>
+        </span>
+        <span class="chc-dots" aria-hidden="true"><i style="background:#FF6B7A"></i><i style="background:#FFD24D"></i><i style="background:#5ED6A0"></i><i style="background:#5BB8FF"></i><i style="background:#A78BFA"></i></span>
+      </button>
 
       <div class="section-head">
         <h2><span>دنیاهای بازی</span><span class="en-sub" dir="ltr" lang="en">Game Worlds</span></h2>
@@ -4535,6 +5264,7 @@ body.no-scroll {
           <h2 id="worldTitle">دنیا</h2>
           <small id="worldEn" dir="ltr" lang="en">World</small>
         </div>
+        <button class="mute-btn js-mute" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
         <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
       </div>
 
@@ -4546,9 +5276,21 @@ body.no-scroll {
 
       <div class="world-banner" id="worldBanner"></div>
 
+      <div class="world-rhyme" id="worldRhyme">
+        <div class="wr-head">
+          <span class="wr-ico" aria-hidden="true">🎵</span>
+          <span class="wr-title"><b>شعرکِ دنیا</b><span class="en-sub" dir="ltr" lang="en">World Rhyme</span></span>
+        </div>
+        <p class="wr-line" id="wrLine1" dir="ltr" lang="en"></p>
+        <p class="wr-line" id="wrLine2" dir="ltr" lang="en"></p>
+        <p class="wr-fa" id="wrFa"></p>
+        <p class="wr-note" id="wrNote">🎼 شعر کلاسیک کودکانه — مالکیت عمومی (Public Domain)</p>
+        <button class="candy-btn btn-lav wide wr-btn" id="rhymeBtn" type="button"><span class="btn-copy">🎵 بشنو ریتم دنیا<span class="en-sub" dir="ltr" lang="en">Listen to the Rhythm</span></span></button>
+      </div>
+
       <div class="section-head">
         <h2><span>بازی‌ها</span><span class="en-sub" dir="ltr" lang="en">Games</span></h2>
-        <span class="section-note"><span>۶ بازی بامزه</span><span class="en-sub" dir="ltr" lang="en">6 Fun Games</span></span>
+        <span class="section-note"><span>۷ بازی بامزه</span><span class="en-sub" dir="ltr" lang="en">7 Fun Games</span></span>
       </div>
       <div class="game-cards" id="gameCards">
         <button class="game-card gc-explore" data-game="explore" type="button">
@@ -4587,6 +5329,12 @@ body.no-scroll {
           <span class="gc-en" dir="ltr" lang="en">Say &amp; Compare</span>
           <span class="gc-desc">تکرار کن و ستاره بگیر</span>
         </button>
+        <button class="game-card gc-color" data-game="color" type="button">
+          <span class="gc-ico" aria-hidden="true">🎨</span>
+          <span class="gc-title">رنگ‌آمیزی سخنگو</span>
+          <span class="gc-en" dir="ltr" lang="en">Color &amp; Hear</span>
+          <span class="gc-desc">رنگ کن و بشنو!</span>
+        </button>
       </div>
 
       <div class="section-head">
@@ -4605,6 +5353,7 @@ body.no-scroll {
           <small id="exploreWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="exploreTip" type="button" data-tip="explore" aria-label="راهنمای والدین">❓</button>
+        <button class="mute-btn js-mute" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
         <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
       </div>
 
@@ -4618,14 +5367,19 @@ body.no-scroll {
           <span class="ex-level-tag" id="exLevelTag">سطح ۱ · کلمه</span>
           <span class="cf cf-a is-on" id="faceA" aria-hidden="false">
             <span class="ex-art" id="exArt">🔴</span>
-            <span class="ex-text" id="exText" dir="ltr" lang="en">Red!</span>
+            <span class="ex-word-row" id="exWordRow">
+              <span class="ex-aa" id="exAa" dir="ltr" lang="en" title="Aa">Aa</span>
+              <span class="ex-text" id="exText" dir="ltr" lang="en">Red!</span>
+            </span>
             <span class="ex-fa" id="exFa">قرمز</span>
+            <span class="ex-pron" id="exPron">🗣️ تلفظ فارسی: رِد</span>
             <span class="swap-ico" aria-hidden="true">🔄</span>
           </span>
           <span class="cf cf-b" id="faceB" aria-hidden="true">
             <span class="ex-art small" id="exArtB">🔴</span>
             <span class="ex-fa-big" id="exFaB">قرمز</span>
             <span class="ex-small-en" id="exTextB" dir="ltr" lang="en">Red</span>
+            <span class="ex-pron" id="exPronB">🗣️ تلفظ فارسی: رِد</span>
             <span class="swap-ico" aria-hidden="true">🔄</span>
           </span>
         </button>
@@ -4652,6 +5406,7 @@ body.no-scroll {
           <small id="quizWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="quizTip" type="button" data-tip="quiz" aria-label="راهنمای والدین">❓</button>
+        <button class="mute-btn js-mute" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
         <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
       </div>
 
@@ -4672,6 +5427,7 @@ body.no-scroll {
           <div class="reveal-pill hidden" id="quizRevealPill" role="status" aria-live="polite">
             <span class="rp-en" id="quizRevealEn" dir="ltr" lang="en"></span>
             <span class="rp-fa" id="quizRevealFa"></span>
+            <span class="rp-pron" id="quizRevealPron"></span>
           </div>
         </div>
         <div class="quiz-options" id="quizOptions"></div>
@@ -4700,6 +5456,7 @@ body.no-scroll {
           <small id="memoryWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="memoryTip" type="button" data-tip="memory" aria-label="راهنمای والدین">❓</button>
+        <button class="mute-btn js-mute" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
         <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
       </div>
 
@@ -4736,6 +5493,7 @@ body.no-scroll {
           <small id="balloonWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="balloonTip" type="button" data-tip="balloon" aria-label="راهنمای والدین">❓</button>
+        <button class="mute-btn js-mute" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
         <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
       </div>
 
@@ -4754,6 +5512,7 @@ body.no-scroll {
           <div class="reveal-pill hidden" id="balloonRevealPill" role="status" aria-live="polite">
             <span class="rp-en" id="balloonRevealEn" dir="ltr" lang="en"></span>
             <span class="rp-fa" id="balloonRevealFa"></span>
+            <span class="rp-pron" id="balloonRevealPron"></span>
           </div>
         </div>
         <div class="balloon-sky" id="balloonSky"></div>
@@ -4780,6 +5539,7 @@ body.no-scroll {
           <small id="feedWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="feedTip" type="button" data-tip="feed" aria-label="راهنمای والدین">❓</button>
+        <button class="mute-btn js-mute" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
         <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
       </div>
 
@@ -4824,6 +5584,7 @@ body.no-scroll {
           <div class="reveal-pill hidden" id="feedRevealPill" role="status" aria-live="polite">
             <span class="rp-en" id="feedRevealEn" dir="ltr" lang="en"></span>
             <span class="rp-fa" id="feedRevealFa"></span>
+            <span class="rp-pron" id="feedRevealPron"></span>
           </div>
         </div>
       </div>
@@ -4849,6 +5610,7 @@ body.no-scroll {
           <small id="sayWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="sayTip" type="button" data-tip="say" aria-label="راهنمای والدین">❓</button>
+        <button class="mute-btn js-mute" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
         <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
       </div>
 
@@ -4900,6 +5662,7 @@ body.no-scroll {
         <div class="reveal-pill hidden" id="sayRevealPill" role="status" aria-live="polite">
           <span class="rp-en" id="sayRevealEn" dir="ltr" lang="en"></span>
           <span class="rp-fa" id="sayRevealFa"></span>
+          <span class="rp-pron" id="sayRevealPron"></span>
         </div>
       </div>
     </section>
@@ -4913,6 +5676,7 @@ body.no-scroll {
           <small>با ستاره‌ها برچسب بگیر و در باغچه بچین</small>
         </div>
         <button class="tip-btn" id="gardenTip" type="button" data-tip="garden" aria-label="راهنمای والدین">❓</button>
+        <button class="mute-btn js-mute" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
         <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
       </div>
 
@@ -4969,6 +5733,34 @@ body.no-scroll {
       <div class="sticker-tray" id="stickerTray"></div>
     </section>
 
+    <!-- ======================= COLOR & HEAR (v3) ======================= -->
+    <section class="screen" id="screen-color" data-screen="color">
+      <div class="game-top">
+        <button class="round-btn" id="colorBack" type="button" aria-label="بازگشت">›</button>
+        <div class="game-head">
+          <h2><span class="emoji">🎨</span> رنگ‌آمیزی سخنگو<span class="en-sub" dir="ltr" lang="en">Color &amp; Hear</span></h2>
+          <small>یک رنگ بردار، تصویر را رنگ کن و انگلیسی بشنو!</small>
+        </div>
+        <button class="tip-btn" id="colorTip" type="button" data-tip="color" aria-label="راهنمای والدین">❓</button>
+        <button class="mute-btn js-mute" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
+        <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
+      </div>
+
+      <div class="color-tabs" id="colorTabs" role="group" aria-label="تصویرهای رنگ‌آمیزی"></div>
+
+      <div class="color-stage">
+        <svg class="color-svg" id="colorSvg" viewBox="0 0 320 300" role="img" aria-label="تصویر رنگ‌آمیزی"></svg>
+      </div>
+      <div class="color-count" id="colorCount">۰ از ۶ بخش رنگ شد</div>
+
+      <div class="color-actions">
+        <button class="candy-btn btn-sky" id="colorClear" type="button"><span class="btn-copy">🔄 پاک کن<span class="en-sub" dir="ltr" lang="en">Clear</span></span></button>
+        <button class="candy-btn btn-mint" id="colorNext" type="button"><span class="btn-copy">🖼️ تصویر بعدی<span class="en-sub" dir="ltr" lang="en">Next Picture</span></span></button>
+      </div>
+
+      <div class="color-palette" id="colorPalette" role="group" aria-label="رنگ‌ها"></div>
+    </section>
+
   </div>
 </div>
 
@@ -4986,7 +5778,7 @@ body.no-scroll {
   <div class="sheet sheet-preview">
     <div class="pv-lock" aria-hidden="true">🔒</div>
     <h3 class="pv-title"><span>این کلمه در نسخهٔ کامل است</span><span class="en-sub" dir="ltr" lang="en">Full Version</span></h3>
-    <p class="pv-text" id="previewText">نسخه کامل در کافه‌بازار — بیش از ۳۰۰ کلمه در نسخهٔ نهایی!</p>
+    <p class="pv-text" id="previewText">با یک باز کردن یک‌باره، هر ۸ دنیا و همهٔ ۶۴ کلمه همیشه باز می‌ماند — بدون سکه، بدون پرداخت مرحله‌به‌مرحله و بدون نیاز به اینترنت.</p>
     <div class="pv-actions">
       <button class="candy-btn btn-butter wide" id="previewGoParent" type="button"><span class="btn-copy">🔐 بزرگ‌ترها: ورود به بخش والدین<span class="en-sub" dir="ltr" lang="en">Parents · Enter</span></span></button>
       <button class="candy-btn btn-sky wide" id="previewClose" type="button"><span class="btn-copy">باشه، بعداً<span class="en-sub" dir="ltr" lang="en">Maybe Later</span></span></button>
@@ -5048,6 +5840,19 @@ body.no-scroll {
       </div>
     </div>
 
+    <div class="pd-card pd-report" id="pdReportCard">
+      <h3><span>🏅 کارنامهٔ پیشرفت</span><span class="en-sub" dir="ltr" lang="en">Progress Report Card</span></h3>
+      <div class="pr-grid">
+        <div class="pr-item"><span class="pr-ico" aria-hidden="true">⭐</span><b id="prStars">۰</b><span>ستاره<span class="en-sub" dir="ltr" lang="en">Stars</span></span></div>
+        <div class="pr-item"><span class="pr-ico" aria-hidden="true">🗺️</span><b id="prWorlds">۰ از ۸</b><span>دنیای کشف‌شده<span class="en-sub" dir="ltr" lang="en">Worlds Explored</span></span></div>
+        <div class="pr-item"><span class="pr-ico" aria-hidden="true">🌷</span><b id="prStickers">۰ از ۱۲</b><span>برچسب<span class="en-sub" dir="ltr" lang="en">Stickers</span></span></div>
+        <div class="pr-item"><span class="pr-ico" aria-hidden="true">📚</span><b id="prWords">۰ از ۶۴</b><span>کلمهٔ تمرین‌شده<span class="en-sub" dir="ltr" lang="en">Words Practiced</span></span></div>
+        <div class="pr-item"><span class="pr-ico" aria-hidden="true">🎨</span><b id="prColoring">۰ از ۴</b><span>تصویر رنگ‌شده<span class="en-sub" dir="ltr" lang="en">Coloring Done</span></span></div>
+        <div class="pr-item"><span class="pr-ico" aria-hidden="true">🎓</span><b id="prLevel">سطح ۱</b><span>سطح فعلی<span class="en-sub" dir="ltr" lang="en">Level Reached</span></span></div>
+      </div>
+      <p class="pr-note" id="prNote"></p>
+    </div>
+
     <div class="pd-card">
       <h3><span>🎛️ تنظیمات</span><span class="en-sub" dir="ltr" lang="en">Settings</span></h3>
       <div class="pd-toggle-row">
@@ -5078,7 +5883,12 @@ body.no-scroll {
 
     <div class="pd-card">
       <h3><span>🎓 ساختار آموزشی</span><span class="en-sub" dir="ltr" lang="en">Curriculum</span></h3>
-      <p class="sheet-sub" style="margin-bottom:0;">بر اساس چارچوب Cambridge Pre-A1 Starters با ۳ سطح: سطح ۱ (۳–۴ سال) کلمهٔ تنها، سطح ۲ (۴–۵ سال) قطعه‌های دوکلمه‌ای و سطح ۳ (۵–۷ سال) جمله‌های کوتاه کامل. پیشرفت: رنگ‌ها و شکل‌ها ← حیوانات ← خوراکی ← پارک و شهربازی ← احساسات و حرکت ← خانه و اسباب‌بازی ← اعداد و شمارش ← لباس و بدن.</p>
+      <p class="sheet-sub" style="margin-bottom:0;">بر اساس استاندارد جهانی آموزش انگلیسی کودکان (سطح Pre-A1) با ۳ سطح: سطح ۱ (۳–۴ سال) کلمهٔ تنها، سطح ۲ (۴–۵ سال) قطعه‌های دوکلمه‌ای و سطح ۳ (۵–۷ سال) جمله‌های کوتاه کامل. پیشرفت: رنگ‌ها و شکل‌ها ← حیوانات ← خوراکی ← پارک و شهربازی ← احساسات و حرکت ← خانه و اسباب‌بازی ← اعداد و شمارش ← لباس و بدن.</p>
+    </div>
+
+    <div class="pd-card pd-support" id="pdSupport">
+      <h3><span>🛟 پشتیبانی و گزارش مشکل</span><span class="en-sub" dir="ltr" lang="en">Support &amp; Feedback</span></h3>
+      <p class="pd-support-text">این اپ ۱۰۰٪ آفلاین است و هیچ اطلاعاتی از کودک جمع‌آوری نمی‌کند. برای گزارش مشکل یا پیشنهاد، کافی است در صفحهٔ کافه‌بازار برای «انگلیسینو» نظر بنویسید یا از دکمهٔ «⭐ ثبت نظر» همین صفحه استفاده کنید.</p>
     </div>
 
     <div class="pd-credit">
@@ -5145,8 +5955,11 @@ body.no-scroll {
 
   /* ---------------------------------------------------------------- release switch (v2.2/v2.3) */
   /* RELEASE_FREEMIUM = false → حالت تستِ کاملاً باز: همهٔ ۸ دنیا و ۶۴ کلمه از همان اول باز است.
-     برای انتشار در کافه‌بازار (قفل طلایی فری‌میوم روی دنیاهای ۲ تا ۸) این مقدار را true کنید؛
-     با true شدن، پیش‌فرض هر دستگاه «دنیای ۱ رایگان + دنیاهای ۲–۸ سه کلمهٔ اول باز و ۵ کلمهٔ بعدی قفل طلایی» می‌شود.
+     برای انتشار در کافه‌بازار این مقدار را true کنید؛ با true شدن:
+       • دنیای ۱ و دنیای ۲ (۲ دنیا) ۱۰۰٪ رایگان و باز می‌مانند؛
+       • دنیاهای ۳ تا ۸ فقط با «یک باز کردن یک‌بارهٔ شفاف» باز می‌شوند —
+         هرگز سکه، هرگز پرداخت مرحله‌به‌مرحله، و پس از باز شدن بدون نیاز به اینترنت همیشه باز می‌مانند
+         (بازیابی آفلاین؛ هیچ وابستگی به نت برای فعال‌سازی نیست).
      کلید «باز کردن همه (حالت تست)» در داشبورد والدین همچنان برای پیش‌نمایش قفل یا باز کردن موقت کار می‌کند. */
   var RELEASE_FREEMIUM = false;
 
@@ -5223,16 +6036,18 @@ body.no-scroll {
       emoji: '🎨',
       title: 'رنگ‌ها و شکل‌ها',
       en: 'Colors & Shapes',
+      chant: ["Twinkle, twinkle, little star,", "How I wonder what you are!"],
+      chantFa: 'بدرخش، بدرخش، ستارهٔ کوچولو! / چقدر دلم می‌خواد بدونم تو چی هستی!',
       wa: '#FFE3E7', wb: '#FFD9C2', wd: '#F2B9A6', ink: '#CF4A5E',
       items: [
-        { id: 'red', emoji: '🔴', word: 'Red', chunk: 'Red ball!', phrase: "It's a red ball!", fa1: 'قرمز', fa2: 'توپ قرمز!', fa3: 'یه توپ قرمزه!' },
-        { id: 'blue', emoji: '🔵', word: 'Blue', chunk: 'Blue star!', phrase: 'I see a blue star!', fa1: 'آبی', fa2: 'ستارهٔ آبی!', fa3: 'یه ستارهٔ آبی می‌بینم!' },
-        { id: 'yellow', emoji: '🟡', word: 'Yellow', chunk: 'Yellow sun!', phrase: 'The sun is yellow!', fa1: 'زرد', fa2: 'خورشید زرد!', fa3: 'خورشید زرده!' },
-        { id: 'green', emoji: '🟢', word: 'Green', chunk: 'Green apple!', phrase: 'I like green apples!', fa1: 'سبز', fa2: 'سیب سبز!', fa3: 'سیب‌های سبز رو دوست دارم!' },
-        { id: 'star', emoji: '⭐', word: 'Star', chunk: 'Little star!', phrase: "It's a little star!", fa1: 'ستاره', fa2: 'ستارهٔ کوچولو!', fa3: 'یه ستارهٔ کوچولوئه!' },
-        { id: 'heart', emoji: '❤️', word: 'Heart', chunk: 'Big heart!', phrase: 'I love you with all my heart!', fa1: 'قلب', fa2: 'قلب بزرگ!', fa3: 'با تمام قلبم دوستت دارم!' },
-        { id: 'circle', emoji: '⭕', word: 'Circle', chunk: 'Big circle!', phrase: 'Draw a big circle!', fa1: 'دایره', fa2: 'دایرهٔ بزرگ!', fa3: 'یه دایرهٔ بزرگ بکش!' },
-        { id: 'triangle', emoji: '🔺', word: 'Triangle', chunk: 'Little triangle!', phrase: 'This is a triangle!', fa1: 'مثلث', fa2: 'مثلث کوچولو!', fa3: 'این یه مثلثه!' }
+        { id: 'red', emoji: '🔴', word: 'Red', chunk: 'Red ball!', phrase: "It's a red ball!", fa1: 'قرمز', fa2: 'توپ قرمز!', fa3: 'یه توپ قرمزه!', faPron: 'رِد' },
+        { id: 'blue', emoji: '🔵', word: 'Blue', chunk: 'Blue star!', phrase: 'I see a blue star!', fa1: 'آبی', fa2: 'ستارهٔ آبی!', fa3: 'یه ستارهٔ آبی می‌بینم!', faPron: 'بلو' },
+        { id: 'yellow', emoji: '🟡', word: 'Yellow', chunk: 'Yellow sun!', phrase: 'The sun is yellow!', fa1: 'زرد', fa2: 'خورشید زرد!', fa3: 'خورشید زرده!', faPron: 'یِلُو' },
+        { id: 'green', emoji: '🟢', word: 'Green', chunk: 'Green apple!', phrase: 'I like green apples!', fa1: 'سبز', fa2: 'سیب سبز!', fa3: 'سیب‌های سبز رو دوست دارم!', faPron: 'گرین' },
+        { id: 'star', emoji: '⭐', word: 'Star', chunk: 'Little star!', phrase: "It's a little star!", fa1: 'ستاره', fa2: 'ستارهٔ کوچولو!', fa3: 'یه ستارهٔ کوچولوئه!', faPron: 'اِستار' },
+        { id: 'heart', emoji: '❤️', word: 'Heart', chunk: 'Big heart!', phrase: 'I love you with all my heart!', fa1: 'قلب', fa2: 'قلب بزرگ!', fa3: 'با تمام قلبم دوستت دارم!', faPron: 'هارت' },
+        { id: 'circle', emoji: '⭕', word: 'Circle', chunk: 'Big circle!', phrase: 'Draw a big circle!', fa1: 'دایره', fa2: 'دایرهٔ بزرگ!', fa3: 'یه دایرهٔ بزرگ بکش!', faPron: 'سِرکِل' },
+        { id: 'triangle', emoji: '🔺', word: 'Triangle', chunk: 'Little triangle!', phrase: 'This is a triangle!', fa1: 'مثلث', fa2: 'مثلث کوچولو!', fa3: 'این یه مثلثه!', faPron: 'ترای‌اَنگِل' }
       ]
     },
     {
@@ -5240,16 +6055,18 @@ body.no-scroll {
       emoji: '🐾',
       title: 'حیوانات شاد',
       en: 'Happy Animals',
+      chant: ["Old MacDonald had a farm, E-I-E-I-O!", "And on his farm he had a cow, E-I-E-I-O!"],
+      chantFa: 'پیرمرد مک‌دونالد یه مزرعه داشت، ای‌آی‌ای‌آی‌او! / و توی مزرعه‌اش یه گاو داشت، ای‌آی‌ای‌آی‌او!',
       wa: '#DFF8EC', wb: '#C9F2DA', wd: '#8FD9B4', ink: '#1E8A63',
       items: [
-        { id: 'cat', emoji: '🐱', word: 'Cat', chunk: 'Sleepy cat!', phrase: 'The cat is sleepy!', fa1: 'گربه', fa2: 'گربهٔ خواب‌آلود!', fa3: 'گربه خوابش میاد!' },
-        { id: 'dog', emoji: '🐶', word: 'Dog', chunk: 'Happy dog!', phrase: 'The dog says woof!', fa1: 'سگ', fa2: 'سگ شاد!', fa3: 'سگ می‌گه ووف!' },
-        { id: 'duck', emoji: '🦆', word: 'Duck', chunk: 'Yellow duck!', phrase: 'The duck can swim!', fa1: 'اردک', fa2: 'اردک زرد!', fa3: 'اردک می‌تونه شنا کنه!' },
-        { id: 'rabbit', emoji: '🐰', word: 'Rabbit', chunk: 'Fast rabbit!', phrase: 'Hop like a rabbit!', fa1: 'خرگوش', fa2: 'خرگوش تندرو!', fa3: 'مثل خرگوش بپر!' },
-        { id: 'fish', emoji: '🐟', word: 'Fish', chunk: 'Little fish!', phrase: 'The fish can swim fast!', fa1: 'ماهی', fa2: 'ماهی کوچولو!', fa3: 'ماهی خیلی سریع شنا می‌کنه!' },
-        { id: 'bird', emoji: '🐦', word: 'Bird', chunk: 'Singing bird!', phrase: 'The bird can sing!', fa1: 'پرنده', fa2: 'پرندهٔ آوازخوان!', fa3: 'پرنده می‌تونه آواز بخونه!' },
-        { id: 'cow', emoji: '🐮', word: 'Cow', chunk: 'Big cow!', phrase: 'The cow says moo!', fa1: 'گاو', fa2: 'گاو بزرگ!', fa3: 'گاو می‌گه موو!' },
-        { id: 'bear', emoji: '🐻', word: 'Bear', chunk: 'Brown bear!', phrase: 'I like my brown bear!', fa1: 'خرس', fa2: 'خرس قهوه‌ای!', fa3: 'خرس قهوه‌ای‌ام رو دوست دارم!' }
+        { id: 'cat', emoji: '🐱', word: 'Cat', chunk: 'Sleepy cat!', phrase: 'The cat is sleepy!', fa1: 'گربه', fa2: 'گربهٔ خواب‌آلود!', fa3: 'گربه خوابش میاد!', faPron: 'کَت' },
+        { id: 'dog', emoji: '🐶', word: 'Dog', chunk: 'Happy dog!', phrase: 'The dog says woof!', fa1: 'سگ', fa2: 'سگ شاد!', fa3: 'سگ می‌گه ووف!', faPron: 'داگ' },
+        { id: 'duck', emoji: '🦆', word: 'Duck', chunk: 'Yellow duck!', phrase: 'The duck can swim!', fa1: 'اردک', fa2: 'اردک زرد!', fa3: 'اردک می‌تونه شنا کنه!', faPron: 'داک' },
+        { id: 'rabbit', emoji: '🐰', word: 'Rabbit', chunk: 'Fast rabbit!', phrase: 'Hop like a rabbit!', fa1: 'خرگوش', fa2: 'خرگوش تندرو!', fa3: 'مثل خرگوش بپر!', faPron: 'رَبیت' },
+        { id: 'fish', emoji: '🐟', word: 'Fish', chunk: 'Little fish!', phrase: 'The fish can swim fast!', fa1: 'ماهی', fa2: 'ماهی کوچولو!', fa3: 'ماهی خیلی سریع شنا می‌کنه!', faPron: 'فیش' },
+        { id: 'bird', emoji: '🐦', word: 'Bird', chunk: 'Singing bird!', phrase: 'The bird can sing!', fa1: 'پرنده', fa2: 'پرندهٔ آوازخوان!', fa3: 'پرنده می‌تونه آواز بخونه!', faPron: 'بِرد' },
+        { id: 'cow', emoji: '🐮', word: 'Cow', chunk: 'Big cow!', phrase: 'The cow says moo!', fa1: 'گاو', fa2: 'گاو بزرگ!', fa3: 'گاو می‌گه موو!', faPron: 'کاو' },
+        { id: 'bear', emoji: '🐻', word: 'Bear', chunk: 'Brown bear!', phrase: 'I like my brown bear!', fa1: 'خرس', fa2: 'خرس قهوه‌ای!', fa3: 'خرس قهوه‌ای‌ام رو دوست دارم!', faPron: 'بِر' }
       ]
     },
     {
@@ -5257,16 +6074,18 @@ body.no-scroll {
       emoji: '🍎',
       title: 'خوراکی و نوشیدنی',
       en: 'Food & Drinks',
+      chant: ["Pat-a-cake, pat-a-cake, baker's man!", "Bake me a cake as fast as you can!"],
+      chantFa: 'کیک‌بزنی، کیک‌بزنی، مردِ نانوا! / یه کیک برام بپز، هر چه سریع‌تر که می‌تونی!',
       wa: '#E1F3FF', wb: '#FFEFC2', wd: '#EBCB8A', ink: '#2B78B8',
       items: [
-        { id: 'apple', emoji: '🍎', word: 'Apple', chunk: 'Yummy apple!', phrase: 'I like red apples!', fa1: 'سیب', fa2: 'سیب خوشمزه!', fa3: 'سیب‌های قرمز رو دوست دارم!' },
-        { id: 'milk', emoji: '🥛', word: 'Milk', chunk: 'Cold milk!', phrase: 'I want milk, please!', fa1: 'شیر', fa2: 'شیر سرد!', fa3: 'لطفاً شیر می‌خوام!' },
-        { id: 'bread', emoji: '🍞', word: 'Bread', chunk: 'Warm bread!', phrase: 'I eat bread for breakfast!', fa1: 'نان', fa2: 'نان گرم!', fa3: 'صبحونه نان می‌خورم!' },
-        { id: 'water', emoji: '💧', word: 'Water', chunk: 'Cool water!', phrase: 'May I have water, please?', fa1: 'آب', fa2: 'آب خنک!', fa3: 'می‌شه لطفاً آب بدی؟' },
-        { id: 'egg', emoji: '🥚', word: 'Egg', chunk: 'Boiled egg!', phrase: 'I want a boiled egg!', fa1: 'تخم‌مرغ', fa2: 'تخم‌مرغ آب‌پز!', fa3: 'یه تخم‌مرغ آب‌پز می‌خوام!' },
-        { id: 'banana', emoji: '🍌', word: 'Banana', chunk: 'Yummy banana!', phrase: 'The banana is yellow!', fa1: 'موز', fa2: 'موز خوشمزه!', fa3: 'موز زرده!' },
-        { id: 'juice', emoji: '🧃', word: 'Juice', chunk: 'Orange juice!', phrase: 'I like orange juice!', fa1: 'آب‌میوه', fa2: 'آب‌پرتقال!', fa3: 'آب‌پرتقال رو دوست دارم!' },
-        { id: 'cake', emoji: '🎂', word: 'Cake', chunk: 'Birthday cake!', phrase: "It's a birthday cake!", fa1: 'کیک', fa2: 'کیک تولد!', fa3: 'این کیک تولده!' }
+        { id: 'apple', emoji: '🍎', word: 'Apple', chunk: 'Yummy apple!', phrase: 'I like red apples!', fa1: 'سیب', fa2: 'سیب خوشمزه!', fa3: 'سیب‌های قرمز رو دوست دارم!', faPron: 'اَپِل' },
+        { id: 'milk', emoji: '🥛', word: 'Milk', chunk: 'Cold milk!', phrase: 'I want milk, please!', fa1: 'شیر', fa2: 'شیر سرد!', fa3: 'لطفاً شیر می‌خوام!', faPron: 'میلک' },
+        { id: 'bread', emoji: '🍞', word: 'Bread', chunk: 'Warm bread!', phrase: 'I eat bread for breakfast!', fa1: 'نان', fa2: 'نان گرم!', fa3: 'صبحونه نان می‌خورم!', faPron: 'بِرِد' },
+        { id: 'water', emoji: '💧', word: 'Water', chunk: 'Cool water!', phrase: 'May I have water, please?', fa1: 'آب', fa2: 'آب خنک!', fa3: 'می‌شه لطفاً آب بدی؟', faPron: 'واتِر' },
+        { id: 'egg', emoji: '🥚', word: 'Egg', chunk: 'Boiled egg!', phrase: 'I want a boiled egg!', fa1: 'تخم‌مرغ', fa2: 'تخم‌مرغ آب‌پز!', fa3: 'یه تخم‌مرغ آب‌پز می‌خوام!', faPron: 'اِگ' },
+        { id: 'banana', emoji: '🍌', word: 'Banana', chunk: 'Yummy banana!', phrase: 'The banana is yellow!', fa1: 'موز', fa2: 'موز خوشمزه!', fa3: 'موز زرده!', faPron: 'بَنانا' },
+        { id: 'juice', emoji: '🧃', word: 'Juice', chunk: 'Orange juice!', phrase: 'I like orange juice!', fa1: 'آب‌میوه', fa2: 'آب‌پرتقال!', fa3: 'آب‌پرتقال رو دوست دارم!', faPron: 'جوس' },
+        { id: 'cake', emoji: '🎂', word: 'Cake', chunk: 'Birthday cake!', phrase: "It's a birthday cake!", fa1: 'کیک', fa2: 'کیک تولد!', fa3: 'این کیک تولده!', faPron: 'کِیک' }
       ]
     },
     {
@@ -5274,16 +6093,18 @@ body.no-scroll {
       emoji: '🎢',
       title: 'پارک و شهربازی',
       en: 'Park & Playground',
+      chant: ["Row, row, row your boat,", "Gently down the stream!"],
+      chantFa: 'پارو بزن، پارو بزن، پارو بزن قایقت رو! / آروم و نرم برو جلو توی رودخونه!',
       wa: '#FFF0B8', wb: '#BDEBFF', wd: '#E6C67C', ink: '#A86200',
       items: [
-        { id: 'slide', art: 'slide', emoji: '🛝', word: 'Slide', chunk: 'Fast slide!', phrase: "Let's go down the slide!", fa1: 'سرسره', fa2: 'سرسرهٔ تند!', fa3: 'بیا از سرسره سُر بخوریم!' },
-        { id: 'swing', art: 'swing', emoji: '🪀', word: 'Swing', chunk: 'High swing!', phrase: 'I swing very high!', fa1: 'تاب', fa2: 'تاب بلند!', fa3: 'من خیلی بالا تاب می‌خورم!' },
-        { id: 'seesaw', art: 'seesaw', emoji: '⚖️', word: 'Seesaw', chunk: 'Fun seesaw!', phrase: "Let's play on the seesaw!", fa1: 'الاکلنگ', fa2: 'الاکلنگ بامزه!', fa3: 'بیا روی الاکلنگ بازی کنیم!' },
-        { id: 'balloon', emoji: '🎈', word: 'Balloon', chunk: 'Red balloon!', phrase: 'I have a red balloon!', fa1: 'بادکنک', fa2: 'بادکنک قرمز!', fa3: 'یه بادکنک قرمز دارم!' },
-        { id: 'carousel', emoji: '🎠', word: 'Carousel', chunk: 'Merry carousel!', phrase: 'I ride the merry-go-round!', fa1: 'چرخ‌فلک', fa2: 'چرخ‌فلک شاد!', fa3: 'سوار چرخ‌فلک می‌شم!' },
-        { id: 'kite', art: 'kite', emoji: '🪁', word: 'Kite', chunk: 'High kite!', phrase: 'My kite flies high!', fa1: 'بادبادک', fa2: 'بادبادک بلند!', fa3: 'بادبادکم بالا می‌پره!' },
-        { id: 'icecream', emoji: '🍦', word: 'Ice cream', chunk: 'Ice cream!', phrase: 'I love ice cream!', fa1: 'بستنی', fa2: 'بستنی خوشمزه!', fa3: 'بستنی رو دوست دارم!' },
-        { id: 'sandbox', emoji: '🏖️', word: 'Sandbox', chunk: 'Big sandbox!', phrase: 'I play in the sandbox!', fa1: 'جعبه‌شنی', fa2: 'جعبه‌شنی بزرگ!', fa3: 'توی جعبه‌شنی بازی می‌کنم!' }
+        { id: 'slide', art: 'slide', emoji: '🛝', word: 'Slide', chunk: 'Fast slide!', phrase: "Let's go down the slide!", fa1: 'سرسره', fa2: 'سرسرهٔ تند!', fa3: 'بیا از سرسره سُر بخوریم!', faPron: 'اِسلاید' },
+        { id: 'swing', art: 'swing', emoji: '🪀', word: 'Swing', chunk: 'High swing!', phrase: 'I swing very high!', fa1: 'تاب', fa2: 'تاب بلند!', fa3: 'من خیلی بالا تاب می‌خورم!', faPron: 'اِسوینگ' },
+        { id: 'seesaw', art: 'seesaw', emoji: '⚖️', word: 'Seesaw', chunk: 'Fun seesaw!', phrase: "Let's play on the seesaw!", fa1: 'الاکلنگ', fa2: 'الاکلنگ بامزه!', fa3: 'بیا روی الاکلنگ بازی کنیم!', faPron: 'سی‌سو' },
+        { id: 'balloon', emoji: '🎈', word: 'Balloon', chunk: 'Red balloon!', phrase: 'I have a red balloon!', fa1: 'بادکنک', fa2: 'بادکنک قرمز!', fa3: 'یه بادکنک قرمز دارم!', faPron: 'بَلون' },
+        { id: 'carousel', emoji: '🎠', word: 'Carousel', chunk: 'Merry carousel!', phrase: 'I ride the merry-go-round!', fa1: 'چرخ‌فلک', fa2: 'چرخ‌فلک شاد!', fa3: 'سوار چرخ‌فلک می‌شم!', faPron: 'کَرُوسِل' },
+        { id: 'kite', art: 'kite', emoji: '🪁', word: 'Kite', chunk: 'High kite!', phrase: 'My kite flies high!', fa1: 'بادبادک', fa2: 'بادبادک بلند!', fa3: 'بادبادکم بالا می‌پره!', faPron: 'کایت' },
+        { id: 'icecream', emoji: '🍦', word: 'Ice cream', chunk: 'Ice cream!', phrase: 'I love ice cream!', fa1: 'بستنی', fa2: 'بستنی خوشمزه!', fa3: 'بستنی رو دوست دارم!', faPron: 'آیس‌کریم' },
+        { id: 'sandbox', emoji: '🏖️', word: 'Sandbox', chunk: 'Big sandbox!', phrase: 'I play in the sandbox!', fa1: 'جعبه‌شنی', fa2: 'جعبه‌شنی بزرگ!', fa3: 'توی جعبه‌شنی بازی می‌کنم!', faPron: 'سَندباکس' }
       ]
     },
     {
@@ -5291,16 +6112,18 @@ body.no-scroll {
       emoji: '😊',
       title: 'احساسات و حرکت',
       en: 'Feelings & Actions',
+      chant: ["If you're happy and you know it, clap your hands!", "If you're happy and you know it, clap your hands!"],
+      chantFa: 'اگه خوشحالی و می‌دونی، دست‌هات رو بزن! / اگه خوشحالی و می‌دونی، دست‌هات رو بزن!',
       wa: '#EFE8FF', wb: '#FFDFF0', wd: '#CDB5EE', ink: '#7452C8',
       items: [
-        { id: 'happy', emoji: '😄', word: 'Happy', chunk: 'Happy face!', phrase: "I'm happy!", fa1: 'خوشحال', fa2: 'صورت خندان!', fa3: 'من خوشحالم!' },
-        { id: 'sleepy', emoji: '😴', word: 'Sleepy', chunk: 'So sleepy!', phrase: "I'm sleepy now!", fa1: 'خواب‌آلود', fa2: 'خیلی خواب‌آلود!', fa3: 'الان خوابم میاد!' },
-        { id: 'sad', emoji: '😢', word: 'Sad', chunk: 'Sad face!', phrase: "Don't be sad!", fa1: 'غمگین', fa2: 'صورت غمگین!', fa3: 'غمگین نباش!' },
-        { id: 'laugh', emoji: '😂', word: 'Laugh', chunk: 'Funny laugh!', phrase: 'We laugh out loud!', fa1: 'خندیدن', fa2: 'خندهٔ بامزه!', fa3: 'ما بلند می‌خندیم!' },
-        { id: 'jump', emoji: '🤸', word: 'Jump', chunk: 'Jump high!', phrase: "Let's jump high!", fa1: 'پریدن', fa2: 'بلند بپر!', fa3: 'بیا بلند بپریم!' },
-        { id: 'dance', emoji: '💃', word: 'Dance', chunk: 'Dance party!', phrase: "Let's dance and sing!", fa1: 'رقصیدن', fa2: 'جشن رقص!', fa3: 'بیا برقصیم و بخونیم!' },
-        { id: 'run', emoji: '🏃', word: 'Run', chunk: 'Run fast!', phrase: 'I can run fast!', fa1: 'دویدن', fa2: 'تند بدو!', fa3: 'من می‌تونم سریع بدوم!' },
-        { id: 'hug', emoji: '🤗', word: 'Hug', chunk: 'Big hug!', phrase: 'I need a big hug!', fa1: 'بغل کردن', fa2: 'بغل بزرگ!', fa3: 'یه بغل بزرگ لازم دارم!' }
+        { id: 'happy', emoji: '😄', word: 'Happy', chunk: 'Happy face!', phrase: "I'm happy!", fa1: 'خوشحال', fa2: 'صورت خندان!', fa3: 'من خوشحالم!', faPron: 'هَپی' },
+        { id: 'sleepy', emoji: '😴', word: 'Sleepy', chunk: 'So sleepy!', phrase: "I'm sleepy now!", fa1: 'خواب‌آلود', fa2: 'خیلی خواب‌آلود!', fa3: 'الان خوابم میاد!', faPron: 'اِسلیپی' },
+        { id: 'sad', emoji: '😢', word: 'Sad', chunk: 'Sad face!', phrase: "Don't be sad!", fa1: 'غمگین', fa2: 'صورت غمگین!', fa3: 'غمگین نباش!', faPron: 'سَد' },
+        { id: 'laugh', emoji: '😂', word: 'Laugh', chunk: 'Funny laugh!', phrase: 'We laugh out loud!', fa1: 'خندیدن', fa2: 'خندهٔ بامزه!', fa3: 'ما بلند می‌خندیم!', faPron: 'لاف' },
+        { id: 'jump', emoji: '🤸', word: 'Jump', chunk: 'Jump high!', phrase: "Let's jump high!", fa1: 'پریدن', fa2: 'بلند بپر!', fa3: 'بیا بلند بپریم!', faPron: 'جامپ' },
+        { id: 'dance', emoji: '💃', word: 'Dance', chunk: 'Dance party!', phrase: "Let's dance and sing!", fa1: 'رقصیدن', fa2: 'جشن رقص!', fa3: 'بیا برقصیم و بخونیم!', faPron: 'دَنس' },
+        { id: 'run', emoji: '🏃', word: 'Run', chunk: 'Run fast!', phrase: 'I can run fast!', fa1: 'دویدن', fa2: 'تند بدو!', fa3: 'من می‌تونم سریع بدوم!', faPron: 'ران' },
+        { id: 'hug', emoji: '🤗', word: 'Hug', chunk: 'Big hug!', phrase: 'I need a big hug!', fa1: 'بغل کردن', fa2: 'بغل بزرگ!', fa3: 'یه بغل بزرگ لازم دارم!', faPron: 'هاگ' }
       ]
     },
     {
@@ -5308,16 +6131,18 @@ body.no-scroll {
       emoji: '🏠',
       title: 'خانه و اسباب‌بازی',
       en: 'Home & Toys',
+      chant: ["Hickory dickory dock,", "The mouse ran up the clock!"],
+      chantFa: 'تیک‌تاک، تیک‌تاک، ساعتِ دیواری! / موشه دوید و رفت روی ساعت!',
       wa: '#FFEAD9', wb: '#FFF6D9', wd: '#EBCBAE', ink: '#B0602C',
       items: [
-        { id: 'house', emoji: '🏠', word: 'House', chunk: 'Happy house!', phrase: 'This is my happy house!', fa1: 'خانه', fa2: 'خانهٔ شاد!', fa3: 'این خونهٔ شاد منه!' },
-        { id: 'bed', emoji: '🛏️', word: 'Bed', chunk: 'Soft bed!', phrase: 'I jump into my bed!', fa1: 'تخت‌خواب', fa2: 'تخت نرم!', fa3: 'می‌پرم روی تخت‌خوابم!' },
-        { id: 'door', emoji: '🚪', word: 'Door', chunk: 'Open door!', phrase: 'Please open the door!', fa1: 'در', fa2: 'درِ باز!', fa3: 'لطفاً در رو باز کن!' },
-        { id: 'chair', emoji: '🪑', word: 'Chair', chunk: 'Little chair!', phrase: 'Sit on the chair!', fa1: 'صندلی', fa2: 'صندلی کوچولو!', fa3: 'روی صندلی بشین!' },
-        { id: 'ball', emoji: '⚽', word: 'Ball', chunk: 'Big ball!', phrase: 'Throw the ball to me!', fa1: 'توپ', fa2: 'توپ بزرگ!', fa3: 'توپ رو به من بنداز!' },
-        { id: 'teddy', emoji: '🧸', word: 'Teddy', chunk: 'Soft teddy!', phrase: 'I hug my teddy bear!', fa1: 'عروسک خرس', fa2: 'خرس نرم و ناز!', fa3: 'عروسک خرسمو بغل می‌کنم!' },
-        { id: 'train', emoji: '🚂', word: 'Train', chunk: 'Choo train!', phrase: 'The train goes choo-choo!', fa1: 'قطار', fa2: 'قطار چوچو!', fa3: 'قطار می‌گه چوچو!' },
-        { id: 'blocks', emoji: '🧱', word: 'Blocks', chunk: 'Build blocks!', phrase: "Let's build with blocks!", fa1: 'مکعب‌ها', fa2: 'مکعب‌چینی!', fa3: 'بیا با مکعب‌ها بسازیم!' }
+        { id: 'house', emoji: '🏠', word: 'House', chunk: 'Happy house!', phrase: 'This is my happy house!', fa1: 'خانه', fa2: 'خانهٔ شاد!', fa3: 'این خونهٔ شاد منه!', faPron: 'هاوس' },
+        { id: 'bed', emoji: '🛏️', word: 'Bed', chunk: 'Soft bed!', phrase: 'I jump into my bed!', fa1: 'تخت‌خواب', fa2: 'تخت نرم!', fa3: 'می‌پرم روی تخت‌خوابم!', faPron: 'بِد' },
+        { id: 'door', emoji: '🚪', word: 'Door', chunk: 'Open door!', phrase: 'Please open the door!', fa1: 'در', fa2: 'درِ باز!', fa3: 'لطفاً در رو باز کن!', faPron: 'دور' },
+        { id: 'chair', emoji: '🪑', word: 'Chair', chunk: 'Little chair!', phrase: 'Sit on the chair!', fa1: 'صندلی', fa2: 'صندلی کوچولو!', fa3: 'روی صندلی بشین!', faPron: 'چِر' },
+        { id: 'ball', emoji: '⚽', word: 'Ball', chunk: 'Big ball!', phrase: 'Throw the ball to me!', fa1: 'توپ', fa2: 'توپ بزرگ!', fa3: 'توپ رو به من بنداز!', faPron: 'بال' },
+        { id: 'teddy', emoji: '🧸', word: 'Teddy', chunk: 'Soft teddy!', phrase: 'I hug my teddy bear!', fa1: 'عروسک خرس', fa2: 'خرس نرم و ناز!', fa3: 'عروسک خرسمو بغل می‌کنم!', faPron: 'تِدی' },
+        { id: 'train', emoji: '🚂', word: 'Train', chunk: 'Choo train!', phrase: 'The train goes choo-choo!', fa1: 'قطار', fa2: 'قطار چوچو!', fa3: 'قطار می‌گه چوچو!', faPron: 'تِرِین' },
+        { id: 'blocks', emoji: '🧱', word: 'Blocks', chunk: 'Build blocks!', phrase: "Let's build with blocks!", fa1: 'مکعب‌ها', fa2: 'مکعب‌چینی!', fa3: 'بیا با مکعب‌ها بسازیم!', faPron: 'بلاکس' }
       ]
     },
     {
@@ -5325,16 +6150,18 @@ body.no-scroll {
       emoji: '🔢',
       title: 'اعداد و شمارش',
       en: 'Numbers & Counting',
+      chant: ["One, two, buckle my shoe!", "Three, four, knock at the door!"],
+      chantFa: 'یک، دو، بندِ کفشم رو ببند! / سه، چهار، در بزن به خونه!',
       wa: '#DFF3FF', wb: '#E4F8E8', wd: '#9FD4E8', ink: '#2670A8',
       items: [
-        { id: 'one', emoji: '1️⃣', word: 'One', chunk: 'One sun!', phrase: 'I see one sun!', fa1: 'یک', fa2: 'یک خورشید!', fa3: 'یه خورشید می‌بینم!' },
-        { id: 'two', emoji: '2️⃣', word: 'Two', chunk: 'Two cats!', phrase: 'I see two cats!', fa1: 'دو', fa2: 'دو گربه!', fa3: 'دو گربه می‌بینم!' },
-        { id: 'three', emoji: '3️⃣', word: 'Three', chunk: 'Three ducks!', phrase: 'I see three ducks!', fa1: 'سه', fa2: 'سه اردک!', fa3: 'سه اردک می‌بینم!' },
-        { id: 'four', emoji: '4️⃣', word: 'Four', chunk: 'Four stars!', phrase: 'I see four stars!', fa1: 'چهار', fa2: 'چهار ستاره!', fa3: 'چهار ستاره می‌بینم!' },
-        { id: 'five', emoji: '5️⃣', word: 'Five', chunk: 'Five fingers!', phrase: 'I have five fingers!', fa1: 'پنج', fa2: 'پنج انگشت!', fa3: 'پنج تا انگشت دارم!' },
-        { id: 'six', emoji: '6️⃣', word: 'Six', chunk: 'Six balloons!', phrase: 'I count six balloons!', fa1: 'شش', fa2: 'شش بادکنک!', fa3: 'شش بادکنک می‌شمارم!' },
-        { id: 'seven', emoji: '7️⃣', word: 'Seven', chunk: 'Seven candies!', phrase: 'I count seven candies!', fa1: 'هفت', fa2: 'هفت شکلات!', fa3: 'هفت شکلات می‌شمارم!' },
-        { id: 'eight', emoji: '8️⃣', word: 'Eight', chunk: 'Eight apples!', phrase: 'I count eight apples!', fa1: 'هشت', fa2: 'هشت سیب!', fa3: 'هشت سیب می‌شمارم!' }
+        { id: 'one', emoji: '1️⃣', word: 'One', chunk: 'One sun!', phrase: 'I see one sun!', fa1: 'یک', fa2: 'یک خورشید!', fa3: 'یه خورشید می‌بینم!', faPron: 'وان' },
+        { id: 'two', emoji: '2️⃣', word: 'Two', chunk: 'Two cats!', phrase: 'I see two cats!', fa1: 'دو', fa2: 'دو گربه!', fa3: 'دو گربه می‌بینم!', faPron: 'تو' },
+        { id: 'three', emoji: '3️⃣', word: 'Three', chunk: 'Three ducks!', phrase: 'I see three ducks!', fa1: 'سه', fa2: 'سه اردک!', fa3: 'سه اردک می‌بینم!', faPron: 'ثری' },
+        { id: 'four', emoji: '4️⃣', word: 'Four', chunk: 'Four stars!', phrase: 'I see four stars!', fa1: 'چهار', fa2: 'چهار ستاره!', fa3: 'چهار ستاره می‌بینم!', faPron: 'فور' },
+        { id: 'five', emoji: '5️⃣', word: 'Five', chunk: 'Five fingers!', phrase: 'I have five fingers!', fa1: 'پنج', fa2: 'پنج انگشت!', fa3: 'پنج تا انگشت دارم!', faPron: 'فایو' },
+        { id: 'six', emoji: '6️⃣', word: 'Six', chunk: 'Six balloons!', phrase: 'I count six balloons!', fa1: 'شش', fa2: 'شش بادکنک!', fa3: 'شش بادکنک می‌شمارم!', faPron: 'سیکس' },
+        { id: 'seven', emoji: '7️⃣', word: 'Seven', chunk: 'Seven candies!', phrase: 'I count seven candies!', fa1: 'هفت', fa2: 'هفت شکلات!', fa3: 'هفت شکلات می‌شمارم!', faPron: 'سِوِن' },
+        { id: 'eight', emoji: '8️⃣', word: 'Eight', chunk: 'Eight apples!', phrase: 'I count eight apples!', fa1: 'هشت', fa2: 'هشت سیب!', fa3: 'هشت سیب می‌شمارم!', faPron: 'اِیت' }
       ]
     },
     {
@@ -5342,16 +6169,18 @@ body.no-scroll {
       emoji: '👕',
       title: 'لباس و بدن',
       en: 'Clothes & Body',
+      chant: ["Head, shoulders, knees and toes,", "Knees and toes!"],
+      chantFa: 'سر، شونه‌ها، زانوها و انگشت‌های پا! / زانوها و انگشت‌های پا!',
       wa: '#FFE5EF', wb: '#E8E9FF', wd: '#D8B6D6', ink: '#9A4A86',
       items: [
-        { id: 'hat', emoji: '🧢', word: 'Hat', chunk: 'Red hat!', phrase: 'I wear a red hat!', fa1: 'کلاه', fa2: 'کلاه قرمز!', fa3: 'من یه کلاه قرمز می‌ذارم!' },
-        { id: 'shoes', emoji: '👟', word: 'Shoes', chunk: 'New shoes!', phrase: 'I put on my shoes!', fa1: 'کفش', fa2: 'کفش نو!', fa3: 'کفش‌هام رو می‌پوشم!' },
-        { id: 'shirt', emoji: '👕', word: 'Shirt', chunk: 'Blue shirt!', phrase: 'I wear a blue shirt!', fa1: 'پیراهن', fa2: 'پیراهن آبی!', fa3: 'من یه پیراهن آبی می‌پوشم!' },
-        { id: 'socks', emoji: '🧦', word: 'Socks', chunk: 'Warm socks!', phrase: 'These socks are warm!', fa1: 'جوراب', fa2: 'جوراب گرم!', fa3: 'این جوراب‌ها گرم‌اند!' },
-        { id: 'dress', emoji: '👗', word: 'Dress', chunk: 'Pretty dress!', phrase: 'She wears a pretty dress!', fa1: 'لباس', fa2: 'لباس قشنگ!', fa3: 'او یه لباس قشنگ پوشیده!' },
-        { id: 'hand', emoji: '✋', word: 'Hand', chunk: 'Two hands!', phrase: 'Wash your hands!', fa1: 'دست', fa2: 'دو دست!', fa3: 'دست‌هات رو بشور!' },
-        { id: 'eyes', emoji: '👀', word: 'Eyes', chunk: 'Big eyes!', phrase: 'I see with my eyes!', fa1: 'چشم‌ها', fa2: 'چشم‌های بزرگ!', fa3: 'با چشم‌هام می‌بینم!' },
-        { id: 'nose', emoji: '👃', word: 'Nose', chunk: 'Little nose!', phrase: 'Touch your nose!', fa1: 'بینی', fa2: 'بینی کوچولو!', fa3: 'بینیت رو لمس کن!' }
+        { id: 'hat', emoji: '🧢', word: 'Hat', chunk: 'Red hat!', phrase: 'I wear a red hat!', fa1: 'کلاه', fa2: 'کلاه قرمز!', fa3: 'من یه کلاه قرمز می‌ذارم!', faPron: 'هَت' },
+        { id: 'shoes', emoji: '👟', word: 'Shoes', chunk: 'New shoes!', phrase: 'I put on my shoes!', fa1: 'کفش', fa2: 'کفش نو!', fa3: 'کفش‌هام رو می‌پوشم!', faPron: 'شوز' },
+        { id: 'shirt', emoji: '👕', word: 'Shirt', chunk: 'Blue shirt!', phrase: 'I wear a blue shirt!', fa1: 'پیراهن', fa2: 'پیراهن آبی!', fa3: 'من یه پیراهن آبی می‌پوشم!', faPron: 'شِرت' },
+        { id: 'socks', emoji: '🧦', word: 'Socks', chunk: 'Warm socks!', phrase: 'These socks are warm!', fa1: 'جوراب', fa2: 'جوراب گرم!', fa3: 'این جوراب‌ها گرم‌اند!', faPron: 'ساکس' },
+        { id: 'dress', emoji: '👗', word: 'Dress', chunk: 'Pretty dress!', phrase: 'She wears a pretty dress!', fa1: 'لباس', fa2: 'لباس قشنگ!', fa3: 'او یه لباس قشنگ پوشیده!', faPron: 'دِرِس' },
+        { id: 'hand', emoji: '✋', word: 'Hand', chunk: 'Two hands!', phrase: 'Wash your hands!', fa1: 'دست', fa2: 'دو دست!', fa3: 'دست‌هات رو بشور!', faPron: 'هَند' },
+        { id: 'eyes', emoji: '👀', word: 'Eyes', chunk: 'Big eyes!', phrase: 'I see with my eyes!', fa1: 'چشم‌ها', fa2: 'چشم‌های بزرگ!', fa3: 'با چشم‌هام می‌بینم!', faPron: 'آیز' },
+        { id: 'nose', emoji: '👃', word: 'Nose', chunk: 'Little nose!', phrase: 'Touch your nose!', fa1: 'بینی', fa2: 'بینی کوچولو!', fa3: 'بینیت رو لمس کن!', faPron: 'نوز' }
       ]
     }
   ];
@@ -5386,6 +6215,96 @@ body.no-scroll {
     { x: 36, y: 88 }, { x: 56, y: 88 }
   ];
 
+  /* ---------------------------------------------------------------- v3: Color & Hear (۱۰۰٪ اصلی و دست‌ساز) */
+  /* پالت ۸ رنگ شاد کودکانه — نام انگلیسی + برچسب فارسی */
+  var COLOR_ITEMS = [
+    { id: 'red', en: 'Red', fa: 'قرمز', hex: '#FF6B7A' },
+    { id: 'blue', en: 'Blue', fa: 'آبی', hex: '#5BB8FF' },
+    { id: 'yellow', en: 'Yellow', fa: 'زرد', hex: '#FFD24D' },
+    { id: 'green', en: 'Green', fa: 'سبز', hex: '#5ED6A0' },
+    { id: 'orange', en: 'Orange', fa: 'نارنجی', hex: '#FF9F68' },
+    { id: 'purple', en: 'Purple', fa: 'بنفش', hex: '#A78BFA' },
+    { id: 'pink', en: 'Pink', fa: 'صورتی', hex: '#FF8FA3' },
+    { id: 'brown', en: 'Brown', fa: 'قهوه‌ای', hex: '#B98A5E' }
+  ];
+
+  /* ۴ تصویر رنگ‌آمیزی با هندسهٔ کاملاً دست‌ساز (SVG درون‌خطی، بدون هیچ فایل بیرونی):
+     هر تصویر ۶ بخش بزرگ و انگشت‌پسند دارد. */
+  var COLOR_DRAWINGS = [
+    {
+      id: 'butterfly', emoji: '🦋', fa: 'پروانه', en: 'butterfly',
+      svg: '<path class="clr-deco" d="M148 66 Q136 34 120 28" fill="none" stroke="#5B4A85" stroke-width="5" stroke-linecap="round"></path>'
+        + '<path class="clr-deco" d="M172 66 Q184 34 200 28" fill="none" stroke="#5B4A85" stroke-width="5" stroke-linecap="round"></path>'
+        + '<circle class="clr-deco" cx="120" cy="28" r="7" fill="#5B4A85"></circle>'
+        + '<circle class="clr-deco" cx="200" cy="28" r="7" fill="#5B4A85"></circle>'
+        + '<ellipse class="clr-region" data-region="wingUL" cx="104" cy="122" rx="54" ry="42" transform="rotate(-24 104 122)"></ellipse>'
+        + '<ellipse class="clr-region" data-region="wingUR" cx="216" cy="122" rx="54" ry="42" transform="rotate(24 216 122)"></ellipse>'
+        + '<ellipse class="clr-region" data-region="wingLL" cx="118" cy="200" rx="40" ry="32" transform="rotate(18 118 200)"></ellipse>'
+        + '<ellipse class="clr-region" data-region="wingLR" cx="202" cy="200" rx="40" ry="32" transform="rotate(-18 202 200)"></ellipse>'
+        + '<ellipse class="clr-region" data-region="body" cx="160" cy="158" rx="17" ry="60"></ellipse>'
+        + '<circle class="clr-region" data-region="head" cx="160" cy="84" r="21"></circle>'
+        + '<circle class="clr-deco" cx="96" cy="112" r="8" fill="#FFFFFF" opacity="0.55"></circle>'
+        + '<circle class="clr-deco" cx="224" cy="112" r="8" fill="#FFFFFF" opacity="0.55"></circle>'
+        + '<circle class="clr-deco" cx="160" cy="84" r="3.5" fill="#FFFFFF" opacity="0.75"></circle>'
+    },
+    {
+      id: 'car', emoji: '🚗', fa: 'ماشین', en: 'car',
+      svg: '<ellipse class="clr-deco" cx="160" cy="268" rx="128" ry="12" fill="#3E2C1D" opacity="0.1"></ellipse>'
+        + '<path class="clr-region" data-region="cabin" d="M84 150 L112 94 Q118 84 130 84 H190 Q202 84 208 94 L236 150 Z"></path>'
+        + '<rect class="clr-region" data-region="window" x="124" y="102" width="72" height="38" rx="9"></rect>'
+        + '<rect class="clr-region" data-region="body" x="34" y="150" width="252" height="70" rx="26"></rect>'
+        + '<circle class="clr-region" data-region="wheelL" cx="102" cy="222" r="36"></circle>'
+        + '<circle class="clr-region" data-region="wheelR" cx="218" cy="222" r="36"></circle>'
+        + '<circle class="clr-region" data-region="light" cx="266" cy="184" r="14"></circle>'
+        + '<circle class="clr-deco" cx="102" cy="222" r="14" fill="#FFFFFF" opacity="0.6"></circle>'
+        + '<circle class="clr-deco" cx="218" cy="222" r="14" fill="#FFFFFF" opacity="0.6"></circle>'
+        + '<rect class="clr-deco" x="240" y="198" width="34" height="10" rx="5" fill="#3E2C1D" opacity="0.16"></rect>'
+    },
+    {
+      id: 'house', emoji: '🏠', fa: 'خانه', en: 'house',
+      svg: '<circle class="clr-region" data-region="sun" cx="52" cy="58" r="24"></circle>'
+        + '<rect class="clr-region" data-region="chimney" x="228" y="52" width="30" height="60"></rect>'
+        + '<polygon class="clr-region" data-region="roof" points="26,146 160,42 294,146"></polygon>'
+        + '<rect class="clr-region" data-region="wall" x="58" y="146" width="204" height="128" rx="4"></rect>'
+        + '<rect class="clr-region" data-region="windowL" x="82" y="176" width="44" height="44" rx="8"></rect>'
+        + '<rect class="clr-region" data-region="windowR" x="194" y="176" width="44" height="44" rx="8"></rect>'
+        + '<rect class="clr-region" data-region="door" x="138" y="198" width="44" height="76" rx="8"></rect>'
+        + '<circle class="clr-deco" cx="172" cy="238" r="4" fill="#3E2C1D" opacity="0.3"></circle>'
+        + '<circle class="clr-deco" cx="52" cy="58" r="3" fill="#FFFFFF" opacity="0.7"></circle>'
+    },
+    {
+      id: 'flower', emoji: '🌸', fa: 'گل', en: 'flower',
+      svg: '<path class="clr-region" data-region="stem" d="M152 150 H168 V232 H152 Z"></path>'
+        + '<path class="clr-region" data-region="leafL" d="M152 186 Q112 176 100 206 Q132 222 152 204 Z"></path>'
+        + '<path class="clr-region" data-region="leafR" d="M168 196 Q208 186 220 216 Q188 232 168 214 Z"></path>'
+        + '<g class="clr-region" data-region="petals">'
+        + '<circle cx="160" cy="68" r="27"></circle>'
+        + '<circle cx="200" cy="92" r="27"></circle>'
+        + '<circle cx="200" cy="140" r="27"></circle>'
+        + '<circle cx="160" cy="164" r="27"></circle>'
+        + '<circle cx="120" cy="140" r="27"></circle>'
+        + '<circle cx="120" cy="92" r="27"></circle>'
+        + '</g>'
+        + '<circle class="clr-region" data-region="center" cx="160" cy="116" r="30"></circle>'
+        + '<path class="clr-region" data-region="pot" d="M106 226 H214 L198 282 H122 Z"></path>'
+        + '<path class="clr-deco" d="M138 116 Q143 110 148 116" fill="none" stroke="#3E2C1D" stroke-width="4" stroke-linecap="round" opacity="0.32"></path>'
+        + '<path class="clr-deco" d="M172 116 Q177 110 182 116" fill="none" stroke="#3E2C1D" stroke-width="4" stroke-linecap="round" opacity="0.32"></path>'
+        + '<path class="clr-deco" d="M146 132 Q160 146 174 132" fill="none" stroke="#3E2C1D" stroke-width="4" stroke-linecap="round" opacity="0.32"></path>'
+    }
+  ];
+
+  function colorById(id) {
+    for (var i = 0; i < COLOR_ITEMS.length; i++) { if (COLOR_ITEMS[i].id === id) return COLOR_ITEMS[i]; }
+    return null;
+  }
+  function drawingById(id) {
+    for (var i = 0; i < COLOR_DRAWINGS.length; i++) { if (COLOR_DRAWINGS[i].id === id) return COLOR_DRAWINGS[i]; }
+    return null;
+  }
+  function isColorDrawingId(id) {
+    return !!drawingById(id);
+  }
+
   var TIPS = {
     explore: 'با هر لمس کارت، انگلیسیِ همان سطح (کلمه / دوکلمه‌ای / جمله) خوانده می‌شود؛ کودک لازم نیست بخواند.',
     quiz: 'صدای کلمه یا جمله پخش می‌شود و کودک تصویر درست را لمس می‌کند؛ پاسخ اشتباه فقط یک حرکت بامزه است، نه بوق و تنبیه.',
@@ -5393,18 +6312,24 @@ body.no-scroll {
     balloon: 'نام رنگ یا کلمه گفته می‌شود؛ کودک بادکنک درست را پیدا می‌کند و با لمس می‌ترکاند.',
     feed: 'دوست کوچولو اسم خوراکی یا شیء را می‌خواهد؛ کودک گزینهٔ درست را لمس می‌کند تا به سمت او پرواز کند و جایزه بگیرد.',
     say: 'کودک بعد از شنیدن، حدود ۲ ثانیه تکرار می‌کند و صدای خودش را می‌شنود؛ اگر میکروفون در دسترس نباشد، فقط گوش می‌دهد و ستاره می‌گیرد.',
-    garden: 'با هر ستاره، برچسب‌های باغچه یکی‌یکی باز می‌شوند؛ کودک برچسب را لمس می‌کند تا در باغچه بپرد و بچیند.'
+    garden: 'با هر ستاره، برچسب‌های باغچه یکی‌یکی باز می‌شوند؛ کودک برچسب را لمس می‌کند تا در باغچه بپرد و بچیند.',
+    color: 'کودک یک رنگ از پالت برمی‌دارد، روی بخشی از تصویر می‌زند تا رنگ شود و نام رنگ و تصویر را به انگلیسی می‌شنود؛ کامل‌کردن هر تصویر یک ستاره هدیه می‌دهد.'
   };
 
   /* ---------------------------------------------------------------- state */
   var STORAGE_KEY = 'kids-english-v2-state';
   var V1_STORAGE_KEY = 'kids-english-v1-state';
+  /* v3: نسخهٔ طرح‌وارهٔ ذخیره‌سازی — با هر آپدیت فقط فیلدهای تازه اضافه می‌شوند و
+     پیشرفت/ستاره‌ها/برچسب‌ها/بازبودن هرگز پاک نمی‌شوند. */
+  var STORAGE_VERSION = 3;
 
   function defaultState() {
     return {
+      schemaVersion: STORAGE_VERSION,
       stars: 0,
       practiced: [],
       soundOn: true,
+      sfxOn: true,
       level: 1,
       unlockAll: !RELEASE_FREEMIUM,
       unlockManual: false,
@@ -5412,6 +6337,7 @@ body.no-scroll {
       reviewClicked: false,
       hints: {},
       garden: [],
+      colorDone: [],
       memMode: 'sound'
     };
   }
@@ -5436,6 +6362,7 @@ body.no-scroll {
               if (typeof id === 'string' && validIds[id] && st.practiced.indexOf(id) === -1) st.practiced.push(id);
             });
           }
+          st.schemaVersion = STORAGE_VERSION;
           return st;
         }
       }
@@ -5473,8 +6400,17 @@ body.no-scroll {
           });
         }
         if (p && (p.memMode === 'sound' || p.memMode === 'word')) st.memMode = p.memMode;
+        /* v3: مهاجرت امن طرح‌واره (STORAGE_VERSION) — دادهٔ نسخه‌های قبلی هرگز پاک نمی‌شود؛
+           فقط فیلدهای تازه با مقدار امن اضافه می‌شوند (صفات خالی، پیش‌فرض true و …). */
+        if (p && typeof p.sfxOn === 'boolean') st.sfxOn = p.sfxOn;
+        if (p && Array.isArray(p.colorDone)) {
+          p.colorDone.forEach(function (id) {
+            if (typeof id === 'string' && isColorDrawingId(id) && st.colorDone.indexOf(id) === -1) st.colorDone.push(id);
+          });
+        }
       }
     } catch (e) {}
+    st.schemaVersion = STORAGE_VERSION;
     return st;
   }
 
@@ -5503,8 +6439,10 @@ body.no-scroll {
 
   function isLocked(worldIndex, itemIndex) {
     if (state.unlockAll) return false;
-    if (worldIndex === 0) return false;
-    return itemIndex >= 3;
+    /* v3: در انتشار واقعی (RELEASE_FREEMIUM = true) دنیای ۱ و ۲ (۲ دنیا) ۱۰۰٪ رایگان‌اند و
+       دنیاهای ۳ تا ۸ با یک «باز کردن یک‌بارهٔ شفاف» باز می‌شوند — بدون سکه و بدون پرداخت مرحله‌به‌مرحله. */
+    if (worldIndex <= 1) return false;
+    return true;
   }
 
   function unlockedItems(world) {
@@ -5558,7 +6496,7 @@ body.no-scroll {
     ctx: null,
     log: [],
     ensure: function () {
-      if (!state.soundOn) return null;
+      if (!state.soundOn || !state.sfxOn) return null;
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       try {
@@ -5569,6 +6507,21 @@ body.no-scroll {
         }
         return this.ctx;
       } catch (e) { return null; }
+    },
+    /* v3: آزادسازی امن AudioContext روی هر لمس/کلیک (iOS Safari و WebView اندروید) */
+    unlock: function () {
+      if (!state.soundOn || !state.sfxOn) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try {
+        if (!this.ctx) {
+          this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended' && this.ctx.resume) {
+          var p = this.ctx.resume();
+          if (p && p.catch) p.catch(function () {});
+        }
+      } catch (e) {}
     },
     noteAt: function (freq, start, dur, vol, type) {
       var ctx = this.ensure();
@@ -5715,6 +6668,22 @@ body.no-scroll {
       }
       return bestScore >= 0 ? best : null;
     },
+    /* v3: لغو امن گفتار — هرگز روی iOS/Android خطا نمی‌دهد یا صدا را قفل نمی‌کند */
+    cancelSafe: function () {
+      try {
+        if (window.speechSynthesis && window.speechSynthesis.cancel) window.speechSynthesis.cancel();
+      } catch (e) {}
+    },
+    /* v3: speak امن با یک تلاش دوبارهٔ کوتاه اگر موتور گفتار لحظه‌ای خطا داد */
+    speakSafe: function (synth, u) {
+      try {
+        synth.speak(u);
+      } catch (e) {
+        setTimeout(function () {
+          try { synth.speak(u); } catch (e2) {}
+        }, 70);
+      }
+    },
     /* speak(key, text, slow, opts) — key مثل 'red-l1' ؛ اگر studio audio برایش بود پخش می‌کند، وگرنه TTS
        opts اختیاری: { rate: 0.96, pitch: 1.18 } برای عبارت‌های شاد تشویق */
     speak: function (key, text, slow, opts) {
@@ -5723,7 +6692,7 @@ body.no-scroll {
       if (typeof key === 'string' && this.studio && this.studio[key] === true) {
         var base = 'assets/audio/' + key;
         var src = (slow && this.studio[key + '-slow'] === true) ? (base + '-slow.mp3') : (base + '.mp3');
-        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        this.cancelSafe();
         this.cancelSlow();
         var self = this;
         try {
@@ -5773,14 +6742,14 @@ body.no-scroll {
       var self = this;
       this.cancelSlow();
       var token = this._slowToken;
-      try { synth.cancel(); } catch (e) {}
+      this.cancelSafe();
       try {
         var str = String(text).replace(/\s+/g, ' ').trim();
         if (!str) str = String(text);
         if (!slow) {
           var rate = (opts && typeof opts.rate === 'number') ? opts.rate : 0.94;
           var pitch = (opts && typeof opts.pitch === 'number') ? opts.pitch : 1.05;
-          synth.speak(this.makeUtterance(str, rate, pitch));
+          this.speakSafe(synth, this.makeUtterance(str, rate, pitch));
           this.lastSpoken = str;
           return true;
         }
@@ -5788,12 +6757,12 @@ body.no-scroll {
         if (words.length > 1) {
           /* عبارت/جمله: مکث واضح بین کلمه‌ها */
           var slowText = words.join(' ... ');
-          synth.speak(this.makeUtterance(slowText, 0.42, 0.96));
+          this.speakSafe(synth, this.makeUtterance(slowText, 0.42, 0.96));
           this.lastSpoken = slowText;
           return true;
         }
         /* تک‌کلمه: خیلی آهسته + تکرار آرام بعد از ~450ms اگر همان صفحه باز است */
-        synth.speak(this.makeUtterance(str, 0.40, 0.96));
+        this.speakSafe(synth, this.makeUtterance(str, 0.40, 0.96));
         this.lastSpoken = str;
         var active = document.querySelector('.screen.active');
         var screenId = active ? active.id : '';
@@ -5803,10 +6772,8 @@ body.no-scroll {
           if (!state.soundOn) return;
           var cur = document.querySelector('.screen.active');
           if ((cur ? cur.id : '') !== screenId) return;
-          try {
-            synth.speak(self.makeUtterance(str, 0.40, 0.96));
-            self.lastSpoken = str;
-          } catch (e) {}
+          self.speakSafe(synth, self.makeUtterance(str, 0.40, 0.96));
+          self.lastSpoken = str;
         }, 450);
         return true;
       } catch (e) { return false; }
@@ -6009,7 +6976,7 @@ body.no-scroll {
   /* ---------------------------------------------------------------- hand hint */
   var handHintEl = null;
   var hintScreenKey = null;
-  var GAME_HINT_KEYS = { explore: 'explore', quiz: 'quiz', memory: 'memory', balloon: 'balloon', feed: 'feed', say: 'say', garden: 'garden' };
+  var GAME_HINT_KEYS = { explore: 'explore', quiz: 'quiz', memory: 'memory', balloon: 'balloon', feed: 'feed', say: 'say', garden: 'garden', color: 'color' };
 
   function showHint(key) {
     if (!handHintEl) handHintEl = document.getElementById('handHint');
@@ -6090,9 +7057,9 @@ body.no-scroll {
       var p = worldProgress(w);
       var pct = Math.round((p / w.items.length) * 100);
       var tag;
-      if (wi === 0) tag = '<span class="wc-tag free">🎁 رایگان</span>';
+      if (wi <= 1) tag = '<span class="wc-tag free">🎁 رایگان</span>';
       else if (state.unlockAll) tag = '<span class="wc-tag free">🔓 حالت تست</span>';
-      else tag = '<span class="wc-tag locked">🔒 ۵ کلمه قفل</span>';
+      else tag = '<span class="wc-tag locked">🔒 یک باز کردن</span>';
       html += '<button class="world-card" type="button" data-world="' + w.id + '" '
         + 'style="--wa:' + w.wa + ';--wb:' + w.wb + ';--wd:' + w.wd + ';--w-ink:' + w.ink + ';">'
         + '<span class="wc-top"><span class="wc-orb" aria-hidden="true">' + w.emoji + '</span>' + tag + '</span>'
@@ -6133,8 +7100,8 @@ body.no-scroll {
     var lockedCount = 0;
     w.items.forEach(function (it, i) { if (isLocked(wi, i)) lockedCount++; });
     var lockNote = lockedCount > 0
-      ? (faNum(lockedCount) + ' کلمه با 🔒 قفل است — با ورود والدین باز می‌شود')
-      : (state.unlockAll && wi > 0 ? 'همهٔ کلمه‌ها باز است (حالت تست)' : 'همهٔ کلمه‌ها رایگان است');
+      ? (faNum(lockedCount) + ' کلمه با 🔒 قفل است — با یک باز کردن یک‌باره باز می‌شود')
+      : (state.unlockAll && wi > 1 ? 'همهٔ کلمه‌ها باز است (حالت تست)' : 'همهٔ کلمه‌ها رایگان است');
     var banner = document.getElementById('worldBanner');
     banner.innerHTML =
       '<span class="wb-orb" aria-hidden="true">' + w.emoji + '</span>'
@@ -6172,6 +7139,62 @@ body.no-scroll {
     document.getElementById('worldTitle').textContent = w.emoji + ' ' + w.title;
     document.getElementById('worldEn').textContent = w.en;
     applyWorldVars(document.getElementById('screen-world'), w);
+    renderWorldRhyme(w);
+  }
+
+  /* ---------------------------------------------------------------- v3: شعرک دوخطی هر دنیا (گزیدهٔ ۲ خطیِ شعرهای کلاسیک کودکانهٔ مالکیت عمومی) */
+  var rhymeState = { timer1: null, timer2: null, worldId: null, playing: false };
+
+  function clearRhymeTimers() {
+    if (rhymeState.timer1) { try { clearTimeout(rhymeState.timer1); } catch (e) {} rhymeState.timer1 = null; }
+    if (rhymeState.timer2) { try { clearTimeout(rhymeState.timer2); } catch (e) {} rhymeState.timer2 = null; }
+  }
+
+  function resetRhymeHighlight() {
+    clearRhymeTimers();
+    rhymeState.playing = false;
+    var l1 = document.getElementById('wrLine1');
+    var l2 = document.getElementById('wrLine2');
+    if (l1) l1.classList.remove('active');
+    if (l2) l2.classList.remove('active');
+  }
+
+  function renderWorldRhyme(w) {
+    resetRhymeHighlight();
+    if (!w) return;
+    rhymeState.worldId = w.id;
+    var l1 = document.getElementById('wrLine1');
+    var l2 = document.getElementById('wrLine2');
+    var fa = document.getElementById('wrFa');
+    if (l1) l1.textContent = (w.chant && w.chant[0]) || '';
+    if (l2) l2.textContent = (w.chant && w.chant[1]) || '';
+    if (fa) fa.textContent = w.chantFa || '';
+  }
+
+  function playWorldRhyme() {
+    var w = currentWorld;
+    if (!w || !w.chant || w.chant.length < 2) return;
+    resetRhymeHighlight();
+    rhymeState.playing = true;
+    var l1 = document.getElementById('wrLine1');
+    var l2 = document.getElementById('wrLine2');
+    if (l1) l1.classList.add('active');
+    Sfx.sparkle();
+    var wid = w.id;
+    Speech.speak('rhyme-' + wid, w.chant[0] + ' ' + w.chant[1], false, { rate: 0.82, pitch: 1.14 });
+    rhymeState.timer1 = setTimeout(function () {
+      rhymeState.timer1 = null;
+      if (!rhymeState.playing || rhymeState.worldId !== wid) return;
+      if (l1) l1.classList.remove('active');
+      if (l2) l2.classList.add('active');
+    }, 1900);
+    rhymeState.timer2 = setTimeout(function () {
+      rhymeState.timer2 = null;
+      if (rhymeState.worldId !== wid) return;
+      if (l1) l1.classList.remove('active');
+      if (l2) l2.classList.remove('active');
+      rhymeState.playing = false;
+    }, 3900);
   }
 
   /* ---------------------------------------------------------------- explore */
@@ -6231,6 +7254,9 @@ body.no-scroll {
     var exFa = document.getElementById('exFa');
     var exFaB = document.getElementById('exFaB');
     var exTextB = document.getElementById('exTextB');
+    var exAa = document.getElementById('exAa');
+    var exPron = document.getElementById('exPron');
+    var exPronB = document.getElementById('exPronB');
     var tag = document.getElementById('exLevelTag');
 
     explore.showB = false;
@@ -6244,11 +7270,14 @@ body.no-scroll {
       exArt.innerHTML = '🔒';
       exText.textContent = '';
       exText.classList.remove('long');
-      exFa.textContent = 'در نسخهٔ کامل باز می‌شود';
+      exFa.textContent = 'با یک باز کردن یک‌باره باز می‌شود';
       exFa.classList.remove('long');
       exFaB.textContent = '🔒';
       exFaB.classList.remove('long');
       exTextB.textContent = '';
+      exPron.textContent = '';
+      exPronB.textContent = '';
+      card.classList.add('no-guide');
       card.setAttribute('aria-label', 'کلمهٔ قفل — بزن تا ببینی');
       return;
     }
@@ -6267,6 +7296,13 @@ body.no-scroll {
     exFa.classList.toggle('long', faTxt.length > 18);
     exFaB.classList.toggle('long', faTxt.length > 12);
     exTextB.textContent = txt;
+    /* v3: نشان Aa (حرف بزرگ و کوچک) + تلفظ فارسی کلمه — تمرکز روی سطح ۱ (نمای کلمه) */
+    var wordView = state.level === 1;
+    card.classList.toggle('no-guide', !wordView);
+    exAa.textContent = 'Aa';
+    exAa.setAttribute('title', item.word + ' / ' + item.word.toLowerCase());
+    exPron.textContent = '🗣️ تلفظ فارسی: ' + item.faPron;
+    exPronB.textContent = '🗣️ تلفظ فارسی: ' + item.faPron;
     card.setAttribute('aria-label', 'کارت ' + item.word + ' — بزن تا معنی را ببینی');
     if (autoSpeak) {
       var it = item;
@@ -6345,8 +7381,10 @@ body.no-scroll {
   function resetReveal(game, item) {
     var en = document.getElementById(game + 'RevealEn');
     var fa = document.getElementById(game + 'RevealFa');
+    var pron = document.getElementById(game + 'RevealPron');
     if (en) en.textContent = item ? levelText(item) : '';
     if (fa) fa.textContent = item ? levelFa(item) : '';
+    if (pron) pron.textContent = item ? ('Aa · 🗣️ تلفظ فارسی: ' + item.faPron) : '';
     setReveal(game, false);
   }
 
@@ -7022,6 +8060,168 @@ body.no-scroll {
     playSayAudio(item, false);
   }
 
+  /* ---------------------------------------------------------------- v3: Color & Hear (رنگ‌آمیزی سخنگو) */
+  var colorGame = { drawing: 'butterfly', color: 'red', returnToWorld: false, inited: false };
+
+  function initColorGame() {
+    if (colorGame.inited) return;
+    colorGame.inited = true;
+    var tabs = document.getElementById('colorTabs');
+    var html = '';
+    COLOR_DRAWINGS.forEach(function (d) {
+      html += '<button class="color-tab" type="button" data-drawing="' + d.id + '" aria-label="' + d.fa + '">'
+        + '<span class="ct-emoji" aria-hidden="true">' + d.emoji + '</span>'
+        + '<span class="ct-name">' + d.fa + '</span>'
+        + '</button>';
+    });
+    tabs.innerHTML = html;
+    $$('.color-tab', tabs).forEach(function (b) {
+      b.addEventListener('click', function () {
+        Sfx.tap();
+        selectColorDrawing(b.getAttribute('data-drawing'));
+      });
+    });
+    var pal = document.getElementById('colorPalette');
+    var ph = '';
+    COLOR_ITEMS.forEach(function (c) {
+      ph += '<button class="swatch" type="button" data-color="' + c.id + '" aria-label="' + c.en + ' — ' + c.fa + '">'
+        + '<span class="sw-dot" style="background:' + c.hex + '"></span>'
+        + '<span class="sw-fa">' + c.fa + '</span>'
+        + '<span class="sw-en" dir="ltr" lang="en">' + c.en + '</span>'
+        + '</button>';
+    });
+    pal.innerHTML = ph;
+    $$('.swatch', pal).forEach(function (b) {
+      b.addEventListener('click', function () {
+        pickColor(b.getAttribute('data-color'), true);
+      });
+    });
+    document.getElementById('colorSvg').addEventListener('click', onColorSvgClick);
+    selectColorDrawing(colorGame.drawing);
+    pickColor(colorGame.color, false);
+  }
+
+  function pickColor(colorId, speak) {
+    var c = colorById(colorId);
+    if (!c) return;
+    colorGame.color = c.id;
+    $$('#colorPalette .swatch').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-color') === c.id);
+    });
+    if (speak) {
+      Sfx.tap();
+      Speech.speak('color-' + c.id, c.en + '!', false, { rate: 0.9, pitch: 1.12 });
+    }
+  }
+
+  function selectColorDrawing(drawingId) {
+    var d = drawingById(drawingId);
+    if (!d) return;
+    colorGame.drawing = d.id;
+    $$('#colorTabs .color-tab').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-drawing') === d.id);
+    });
+    var svg = document.getElementById('colorSvg');
+    svg.innerHTML = d.svg;
+    svg.setAttribute('aria-label', d.fa);
+    updateColorProgress();
+  }
+
+  function closestRegion(node) {
+    var svg = document.getElementById('colorSvg');
+    var n = node;
+    while (n && n !== svg) {
+      if (n.classList && n.classList.contains('clr-region')) return n;
+      n = n.parentNode;
+    }
+    return null;
+  }
+
+  function updateColorProgress() {
+    var regs = $$('#colorSvg .clr-region');
+    var filled = 0;
+    regs.forEach(function (r) { if (r.getAttribute('data-color')) filled++; });
+    var cnt = document.getElementById('colorCount');
+    if (cnt) cnt.textContent = faNum(filled) + ' از ' + faNum(regs.length) + ' بخش رنگ شد';
+    return { filled: filled, total: regs.length };
+  }
+
+  function onColorSvgClick(e) {
+    var region = closestRegion(e.target);
+    if (!region) return;
+    var c = colorById(colorGame.color);
+    var d = drawingById(colorGame.drawing);
+    if (!c || !d) return;
+    region.style.fill = c.hex;
+    region.setAttribute('data-color', c.id);
+    region.classList.add('filled');
+    Sfx.chime();
+    Speech.speak('color-' + c.id + '-' + d.id, c.en + ' ' + d.en + '!', false, { rate: 0.88, pitch: 1.1 });
+    var prog = updateColorProgress();
+    if (prog.total > 0 && prog.filled >= prog.total) completeColorDrawing(d);
+  }
+
+  function completeColorDrawing(d) {
+    var fresh = state.colorDone.indexOf(d.id) === -1;
+    if (fresh) {
+      state.colorDone.push(d.id);
+      saveState();
+      addStar(1, '<span class="emoji">🎨</span> آفرین! تصویر ' + d.fa + ' رنگی شد');
+    } else {
+      showToast('<span class="emoji">🎨</span> تصویر ' + d.fa + ' دوباره رنگی شد!');
+    }
+    Sfx.fanfare();
+    var svg = document.getElementById('colorSvg');
+    if (svg) confettiAtEl(svg, 34);
+  }
+
+  function clearColorDrawing() {
+    $$('#colorSvg .clr-region').forEach(function (r) {
+      r.style.fill = '';
+      r.removeAttribute('data-color');
+      r.classList.remove('filled');
+    });
+    updateColorProgress();
+  }
+
+  function nextColorDrawing() {
+    var idx = 0;
+    for (var i = 0; i < COLOR_DRAWINGS.length; i++) {
+      if (COLOR_DRAWINGS[i].id === colorGame.drawing) idx = i;
+    }
+    selectColorDrawing(COLOR_DRAWINGS[(idx + 1) % COLOR_DRAWINGS.length].id);
+  }
+
+  function openColor(fromWorld) {
+    initColorGame();
+    colorGame.returnToWorld = !!fromWorld;
+    updateColorProgress();
+    showScreen('color');
+    showHint('color');
+  }
+
+  /* v3: کلید سریع قطع/وصل صدای زنگ و افکت‌ها (تلفظ‌ها دست‌نخورده می‌مانند) */
+  function renderMuteButtons() {
+    $$('.js-mute').forEach(function (b) {
+      b.textContent = state.sfxOn ? '🔊' : '🔇';
+      b.setAttribute('aria-checked', state.sfxOn ? 'true' : 'false');
+      b.classList.toggle('muted', !state.sfxOn);
+    });
+  }
+
+  function toggleSfx() {
+    state.sfxOn = !state.sfxOn;
+    saveState();
+    renderMuteButtons();
+    if (state.sfxOn) {
+      Sfx.unlock();
+      Sfx.pop();
+      showToast('<span class="emoji">🔊</span> صدای زنگ و افکت‌ها روشن شد');
+    } else {
+      showToast('<span class="emoji">🔇</span> صدای زنگ و افکت‌ها خاموش شد — تلفظ‌ها همچنان کار می‌کنند');
+    }
+  }
+
   /* ---------------------------------------------------------------- sticker garden */
   function renderGarden() {
     var layer = document.getElementById('gardenLayer');
@@ -7237,7 +8437,7 @@ body.no-scroll {
     sw.setAttribute('aria-checked', state.unlockAll ? 'true' : 'false');
     document.getElementById('pdUnlockState').textContent = state.unlockAll
       ? 'روشن — همهٔ ۸ دنیا و ۶۴ کلمه برای تست باز است' + (RELEASE_FREEMIUM ? '.' : ' (پیش‌فرض حالت تست).')
-      : 'خاموش — پیش‌نمایش قفل فری‌میوم: دنیاهای ۲ تا ۸ فقط ۳ کلمهٔ نمونه باز دارند.';
+      : 'خاموش — پیش‌نمایش فری‌میوم: دنیاهای ۱ و ۲ رایگان‌اند و دنیاهای ۳ تا ۸ با یک باز کردن یک‌باره باز می‌شوند.';
   }
 
   function renderReviewCard() {
@@ -7279,6 +8479,21 @@ body.no-scroll {
       lh += '</div></div>';
     });
     document.getElementById('pdWordsList').innerHTML = lh;
+
+    /* v3: کارنامهٔ پیشرفت (Progress Report Card) */
+    var worldsExplored = 0;
+    WORLDS.forEach(function (w) { if (worldProgress(w) > 0) worldsExplored++; });
+    var coloringDone = 0;
+    state.colorDone.forEach(function (id) { if (isColorDrawingId(id)) coloringDone++; });
+    var setText = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+    setText('prStars', faNum(state.stars));
+    setText('prWorlds', faNum(worldsExplored) + ' از ' + faNum(WORLDS.length));
+    setText('prStickers', faNum(stickers) + ' از ' + faNum(STICKERS.length));
+    setText('prWords', faNum(wordsCount) + ' از ' + faNum(TOTAL_WORDS));
+    setText('prColoring', faNum(coloringDone) + ' از ' + faNum(COLOR_DRAWINGS.length));
+    setText('prLevel', 'سطح ' + faNum(state.level) + ' · ' + LEVEL_NAMES[state.level]);
+    setText('prNote', 'این کارنامه خودکار ذخیره می‌شود و با آپدیت‌های بعدی پاک نمی‌شود (طرح‌وارهٔ ذخیره‌سازی نسخهٔ ' + faNum(STORAGE_VERSION) + ').');
+
     renderSoundToggle();
     renderUnlockToggle();
     renderReviewCard();
@@ -7295,6 +8510,7 @@ body.no-scroll {
     state.stars = 0;
     state.practiced = [];
     state.garden = [];
+    state.colorDone = [];
     saveState();
     updateStars();
     renderWorlds();
@@ -7348,6 +8564,45 @@ body.no-scroll {
       Sfx.tap();
       openGate();
     });
+    document.getElementById('openColorHomeBtn').addEventListener('click', function () {
+      Sfx.tap();
+      openColor(false);
+    });
+
+    /* v3: کلید سریع قطع/وصل صدای افکت‌ها در نوار بالا (همهٔ صفحه‌ها) */
+    $$('.js-mute').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleSfx();
+      });
+    });
+
+    /* v3: شعرک دوخطی دنیا */
+    document.getElementById('rhymeBtn').addEventListener('click', function () {
+      Sfx.tap();
+      playWorldRhyme();
+    });
+
+    /* v3: رنگ‌آمیزی سخنگو */
+    document.getElementById('colorBack').addEventListener('click', function () {
+      Sfx.tap();
+      resetRhymeHighlight();
+      if (colorGame.returnToWorld && currentWorld) {
+        openWorld(currentWorld.id);
+      } else {
+        showScreen('home');
+        renderWorlds();
+        updateStars();
+      }
+    });
+    document.getElementById('colorClear').addEventListener('click', function () {
+      Sfx.pop();
+      clearColorDrawing();
+    });
+    document.getElementById('colorNext').addEventListener('click', function () {
+      Sfx.tap();
+      nextColorDrawing();
+    });
 
     /* world */
     document.getElementById('worldBack').addEventListener('click', function () {
@@ -7358,14 +8613,20 @@ body.no-scroll {
     });
     $$('.game-card').forEach(function (card) {
       card.addEventListener('click', function () {
-        Sfx.tap();
         var game = card.getAttribute('data-game');
+        /* v3: در پیش‌نمایش فری‌میوم، دنیاهای قفل (۳ تا ۸) فقط پیام «یک باز کردن یک‌باره» را نشان می‌دهند */
+        if (game !== 'color' && game !== 'explore' && (!currentWorld || unlockedItems(currentWorld).length === 0)) {
+          openPreview();
+          return;
+        }
+        Sfx.tap();
         if (game === 'explore') openExplore(0);
         else if (game === 'quiz') startQuiz();
         else if (game === 'memory') startMemory();
         else if (game === 'balloon') startBalloon();
         else if (game === 'feed') startFeed();
         else if (game === 'say') startSay();
+        else if (game === 'color') openColor(true);
       });
     });
 
@@ -7623,6 +8884,18 @@ body.no-scroll {
       scr.addEventListener('pointerdown', handler, true);
       scr.addEventListener('click', handler, true);
     });
+
+    /* v3: پایدارسازی Web Audio روی iOS/Android — هر لمس/کلیک/کلید، AudioContext معلق را آزاد می‌کند */
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (evt) {
+      try {
+        document.addEventListener(evt, function () { Sfx.unlock(); }, { passive: true, capture: true });
+      } catch (e) {
+        document.addEventListener(evt, function () { Sfx.unlock(); }, true);
+      }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) Sfx.unlock();
+    });
   }
 
   /* ---------------------------------------------------------------- init */
@@ -7635,6 +8908,8 @@ body.no-scroll {
     renderWorlds();
     updateStars();
     renderGarden();
+    renderMuteButtons();
+    initColorGame();
     showScreen('home');
 
     /* service worker (فقط روی https یا localhost برای تست آفلاین) */
@@ -7671,8 +8946,36 @@ body.no-scroll {
       getExplore: function () {
         if (!explore.world) return null;
         var it = explore.world.items[explore.index];
-        return { worldId: explore.world.id, index: explore.index, itemId: it.id, text: levelText(it), fa: levelFa(it), showB: explore.showB, locked: isLocked(WORLDS.indexOf(explore.world), explore.index) };
+        var card = document.getElementById('flipCard');
+        return { worldId: explore.world.id, index: explore.index, itemId: it.id, text: levelText(it), fa: levelFa(it), pron: it.faPron, aa: 'Aa', guide: !card.classList.contains('no-guide'), showB: explore.showB, locked: isLocked(WORLDS.indexOf(explore.world), explore.index) };
       },
+      getPron: function (id) {
+        var it = itemById(id);
+        return it ? it.faPron : '';
+      },
+      getChant: function (worldId) {
+        var w = worldById(worldId);
+        return w ? { lines: (w.chant || []).slice(), fa: w.chantFa || '' } : null;
+      },
+      getColor: function () {
+        var regs = $$('#colorSvg .clr-region');
+        var filled = 0;
+        regs.forEach(function (r) { if (r.getAttribute('data-color')) filled++; });
+        return {
+          drawing: colorGame.drawing,
+          color: colorGame.color,
+          filled: filled,
+          total: regs.length,
+          regionColors: regs.map(function (r) { return r.getAttribute('data-color') || ''; }),
+          done: state.colorDone.slice(),
+          palette: COLOR_ITEMS.map(function (c) { return c.id; }),
+          drawings: COLOR_DRAWINGS.map(function (d) { return d.id; })
+        };
+      },
+      getSfx: function () { return { sfxOn: state.sfxOn, soundOn: state.soundOn, log: Sfx.log.slice(), hasCtx: !!Sfx.ctx }; },
+      storageVersion: STORAGE_VERSION,
+      COLOR_ITEMS: COLOR_ITEMS,
+      COLOR_DRAWINGS: COLOR_DRAWINGS,
       getReveal: function (game) {
         var pill = document.getElementById(game + 'RevealPill');
         var en = document.getElementById(game + 'RevealEn');
