@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#FFF3DF">
 <meta name="description" content="انگلیسینو — آموزش دوزبانه جذاب و کاربردی کودکان با روش بازی‌محور؛ کاملاً آفلاین و بدون تبلیغ برای کودکان ۳ تا ۷ سال؛ ۸ دنیا، ۶۴ کلمه، ۳ سطح آموزشی (کلمه / دوکلمه / جمله) و ۶ بازی کودکانه.">
 <title>انگلیسینو — آموزش دوزبانه جذاب و کاربردی کودکان</title>
@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="انگلیسینو">
 <style>
-/* جلوگیری از زوم دوتپ ناخواسته در iOS Safari؛ پینچ‌زوم حفظ می‌شود */
-html, body, button, a, input, select, textarea, label, [role="button"] { touch-action: manipulation; }
+/* قفل کامل زوم و پرش دبل‌تپ در iOS Safari — touch-action سراسری (دکمه‌ها و بادکنک‌ها در JS برای لمس تند مستثنا شده‌اند) */
+*, *::before, *::after { touch-action: manipulation; }
 /* =====================================================================
    انگلیسینو — نسخهٔ ۲.۳ (v2.3)
    استایل کتاب‌قصه‌ای کودکانه، راست‌به‌چپ، موبایل‌اول و تبلت‌محور
@@ -5111,6 +5111,30 @@ body.no-scroll {
 <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
+/* قفل کامل زوم و پرش دبل‌تپ در iOS Safari — فقط دبل‌تپ هم‌نقطه (≤۳۴۰ms و ≤۳۲px) را می‌گیرد؛
+   اسکرول، پینچ‌زوم، تایپ در کادرها و لمس‌های تندِ مجزا دست‌نخورده می‌مانند */
+(function(){
+  var lastT=0, lastX=0, lastY=0, moved=false, sx=0, sy=0;
+  document.addEventListener('touchstart', function(e){
+    if(e.touches.length===1){ moved=false; sx=e.touches[0].clientX; sy=e.touches[0].clientY; }
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(e.touches.length===1 && Math.hypot(e.touches[0].clientX-sx, e.touches[0].clientY-sy)>12) moved=true;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(moved || (e.touches && e.touches.length>0) || !e.changedTouches || e.changedTouches.length!==1) return;
+    var t=e.target;
+    if(t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], button, [data-balloon]')) return;
+    var x=e.changedTouches[0].clientX, y=e.changedTouches[0].clientY, now=Date.now();
+    if(now-lastT<=340 && Math.hypot(x-lastX, y-lastY)<=32){ e.preventDefault(); lastT=0; return; }
+    lastT=now; lastX=x; lastY=y;
+  }, {passive:false});
+  document.addEventListener('dblclick', function(e){
+    var t=e.target;
+    if(t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], button, [data-balloon]')) return;
+    e.preventDefault();
+  }, {passive:false});
+})();
 /* =====================================================================
    انگلیسینو — نسخهٔ ۲.۳ (v2.3)
    منطق بازی (vanilla JS، بدون هیچ کتابخانهٔ خارجی)
