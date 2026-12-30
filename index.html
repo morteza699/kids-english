@@ -17,7 +17,22 @@
 <meta name="apple-mobile-web-app-title" content="انگلیسینو">
 <style>
 /* قفل کامل زوم و پرش دبل‌تپ در iOS Safari — touch-action سراسری (دکمه‌ها و بادکنک‌ها در JS برای لمس تند مستثنا شده‌اند) */
-*, *::before, *::after { touch-action: manipulation; }
+/* v3.2: حذف کامل انتخاب متن و منوی لمس طولانی iOS (کادر آبی و دستگیره‌های انتخاب روی ایموجی‌ها مثل 🔊 کارت حافظه) */
+*, *::before, *::after {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+input, textarea {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
 /* =====================================================================
    انگلیسینو — نسخهٔ ۳.۲ (v3.2) — ۵ برگ برندهٔ کافه‌بازار + ۸ آهنگ اختصاصی کارائوکهٔ آفلاین
    استایل کتاب‌قصه‌ای کودکانه، راست‌به‌چپ، موبایل‌اول و تبلت‌محور
@@ -914,9 +929,11 @@ input, select, textarea {
   color: var(--muted);
   font-weight: 600;
   line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* v3.2: زیرنویس سرصفحه به‌جای بریده‌شدن با «…» در ۳۶۰/۳۹۰px تمیز به خط دوم می‌رود */
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 .round-btn {
@@ -2296,15 +2313,74 @@ input, select, textarea {
 }
 
 .mem-front.sound {
-  font-size: 46px;
+  font-size: 38px;
   line-height: 1;
   background: linear-gradient(160deg, #FFFFFF, #E7F4FF);
+  /* v3.2: ایموجی 🔊 + برچسب کوچک «بشنو! / Listen» زیر آن — دیگر یک بلندگوی مرموز تنها نیست */
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  padding: 4px 4px 3px;
 }
 
 .mem-front.sound .mem-sound-ico {
   display: inline-block;
   -webkit-animation: soundPulse 1.5s ease-in-out infinite;
   animation: soundPulse 1.5s ease-in-out infinite;
+}
+
+.mem-front.sound .mem-listen-fa {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 900;
+  color: #2E6B96;
+  line-height: 1.3;
+}
+
+.mem-front.sound .mem-listen-en {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  color: #7A93A8;
+  line-height: 1.25;
+}
+
+/* v3.2: نشان کوچک کلمهٔ انگلیسی روی کارتِ جفت‌شده (تصویر / صدا) تا بچه و والد جفت درست را جشن بگیرند */
+.mem-badge {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  max-width: 92%;
+  padding: 1px 8px 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 0 #8FE0B5, 0 0 0 1.5px #5ED6A0;
+  color: #1F7A53;
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 1.55;
+  direction: ltr;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mem-card.matched .mem-front.pic,
+.mem-card.matched .mem-front.sound {
+  padding-bottom: 20px;
+}
+
+.mem-card.matched .mem-front.pic svg {
+  width: 52px;
+  height: 52px;
+}
+
+.mem-card.matched .mem-front.sound {
+  font-size: 30px;
 }
 
 @-webkit-keyframes soundPulse {
@@ -8382,7 +8458,7 @@ body.no-scroll {
       var front;
       if (c.kind === 'pic') front = '<span class="mem-face mem-front pic">' + artInner(c.item) + '</span>';
       else if (c.kind === 'word') front = '<span class="mem-face mem-front word" dir="ltr" lang="en">' + c.item.word + '</span>';
-      else front = '<span class="mem-face mem-front sound"><span class="mem-sound-ico" aria-hidden="true">🔊</span></span>';
+      else front = '<span class="mem-face mem-front sound"><span class="mem-sound-ico" aria-hidden="true">🔊</span><span class="mem-listen-fa">بشنو!</span><span class="mem-listen-en" dir="ltr" lang="en">Listen</span></span>';
       html += '<button class="mem-card" type="button" data-idx="' + i + '" data-item-id="' + c.itemId + '" data-kind="' + c.kind + '" aria-label="کارت حافظه">'
         + '<span class="mem-face mem-back" aria-hidden="true">★</span>' + front + '</button>';
     });
@@ -8391,6 +8467,19 @@ body.no-scroll {
     $$('.mem-card', grid).forEach(function (b) {
       b.addEventListener('click', function () { memoryPick(b); });
     });
+  }
+
+  /* v3.2: روی کارتِ جفت‌شده (تصویر یا صدا) یک نشان کوچک از کلمهٔ انگلیسی می‌گذاریم؛ کارت کلمه خودش کلمه را نشان می‌دهد */
+  function addMemoryWordBadge(cardBtn, card) {
+    if (!cardBtn || !card || !card.item || card.kind === 'word') return;
+    var front = cardBtn.querySelector('.mem-front');
+    if (!front || front.querySelector('.mem-badge')) return;
+    var badge = document.createElement('span');
+    badge.className = 'mem-badge';
+    badge.setAttribute('dir', 'ltr');
+    badge.setAttribute('lang', 'en');
+    badge.textContent = card.item.word;
+    front.appendChild(badge);
   }
 
   function memoryPick(btn) {
@@ -8419,6 +8508,8 @@ body.no-scroll {
       setTimeout(function () {
         first.btn.classList.add('matched');
         btn.classList.add('matched');
+        addMemoryWordBadge(first.btn, first.card);
+        addMemoryWordBadge(btn, card);
         Sfx.sparkle();
         markPracticed(card.itemId);
         mem.matched++;
