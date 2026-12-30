@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFF3DF">
+<title>کالیبراسیون تایم‌کد آهنگ — انگلیسینو</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url("assets/fonts/Vazirmatn-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --cream: #FFF8EC;
+  --cream-2: #FFF1DC;
+  --ink: #3E2C1D;
+  --muted: #8B7561;
+  --coral: #FF7B8A;
+  --coral-d: #E45A6C;
+  --mint: #5ED6A0;
+  --mint-d: #35AE7E;
+  --sky: #5BB8FF;
+  --sky-d: #2F8BD4;
+  --butter: #FFC94D;
+  --butter-d: #DB8F14;
+  --lav: #A78BFA;
+  --lav-d: #7159D4;
+  --white: #FFFFFF;
+  --line: #EBD9C2;
+  --gold: #FFC94D;
+  --gold-d: #DB8F14;
+  --ok: #1E9E6E;
+  --danger: #D14343;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+textarea {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  direction: rtl;
+  background-color: #FFEACF;
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(circle at 92% 12%, rgba(200, 236, 255, 0.8) 0, rgba(200, 236, 255, 0) 30%),
+    radial-gradient(circle at 88% 88%, rgba(226, 214, 255, 0.75) 0, rgba(226, 214, 255, 0) 36%),
+    radial-gradient(circle at 8% 90%, rgba(206, 246, 226, 0.8) 0, rgba(206, 246, 226, 0) 34%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+button:focus { outline: none; }
+
+.wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 128px;
+}
+
+/* ---------- Header ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--butter), var(--coral));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 6px 14px rgba(228, 90, 108, 0.28);
+  flex: 0 0 auto;
+}
+.top h1 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.35;
+}
+.top .sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+.howto {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px dashed var(--line);
+  border-radius: 16px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.9;
+}
+.howto b { color: var(--coral-d); }
+.kbd {
+  display: inline-block;
+  direction: ltr;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 0 5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--cream);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(128, 96, 60, 0.08);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.card-title {
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-title .num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--butter);
+  color: var(--ink);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-weight: 800;
+}
+
+/* ---------- Song chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  flex: 0 0 auto;
+  border-radius: 14px;
+  background: var(--white);
+  border: 2px solid var(--line);
+  padding: 7px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-height: 48px;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  position: relative;
+}
+.chip:active { transform: scale(0.97); }
+.chip .dur { font-size: 10.5px; color: var(--muted); font-weight: 600; direction: ltr; }
+.chip.active {
+  background: #FFF6DB;
+  border-color: var(--butter-d);
+  box-shadow: 0 4px 10px rgba(219, 143, 20, 0.18);
+}
+.chip .dot {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.chip.done .dot { background: var(--mint); }
+.chip.partial .dot { background: var(--butter); }
+
+/* ---------- Player ---------- */
+.now {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.now .fa { font-weight: 800; font-size: 15px; }
+.now .en { font-size: 11.5px; color: var(--muted); direction: ltr; }
+.times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  direction: ltr;
+  font-weight: 600;
+}
+.times .cur { color: var(--coral-d); font-weight: 800; font-size: 14px; }
+#seek {
+  width: 100%;
+  height: 30px;
+  margin: 2px 0 6px;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  direction: ltr;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+#seek::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--coral) 0%, var(--butter) 60%, var(--line) 60%);
+  background-size: 100% 100%;
+}
+#seek::-moz-range-track {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--line);
+}
+#seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--coral);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+#seek::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--coral);
+}
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+.btn {
+  border-radius: 14px;
+  min-height: 48px;
+  padding: 9px 10px;
+  font-weight: 800;
+  font-size: 13.5px;
+  background: var(--white);
+  border: 2px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: transform 0.1s ease, filter 0.12s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.96); }
+.btn.play { background: var(--mint); border-color: var(--mint-d); color: #0F3B2A; }
+.btn.pause { background: var(--sky); border-color: var(--sky-d); color: #0D2C44; }
+.btn.restart { background: var(--lav); border-color: var(--lav-d); color: #241856; }
+
+.next-box {
+  margin-top: 10px;
+  background: #FFF6DB;
+  border: 2px dashed var(--butter-d);
+  border-radius: 14px;
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.next-box .en {
+  direction: ltr;
+  text-align: left;
+  display: block;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.next-box.all-done {
+  background: #E8FAF1;
+  border-color: var(--mint-d);
+  color: #0F5B41;
+}
+
+/* ---------- Lines ---------- */
+.lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.line {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 10px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+}
+.line.recorded { background: #F1FCF7; border-color: #A9E6CC; }
+.line.next {
+  border-color: var(--coral);
+  background: #FFF4F1;
+  box-shadow: 0 4px 12px rgba(255, 123, 138, 0.18);
+}
+.line .idx {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cream-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.line.recorded .idx { background: var(--mint); color: #0F3B2A; }
+.line.next .idx { background: var(--coral); color: #fff; }
+.line .body { flex: 1 1 auto; min-width: 0; }
+.line .en {
+  direction: ltr;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.line .fa { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+.line .times-col {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 11px;
+  direction: ltr;
+  font-weight: 700;
+  min-width: 88px;
+}
+.line .times-col .old { color: var(--muted); font-weight: 600; }
+.line .times-col .new { color: var(--ok); font-size: 13px; }
+.line .times-col .new.none { color: #B9A894; font-size: 11px; font-weight: 600; }
+.line.bad-order { border-color: var(--danger); }
+.line .warn { color: var(--danger); font-size: 10px; font-weight: 700; }
+
+/* ---------- Export ---------- */
+.copy-btn {
+  width: 100%;
+  background: var(--butter);
+  border-color: var(--butter-d);
+  color: var(--ink);
+  font-size: 14.5px;
+  min-height: 52px;
+}
+.copy-msg { margin: 8px 2px 6px; font-size: 12px; color: var(--ok); min-height: 18px; font-weight: 700; }
+.copy-msg.err { color: var(--danger); }
+#jsonOut {
+  width: 100%;
+  min-height: 130px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 10px;
+  direction: ltr;
+  text-align: left;
+  resize: vertical;
+  white-space: pre;
+  overflow: auto;
+}
+.export-note { font-size: 11.5px; color: var(--muted); margin: 6px 2px 0; }
+
+/* ---------- Sticky dock ---------- */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(255, 248, 236, 0) 0%, rgba(255, 248, 236, 0.94) 26%, rgba(255, 248, 236, 1) 100%);
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.dock .ghost {
+  flex: 0 0 auto;
+  background: var(--white);
+  border-color: var(--line);
+  font-size: 12.5px;
+  min-height: 62px;
+  padding: 8px 10px;
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.4;
+}
+.dock .big {
+  flex: 1 1 auto;
+  min-height: 62px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--coral), var(--coral-d));
+  border: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 8px 20px rgba(228, 90, 108, 0.35);
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.35;
+}
+.dock .big small { font-size: 10.5px; font-weight: 600; opacity: 0.9; }
+.dock .big:active { transform: scale(0.975); }
+.dock .big:disabled { filter: grayscale(0.5); opacity: 0.65; }
+
+/* ---------- Toast ---------- */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(62, 44, 29, 0.92);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 30;
+  max-width: 90vw;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.error-box {
+  background: #FFECEC;
+  border: 2px solid var(--danger);
+  color: var(--danger);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  display: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 620px) {
+  .wrap { padding-top: 22px; padding-left: 20px; padding-right: 20px; }
+  .top h1 { font-size: 20px; }
+  .chips { flex-wrap: nowrap; }
+  .line .en { font-size: 14px; }
+  .dock { padding-left: 20px; padding-right: 20px; }
+}
+@media (max-width: 359px) {
+  .controls { grid-template-columns: 1fr; }
+  .dock .ghost { font-size: 11px; padding: 8px 7px; }
+  .dock .big { font-size: 14.5px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">🎯</div>
+    <div>
+      <h1>کالیبراسیون تایم‌کد کارائوکه</h1>
+      <p class="sub">انگلیسینو · ابزار شخصی تنظیم زمان شروع هر خط آهنگ</p>
+    </div>
+  </div>
+
+  <div class="howto" id="howto">
+    <b>روش کار:</b> ۱) آهنگ را انتخاب و پخش کن. ۲) وقتی هر خط <b>شروع به خوانده‌شدن کرد</b>، دکمهٔ بزرگ «🎯 ثبت زمان خط بعدی» را بزن (در دسکتاپ: کلید <span class="kbd">Space</span>). ۳) بعد از ۸ خط، دکمهٔ «📋 کپی JSON» را بزن. زمان‌ها خودکار در همین مرورگر ذخیره می‌شوند تا بین آهنگ‌ها جابه‌جا شوی و چیزی نپرد.
+  </div>
+
+  <div class="error-box" id="errorBox"></div>
+
+  <section class="card">
+    <div class="card-title"><span class="num">۱</span> آهنگ را انتخاب کن</div>
+    <div class="chips" id="songChips"></div>
+  </section>
+
+  <section class="card">
+    <div class="now">
+      <span class="fa" id="nowTitleFa">—</span>
+      <span class="en" id="nowTitleEn"></span>
+    </div>
+    <div class="times">
+      <span class="cur" id="timeNow">0.00s</span>
+      <span id="timeTotal">0.00s</span>
+    </div>
+    <input type="range" id="seek" min="0" max="1" step="0.01" value="0" dir="ltr" aria-label="نوار پیشرفت آهنگ">
+    <div class="controls">
+      <button type="button" id="playBtn" class="btn play">▶️ پخش</button>
+      <button type="button" id="pauseBtn" class="btn pause">⏸️ توقف</button>
+      <button type="button" id="restartBtn" class="btn restart">🔁 از اول</button>
+    </div>
+    <div class="next-box" id="nextBox"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span class="num">۲</span> خط‌های آهنگ <span style="font-weight:500;font-size:11.5px;color:var(--muted)">(برای ثبت دوباره روی هر خط بزن)</span></div>
+    <ol class="lines" id="linesList"></ol>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span class="num">۳</span> خروجی JSON آمادهٔ songs.json</div>
+    <button type="button" id="copyBtn" class="btn copy-btn">📋 کپی JSON همهٔ آهنگ‌ها</button>
+    <p class="copy-msg" id="copyMsg"></p>
+    <textarea id="jsonOut" rows="8" readonly spellcheck="false" dir="ltr" aria-label="خروجی JSON"></textarea>
+    <p class="export-note">اگر دکمهٔ کپی در iOS کار نکرد، متن بالا را لمس کن، «همه را انتخاب» و Copy بزن.</p>
+  </section>
+</div>
+
+<div class="dock">
+  <button type="button" id="undoBtn" class="btn ghost">↩️ برگرداندن<br>خط قبلی</button>
+  <button type="button" id="markBtn" class="btn big">🎯 ثبت زمان خط بعدی<small>در کامپیوتر کلید Space</small></button>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="audio" preload="metadata" playsinline></audio>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'kidsEnglishCalibV1';
+  var FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+
+  function faNum(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return FA_DIGITS[+d]; });
+  }
+  function fmtSec(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    return t.toFixed(2) + 's';
+  }
+
+  var audio = document.getElementById('audio');
+  var chipsEl = document.getElementById('songChips');
+  var linesEl = document.getElementById('linesList');
+  var nowTitleFa = document.getElementById('nowTitleFa');
+  var nowTitleEn = document.getElementById('nowTitleEn');
+  var timeNow = document.getElementById('timeNow');
+  var timeTotal = document.getElementById('timeTotal');
+  var seek = document.getElementById('seek');
+  var playBtn = document.getElementById('playBtn');
+  var pauseBtn = document.getElementById('pauseBtn');
+  var restartBtn = document.getElementById('restartBtn');
+  var nextBox = document.getElementById('nextBox');
+  var markBtn = document.getElementById('markBtn');
+  var undoBtn = document.getElementById('undoBtn');
+  var copyBtn = document.getElementById('copyBtn');
+  var copyMsg = document.getElementById('copyMsg');
+  var jsonOut = document.getElementById('jsonOut');
+  var errorBox = document.getElementById('errorBox');
+  var toastEl = document.getElementById('toast');
+
+  var songs = [];
+  var calib = {};       // { songId: [start0 .. start7] } (null = not recorded yet)
+  var selectedId = null;
+  var nextIdx = 0;
+  var toastTimer = null;
+  var rafId = null;
+  var seeking = false;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1700);
+  }
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.style.display = msg ? 'block' : 'none';
+  }
+
+  function loadCalib() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      var obj = JSON.parse(raw);
+      return (obj && typeof obj === 'object') ? obj : {};
+    } catch (e) { return {}; }
+  }
+  function saveCalib() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(calib)); }
+    catch (e) { /* حافظهٔ خصوصی/پر — نادیده */ }
+  }
+  function getStarts(song) {
+    var id = song.id;
+    if (!Array.isArray(calib[id]) || calib[id].length !== 8) {
+      calib[id] = [null, null, null, null, null, null, null, null];
+    }
+    return calib[id];
+  }
+  function hasAny(starts) {
+    for (var i = 0; i < 8; i++) if (starts[i] != null) return true;
+    return false;
+  }
+  function isDone(starts) {
+    for (var i = 0; i < 8; i++) if (starts[i] == null) return false;
+    return true;
+  }
+
+  function currentSong() {
+    for (var i = 0; i < songs.length; i++) if (songs[i].id === selectedId) return songs[i];
+    return null;
+  }
+
+  function renderChips() {
+    chipsEl.innerHTML = '';
+    songs.forEach(function (song) {
+      var starts = (Array.isArray(calib[song.id]) && calib[song.id].length === 8) ? calib[song.id] : [null,null,null,null,null,null,null,null];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (song.id === selectedId ? ' active' : '') + (isDone(starts) ? ' done' : (hasAny(starts) ? ' partial' : ''));
+      btn.setAttribute('data-id', song.id);
+      var dot = document.createElement('span');
+      dot.className = 'dot';
+      var name = document.createElement('span');
+      name.textContent = song.titleFa || song.id;
+      var dur = document.createElement('span');
+      dur.className = 'dur';
+      dur.textContent = song.id + ' · ' + fmtSec(song.duration);
+      btn.appendChild(dot);
+      btn.appendChild(name);
+      btn.appendChild(dur);
+      btn.addEventListener('click', function () { selectSong(song.id); });
+      chipsEl.appendChild(btn);
+    });
+  }
+
+  function updateNext() {
+    var song = currentSong();
+    if (!song) return;
+    var starts = getStarts(song);
+    // اگر خط جاری پر است، اولین خط خالی بعدی (یا بعد از آن) را پیدا کن
+    if (nextIdx < 8 && starts[nextIdx] != null) {
+      var found = -1;
+      for (var i = 0; i < 8; i++) if (starts[i] == null) { found = i; break; }
+      nextIdx = (found === -1) ? 8 : found;
+    }
+    if (nextIdx >= 8) {
+      nextBox.className = 'next-box all-done';
+      nextBox.innerHTML = '🎉 همهٔ ۸ خط این آهنگ ثبت شد! حالا آهنگ بعدی را انتخاب کن یا JSON را کپی کن.';
+      markBtn.disabled = true;
+      markBtn.innerHTML = '✅ همهٔ ۸ خط ثبت شد<small>برای ویرایش روی یک خط بزن</small>';
+    } else {
+      var ln = song.lines[nextIdx];
+      nextBox.className = 'next-box';
+      nextBox.innerHTML = 'خط بعدی برای ثبت: <b>خط ' + faNum(nextIdx + 1) + ' از ۸</b>' +
+        '<span class="en">' + escapeHtml(ln.en) + '</span>';
+      markBtn.disabled = false;
+      markBtn.innerHTML = '🎯 ثبت زمان خط بعدی<small>خط ' + faNum(nextIdx + 1) + ' از ۸ · در کامپیوتر کلید Space</small>';
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderLines() {
+    var song = currentSong();
+    if (!song) return;
+    var starts = getStarts(song);
+    var lastVal = -1;
+    linesEl.innerHTML = '';
+    song.lines.forEach(function (line, idx) {
+      var val = starts[idx];
+      var badOrder = false;
+      if (val != null) {
+        if (lastVal >= 0 && val <= lastVal) badOrder = true;
+        lastVal = val;
+      }
+      var li = document.createElement('li');
+      li.className = 'line' + (val != null ? ' recorded' : '') + (idx === nextIdx && nextIdx < 8 ? ' next' : '') + (badOrder ? ' bad-order' : '');
+      li.setAttribute('data-idx', idx);
+      var idxEl = document.createElement('span');
+      idxEl.className = 'idx';
+      idxEl.textContent = faNum(idx + 1);
+      var body = document.createElement('div');
+      body.className = 'body';
+      var en = document.createElement('div');
+      en.className = 'en';
+      en.textContent = line.en;
+      var fa = document.createElement('div');
+      fa.className = 'fa';
+      fa.textContent = line.fa || '';
+      body.appendChild(en);
+      body.appendChild(fa);
+      var tc = document.createElement('div');
+      tc.className = 'times-col';
+      var oldEl = document.createElement('span');
+      oldEl.className = 'old';
+      oldEl.textContent = 'old ' + fmtSec(line.start);
+      var newEl = document.createElement('span');
+      newEl.className = 'new' + (val == null ? ' none' : '');
+      newEl.textContent = val == null ? '— ثبت نشده' : 'new ' + fmtSec(val);
+      tc.appendChild(oldEl);
+      tc.appendChild(newEl);
+      if (badOrder) {
+        var w = document.createElement('span');
+        w.className = 'warn';
+        w.textContent = 'ترتیب!';
+        tc.appendChild(w);
+      }
+      li.appendChild(idxEl);
+      li.appendChild(body);
+      li.appendChild(tc);
+      li.addEventListener('click', function () {
+        nextIdx = idx;
+        audio.pause();
+        if (isFinite(line.start)) { try { audio.currentTime = Math.max(0, line.start - 0.6); } catch (e) {} }
+        updateNext();
+        renderLines();
+        showToast('خط ' + faNum(idx + 1) + ' برای ثبت انتخاب شد');
+      });
+      linesEl.appendChild(li);
+    });
+    updateExport();
+  }
+
+  function updateExport() {
+    if (!songs.length) { jsonOut.value = ''; return; }
+    var out = songs.map(function (song) {
+      var starts = (Array.isArray(calib[song.id]) && calib[song.id].length === 8) ? calib[song.id] : [];
+      return {
+        id: song.id,
+        file: song.file,
+        titleEn: song.titleEn,
+        titleFa: song.titleFa,
+        duration: song.duration,
+        bytes: song.bytes,
+        lines: song.lines.map(function (ln, i) {
+          return {
+            en: ln.en,
+            fa: ln.fa,
+            start: (typeof starts[i] === 'number') ? starts[i] : ln.start
+          };
+        })
+      };
+    });
+    jsonOut.value = JSON.stringify(out, null, 2);
+    var doneCount = 0;
+    songs.forEach(function (s) {
+      var st = calib[s.id];
+      if (Array.isArray(st) && st.length === 8 && isDone(st)) doneCount++;
+    });
+    copyMsg.textContent = doneCount === songs.length
+      ? '✅ هر ۸ آهنگ کالیبره شد — آمادهٔ کپی'
+      : (doneCount > 0 ? ('آهنگ‌های کامل‌شده: ' + faNum(doneCount) + ' از ' + faNum(songs.length)) : '');
+    copyMsg.className = 'copy-msg';
+  }
+
+  function updateTimeUI() {
+    var d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (currentSong() ? currentSong().duration : 0);
+    var t = audio.currentTime || 0;
+    timeNow.textContent = fmtSec(t);
+    timeTotal.textContent = fmtSec(d);
+    if (!seeking) {
+      seek.max = String(d || 1);
+      seek.value = String(Math.min(t, d || 1));
+    }
+  }
+
+  function tick() {
+    updateTimeUI();
+    if (!audio.paused && !audio.ended) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function selectSong(id) {
+    var song = null;
+    for (var i = 0; i < songs.length; i++) if (songs[i].id === id) song = songs[i];
+    if (!song) return;
+    selectedId = id;
+    audio.pause();
+    audio.src = 'assets/songs/' + song.file;
+    try { audio.load(); } catch (e) {}
+    nowTitleFa.textContent = song.titleFa || song.id;
+    nowTitleEn.textContent = song.titleEn || '';
+    timeNow.textContent = '0.00s';
+    timeTotal.textContent = fmtSec(song.duration);
+    seek.max = String(song.duration || 1);
+    seek.value = '0';
+    var starts = getStarts(song);
+    nextIdx = 8;
+    for (var k = 0; k < 8; k++) if (starts[k] == null) { nextIdx = k; break; }
+    renderChips();
+    renderLines();
+    updateNext();
+  }
+
+  function recordCurrent() {
+    var song = currentSong();
+    if (!song) return;
+    var starts = getStarts(song);
+    if (nextIdx >= 8) {
+      showToast('همهٔ ۸ خط ثبت شده — روی خط موردنظر بزن یا «برگرداندن» را بزن');
+      return;
+    }
+    var t = Math.round((audio.currentTime || 0) * 100) / 100;
+    var idx = nextIdx;
+    starts[idx] = t;
+    saveCalib();
+    var found = -1;
+    for (var i = idx + 1; i < 8; i++) if (starts[i] == null) { found = i; break; }
+    nextIdx = (found === -1) ? 8 : found;
+    renderChips();
+    renderLines();
+    updateNext();
+    showToast('خط ' + faNum(idx + 1) + ' ثبت شد: ' + fmtSec(t) + ' ✅');
+  }
+
+  function undoLast() {
+    var song = currentSong();
+    if (!song) return;
+    var starts = getStarts(song);
+    var i = (nextIdx >= 8) ? 7 : nextIdx - 1;
+    while (i >= 0 && starts[i] == null) i--;
+    if (i < 0) { showToast('خطی برای برگرداندن نیست'); return; }
+    starts[i] = null;
+    nextIdx = i;
+    saveCalib();
+    renderChips();
+    renderLines();
+    updateNext();
+    showToast('خط ' + faNum(i + 1) + ' پاک شد ↩️');
+  }
+
+  function copyJson() {
+    var text = jsonOut.value;
+    copyMsg.textContent = 'در حال کپی...';
+    copyMsg.className = 'copy-msg';
+    function manualFallback() {
+      try {
+        jsonOut.focus();
+        jsonOut.select();
+        jsonOut.setSelectionRange(0, text.length);
+      } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) {
+        copyMsg.textContent = '✅ کپی شد! (روش جایگزین)';
+      } else {
+        copyMsg.textContent = '⚠️ کپی خودکار ممکن نشد — متن زیر را دستی انتخاب و Copy کن.';
+        copyMsg.className = 'copy-msg err';
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        copyMsg.textContent = '✅ کپی شد! حالا می‌توانی در songs.json جایگزین کنی.';
+        copyMsg.className = 'copy-msg';
+        showToast('JSON همهٔ آهنگ‌ها کپی شد 📋');
+      }).catch(function () { manualFallback(); });
+    } else {
+      manualFallback();
+    }
+  }
+
+  // ------- Events -------
+  playBtn.addEventListener('click', function () {
+    var p = audio.play();
+    if (p && p.catch) p.catch(function (err) {
+      showToast('پخش نشد — دوباره لمس کن');
+    });
+  });
+  pauseBtn.addEventListener('click', function () { audio.pause(); });
+  restartBtn.addEventListener('click', function () {
+    try { audio.currentTime = 0; } catch (e) {}
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+  markBtn.addEventListener('click', function () { recordCurrent(); });
+  undoBtn.addEventListener('click', function () { undoLast(); });
+  copyBtn.addEventListener('click', function () { copyJson(); });
+
+  seek.addEventListener('input', function () {
+    seeking = true;
+    var v = parseFloat(seek.value);
+    if (isFinite(v)) { try { audio.currentTime = v; } catch (e) {} }
+    timeNow.textContent = fmtSec(v);
+  });
+  seek.addEventListener('change', function () { seeking = false; });
+  seek.addEventListener('pointerup', function () { seeking = false; });
+  seek.addEventListener('touchend', function () { seeking = false; });
+
+  audio.addEventListener('loadedmetadata', function () {
+    if (isFinite(audio.duration) && audio.duration > 0) {
+      seek.max = String(audio.duration);
+    }
+    updateTimeUI();
+  });
+  audio.addEventListener('timeupdate', function () { if (!seeking) updateTimeUI(); });
+  audio.addEventListener('play', function () { if (!rafId) tick(); });
+  audio.addEventListener('pause', function () { updateTimeUI(); });
+  audio.addEventListener('ended', function () { updateTimeUI(); });
+  audio.addEventListener('error', function () {
+    if (audio.src) showToast('خطا در بارگذاری فایل صوتی');
+  });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.code !== 'Space' && e.key !== ' ') return;
+    var t = e.target;
+    var tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+    if (tag === 'textarea' || tag === 'input' || (t && t.isContentEditable)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!markBtn.disabled) recordCurrent();
+  }, true);
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) audio.pause();
+  });
+
+  // ------- Init -------
+  calib = loadCalib();
+  fetch('assets/songs/songs.json', { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      if (!Array.isArray(data) || !data.length) throw new Error('دادهٔ نامعتبر');
+      songs = data;
+      songs.forEach(function (s) { if (!Array.isArray(calib[s.id])) calib[s.id] = [null,null,null,null,null,null,null,null]; });
+      selectSong(songs[0].id);
+    })
+    .catch(function (err) {
+      showError('خطا در خواندن songs.json: ' + (err && err.message ? err.message : err));
+      renderLines();
+    });
+})();
+</script>
+</body>
+</html>
