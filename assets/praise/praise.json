@@ -1,0 +1,58 @@
+[
+  {
+    "index": 0,
+    "file": "praise-0.mp3",
+    "en": "Wooow! Great job!",
+    "duration": 3.49,
+    "bytes": 21548
+  },
+  {
+    "index": 1,
+    "file": "praise-1.mp3",
+    "en": "Awesome! You did it!",
+    "duration": 1.87,
+    "bytes": 11756
+  },
+  {
+    "index": 2,
+    "file": "praise-2.mp3",
+    "en": "Superstar! Yay!",
+    "duration": 2.45,
+    "bytes": 15356
+  },
+  {
+    "index": 3,
+    "file": "praise-3.mp3",
+    "en": "Yay! High five!",
+    "duration": 1.71,
+    "bytes": 10892
+  },
+  {
+    "index": 4,
+    "file": "praise-4.mp3",
+    "en": "Amazing work!",
+    "duration": 1.15,
+    "bytes": 7436
+  },
+  {
+    "index": 5,
+    "file": "praise-5.mp3",
+    "en": "Bravo, champion!",
+    "duration": 1.38,
+    "bytes": 8876
+  },
+  {
+    "index": 6,
+    "file": "praise-6.mp3",
+    "en": "Oh yeah! You rock!",
+    "duration": 1.36,
+    "bytes": 8732
+  },
+  {
+    "index": 7,
+    "file": "praise-7.mp3",
+    "en": "Way to go!",
+    "duration": 2.24,
+    "bytes": 14060
+  }
+]

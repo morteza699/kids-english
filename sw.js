@@ -1,5 +1,5 @@
 /* انگلیسینو — Service Worker آفلاین‌اول (بدون هیچ درخواست خارجی) */
-const CACHE_NAME = 'kids-english-v3.2';
+const CACHE_NAME = 'kids-english-v3.3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -26,12 +26,26 @@ const SONG_ASSETS = [
   './assets/songs/clothes.mp3',
 ];
 
+/* v3.3: ۸ کلیپ واقعی صدای تشویقی (۹۶.۳ کیلوبایت) + متادیتای JSON — پیش‌کش مجزا مثل آهنگ‌ها. */
+const PRAISE_ASSETS = [
+  './assets/praise/praise.json',
+  './assets/praise/praise-0.mp3',
+  './assets/praise/praise-1.mp3',
+  './assets/praise/praise-2.mp3',
+  './assets/praise/praise-3.mp3',
+  './assets/praise/praise-4.mp3',
+  './assets/praise/praise-5.mp3',
+  './assets/praise/praise-6.mp3',
+  './assets/praise/praise-7.mp3',
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_SHELL)
         .catch(() => {})
-        .then(() => Promise.all(SONG_ASSETS.map((url) => cache.add(url).catch(() => {})))))
+        .then(() => Promise.all(SONG_ASSETS.map((url) => cache.add(url).catch(() => {}))))
+        .then(() => Promise.all(PRAISE_ASSETS.map((url) => cache.add(url).catch(() => {})))))
       .then(() => self.skipWaiting())
   );
 });
@@ -69,7 +83,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // دارایی‌های ثابت (از جمله ۸ آهنگ MP3): از کش، در پس‌زمینه تازه‌سازی
+  // دارایی‌های ثابت (از جمله ۸ آهنگ MP3 و ۸ کلیپ تشویقی MP3): از کش، در پس‌زمینه تازه‌سازی
   event.respondWith(
     caches.match(req).then((cached) => {
       const network = fetch(req)

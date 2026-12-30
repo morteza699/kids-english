@@ -6185,6 +6185,7 @@ body.no-scroll {
 
 <div class="hand-hint" id="handHint" aria-hidden="true"><span>👆</span></div>
 <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<audio id="praiseAudio" preload="none" playsinline></audio>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* قفل کامل زوم و پرش دبل‌تپ در iOS Safari — فقط دبل‌تپ هم‌نقطه (≤۳۴۰ms و ≤۳۲px) را می‌گیرد؛
@@ -6229,17 +6230,18 @@ body.no-scroll {
      کلید «باز کردن همه (حالت تست)» در داشبورد والدین همچنان برای پیش‌نمایش قفل یا باز کردن موقت کار می‌کند. */
   var RELEASE_FREEMIUM = false;
 
-  /* ---------------------------------------------------------------- v2.3: celebratory English praise */
-  /* ۸ عبارت کوتاه و شاد انگلیسی + ترجمهٔ فارسی؛ هر بار تصادفی و بدون تکرار پشت‌سرهم. */
+  /* ---------------------------------------------------------------- v2.3/v3.3: celebratory English praise */
+  /* v3.3: ۸ عبارت شاد انگلیسی + ترجمهٔ فارسی + کلیپ واقعی MP3 (صدای Aoede در assets/praise/).
+     هر بار تصادفی و بدون تکرار پشت‌سرهم. */
   var PRAISE = [
-    { en: 'Wooow, great job!', fa: 'وای، عالی انجام دادی!' },
-    { en: 'Awesome! You did it!', fa: 'معرکه‌ای! تونستی!' },
-    { en: 'Superstar!', fa: 'ستارهٔ درخشان!' },
-    { en: 'Yay, high five!', fa: 'هورا، بزن قدش!' },
-    { en: 'Amazing work!', fa: 'کارت فوق‌العاده بود!' },
-    { en: 'Bravo, champion!', fa: 'آفرین قهرمان!' },
-    { en: 'You rock!', fa: 'محشری!' },
-    { en: 'Way to go!', fa: 'آفرین، عالی پیش رفتی!' }
+    { file: 'praise-0.mp3', en: 'Wooow! Great job!', fa: 'وای! عالی انجام دادی!' },
+    { file: 'praise-1.mp3', en: 'Awesome! You did it!', fa: 'معرکه‌ای! تونستی!' },
+    { file: 'praise-2.mp3', en: 'Superstar! Yay!', fa: 'ستارهٔ درخشان! هورا!' },
+    { file: 'praise-3.mp3', en: 'Yay! High five!', fa: 'هورا! بزن قدش!' },
+    { file: 'praise-4.mp3', en: 'Amazing work!', fa: 'کارت فوق‌العاده بود!' },
+    { file: 'praise-5.mp3', en: 'Bravo, champion!', fa: 'آفرین قهرمان!' },
+    { file: 'praise-6.mp3', en: 'Oh yeah! You rock!', fa: 'ایول! محشری!' },
+    { file: 'praise-7.mp3', en: 'Way to go!', fa: 'آفرین، عالی پیش رفتی!' }
   ];
   var praiseState = { lastIndex: -1, timer: null, current: null };
 
@@ -6249,7 +6251,7 @@ body.no-scroll {
       idx = (idx + 1) % PRAISE.length;
     }
     praiseState.lastIndex = idx;
-    return { index: idx, en: PRAISE[idx].en, fa: PRAISE[idx].fa };
+    return { index: idx, en: PRAISE[idx].en, fa: PRAISE[idx].fa, file: PRAISE[idx].file };
   }
 
   /* ---------------------------------------------------------------- helpers */
@@ -7485,8 +7487,66 @@ body.no-scroll {
       var scr = document.getElementById(screenId);
       if (!card || card.classList.contains('hidden')) return;
       if (scr && !scr.classList.contains('active')) return;
-      Speech.speak('praise-' + p.index, p.en, false, { rate: 0.96, pitch: 1.18 });
+      playPraise(p);
     }, 1000);
+  }
+
+  /* ---------------------------------------------------------------- v3.3: real recorded praise clips
+     هر برد = پخش assets/praise/praise-N.mp3 با یک <audio> سبک و جدا (#praiseAudio).
+     فقط state.soundOn مهم است (قطع افکت‌ها با sfxOn صدای تشویق را خاموش نمی‌کند).
+     اگر پخش یا فایل خطا داد، همان یک بار به TTS شاد قبلی (Speech.speak) برمی‌گردد. */
+  var praiseAudioState = { index: -1, src: '', playing: false, attempts: 0, fallbacks: 0, lastFallback: null };
+
+  function praiseEl() {
+    return document.getElementById('praiseAudio');
+  }
+
+  function stopPraiseAudio() {
+    var a = praiseEl();
+    if (a) {
+      try { a.pause(); } catch (e) {}
+      try { a.currentTime = 0; } catch (e) {}
+    }
+    praiseAudioState.playing = false;
+  }
+
+  function praiseFallback(p) {
+    praiseAudioState.fallbacks++;
+    praiseAudioState.playing = false;
+    praiseAudioState.lastFallback = 'praise-' + p.index;
+    Speech.speak('praise-' + p.index, p.en, false, { rate: 0.96, pitch: 1.18 });
+  }
+
+  function playPraise(p) {
+    if (!state.soundOn) return false;
+    if (songState.playing) stopSong(true);
+    var a = praiseEl();
+    if (!a) { praiseFallback(p); return false; }
+    stopPraiseAudio();
+    var file = (PRAISE[p.index] && PRAISE[p.index].file) ? PRAISE[p.index].file : ('praise-' + p.index + '.mp3');
+    var src = 'assets/praise/' + file;
+    a.setAttribute('src', src);
+    try { a.currentTime = 0; } catch (e) {}
+    praiseAudioState.index = p.index;
+    praiseAudioState.src = src;
+    praiseAudioState.attempts++;
+    praiseAudioState.playing = true;
+    var fellBack = false;
+    var fail = function (err) {
+      if (fellBack) return;
+      if (err && err.name === 'AbortError') return;
+      if (praiseAudioState.index !== p.index || !praiseAudioState.playing) return;
+      fellBack = true;
+      try { a.removeEventListener('error', onErr); } catch (e) {}
+      praiseFallback(p);
+    };
+    var onErr = function () { fail(null); };
+    try { a.addEventListener('error', onErr); } catch (e) {}
+    var pr;
+    try { pr = a.play(); }
+    catch (err) { fail(err); return false; }
+    if (pr && pr.catch) pr.catch(fail);
+    return true;
   }
 
   /* ---------------------------------------------------------------- confetti */
@@ -7686,6 +7746,7 @@ body.no-scroll {
 
   function showScreen(name) {
     stopSong(true);
+    stopPraiseAudio();
     hideHint();
     hintScreenKey = null;
     $$('.screen').forEach(function (s) {
@@ -9242,6 +9303,7 @@ body.no-scroll {
 
   function openOverlay(id) {
     stopSong(true);
+    stopPraiseAudio();
     var el = document.getElementById(id);
     if (!el) return;
     el.classList.add('open');
@@ -9662,6 +9724,7 @@ body.no-scroll {
     });
     document.getElementById('quizAgain').addEventListener('click', function () {
       Sfx.tap();
+      stopPraiseAudio();
       startQuiz();
     });
     document.getElementById('quizFinishBack').addEventListener('click', function () {
@@ -9686,6 +9749,7 @@ body.no-scroll {
     });
     document.getElementById('memoryAgain').addEventListener('click', function () {
       Sfx.tap();
+      stopPraiseAudio();
       startMemory();
     });
     document.getElementById('memoryDoneBack').addEventListener('click', function () {
@@ -9706,6 +9770,7 @@ body.no-scroll {
     });
     document.getElementById('balloonAgain').addEventListener('click', function () {
       Sfx.tap();
+      stopPraiseAudio();
       startBalloon();
     });
     document.getElementById('balloonDoneBack').addEventListener('click', function () {
@@ -9726,6 +9791,7 @@ body.no-scroll {
     });
     document.getElementById('feedAgain').addEventListener('click', function () {
       Sfx.tap();
+      stopPraiseAudio();
       startFeed();
     });
     document.getElementById('feedDoneBack').addEventListener('click', function () {
@@ -9846,7 +9912,7 @@ body.no-scroll {
       state.soundOn = !state.soundOn;
       saveState();
       renderSoundToggle();
-      if (state.soundOn) Sfx.pop(); else stopSong(true);
+      if (state.soundOn) Sfx.pop(); else { stopSong(true); stopPraiseAudio(); }
     });
     document.getElementById('pdReviewBtn').addEventListener('click', openBazaarReview);
     document.getElementById('pdReviewLater').addEventListener('click', dismissBazaarReview);
@@ -9885,7 +9951,15 @@ body.no-scroll {
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) Sfx.resume();
     });
-    window.addEventListener('pagehide', function () { stopSong(false); });
+    window.addEventListener('pagehide', function () { stopSong(false); stopPraiseAudio(); });
+
+    /* v3.3: پایان طبیعی کلیپ تشویق */
+    var praiseAudioNode = praiseEl();
+    if (praiseAudioNode) {
+      praiseAudioNode.addEventListener('ended', function () {
+        praiseAudioState.playing = false;
+      });
+    }
   }
 
   /* ---------------------------------------------------------------- init */
@@ -9920,7 +9994,16 @@ body.no-scroll {
       TIPS: TIPS,
       PRAISE: PRAISE,
       getPraise: function () {
-        return praiseState.current ? { en: praiseState.current.en, fa: praiseState.current.fa, index: praiseState.current.index, lastIndex: praiseState.lastIndex } : null;
+        return praiseState.current ? { en: praiseState.current.en, fa: praiseState.current.fa, index: praiseState.current.index, file: praiseState.current.file, lastIndex: praiseState.lastIndex } : null;
+      },
+      getPraiseAudio: function () {
+        var a = praiseEl();
+        return {
+          index: praiseAudioState.index, src: praiseAudioState.src, playing: praiseAudioState.playing,
+          attempts: praiseAudioState.attempts, fallbacks: praiseAudioState.fallbacks, lastFallback: praiseAudioState.lastFallback,
+          elementSrc: a ? (a.getAttribute('src') || '') : '', paused: a ? a.paused : true,
+          currentTime: a ? a.currentTime : 0, error: a && a.error ? a.error.code : null
+        };
       },
       levelNames: LEVEL_NAMES,
       getState: function () { return JSON.parse(JSON.stringify(state)); },
