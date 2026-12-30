@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#FFF3DF">
 <meta name="description" content="انگلیسینو — آموزش دوزبانه جذاب و کاربردی کودکان با روش بازی‌محور؛ کاملاً آفلاین و بدون تبلیغ برای کودکان ۳ تا ۷ سال؛ ۸ دنیا، ۶۴ کلمه، ۳ سطح آموزشی (کلمه / دوکلمه / جمله) و ۶ بازی کودکانه.">
 <title>انگلیسینو — آموزش دوزبانه جذاب و کاربردی کودکان</title>
+<meta property="og:title" content="انگلیسینو — آموزش دوزبانه جذاب و کاربردی کودکان">
+<meta property="og:description" content="آموزش دوزبانه جذاب و کاربردی کودکان با روش بازی‌محور؛ کاملاً آفلاین، بدون تبلیغ و بدون ثبت‌نام.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -6508,8 +6510,8 @@ body.no-scroll {
         return this.ctx;
       } catch (e) { return null; }
     },
-    /* v3: آزادسازی امن AudioContext روی هر لمس/کلیک (iOS Safari و WebView اندروید) */
-    unlock: function () {
+    /* v3: آزادسازی امن AudioContext روی هر لمس/کلیک (iOS Safari و WebView اندروید) — v3.1: نامش resume شد تا با زنگ ۳ نُتی unlock تداخل نداشته باشد */
+    resume: function () {
       if (!state.soundOn || !state.sfxOn) return;
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -8886,15 +8888,16 @@ body.no-scroll {
     });
 
     /* v3: پایدارسازی Web Audio روی iOS/Android — هر لمس/کلیک/کلید، AudioContext معلق را آزاد می‌کند */
+    /* v3.1: این‌ها فقط AudioContext را بی‌صدا resume می‌کنند (Sfx.resume) — نه زنگ ۳ نُتی Sfx.unlock */
     ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (evt) {
       try {
-        document.addEventListener(evt, function () { Sfx.unlock(); }, { passive: true, capture: true });
+        document.addEventListener(evt, function () { Sfx.resume(); }, { passive: true, capture: true });
       } catch (e) {
-        document.addEventListener(evt, function () { Sfx.unlock(); }, true);
+        document.addEventListener(evt, function () { Sfx.resume(); }, true);
       }
     });
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) Sfx.unlock();
+      if (!document.hidden) Sfx.resume();
     });
   }
 
