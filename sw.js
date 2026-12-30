@@ -1,5 +1,5 @@
 /* انگلیسینو — Service Worker آفلاین‌اول (بدون هیچ درخواست خارجی) */
-const CACHE_NAME = 'kids-english-v3.1';
+const CACHE_NAME = 'kids-english-v3.2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,10 +12,26 @@ const APP_SHELL = [
   './assets/fonts/Vazirmatn-wght.woff2',
 ];
 
+/* v3.2: ۸ آهنگ اختصاصی (۱.۷۸ مگابایت) + متن JSON برای کارائوکهٔ ۱۰۰٪ آفلاین.
+   هر فایل جدا کش می‌شود تا نبودن/خطای یک فایل هرگز کش بقیه و پوستهٔ اپ را خراب نکند. */
+const SONG_ASSETS = [
+  './assets/songs/songs.json',
+  './assets/songs/colors.mp3',
+  './assets/songs/animals.mp3',
+  './assets/songs/food.mp3',
+  './assets/songs/park.mp3',
+  './assets/songs/feelings.mp3',
+  './assets/songs/home.mp3',
+  './assets/songs/numbers.mp3',
+  './assets/songs/clothes.mp3',
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL).catch(() => {}))
+      .then((cache) => cache.addAll(APP_SHELL)
+        .catch(() => {})
+        .then(() => Promise.all(SONG_ASSETS.map((url) => cache.add(url).catch(() => {})))))
       .then(() => self.skipWaiting())
   );
 });
@@ -53,12 +69,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // دارایی‌های ثابت: از کش، در پس‌زمینه تازه‌سازی
+  // دارایی‌های ثابت (از جمله ۸ آهنگ MP3): از کش، در پس‌زمینه تازه‌سازی
   event.respondWith(
     caches.match(req).then((cached) => {
       const network = fetch(req)
         .then((res) => {
-          if (res && res.ok) {
+          // پاسخ‌های ۲۰۶ (Range) قابل ذخیره در Cache API نیستند؛ فقط ۲۰۰ کامل ذخیره می‌شود
+          if (res && res.status === 200) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
           }

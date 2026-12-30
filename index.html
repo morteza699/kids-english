@@ -19,7 +19,7 @@
 /* قفل کامل زوم و پرش دبل‌تپ در iOS Safari — touch-action سراسری (دکمه‌ها و بادکنک‌ها در JS برای لمس تند مستثنا شده‌اند) */
 *, *::before, *::after { touch-action: manipulation; }
 /* =====================================================================
-   انگلیسینو — نسخهٔ ۳ (v3) — با ۵ برگ برندهٔ کافه‌بازار
+   انگلیسینو — نسخهٔ ۳.۲ (v3.2) — ۵ برگ برندهٔ کافه‌بازار + ۸ آهنگ اختصاصی کارائوکهٔ آفلاین
    استایل کتاب‌قصه‌ای کودکانه، راست‌به‌چپ، موبایل‌اول و تبلت‌محور
    سازگار با Android 9 (WebView/Chrome 69+):
    - کارت‌ها با fade + pop/scale (بدون چرخش سه‌بعدی، سازگار با Safari آیفون)
@@ -4324,17 +4324,18 @@ body.no-scroll {
   color: #8B7561;
 }
 
-/* ------------------------------------------------ v3: world mini-rhyme */
-.world-rhyme {
-  border-radius: 24px;
-  padding: 10px 12px 11px;
+/* ------------------------------------------------ v3.2: world karaoke song player (۸ آهنگ اختصاصی آفلاین) */
+.world-song {
+  border-radius: 26px;
+  padding: 11px 12px 12px;
   margin-bottom: 12px;
-  background: linear-gradient(135deg, #F3EEFF, #E4F3FF);
-  box-shadow: 0 6px 0 #D7CEEF, 0 10px 18px rgba(80, 50, 20, 0.08);
+  background: linear-gradient(160deg, #FFF6D8 0%, #FFE7F0 55%, #E3F3FF 100%);
+  box-shadow: 0 6px 0 #E6D2BB, 0 12px 20px rgba(80, 50, 20, 0.09);
+  border: 2px solid #FFFFFF;
   text-align: center;
 }
 
-.world-rhyme .wr-head {
+.world-song .ws-head {
   display: -webkit-box;
   display: -webkit-flex;
   display: flex;
@@ -4344,13 +4345,13 @@ body.no-scroll {
   -webkit-box-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
-.world-rhyme .wr-ico {
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
+.world-song .ws-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
   background: #FFFFFF;
   display: -webkit-box;
   display: -webkit-flex;
@@ -4361,65 +4362,246 @@ body.no-scroll {
   -webkit-box-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  font-size: 16px;
-  margin-left: 6px;
+  font-size: 18px;
+  margin-left: 7px;
   -webkit-flex: none;
   flex: none;
-  box-shadow: 0 2px 0 rgba(120, 85, 40, 0.1);
+  box-shadow: 0 2px 0 rgba(120, 85, 40, 0.12);
 }
 
-.world-rhyme .wr-title b {
+.world-song .ws-title {
+  min-width: 0;
+  text-align: right;
+}
+
+.world-song .ws-title b {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 900;
   color: #5B4A85;
   line-height: 1.35;
 }
 
-.world-rhyme .wr-title .en-sub {
+.world-song .ws-title .en-sub {
   display: block;
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 700;
   color: #7D6E9A;
   line-height: 1.2;
 }
 
-.world-rhyme .wr-line {
-  font-size: 15.5px;
+.world-song .ws-badge {
+  display: inline-block;
+  font-size: 9.5px;
   font-weight: 800;
-  color: #3E2C1D;
-  line-height: 1.6;
-  direction: ltr;
-  border-radius: 12px;
-  padding: 1px 6px;
-  -webkit-transition: background 0.2s ease, color 0.2s ease;
-  transition: background 0.2s ease, color 0.2s ease;
+  color: #8A5A1F;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin: 0 0 7px;
+  line-height: 1.55;
+  box-shadow: 0 1px 0 rgba(160, 110, 50, 0.14);
 }
 
-.world-rhyme .wr-line.active {
-  background: #FFE99A;
+.world-song .ws-lyrics {
+  list-style: none;
+  position: relative;
+  margin: 0 0 8px;
+  padding: 4px 5px;
+  max-height: 208px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1.5px rgba(230, 205, 170, 0.55);
+  text-align: right;
+}
+
+.world-song .ws-lyrics li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.world-song .ws-line {
+  display: block;
+  position: relative;
+  width: 100%;
+  border: none;
+  background: transparent;
+  border-radius: 14px;
+  padding: 6px 22px 6px 10px;
+  margin: 2px 0;
+  text-align: right;
+  color: #6B5B7E;
+  -webkit-transition: background 0.22s ease, color 0.22s ease;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.world-song .ws-line .ws-note {
+  display: none;
+  position: absolute;
+  right: 7px;
+  top: 9px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.world-song .ws-line .ws-en {
+  display: block;
+  direction: ltr;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #4A3A5E;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.world-song .ws-line .ws-fa {
+  display: block;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #9A8798;
+  line-height: 1.75;
+  margin-top: 1px;
+}
+
+.world-song .ws-line.active {
+  background: linear-gradient(135deg, #FFEE9C, #FFD466);
+  box-shadow: 0 4px 0 #EFC04A, 0 7px 14px rgba(219, 143, 20, 0.28);
+  padding: 8px 22px 7px 10px;
+}
+
+.world-song .ws-line.active .ws-en {
+  font-size: 16px;
+  font-weight: 900;
   color: #6B3E08;
 }
 
-.world-rhyme .wr-fa {
+.world-song .ws-line.active .ws-fa {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #7A4A14;
+}
+
+.world-song .ws-line.active .ws-note {
+  display: block;
+  -webkit-animation: wsBounce 0.62s ease-in-out infinite;
+  animation: wsBounce 0.62s ease-in-out infinite;
+}
+
+@-webkit-keyframes wsBounce {
+  0%, 100% { -webkit-transform: translateY(0); transform: translateY(0); }
+  50% { -webkit-transform: translateY(-3px); transform: translateY(-3px); }
+}
+
+@keyframes wsBounce {
+  0%, 100% { -webkit-transform: translateY(0); transform: translateY(0); }
+  50% { -webkit-transform: translateY(-3px); transform: translateY(-3px); }
+}
+
+.world-song .ws-controls {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.world-song .ws-play {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  max-width: 230px;
+  min-height: 50px;
+  padding: 6px 10px 8px;
+  margin: 0 4px;
+  font-size: 14px;
+}
+
+.world-song .ws-replay {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  min-height: 50px;
+  padding: 6px 12px 8px;
+  margin: 0 4px;
+  font-size: 12.5px;
+}
+
+.world-song .ws-progress-row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  direction: ltr;
+  margin-top: 2px;
+}
+
+.world-song .ws-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FFB84D 0%, #EAD9C2 0%);
+  margin: 0 8px 0 2px;
+  padding: 0;
+  border: none;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(120, 85, 40, 0.18);
+}
+
+.world-song .ws-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FF7B8A;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 5px rgba(120, 60, 40, 0.35);
+  cursor: pointer;
+}
+
+.world-song .ws-progress::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FF7B8A;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 5px rgba(120, 60, 40, 0.35);
+  cursor: pointer;
+}
+
+.world-song .ws-progress::-moz-range-track {
+  background: transparent;
+}
+
+.world-song .ws-time {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  min-width: 68px;
+  text-align: right;
   font-size: 11px;
-  font-weight: 700;
-  color: #6B5B7A;
-  line-height: 1.85;
-  margin: 3px 0 8px;
-}
-
-.world-rhyme .wr-note {
-  font-size: 9px;
-  font-weight: 700;
-  color: #8B7CA6;
-  line-height: 1.6;
-  margin: 0 0 8px;
-}
-
-.world-rhyme .wr-btn {
-  max-width: 320px;
-  margin: 0 auto;
+  font-weight: 800;
+  color: #7C6A5A;
 }
 
 /* ------------------------------------------------ v3: Color & Hear game */
@@ -4851,7 +5033,7 @@ body.no-scroll {
     margin-left: auto;
     margin-right: auto;
   }
-  .color-count, .color-actions, .world-rhyme {
+  .color-count, .color-actions, .world-song {
     max-width: 620px;
     margin-left: auto;
     margin-right: auto;
@@ -5278,16 +5460,22 @@ body.no-scroll {
 
       <div class="world-banner" id="worldBanner"></div>
 
-      <div class="world-rhyme" id="worldRhyme">
-        <div class="wr-head">
-          <span class="wr-ico" aria-hidden="true">🎵</span>
-          <span class="wr-title"><b>شعرکِ دنیا</b><span class="en-sub" dir="ltr" lang="en">World Rhyme</span></span>
+      <div class="world-song" id="worldSong" data-world="" data-playing="false">
+        <div class="ws-head">
+          <span class="ws-ico" aria-hidden="true">🎵</span>
+          <span class="ws-title"><b id="wsTitle">آهنگ دنیا</b><span class="en-sub" id="wsTitleEn" dir="ltr" lang="en">World Song</span></span>
         </div>
-        <p class="wr-line" id="wrLine1" dir="ltr" lang="en"></p>
-        <p class="wr-line" id="wrLine2" dir="ltr" lang="en"></p>
-        <p class="wr-fa" id="wrFa"></p>
-        <p class="wr-note" id="wrNote">🎼 شعر کلاسیک کودکانه — مالکیت عمومی (Public Domain)</p>
-        <button class="candy-btn btn-lav wide wr-btn" id="rhymeBtn" type="button"><span class="btn-copy">🎵 بشنو ریتم دنیا<span class="en-sub" dir="ltr" lang="en">Listen to the Rhythm</span></span></button>
+        <div class="ws-badge" id="wsBadge">🎵 آهنگ اختصاصی انگلیسینو · آفلاین</div>
+        <ol class="ws-lyrics" id="wsLyrics" aria-label="متن آهنگ به انگلیسی و فارسی"></ol>
+        <div class="ws-controls">
+          <button class="candy-btn btn-coral ws-play" id="wsPlayBtn" type="button"><span class="btn-copy" id="wsPlayCopy">▶️ پخش آهنگ<span class="en-sub" dir="ltr" lang="en">Play Song</span></span></button>
+          <button class="candy-btn btn-lav ws-replay" id="wsReplayBtn" type="button"><span class="btn-copy">🔁 از اول<span class="en-sub" dir="ltr" lang="en">Replay</span></span></button>
+        </div>
+        <div class="ws-progress-row">
+          <input class="ws-progress" id="wsSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="پیشرفت آهنگ / Song progress">
+          <span class="ws-time" id="wsTime" dir="ltr">0:00 / 0:00</span>
+        </div>
+        <audio id="wsAudio" preload="none" playsinline></audio>
       </div>
 
       <div class="section-head">
@@ -5948,7 +6136,7 @@ body.no-scroll {
   }, {passive:false});
 })();
 /* =====================================================================
-   انگلیسینو — نسخهٔ ۲.۳ (v2.3)
+   انگلیسینو — نسخهٔ ۳.۲ (v3.2) — کارائوکهٔ ۸ آهنگ اختصاصی آفلاین
    منطق بازی (vanilla JS، بدون هیچ کتابخانهٔ خارجی)
    سازگار با Android 9 WebView (ES2015/ES2019-safe) — بدون متغیرهای جست‌وجوی پیشرفته
    ===================================================================== */
@@ -6187,6 +6375,410 @@ body.no-scroll {
     }
   ];
 
+  /* v3.2: ۸ آهنگ اختصاصی ۱۰۰٪ اصلی انگلیسینو — عیناً همان دادهٔ assets/songs/songs.json (آفلاین، بدون هیچ فچ/شبکه) */
+  var SONGS = [
+   {
+    "id": "colors",
+    "file": "colors.mp3",
+    "titleEn": "Colors & Shapes",
+    "titleFa": "رنگ‌ها و شکل‌ها",
+    "duration": 40.296,
+    "bytes": 242300,
+    "lines": [
+     {
+      "en": "Red like an apple, sweet and bright,",
+      "fa": "قرمز مثل یک سیب، شیرین و درخشان،",
+      "start": 1.06
+     },
+     {
+      "en": "Yellow like the sun that shines so light!",
+      "fa": "زرد مثل خورشید که قشنگ می‌درخشه!",
+      "start": 5.9
+     },
+     {
+      "en": "Blue is the sky way up so high,",
+      "fa": "آبی رنگ آسمون اون بالا بالاها،",
+      "start": 10.73
+     },
+     {
+      "en": "Green is the grass where the bunnies hop by!",
+      "fa": "سبز رنگ چمنه که خرگوشا روش می‌پرن!",
+      "start": 15.56
+     },
+     {
+      "en": "Look around, what can you see?",
+      "fa": "دور و برت رو نگاه کن، چی می‌بینی؟",
+      "start": 20.4
+     },
+     {
+      "en": "Colors and shapes for you and me!",
+      "fa": "رنگ‌ها و شکل‌ها برای من و تو!",
+      "start": 25.24
+     },
+     {
+      "en": "Circle and triangle, square so neat,",
+      "fa": "دایره و مثلث و مربع مرتب،",
+      "start": 30.07
+     },
+     {
+      "en": "Learning English is fun and sweet!",
+      "fa": "یادگیری انگلیسی خیلی شیرین و باحاله!",
+      "start": 34.9
+     }
+    ]
+   },
+   {
+    "id": "animals",
+    "file": "animals.mp3",
+    "titleEn": "Happy Animals",
+    "titleFa": "حیوانات شاد",
+    "duration": 38.904,
+    "bytes": 233948,
+    "lines": [
+     {
+      "en": "Little cat is sleepy, curling up so small,",
+      "fa": "گربهٔ کوچولو خواب‌آلوده، یه گوشه لولو می‌خوره،",
+      "start": 0.02
+     },
+     {
+      "en": "Happy dog says woof woof, come and play with the ball!",
+      "fa": "سگ شاد می‌گه ووف ووف، بیا با توپ بازی کن!",
+      "start": 4.86
+     },
+     {
+      "en": "Duck can swim so softly, rabbit hops so high,",
+      "fa": "اردک آروم شنا می‌کنه، خرگوش خیلی بالا می‌پره،",
+      "start": 9.7
+     },
+     {
+      "en": "Little fish swims fast, bird can sing and fly!",
+      "fa": "ماهی کوچولو تند شنا می‌کنه، پرنده هم آواز می‌خونه هم پرواز می‌کنه!",
+      "start": 14.53
+     },
+     {
+      "en": "Big cow says moo moo, standing in the green,",
+      "fa": "گاو بزرگ می‌گه موو موو، وسط سبزه‌ها ایستاده،",
+      "start": 19.37
+     },
+     {
+      "en": "Brown bear smiles widely, kindest bear I've seen!",
+      "fa": "خرس قهوه‌ای خیلی خندونه، مهربون‌ترین خرسی که دیدم!",
+      "start": 24.21
+     },
+     {
+      "en": "Animals are singing, happy as can be,",
+      "fa": "حیوون‌ها دارن آواز می‌خونن، خیلی خوشحال و شادن،",
+      "start": 29.04
+     },
+     {
+      "en": "Come and sing together, sing along with me!",
+      "fa": "بیا با هم بخونیم، با من هم‌آواز شو!",
+      "start": 33.88
+     }
+    ]
+   },
+   {
+    "id": "food",
+    "file": "food.mp3",
+    "titleEn": "Food & Drinks",
+    "titleFa": "خوراکی و نوشیدنی",
+    "duration": 38.568,
+    "bytes": 231932,
+    "lines": [
+     {
+      "en": "Yummy apple, crunchy, sweet,",
+      "fa": "سیب خوشمزه، ترد و شیرین،",
+      "start": 0.06
+     },
+     {
+      "en": "Cold milk makes my morning neat!",
+      "fa": "شیر سرد صبحم رو قشنگ و مرتب می‌کنه!",
+      "start": 4.85
+     },
+     {
+      "en": "Warm bread and egg to start the day,",
+      "fa": "نان گرم و تخم‌مرغ برای شروع روز،",
+      "start": 9.64
+     },
+     {
+      "en": "Cool water helps me run and play!",
+      "fa": "آب خنک کمکم می‌کنه بدوم و بازی کنم!",
+      "start": 14.43
+     },
+     {
+      "en": "Yellow banana, orange juice, too,",
+      "fa": "موز زرد، و آب‌پرتقال هم،",
+      "start": 19.22
+     },
+     {
+      "en": "These yummy foods are good for you!",
+      "fa": "این خوراکی‌های خوشمزه برای تو خوب‌اند!",
+      "start": 24.01
+     },
+     {
+      "en": "Birthday cake and yummy treats,",
+      "fa": "کیک تولد و خوراکی‌های خوشمزه،",
+      "start": 28.8
+     },
+     {
+      "en": "Happy tummy, happy feet!",
+      "fa": "شکم خوشحال، پاهای خوشحال!",
+      "start": 33.59
+     }
+    ]
+   },
+   {
+    "id": "park",
+    "file": "park.mp3",
+    "titleEn": "Park & Playground",
+    "titleFa": "پارک و شهربازی",
+    "duration": 38.544,
+    "bytes": 231788,
+    "lines": [
+     {
+      "en": "Slide goes whoosh and swing goes high,",
+      "fa": "سرسره وووش می‌ره و تاب می‌ره بالا،",
+      "start": 0.02
+     },
+     {
+      "en": "Seesaw up and down we fly!",
+      "fa": "الاکلنگ بالا و پایین، ما پرواز می‌کنیم!",
+      "start": 4.81
+     },
+     {
+      "en": "Round and round the carousel goes,",
+      "fa": "چرخ‌فلک دور و دور می‌چرخه،",
+      "start": 9.61
+     },
+     {
+      "en": "Balloon floats up above our toes!",
+      "fa": "بادکنک می‌ره بالا، بالای پنجه‌های پامون!",
+      "start": 14.4
+     },
+     {
+      "en": "Kite so high up in the blue,",
+      "fa": "بادبادک خیلی بالا توی آبی آسمون،",
+      "start": 19.2
+     },
+     {
+      "en": "Ice cream sweet for me and you!",
+      "fa": "بستنی شیرین برای من و تو!",
+      "start": 24.0
+     },
+     {
+      "en": "Sandbox fun all afternoon,",
+      "fa": "جعبه‌شنی و کلی بازی تا بعدازظهر،",
+      "start": 28.79
+     },
+     {
+      "en": "Park, we love you, come back soon!",
+      "fa": "پارک عزیز، دوستت داریم، زود دوباره برمی‌گردیم!",
+      "start": 33.58
+     }
+    ]
+   },
+   {
+    "id": "feelings",
+    "file": "feelings.mp3",
+    "titleEn": "Feelings & Actions",
+    "titleFa": "احساسات و حرکت",
+    "duration": 38.544,
+    "bytes": 231788,
+    "lines": [
+     {
+      "en": "Happy, happy, jump up high,",
+      "fa": "خوشحال، خوشحال، بلند بپر!",
+      "start": 0.2
+     },
+     {
+      "en": "Sleepy, sleepy, wave goodbye!",
+      "fa": "خواب‌آلود، خواب‌آلود، دست تکون بده، خداحافظ!",
+      "start": 4.97
+     },
+     {
+      "en": "Sad, sad, a little tear,",
+      "fa": "غمگین، غمگین، یه قطره اشک،",
+      "start": 9.74
+     },
+     {
+      "en": "Then we laugh and giggle here!",
+      "fa": "بعدش اینجا می‌خندیم و قهقهه می‌زنیم!",
+      "start": 14.52
+     },
+     {
+      "en": "Dance, dance, all around,",
+      "fa": "برقص، برقص، دور تا دور،",
+      "start": 19.29
+     },
+     {
+      "en": "Run, run, shake the ground!",
+      "fa": "بدو، بدو، زمین رو بلرزون!",
+      "start": 24.06
+     },
+     {
+      "en": "Open arms for a big hug,",
+      "fa": "بغل کن، یه بغل خیلی بزرگ!",
+      "start": 28.83
+     },
+     {
+      "en": "Snuggle close and feel the love!",
+      "fa": "خودتو بچسبون و عشق رو حس کن!",
+      "start": 33.61
+     }
+    ]
+   },
+   {
+    "id": "home",
+    "file": "home.mp3",
+    "titleEn": "Home & Toys",
+    "titleFa": "خانه و اسباب‌بازی",
+    "duration": 38.664,
+    "bytes": 232508,
+    "lines": [
+     {
+      "en": "Welcome to my happy house,",
+      "fa": "به خونهٔ شاد من خوش اومدی،",
+      "start": 0.1
+     },
+     {
+      "en": "Open the door, quiet as a mouse!",
+      "fa": "در رو باز کن، مثل یه موش کوچولو آروم!",
+      "start": 4.86
+     },
+     {
+      "en": "Soft soft bed and little chair,",
+      "fa": "تخت نرم و ناز و یه صندلی کوچولو،",
+      "start": 9.62
+     },
+     {
+      "en": "Big round ball is rolling there!",
+      "fa": "یه توپ بزرگ و گرد داره اونجا قل می‌خوره!",
+      "start": 14.38
+     },
+     {
+      "en": "Teddy bear is soft and sweet,",
+      "fa": "عروسک خرس نرم و بامزه‌ست،",
+      "start": 19.14
+     },
+     {
+      "en": "Train goes choo-choo down the street!",
+      "fa": "قطار می‌گه چوچو، توی خیابون راه می‌افته!",
+      "start": 23.9
+     },
+     {
+      "en": "Blocks go up, one, two, three,",
+      "fa": "مکعب‌ها رو بذار رو هم، یک، دو، سه،",
+      "start": 28.66
+     },
+     {
+      "en": "Build a tower high for you and me!",
+      "fa": "یه برج بلند بساز برای من و تو!",
+      "start": 33.42
+     }
+    ]
+   },
+   {
+    "id": "numbers",
+    "file": "numbers.mp3",
+    "titleEn": "Numbers & Counting",
+    "titleFa": "اعداد و شمارش",
+    "duration": 38.448,
+    "bytes": 231212,
+    "lines": [
+     {
+      "en": "One, two, three, let's count and see!",
+      "fa": "یک، دو، سه، بیا بشماریم و ببینیم!",
+      "start": 0.58
+     },
+     {
+      "en": "Four, five, six, count with me!",
+      "fa": "چهار، پنج، شش، با من بشمار!",
+      "start": 5.28
+     },
+     {
+      "en": "Seven, eight, nine, ten, hooray!",
+      "fa": "هفت، هشت، نه، ده، هورا!",
+      "start": 9.97
+     },
+     {
+      "en": "Numbers make my happy day!",
+      "fa": "اعداد روزم رو خوشحال می‌کنن!",
+      "start": 14.66
+     },
+     {
+      "en": "One little sun up in the sky,",
+      "fa": "یه خورشید کوچولو توی آسمون،",
+      "start": 19.36
+     },
+     {
+      "en": "Two little birds that fly so high!",
+      "fa": "دو تا پرندهٔ کوچولو که خیلی بالا پرواز می‌کنن!",
+      "start": 24.06
+     },
+     {
+      "en": "Three little ducks go quack, quack, quack,",
+      "fa": "سه تا اردک کوچولو می‌گن کواک، کواک، کواک،",
+      "start": 28.75
+     },
+     {
+      "en": "Now let's count them all right back!",
+      "fa": "حالا بیا برگردیم و همه رو بشماریم!",
+      "start": 33.44
+     }
+    ]
+   },
+   {
+    "id": "clothes",
+    "file": "clothes.mp3",
+    "titleEn": "Clothes & Body",
+    "titleFa": "لباس و بدن",
+    "duration": 37.944,
+    "bytes": 228188,
+    "lines": [
+     {
+      "en": "Put on my hat, it's time to go,",
+      "fa": "کلاهم رو می‌ذارم، وقت رفتنه،",
+      "start": 0.0
+     },
+     {
+      "en": "Shirt so blue, I'm ready, oh!",
+      "fa": "پیراهن آبی، آماده‌ام، اوه!",
+      "start": 4.74
+     },
+     {
+      "en": "Shoes on my feet, socks so warm,",
+      "fa": "کفش توی پام، جوراب‌های گرم،",
+      "start": 9.47
+     },
+     {
+      "en": "Pretty dress for sunny morn!",
+      "fa": "لباس قشنگ برای صبح آفتابی!",
+      "start": 14.21
+     },
+     {
+      "en": "Hand, hand, wave hello to you,",
+      "fa": "دست، دست، برات دست تکون می‌دم، سلام!",
+      "start": 18.94
+     },
+     {
+      "en": "Eyes, eyes, see the flowers too!",
+      "fa": "چشم، چشم، گل‌ها رو هم می‌بینه!",
+      "start": 23.68
+     },
+     {
+      "en": "Nose so little, touch it now,",
+      "fa": "بینی کوچولو، الان لمسش کن،",
+      "start": 28.41
+     },
+     {
+      "en": "All dressed up, take a bow!",
+      "fa": "همه‌چی پوشیده شد، یه تعظیم قشنگ بکن!",
+      "start": 33.15
+     }
+    ]
+   }
+  ];
+
   var ALL_ITEMS = [];
   WORLDS.forEach(function (w) {
     w.items.forEach(function (it) { ALL_ITEMS.push(it); });
@@ -6340,6 +6932,7 @@ body.no-scroll {
       hints: {},
       garden: [],
       colorDone: [],
+      songsPlayed: [],
       memMode: 'sound'
     };
   }
@@ -6408,6 +7001,12 @@ body.no-scroll {
         if (p && Array.isArray(p.colorDone)) {
           p.colorDone.forEach(function (id) {
             if (typeof id === 'string' && isColorDrawingId(id) && st.colorDone.indexOf(id) === -1) st.colorDone.push(id);
+          });
+        }
+        /* v3.2: آهنگ‌هایی که کامل شنیده شده‌اند (هر دنیا فقط یک بار ستاره می‌دهد) */
+        if (p && Array.isArray(p.songsPlayed)) {
+          p.songsPlayed.forEach(function (id) {
+            if (typeof id === 'string' && songById(id) && st.songsPlayed.indexOf(id) === -1) st.songsPlayed.push(id);
           });
         }
       }
@@ -6690,6 +7289,8 @@ body.no-scroll {
        opts اختیاری: { rate: 0.96, pitch: 1.18 } برای عبارت‌های شاد تشویق */
     speak: function (key, text, slow, opts) {
       if (!state.soundOn) return false;
+      /* v3.2: شروع هر تلفظ/گفتار، آهنگ در حال پخش را پاک متوقف می‌کند */
+      if (songState.playing) stopSong(true);
       if (typeof text === 'undefined' || text === null || text === '') { text = key; key = null; }
       if (typeof key === 'string' && this.studio && this.studio[key] === true) {
         var base = 'assets/audio/' + key;
@@ -7008,6 +7609,7 @@ body.no-scroll {
   var currentWorld = null;
 
   function showScreen(name) {
+    stopSong(true);
     hideHint();
     hintScreenKey = null;
     $$('.screen').forEach(function (s) {
@@ -7141,62 +7743,287 @@ body.no-scroll {
     document.getElementById('worldTitle').textContent = w.emoji + ' ' + w.title;
     document.getElementById('worldEn').textContent = w.en;
     applyWorldVars(document.getElementById('screen-world'), w);
-    renderWorldRhyme(w);
+    renderWorldSong(w);
   }
 
-  /* ---------------------------------------------------------------- v3: شعرک دوخطی هر دنیا (گزیدهٔ ۲ خطیِ شعرهای کلاسیک کودکانهٔ مالکیت عمومی) */
-  var rhymeState = { timer1: null, timer2: null, worldId: null, playing: false };
+  /* ---------------------------------------------------------------- v3.2: کارائوکهٔ آهنگ اختصاصی هر دنیا
+     هر دنیا یک آهنگ ۱۰۰٪ اصلی و آفلاین دارد (assets/songs/<id>.mp3 + SONGS)؛
+     پخش فقط با لمس دکمهٔ «پخش آهنگ» شروع می‌شود، با state.soundOn کار می‌کند
+     (قطع‌کردن افکت‌ها با state.sfxOn آهنگ را خاموش نمی‌کند) و با رفتن به صفحه/پنجرهٔ دیگر،
+     تلفظ کلمه یا توقف/تکرار پاک متوقف می‌شود. */
+  var songState = { worldId: null, index: 0, time: 0, playing: false, raf: null, scrubbing: false, ending: false, pendingSeek: null };
 
-  function clearRhymeTimers() {
-    if (rhymeState.timer1) { try { clearTimeout(rhymeState.timer1); } catch (e) {} rhymeState.timer1 = null; }
-    if (rhymeState.timer2) { try { clearTimeout(rhymeState.timer2); } catch (e) {} rhymeState.timer2 = null; }
+  function songById(id) {
+    for (var i = 0; i < SONGS.length; i++) {
+      if (SONGS[i].id === id) return SONGS[i];
+    }
+    return null;
   }
 
-  function resetRhymeHighlight() {
-    clearRhymeTimers();
-    rhymeState.playing = false;
-    var l1 = document.getElementById('wrLine1');
-    var l2 = document.getElementById('wrLine2');
-    if (l1) l1.classList.remove('active');
-    if (l2) l2.classList.remove('active');
+  function currentSong() {
+    return songState.worldId ? songById(songState.worldId) : null;
   }
 
-  function renderWorldRhyme(w) {
-    resetRhymeHighlight();
-    if (!w) return;
-    rhymeState.worldId = w.id;
-    var l1 = document.getElementById('wrLine1');
-    var l2 = document.getElementById('wrLine2');
-    var fa = document.getElementById('wrFa');
-    if (l1) l1.textContent = (w.chant && w.chant[0]) || '';
-    if (l2) l2.textContent = (w.chant && w.chant[1]) || '';
-    if (fa) fa.textContent = w.chantFa || '';
+  function songAudio() {
+    return document.getElementById('wsAudio');
   }
 
-  function playWorldRhyme() {
-    var w = currentWorld;
-    if (!w || !w.chant || w.chant.length < 2) return;
-    resetRhymeHighlight();
-    rhymeState.playing = true;
-    var l1 = document.getElementById('wrLine1');
-    var l2 = document.getElementById('wrLine2');
-    if (l1) l1.classList.add('active');
-    Sfx.sparkle();
-    var wid = w.id;
-    Speech.speak('rhyme-' + wid, w.chant[0] + ' ' + w.chant[1], false, { rate: 0.82, pitch: 1.14 });
-    rhymeState.timer1 = setTimeout(function () {
-      rhymeState.timer1 = null;
-      if (!rhymeState.playing || rhymeState.worldId !== wid) return;
-      if (l1) l1.classList.remove('active');
-      if (l2) l2.classList.add('active');
-    }, 1900);
-    rhymeState.timer2 = setTimeout(function () {
-      rhymeState.timer2 = null;
-      if (rhymeState.worldId !== wid) return;
-      if (l1) l1.classList.remove('active');
-      if (l2) l2.classList.remove('active');
-      rhymeState.playing = false;
-    }, 3900);
+  function fmtSongTime(sec) {
+    if (typeof sec !== 'number' || !isFinite(sec) || sec < 0) sec = 0;
+    var s = Math.floor(sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function songLineIndexAt(song, t) {
+    var idx = 0;
+    for (var i = 0; i < song.lines.length; i++) {
+      if (t + 0.05 >= song.lines[i].start) idx = i;
+    }
+    return idx;
+  }
+
+  function setSongActive(idx, scroll) {
+    var list = document.getElementById('wsLyrics');
+    if (!list) return;
+    var rows = $$('.ws-line', list);
+    rows.forEach(function (row, i) {
+      row.classList.toggle('active', i === idx);
+      row.setAttribute('aria-current', i === idx ? 'true' : 'false');
+    });
+    var activeRow = rows[idx];
+    if (activeRow && scroll) {
+      try {
+        var top = activeRow.offsetTop - (list.clientHeight - activeRow.offsetHeight) / 2;
+        list.scrollTop = Math.max(0, top);
+      } catch (e) {}
+    }
+  }
+
+  function updateSongPlayButton() {
+    var copy = document.getElementById('wsPlayCopy');
+    var btn = document.getElementById('wsPlayBtn');
+    var box = document.getElementById('worldSong');
+    if (copy) {
+      copy.innerHTML = songState.playing
+        ? '⏸️ توقف<span class="en-sub" dir="ltr" lang="en">Pause</span>'
+        : '▶️ پخش آهنگ<span class="en-sub" dir="ltr" lang="en">Play Song</span>';
+    }
+    if (btn) btn.setAttribute('aria-label', songState.playing ? 'توقف آهنگ / Pause Song' : 'پخش آهنگ / Play Song');
+    if (box) box.setAttribute('data-playing', songState.playing ? 'true' : 'false');
+  }
+
+  function cancelSongRaf() {
+    if (songState.raf) {
+      try { window.cancelAnimationFrame(songState.raf); } catch (e) {}
+      songState.raf = null;
+    }
+  }
+
+  function songRaf() {
+    songState.raf = null;
+    var audio = songAudio();
+    if (!audio || !songState.playing) return;
+    if (!songState.scrubbing) syncSongUI(audio.currentTime, false);
+    if (songState.playing) {
+      try { songState.raf = window.requestAnimationFrame(songRaf); } catch (e) { songState.raf = null; }
+    }
+  }
+
+  function syncSongUI(t, fromInput) {
+    var song = currentSong();
+    if (!song) return;
+    if (typeof t !== 'number' || !isFinite(t) || t < 0) t = 0;
+    if (t > song.duration) t = song.duration;
+    songState.time = t;
+    var idx = songLineIndexAt(song, t);
+    if (idx !== songState.index) {
+      songState.index = idx;
+      setSongActive(idx, true);
+    }
+    var pct = song.duration > 0 ? Math.max(0, Math.min(100, (t / song.duration) * 100)) : 0;
+    var seek = document.getElementById('wsSeek');
+    if (seek) {
+      if (!songState.scrubbing || fromInput) seek.value = String(Math.round(pct * 10));
+      seek.style.background = 'linear-gradient(90deg, #FFB84D ' + pct.toFixed(1) + '%, #EAD9C2 ' + pct.toFixed(1) + '%)';
+    }
+    var tm = document.getElementById('wsTime');
+    if (tm) tm.textContent = fmtSongTime(t) + ' / ' + fmtSongTime(song.duration);
+  }
+
+  function updateSongActiveLine() {
+    var song = currentSong();
+    if (!song) return;
+    setSongActive(songLineIndexAt(song, songState.time), true);
+  }
+
+  function renderWorldSong(w) {
+    var box = document.getElementById('worldSong');
+    if (!box) return;
+    stopSong(true);
+    var song = w ? songById(w.id) : null;
+    songState.worldId = song ? song.id : null;
+    songState.pendingSeek = null;
+    if (!song) {
+      box.classList.add('hidden');
+      return;
+    }
+    box.classList.remove('hidden');
+    box.setAttribute('data-world', song.id);
+    document.getElementById('wsTitle').textContent = 'آهنگ دنیای ' + song.titleFa;
+    document.getElementById('wsTitleEn').textContent = song.titleEn + ' Song';
+    var list = document.getElementById('wsLyrics');
+    var html = '';
+    song.lines.forEach(function (ln, i) {
+      html += '<li><button class="ws-line" type="button" data-line="' + i + '" aria-current="false">'
+        + '<span class="ws-note" aria-hidden="true">🎵</span>'
+        + '<span class="ws-en" dir="ltr" lang="en">' + escapeHtml(ln.en) + '</span>'
+        + '<span class="ws-fa">' + escapeHtml(ln.fa) + '</span>'
+        + '</button></li>';
+    });
+    list.innerHTML = html;
+    list.scrollTop = 0;
+    $$('.ws-line', list).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var i = parseInt(btn.getAttribute('data-line'), 10);
+        if (isNaN(i)) return;
+        seekSongTo(song.lines[i].start, true);
+      });
+    });
+    var audio = songAudio();
+    if (audio) {
+      try { audio.pause(); } catch (e) {}
+      audio.setAttribute('src', 'assets/songs/' + song.file);
+      try { audio.load(); } catch (e) {}
+    }
+    songState.index = 0;
+    songState.time = 0;
+    setSongActive(0, false);
+    updateSongPlayButton();
+    syncSongUI(0, true);
+  }
+
+  /* stopSong(true): توقف پاک + برگشت به اول آهنگ (هنگام ترک دنیا/پنجره یا ورود تلفظ) */
+  function stopSong(resetUI) {
+    cancelSongRaf();
+    songState.playing = false;
+    songState.ending = false;
+    var audio = songAudio();
+    if (audio) {
+      try { audio.pause(); } catch (e) {}
+      if (resetUI) { try { audio.currentTime = 0; } catch (e) {} }
+    }
+    if (resetUI) {
+      songState.pendingSeek = null;
+      songState.index = 0;
+      songState.time = 0;
+      if (currentSong()) {
+        setSongActive(0, false);
+        syncSongUI(0, true);
+      }
+    }
+    updateSongPlayButton();
+  }
+
+  function playSong() {
+    var song = currentSong();
+    if (!song) return;
+    if (!state.soundOn) {
+      showToast('<span class="emoji">🔇</span> صدا خاموش است — از بخش والدین روشنش کنید');
+      return;
+    }
+    var audio = songAudio();
+    if (!audio) return;
+    var want = 'assets/songs/' + song.file;
+    if (audio.getAttribute('src') !== want) audio.setAttribute('src', want);
+    songState.ending = false;
+    songState.playing = true;
+    updateSongPlayButton();
+    cancelSongRaf();
+    try { songState.raf = window.requestAnimationFrame(songRaf); } catch (e) { songState.raf = null; }
+    var played;
+    try {
+      played = audio.play();
+    } catch (e) {
+      onSongError();
+      return;
+    }
+    if (played && played.catch) {
+      played.catch(function () {
+        if (songState.worldId !== song.id) return;
+        if (audio.error || audio.networkState === 3) {
+          onSongError();
+        } else {
+          songState.playing = false;
+          cancelSongRaf();
+          updateSongPlayButton();
+        }
+      });
+    }
+  }
+
+  function pauseSong() {
+    var audio = songAudio();
+    songState.playing = false;
+    cancelSongRaf();
+    if (audio) { try { audio.pause(); } catch (e) {} }
+    updateSongPlayButton();
+  }
+
+  function seekSongTo(t, autoplay) {
+    var song = currentSong();
+    if (!song) return;
+    var audio = songAudio();
+    var max = Math.max(0, song.duration - 0.05);
+    var target = Math.max(0, Math.min(t, max));
+    songState.ending = false;
+    if (audio) {
+      try { audio.currentTime = target; } catch (e) {}
+      if (audio.readyState === 0) songState.pendingSeek = target;
+    }
+    songState.index = songLineIndexAt(song, target);
+    setSongActive(songState.index, true);
+    syncSongUI(target, true);
+    if (autoplay) {
+      if (!songState.playing) {
+        playSong();
+      } else {
+        try {
+          var pr = audio ? audio.play() : null;
+          if (pr && pr.catch) pr.catch(function () {});
+        } catch (e) {}
+      }
+    }
+  }
+
+  function onSongEnded() {
+    var song = currentSong();
+    songState.playing = false;
+    cancelSongRaf();
+    var audio = songAudio();
+    if (audio) { try { audio.currentTime = 0; } catch (e) {} }
+    songState.index = 0;
+    songState.time = 0;
+    if (song) {
+      setSongActive(0, false);
+      syncSongUI(0, true);
+    }
+    updateSongPlayButton();
+    /* اولین بار که آهنگ یک دنیا کامل شنیده می‌شود: +۱ ستاره (بدون تکرار) */
+    if (song && state.songsPlayed.indexOf(song.id) === -1) {
+      state.songsPlayed.push(song.id);
+      saveState();
+      addStar(1, '<span class="emoji">🎉</span> آهنگ کامل شد! ⭐ +۱ ستاره');
+    }
+  }
+
+  function onSongError() {
+    if (!songState.worldId) return;
+    songState.playing = false;
+    cancelSongRaf();
+    updateSongPlayButton();
+    showToast('<span class="emoji">🙈</span> آهنگ پیدا نشد یا پخش نشد — دوباره امتحان کن');
   }
 
   /* ---------------------------------------------------------------- explore */
@@ -8323,6 +9150,7 @@ body.no-scroll {
   }
 
   function openOverlay(id) {
+    stopSong(true);
     var el = document.getElementById(id);
     if (!el) return;
     el.classList.add('open');
@@ -8513,6 +9341,7 @@ body.no-scroll {
     state.practiced = [];
     state.garden = [];
     state.colorDone = [];
+    state.songsPlayed = [];
     saveState();
     updateStars();
     renderWorlds();
@@ -8579,16 +9408,82 @@ body.no-scroll {
       });
     });
 
-    /* v3: شعرک دوخطی دنیا */
-    document.getElementById('rhymeBtn').addEventListener('click', function () {
-      Sfx.tap();
-      playWorldRhyme();
-    });
+    /* v3.2: کارائوکهٔ آهنگ دنیا — پخش/توقف، تکرار از اول، نوار پیشرفت و متن‌های قابل‌لمس */
+    var wsPlayBtn = document.getElementById('wsPlayBtn');
+    if (wsPlayBtn) {
+      wsPlayBtn.addEventListener('click', function () {
+        Sfx.tap();
+        if (songState.playing) pauseSong(); else playSong();
+      });
+    }
+    var wsReplayBtn = document.getElementById('wsReplayBtn');
+    if (wsReplayBtn) {
+      wsReplayBtn.addEventListener('click', function () {
+        Sfx.tap();
+        seekSongTo(0, true);
+      });
+    }
+    var wsSeek = document.getElementById('wsSeek');
+    if (wsSeek) {
+      wsSeek.addEventListener('input', function () {
+        var s = currentSong();
+        if (!s) return;
+        var t = (parseInt(wsSeek.value, 10) / 1000) * s.duration;
+        songState.scrubbing = true;
+        var a = songAudio();
+        if (a) {
+          try { a.currentTime = t; } catch (e) {}
+          if (a.readyState === 0) songState.pendingSeek = t;
+        }
+        songState.index = songLineIndexAt(s, t);
+        setSongActive(songState.index, true);
+        syncSongUI(t, true);
+      });
+      wsSeek.addEventListener('change', function () {
+        songState.scrubbing = false;
+      });
+    }
+    var wsAudioEl = songAudio();
+    if (wsAudioEl) {
+      wsAudioEl.addEventListener('timeupdate', function () {
+        if (!songState.scrubbing) syncSongUI(wsAudioEl.currentTime, false);
+      });
+      wsAudioEl.addEventListener('loadedmetadata', function () {
+        var s = currentSong();
+        if (!s) return;
+        var t = 0;
+        if (songState.pendingSeek !== null && typeof songState.pendingSeek === 'number') {
+          t = songState.pendingSeek;
+          try { wsAudioEl.currentTime = t; } catch (e) {}
+          songState.pendingSeek = null;
+        }
+        syncSongUI(t, true);
+      });
+      wsAudioEl.addEventListener('play', function () {
+        if (!songState.playing) {
+          songState.playing = true;
+          updateSongPlayButton();
+        }
+        if (!songState.raf) {
+          try { songState.raf = window.requestAnimationFrame(songRaf); } catch (e) { songState.raf = null; }
+        }
+      });
+      wsAudioEl.addEventListener('pause', function () {
+        if (songState.ending) return;
+        if (songState.playing) {
+          songState.playing = false;
+          cancelSongRaf();
+          updateSongPlayButton();
+        }
+      });
+      wsAudioEl.addEventListener('ended', function () { onSongEnded(); });
+      wsAudioEl.addEventListener('error', function () { onSongError(); });
+    }
 
     /* v3: رنگ‌آمیزی سخنگو */
     document.getElementById('colorBack').addEventListener('click', function () {
       Sfx.tap();
-      resetRhymeHighlight();
+      stopSong(true);
       if (colorGame.returnToWorld && currentWorld) {
         openWorld(currentWorld.id);
       } else {
@@ -8860,7 +9755,7 @@ body.no-scroll {
       state.soundOn = !state.soundOn;
       saveState();
       renderSoundToggle();
-      if (state.soundOn) Sfx.pop();
+      if (state.soundOn) Sfx.pop(); else stopSong(true);
     });
     document.getElementById('pdReviewBtn').addEventListener('click', openBazaarReview);
     document.getElementById('pdReviewLater').addEventListener('click', dismissBazaarReview);
@@ -8899,6 +9794,7 @@ body.no-scroll {
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) Sfx.resume();
     });
+    window.addEventListener('pagehide', function () { stopSong(false); });
   }
 
   /* ---------------------------------------------------------------- init */
@@ -8973,6 +9869,25 @@ body.no-scroll {
           done: state.colorDone.slice(),
           palette: COLOR_ITEMS.map(function (c) { return c.id; }),
           drawings: COLOR_DRAWINGS.map(function (d) { return d.id; })
+        };
+      },
+      SONGS: SONGS,
+      getSong: function () {
+        var s = currentSong();
+        if (!s) return null;
+        var a = songAudio();
+        return {
+          worldId: s.id,
+          titleFa: s.titleFa,
+          titleEn: s.titleEn,
+          playing: songState.playing,
+          time: songState.time,
+          duration: s.duration,
+          index: songState.index,
+          lines: s.lines.map(function (l) { return { en: l.en, fa: l.fa, start: l.start }; }),
+          src: a ? (a.getAttribute('src') || '') : '',
+          paused: a ? a.paused : true,
+          songsPlayed: state.songsPlayed.slice()
         };
       },
       getSfx: function () { return { sfxOn: state.sfxOn, soundOn: state.soundOn, log: Sfx.log.slice(), hasCtx: !!Sfx.ctx }; },
