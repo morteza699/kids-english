@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-title" content="انگلیسینو">
 <style>
 /* =====================================================================
-   انگلیسینو — نسخهٔ ۲.۲ (v2.2)
-   استایل کتاب‌قصه‌ای کودکانه، راست‌به‌چپ، موبایل‌اول
+   انگلیسینو — نسخهٔ ۲.۳ (v2.3)
+   استایل کتاب‌قصه‌ای کودکانه، راست‌به‌چپ، موبایل‌اول و تبلت‌محور
    سازگار با Android 9 (WebView/Chrome 69+):
    - کارت‌ها با fade + pop/scale (بدون چرخش سه‌بعدی، سازگار با Safari آیفون)
    - بدون ویژگی‌های جدید CSS (بلور، سلکتورها و واحدهای نو)
@@ -123,6 +123,24 @@ h1, h2, h3, p {
   white-space: nowrap;
 }
 
+/* v2.3: زیرنویس انگلیسی تمیز زیر برچسب‌های فارسی — همیشه LTR و خوانا */
+.en-sub {
+  display: block;
+  direction: ltr;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1px;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+
+/* جلوگیری از زوم خودکار Safari هنگام تمرکز روی فیلدهای آینده */
+input, select, textarea {
+  font-family: inherit;
+  font-size: 16px;
+}
+
 /* ------------------------------------------------ backface safety (iOS Safari) */
 .phone,
 .phone * {
@@ -156,11 +174,12 @@ h1, h2, h3, p {
 
 @media (min-width: 760px) {
   .stage {
-    padding: 26px 16px 40px;
+    padding: 22px 18px 40px;
   }
   .phone {
-    min-height: calc(100vh - 66px);
-    border-radius: 46px;
+    max-width: 740px;
+    min-height: calc(100vh - 62px);
+    border-radius: 40px;
     box-shadow: 0 0 0 9px #FFFDF8, 0 0 0 13px #F2DFC5, 0 34px 70px rgba(120, 80, 30, 0.22);
   }
 }
@@ -312,7 +331,7 @@ h1, h2, h3, p {
   flex: 1;
   margin: 0 3px;
   min-width: 0;
-  min-height: 50px;
+  min-height: 56px;
   padding: 5px 4px 6px;
   border-radius: 17px;
   background: #fff;
@@ -327,7 +346,7 @@ h1, h2, h3, p {
   display: block;
   font-size: 12px;
   font-weight: 900;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--ink);
 }
 
@@ -336,8 +355,20 @@ h1, h2, h3, p {
   font-size: 9px;
   font-weight: 600;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.35;
   white-space: nowrap;
+}
+
+.lvl-pill .en-sub {
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #8B7561;
+  margin-top: 1px;
+}
+
+.lvl-pill.active .en-sub {
+  color: #7A4A16;
 }
 
 .lvl-pill.active {
@@ -361,7 +392,7 @@ h1, h2, h3, p {
 }
 
 .levels.compact .lvl-pill {
-  min-height: 42px;
+  min-height: 48px;
   padding: 3px 4px 4px;
   border-radius: 14px;
 }
@@ -371,6 +402,10 @@ h1, h2, h3, p {
 }
 
 .levels.compact .lvl-pill small {
+  font-size: 8.5px;
+}
+
+.levels.compact .lvl-pill .en-sub {
   font-size: 8.5px;
 }
 
@@ -535,7 +570,7 @@ h1, h2, h3, p {
   -webkit-box-align: center;
   -webkit-align-items: center;
   align-items: center;
-  min-height: 60px;
+  min-height: 72px;
   padding: 8px 10px;
   border-radius: 20px;
   background: #fff;
@@ -575,9 +610,9 @@ h1, h2, h3, p {
 
 .mini-card b {
   display: block;
-  font-size: 12.5px;
-  font-weight: 800;
-  line-height: 1.4;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.35;
   white-space: nowrap;
 }
 
@@ -587,6 +622,22 @@ h1, h2, h3, p {
   color: var(--muted);
   line-height: 1.4;
   white-space: nowrap;
+}
+
+.mini-card .mini-en {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #6B5540;
+  margin-top: 1px;
+}
+
+.mini-card .mini-sub {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1px;
 }
 
 /* ------------------------------------------------ section head */
@@ -606,17 +657,34 @@ h1, h2, h3, p {
 .section-head h2 {
   font-size: 16px;
   font-weight: 900;
+  line-height: 1.3;
+}
+
+.section-head h2 .en-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #8B7561;
+  margin-top: 1px;
 }
 
 .section-note {
   font-size: 10.5px;
   color: var(--muted);
   background: #fff;
-  padding: 2px 10px;
-  border-radius: 999px;
+  padding: 3px 10px 4px;
+  border-radius: 18px;
   font-weight: 600;
   box-shadow: 0 2px 0 #EFDFC8;
   white-space: nowrap;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.section-note .en-sub {
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #99846F;
 }
 
 /* ------------------------------------------------ worlds grid (8 cards, 2 cols) */
@@ -731,22 +799,27 @@ h1, h2, h3, p {
   position: relative;
   z-index: 1;
   display: block;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 900;
-  line-height: 1.4;
+  line-height: 1.35;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+/* v2.3: زیرنویس انگلیسی کارت دنیا واضح و خوانا روی گوشی و بزرگ‌تر روی تبلت */
 .wc-en {
   position: relative;
   z-index: 1;
   display: block;
-  font-size: 9px;
-  font-weight: 600;
-  opacity: 0.85;
-  line-height: 1.4;
+  direction: ltr;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--w-ink);
+  opacity: 0.94;
+  line-height: 1.3;
+  margin-top: 2px;
+  letter-spacing: 0.1px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -776,7 +849,7 @@ h1, h2, h3, p {
   z-index: 1;
   display: block;
   margin-top: 3px;
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 700;
   opacity: 0.9;
   white-space: nowrap;
@@ -815,12 +888,20 @@ h1, h2, h3, p {
 }
 
 .game-head h2 {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 900;
-  line-height: 1.35;
+  line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.game-head h2 .en-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #8B7561;
+  line-height: 1.25;
+  margin-top: 1px;
 }
 
 .game-head small {
@@ -976,10 +1057,13 @@ h1, h2, h3, p {
 
 .wb-en {
   display: block;
-  font-size: 10px;
-  font-weight: 600;
-  opacity: 0.85;
-  line-height: 1.4;
+  direction: ltr;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--w-ink);
+  opacity: 0.92;
+  line-height: 1.35;
+  margin-top: 1px;
 }
 
 .wb-meta {
@@ -1018,8 +1102,8 @@ h1, h2, h3, p {
   position: relative;
   display: block;
   width: 100%;
-  min-height: 86px;
-  padding: 9px 9px 9px 10px;
+  min-height: 108px;
+  padding: 10px 10px 10px 11px;
   border-radius: 22px;
   background: #fff;
   text-align: right;
@@ -1060,9 +1144,23 @@ h1, h2, h3, p {
 
 .gc-title {
   display: block;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 900;
-  line-height: 1.4;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gc-en {
+  display: block;
+  direction: ltr;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #5B4837;
+  line-height: 1.35;
+  margin-top: 1px;
+  letter-spacing: 0.1px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1070,10 +1168,11 @@ h1, h2, h3, p {
 
 .gc-desc {
   display: block;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 600;
-  color: var(--muted);
-  line-height: 1.45;
+  color: #7D6853;
+  line-height: 1.4;
+  margin-top: 2px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1182,14 +1281,14 @@ h1, h2, h3, p {
   -webkit-box-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  min-height: 56px;
-  padding: 10px 18px 12px;
+  min-height: 60px;
+  padding: 8px 16px 10px;
   border-radius: 22px;
   font-size: 14.5px;
   font-weight: 900;
   color: #fff;
   text-align: center;
-  line-height: 1.35;
+  line-height: 1.25;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
   -webkit-transition: -webkit-transform 0.1s ease, box-shadow 0.1s ease;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -1211,6 +1310,19 @@ h1, h2, h3, p {
 .candy-btn > span {
   position: relative;
   z-index: 1;
+}
+
+.candy-btn .btn-copy {
+  display: block;
+}
+
+.candy-btn .en-sub {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-top: 2px;
+  color: inherit;
+  opacity: 0.95;
 }
 
 .candy-btn:active {
@@ -1562,15 +1674,16 @@ h1, h2, h3, p {
   -webkit-box-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  min-width: 88px;
-  height: 46px;
-  padding: 0 12px 2px;
+  min-width: 100px;
+  min-height: 52px;
+  height: auto;
+  padding: 5px 13px 6px;
   border-radius: 999px;
   background: #fff;
   color: var(--ink);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 900;
-  line-height: 1;
+  line-height: 1.15;
   white-space: nowrap;
   direction: ltr;
   -webkit-flex: none;
@@ -1599,6 +1712,19 @@ h1, h2, h3, p {
   margin-left: 5px;
 }
 
+.explore-nav .nav-pill .nav-copy {
+  display: block;
+  text-align: center;
+}
+
+.explore-nav .nav-pill .en-sub {
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #8B7561;
+  margin-top: 1px;
+}
+
 .explore-nav .nav-pill:active {
   -webkit-transform: translateY(3px);
   transform: translateY(3px);
@@ -1614,6 +1740,15 @@ h1, h2, h3, p {
   -webkit-flex: 1;
   flex: 1;
   padding: 0 4px;
+  line-height: 1.3;
+}
+
+.explore-nav .nav-hint .en-sub {
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #B09677;
+  margin-top: 1px;
 }
 
 /* ------------------------------------------------ v2.2: 👁️ نمایش جمله (parent transcript reveal) */
@@ -1631,17 +1766,26 @@ h1, h2, h3, p {
   -webkit-box-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  min-height: 34px;
-  padding: 4px 12px 5px;
+  min-height: 44px;
+  padding: 4px 14px 5px;
   border-radius: 999px;
   background: #FFFDF8;
   border: 2px solid #F0E2CC;
   color: #8B7561;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 800;
   line-height: 1.2;
   box-shadow: 0 2px 0 #EBD9C2;
-  opacity: 0.92;
+  opacity: 0.94;
+}
+
+.reveal-btn .en-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: inherit;
+  opacity: 0.88;
+  margin-top: 1px;
 }
 
 .reveal-btn:active {
@@ -1771,15 +1915,28 @@ h1, h2, h3, p {
   -webkit-box-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 6px 16px;
+  min-height: 50px;
+  padding: 5px 14px;
   margin: 0 4px;
   border-radius: 16px;
   background: #fff;
   font-size: 12.5px;
   font-weight: 800;
+  line-height: 1.25;
   box-shadow: 0 4px 0 #EBD9C2;
   color: var(--ink);
+}
+
+.soft-btn .btn-copy {
+  display: block;
+}
+
+.soft-btn .en-sub {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #8B7561;
+  margin-top: 1px;
 }
 
 .soft-btn:active {
@@ -1943,11 +2100,35 @@ h1, h2, h3, p {
   margin-bottom: 4px;
 }
 
+/* v2.3: عبارت شاد انگلیسیِ تصادفی + ترجمهٔ فارسی زیر آن */
+.finish-praise-en {
+  display: block;
+  direction: ltr;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: #3E2C1D;
+  letter-spacing: 0.1px;
+  margin-bottom: 3px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.finish-praise-fa {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.55;
+  color: #8B5A16;
+  margin-bottom: 9px;
+}
+
 .finish-text {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 700;
   margin-bottom: 14px;
+  line-height: 1.6;
 }
 
 .finish-actions > * {
@@ -1967,8 +2148,8 @@ h1, h2, h3, p {
   -webkit-flex: 1;
   flex: 1;
   margin: 0 4px;
-  min-height: 48px;
-  padding: 4px 6px;
+  min-height: 58px;
+  padding: 5px 6px;
   border-radius: 16px;
   background: #fff;
   border: 2px solid #F0E2CC;
@@ -1977,7 +2158,16 @@ h1, h2, h3, p {
   font-weight: 800;
   color: var(--muted);
   text-align: center;
-  line-height: 1.35;
+  line-height: 1.3;
+}
+
+.mode-pill .en-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: inherit;
+  opacity: 0.86;
+  margin-top: 2px;
 }
 
 .mode-pill.active {
@@ -3105,7 +3295,14 @@ h1, h2, h3, p {
   flex: 1;
   font-size: 16.5px;
   font-weight: 900;
-  line-height: 1.4;
+  line-height: 1.35;
+}
+
+.sheet-head h2 .en-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8B7561;
+  margin-top: 1px;
 }
 
 .sheet-sub {
@@ -3169,6 +3366,14 @@ h1, h2, h3, p {
   font-size: 15px;
   font-weight: 900;
   margin-bottom: 4px;
+  line-height: 1.35;
+}
+
+.tip-title .en-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #8B7561;
+  margin-top: 1px;
 }
 
 .tip-text {
@@ -3213,6 +3418,14 @@ h1, h2, h3, p {
   font-weight: 900;
   margin-bottom: 4px;
   color: #6B3E08;
+  line-height: 1.35;
+}
+
+.pv-title .en-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #9A6A24;
+  margin-top: 1px;
 }
 
 .pv-text {
@@ -3263,6 +3476,14 @@ h1, h2, h3, p {
   line-height: 1.4;
 }
 
+.pd-stat span .en-sub {
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #9A856F;
+  margin-top: 1px;
+}
+
 .pd-card {
   background: #fff;
   border-radius: 20px;
@@ -3275,6 +3496,21 @@ h1, h2, h3, p {
   font-size: 12.5px;
   font-weight: 900;
   margin-bottom: 7px;
+  line-height: 1.35;
+}
+
+.pd-card h3 .en-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #8B7561;
+  margin-top: 1px;
+}
+
+.pd-toggle-row b .en-sub {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #8B7561;
+  margin-top: 1px;
 }
 
 .pd-world-row {
@@ -3520,33 +3756,45 @@ h1, h2, h3, p {
 .pd-review .rv-later {
   display: block;
   width: 100%;
-  min-height: 40px;
+  min-height: 46px;
   font-size: 11.5px;
   font-weight: 800;
   color: #8A6A3A;
+  line-height: 1.25;
+}
+
+.pd-review .rv-later .en-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #9A7A4A;
+  margin-top: 1px;
 }
 
 .btn-yes-danger {
   display: block;
   width: 100%;
-  min-height: 44px;
+  min-height: 50px;
+  padding: 5px 8px;
   border-radius: 15px;
   background: #FF7B8A;
   color: #fff;
   font-size: 12.5px;
   font-weight: 900;
+  line-height: 1.25;
   box-shadow: 0 3px 0 #D95063;
 }
 
 .btn-no {
   display: block;
   width: 100%;
-  min-height: 44px;
+  min-height: 50px;
+  padding: 5px 8px;
   border-radius: 15px;
   background: #fff;
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 800;
+  line-height: 1.25;
   box-shadow: 0 3px 0 #EBD9C2;
   margin-top: 7px;
 }
@@ -3554,13 +3802,23 @@ h1, h2, h3, p {
 .btn-soft-danger {
   display: block;
   width: 100%;
-  min-height: 46px;
+  min-height: 52px;
+  padding: 5px 8px;
   border-radius: 15px;
   background: #FFF1F3;
   color: #C24B5C;
   font-size: 12px;
   font-weight: 800;
+  line-height: 1.25;
   box-shadow: 0 3px 0 #F2CED4;
+}
+
+.btn-yes-danger .en-sub, .btn-no .en-sub, .btn-soft-danger .en-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.82;
+  margin-top: 1px;
 }
 
 .confirm-box {
@@ -3602,6 +3860,14 @@ h1, h2, h3, p {
   font-size: 16px;
   font-weight: 900;
   margin-bottom: 2px;
+  line-height: 1.35;
+}
+
+.gate-title .en-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8B7561;
+  margin-top: 1px;
 }
 
 .gate-sub {
@@ -3741,6 +4007,182 @@ h1, h2, h3, p {
 
 body.no-scroll {
   overflow: hidden;
+}
+
+/* ------------------------------------------------ v2.3: responsive phones & tablets */
+@media (min-width: 760px) {
+  .stage {
+    padding: 22px 18px 40px;
+  }
+  .phone {
+    max-width: 740px;
+    min-height: calc(100vh - 62px);
+    border-radius: 40px;
+    box-shadow: 0 0 0 9px #FFFDF8, 0 0 0 13px #F2DFC5, 0 34px 70px rgba(120, 80, 30, 0.22);
+  }
+  .screen {
+    padding: 20px 22px 28px;
+  }
+  .worlds {
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 14px;
+  }
+  .world-card {
+    min-height: 142px;
+    padding: 12px 14px 13px;
+  }
+  .wc-orb {
+    width: 46px;
+    height: 46px;
+    font-size: 25px;
+  }
+  .wc-title {
+    font-size: 15px;
+  }
+  .wc-en {
+    font-size: 14px;
+  }
+  .wc-tag {
+    font-size: 9.5px;
+    padding: 3px 8px;
+  }
+  .wc-meta {
+    font-size: 10px;
+  }
+  .mini-card {
+    min-height: 84px;
+    padding: 10px 14px;
+  }
+  .mini-card .mini-ico {
+    width: 46px;
+    height: 46px;
+    font-size: 24px;
+  }
+  .mini-card b {
+    font-size: 15px;
+  }
+  .mini-card .mini-en {
+    font-size: 13.5px;
+  }
+  .mini-card span {
+    font-size: 11px;
+  }
+  .section-head h2 {
+    font-size: 18px;
+  }
+  .section-head h2 .en-sub {
+    font-size: 12px;
+  }
+  .section-note {
+    font-size: 11px;
+  }
+  .section-note .en-sub {
+    font-size: 9.5px;
+  }
+  .lvl-pill {
+    min-height: 64px;
+  }
+  .lvl-pill b {
+    font-size: 13px;
+  }
+  .lvl-pill small {
+    font-size: 10px;
+  }
+  .lvl-pill .en-sub {
+    font-size: 10px;
+  }
+  .levels.compact .lvl-pill {
+    min-height: 54px;
+  }
+  .levels.compact .lvl-pill b {
+    font-size: 12px;
+  }
+  .levels.compact .lvl-pill small {
+    font-size: 9px;
+  }
+  .levels.compact .lvl-pill .en-sub {
+    font-size: 9px;
+  }
+  .game-cards {
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 12px;
+  }
+  .game-card {
+    min-height: 112px;
+    padding: 12px 13px;
+  }
+  .gc-title {
+    font-size: 14.5px;
+  }
+  .gc-en {
+    font-size: 13.5px;
+  }
+  .gc-desc {
+    font-size: 10.5px;
+  }
+  .hero {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .levels, .quick-row {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .flip-wrap, .explore-actions, .explore-nav {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .quiz-options, .feed-options, .memory-grid {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sheet {
+    max-width: 520px;
+  }
+  .sheet-tip, .sheet-preview, .sheet-gate {
+    max-width: 420px;
+  }
+  .finish-praise-en {
+    font-size: 27px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .stage {
+    padding: 24px 24px 44px;
+  }
+  .phone {
+    max-width: 1024px;
+  }
+  .screen {
+    padding: 24px 30px 34px;
+  }
+  .worlds {
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 16px;
+  }
+  .world-card {
+    min-height: 150px;
+  }
+  .wc-en {
+    font-size: 14.5px;
+  }
+}
+
+@media (min-width: 1260px) {
+  .phone {
+    max-width: 1120px;
+  }
+  .screen {
+    padding: 28px 36px 38px;
+  }
+  .worlds {
+    grid-gap: 18px;
+  }
 }
 
 /* ------------------------------------------------ reduced motion */
@@ -3951,9 +4393,9 @@ body.no-scroll {
       </header>
 
       <div class="levels" id="homeLevels" role="group" aria-label="سطح آموزشی">
-        <button class="lvl-pill" data-level="1" type="button"><b>سطح ۱</b><small>۳–۴ سال · کلمه</small></button>
-        <button class="lvl-pill" data-level="2" type="button"><b>سطح ۲</b><small>۴–۵ سال · دوکلمه</small></button>
-        <button class="lvl-pill" data-level="3" type="button"><b>سطح ۳</b><small>۵–۷ سال · جمله</small></button>
+        <button class="lvl-pill" data-level="1" type="button"><b>سطح ۱</b><small>۳–۴ سال · کلمه</small><span class="en-sub" dir="ltr" lang="en">Level 1 · Word</span></button>
+        <button class="lvl-pill" data-level="2" type="button"><b>سطح ۲</b><small>۴–۵ سال · دوکلمه</small><span class="en-sub" dir="ltr" lang="en">Level 2 · Two words</span></button>
+        <button class="lvl-pill" data-level="3" type="button"><b>سطح ۳</b><small>۵–۷ سال · جمله</small><span class="en-sub" dir="ltr" lang="en">Level 3 · Sentence</span></button>
       </div>
 
       <div class="hero">
@@ -4058,21 +4500,23 @@ body.no-scroll {
           <span class="mini-ico" aria-hidden="true">🌷</span>
           <span>
             <b>باغچهٔ من</b>
-            <span id="gardenMiniSub">۰ از ۱۲ برچسب</span>
+            <span class="mini-en" dir="ltr" lang="en">My Garden</span>
+            <span class="mini-sub" id="gardenMiniSub">۰ از ۱۲ برچسب</span>
           </span>
         </button>
         <button class="mini-card parent-mini" id="openParentBtn" type="button">
           <span class="mini-ico" aria-hidden="true">🔐</span>
           <span>
             <b>بخش والدین</b>
-            <span>پیشرفت و تنظیمات</span>
+            <span class="mini-en" dir="ltr" lang="en">Parents</span>
+            <span class="mini-sub">پیشرفت و تنظیمات</span>
           </span>
         </button>
       </div>
 
       <div class="section-head">
-        <h2>دنیاهای بازی</h2>
-        <span class="section-note">۸ دنیا · ۶۴ کلمه</span>
+        <h2><span>دنیاهای بازی</span><span class="en-sub" dir="ltr" lang="en">Game Worlds</span></h2>
+        <span class="section-note"><span>۸ دنیا · ۶۴ کلمه</span><span class="en-sub" dir="ltr" lang="en">8 Worlds · 64 Words</span></span>
       </div>
       <div class="worlds" id="worldsGrid"></div>
 
@@ -4093,53 +4537,59 @@ body.no-scroll {
       </div>
 
       <div class="levels compact" id="worldLevels" role="group" aria-label="سطح آموزشی">
-        <button class="lvl-pill" data-level="1" type="button"><b>سطح ۱</b><small>کلمه</small></button>
-        <button class="lvl-pill" data-level="2" type="button"><b>سطح ۲</b><small>دوکلمه</small></button>
-        <button class="lvl-pill" data-level="3" type="button"><b>سطح ۳</b><small>جمله</small></button>
+        <button class="lvl-pill" data-level="1" type="button"><b>سطح ۱</b><small>کلمه</small><span class="en-sub" dir="ltr" lang="en">Level 1 · Word</span></button>
+        <button class="lvl-pill" data-level="2" type="button"><b>سطح ۲</b><small>دوکلمه</small><span class="en-sub" dir="ltr" lang="en">Level 2 · Two words</span></button>
+        <button class="lvl-pill" data-level="3" type="button"><b>سطح ۳</b><small>جمله</small><span class="en-sub" dir="ltr" lang="en">Level 3 · Sentence</span></button>
       </div>
 
       <div class="world-banner" id="worldBanner"></div>
 
       <div class="section-head">
-        <h2>بازی‌ها</h2>
-        <span class="section-note">۶ بازی بامزه</span>
+        <h2><span>بازی‌ها</span><span class="en-sub" dir="ltr" lang="en">Games</span></h2>
+        <span class="section-note"><span>۶ بازی بامزه</span><span class="en-sub" dir="ltr" lang="en">6 Fun Games</span></span>
       </div>
       <div class="game-cards" id="gameCards">
         <button class="game-card gc-explore" data-game="explore" type="button">
           <span class="gc-ico" aria-hidden="true">🎴</span>
           <span class="gc-title">کشف کن</span>
+          <span class="gc-en" dir="ltr" lang="en">Explore &amp; Learn</span>
           <span class="gc-desc">کارت‌ها و تلفظ</span>
         </button>
         <button class="game-card gc-quiz" data-game="quiz" type="button">
           <span class="gc-ico" aria-hidden="true">👂</span>
           <span class="gc-title">بشنو و بزن</span>
+          <span class="gc-en" dir="ltr" lang="en">Listen &amp; Tap</span>
           <span class="gc-desc">گوش کن، تصویر را بزن</span>
         </button>
         <button class="game-card gc-memory" data-game="memory" type="button">
           <span class="gc-ico" aria-hidden="true">🧠</span>
           <span class="gc-title">حافظهٔ جفتی</span>
+          <span class="gc-en" dir="ltr" lang="en">Memory Match</span>
           <span class="gc-desc">جفت‌ها را پیدا کن</span>
         </button>
         <button class="game-card gc-balloon" data-game="balloon" type="button">
           <span class="gc-ico" aria-hidden="true">🎈</span>
           <span class="gc-title">بادکنک‌ترکوندن</span>
+          <span class="gc-en" dir="ltr" lang="en">Balloon Pop</span>
           <span class="gc-desc">گوش کن و بترکون!</span>
         </button>
         <button class="game-card gc-feed" data-game="feed" type="button">
           <span class="gc-ico" aria-hidden="true">🍎</span>
           <span class="gc-title">غذا دادن به دوست</span>
+          <span class="gc-en" dir="ltr" lang="en">Feed the Friend</span>
           <span class="gc-desc">دوست گرسنه‌ست!</span>
         </button>
         <button class="game-card gc-say" data-game="say" type="button">
           <span class="gc-ico" aria-hidden="true">🎤</span>
           <span class="gc-title">بگو و بشنو</span>
+          <span class="gc-en" dir="ltr" lang="en">Say &amp; Compare</span>
           <span class="gc-desc">تکرار کن و ستاره بگیر</span>
         </button>
       </div>
 
       <div class="section-head">
-        <h2>کلمه‌های این دنیا</h2>
-        <span class="section-note">بزن تا ببینی</span>
+        <h2><span>کلمه‌های این دنیا</span><span class="en-sub" dir="ltr" lang="en">World Words</span></h2>
+        <span class="section-note"><span>بزن تا ببینی</span><span class="en-sub" dir="ltr" lang="en">Tap to Preview</span></span>
       </div>
       <div class="word-chips" id="worldChips"></div>
     </section>
@@ -4149,7 +4599,7 @@ body.no-scroll {
       <div class="game-top">
         <button class="round-btn" id="exploreBack" type="button" aria-label="بازگشت به دنیا">›</button>
         <div class="game-head">
-          <h2><span class="emoji">🎴</span> کشف کن</h2>
+          <h2><span class="emoji">🎴</span> کشف کن<span class="en-sub" dir="ltr" lang="en">Explore &amp; Learn</span></h2>
           <small id="exploreWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="exploreTip" type="button" data-tip="explore" aria-label="راهنمای والدین">❓</button>
@@ -4180,14 +4630,14 @@ body.no-scroll {
       </div>
 
       <div class="explore-actions">
-        <button class="candy-btn btn-sky" id="exploreSpeak" type="button"><span>🔊 گوش کن</span></button>
-        <button class="candy-btn btn-butter" id="exploreSlow" type="button"><span>🐢 آهسته</span></button>
+        <button class="candy-btn btn-sky" id="exploreSpeak" type="button"><span class="btn-copy">🔊 گوش کن<span class="en-sub" dir="ltr" lang="en">Listen</span></span></button>
+        <button class="candy-btn btn-butter" id="exploreSlow" type="button"><span class="btn-copy">🐢 آهسته<span class="en-sub" dir="ltr" lang="en">Slow</span></span></button>
       </div>
 
       <div class="explore-nav">
-        <button class="nav-pill nav-prev" id="explorePrev" type="button" dir="ltr" aria-label="کارت قبلی"><svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5 L7.5 12 L14.5 19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>قبلی</span></button>
-        <span class="nav-hint">با دکمه‌ها ورق بزن</span>
-        <button class="nav-pill nav-next" id="exploreNext" type="button" dir="ltr" aria-label="کارت بعدی"><span>بعدی</span><svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5 L16.5 12 L9.5 19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="nav-pill nav-prev" id="explorePrev" type="button" dir="ltr" aria-label="کارت قبلی / Previous"><svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5 L7.5 12 L14.5 19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-copy">قبلی<span class="en-sub" dir="ltr" lang="en">Previous</span></span></button>
+        <span class="nav-hint">با دکمه‌ها ورق بزن<span class="en-sub" dir="ltr" lang="en">Use the arrows</span></span>
+        <button class="nav-pill nav-next" id="exploreNext" type="button" dir="ltr" aria-label="کارت بعدی / Next"><span class="nav-copy">بعدی<span class="en-sub" dir="ltr" lang="en">Next</span></span><svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5 L16.5 12 L9.5 19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </section>
 
@@ -4196,7 +4646,7 @@ body.no-scroll {
       <div class="game-top">
         <button class="round-btn" id="quizBack" type="button" aria-label="بازگشت به دنیا">›</button>
         <div class="game-head">
-          <h2><span class="emoji">👂</span> بشنو و بزن</h2>
+          <h2><span class="emoji">👂</span> بشنو و بزن<span class="en-sub" dir="ltr" lang="en">Listen &amp; Tap</span></h2>
           <small id="quizWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="quizTip" type="button" data-tip="quiz" aria-label="راهنمای والدین">❓</button>
@@ -4212,11 +4662,11 @@ body.no-scroll {
           <p class="quiz-q" id="quizStep">سؤال ۱ از ۸</p>
         </div>
         <div class="quiz-replay-row">
-          <button class="soft-btn" id="quizReplayBtn" type="button"><span class="emoji">🔊</span> دوباره</button>
-          <button class="soft-btn" id="quizSlowBtn" type="button"><span class="emoji">🐢</span> آهسته</button>
+          <button class="soft-btn" id="quizReplayBtn" type="button"><span class="btn-copy"><span class="emoji">🔊</span> دوباره<span class="en-sub" dir="ltr" lang="en">Again</span></span></button>
+          <button class="soft-btn" id="quizSlowBtn" type="button"><span class="btn-copy"><span class="emoji">🐢</span> آهسته<span class="en-sub" dir="ltr" lang="en">Slow</span></span></button>
         </div>
         <div class="reveal-box">
-          <button class="reveal-btn" id="quizRevealBtn" type="button" aria-expanded="false" aria-controls="quizRevealPill">👁️ نمایش جمله</button>
+          <button class="reveal-btn" id="quizRevealBtn" type="button" aria-expanded="false" aria-controls="quizRevealPill"><span class="btn-copy">👁️ نمایش جمله<span class="en-sub" dir="ltr" lang="en">Show Sentence</span></span></button>
           <div class="reveal-pill hidden" id="quizRevealPill" role="status" aria-live="polite">
             <span class="rp-en" id="quizRevealEn" dir="ltr" lang="en"></span>
             <span class="rp-fa" id="quizRevealFa"></span>
@@ -4224,16 +4674,17 @@ body.no-scroll {
         </div>
         <div class="quiz-options" id="quizOptions"></div>
         <div class="quiz-feedback" id="quizFeedback">گوش کن و تصویر درست را بزن! 👇</div>
-        <button class="candy-btn btn-mint wide hidden" id="quizNext" type="button"><span>سؤال بعدی ‹</span></button>
+        <button class="candy-btn btn-mint wide hidden" id="quizNext" type="button"><span class="btn-copy">سؤال بعدی ‹<span class="en-sub" dir="ltr" lang="en">Next Question</span></span></button>
       </div>
 
       <div class="finish-card hidden" id="quizFinish">
         <div class="finish-emoji">🎉</div>
-        <h3 class="finish-title">آفرین!</h3>
+        <h3 class="finish-title finish-praise-en" id="quizPraiseEn" dir="ltr" lang="en"></h3>
+        <p class="finish-praise-fa" id="quizPraiseFa"></p>
         <p class="finish-text" id="quizFinishText">همه را درست جواب دادی!</p>
         <div class="finish-actions">
-          <button class="candy-btn btn-mint wide" id="quizAgain" type="button"><span>🔁 یک بار دیگه بازی کن</span></button>
-          <button class="candy-btn btn-sky wide" id="quizFinishBack" type="button"><span>برگرد به دنیا</span></button>
+          <button class="candy-btn btn-mint wide" id="quizAgain" type="button"><span class="btn-copy">🔁 یک بار دیگه بازی کن<span class="en-sub" dir="ltr" lang="en">Play Again</span></span></button>
+          <button class="candy-btn btn-sky wide" id="quizFinishBack" type="button"><span class="btn-copy">برگرد به دنیا<span class="en-sub" dir="ltr" lang="en">Back to World</span></span></button>
         </div>
       </div>
     </section>
@@ -4243,7 +4694,7 @@ body.no-scroll {
       <div class="game-top">
         <button class="round-btn" id="memoryBack" type="button" aria-label="بازگشت به دنیا">›</button>
         <div class="game-head">
-          <h2><span class="emoji">🧠</span> حافظهٔ جفتی</h2>
+          <h2><span class="emoji">🧠</span> حافظهٔ جفتی<span class="en-sub" dir="ltr" lang="en">Memory Match</span></h2>
           <small id="memoryWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="memoryTip" type="button" data-tip="memory" aria-label="راهنمای والدین">❓</button>
@@ -4251,8 +4702,8 @@ body.no-scroll {
       </div>
 
       <div class="mode-pills" id="memModes" role="group" aria-label="حالت بازی حافظه">
-        <button class="mode-pill active" id="memModeSound" data-mode="sound" type="button">🔊 تصویر ↔ صدا</button>
-        <button class="mode-pill" id="memModeWord" data-mode="word" type="button">🔤 تصویر ↔ کلمه</button>
+        <button class="mode-pill active" id="memModeSound" data-mode="sound" type="button">🔊 تصویر ↔ صدا<span class="en-sub" dir="ltr" lang="en">Picture ↔ Sound</span></button>
+        <button class="mode-pill" id="memModeWord" data-mode="word" type="button">🔤 تصویر ↔ کلمه<span class="en-sub" dir="ltr" lang="en">Picture ↔ Word</span></button>
       </div>
 
       <div class="memory-meta">
@@ -4264,11 +4715,12 @@ body.no-scroll {
 
       <div class="finish-card hidden" id="memoryDone">
         <div class="finish-emoji">🌟</div>
-        <h3 class="finish-title">عالی بود!</h3>
+        <h3 class="finish-title finish-praise-en" id="memoryPraiseEn" dir="ltr" lang="en"></h3>
+        <p class="finish-praise-fa" id="memoryPraiseFa"></p>
         <p class="finish-text" id="memoryDoneMoves">همهٔ جفت‌ها را پیدا کردی!</p>
         <div class="finish-actions">
-          <button class="candy-btn btn-mint wide" id="memoryAgain" type="button"><span>🔁 یک دور دیگه</span></button>
-          <button class="candy-btn btn-sky wide" id="memoryDoneBack" type="button"><span>برگرد به دنیا</span></button>
+          <button class="candy-btn btn-mint wide" id="memoryAgain" type="button"><span class="btn-copy">🔁 یک دور دیگه<span class="en-sub" dir="ltr" lang="en">Play Again</span></span></button>
+          <button class="candy-btn btn-sky wide" id="memoryDoneBack" type="button"><span class="btn-copy">برگرد به دنیا<span class="en-sub" dir="ltr" lang="en">Back to World</span></span></button>
         </div>
       </div>
     </section>
@@ -4278,7 +4730,7 @@ body.no-scroll {
       <div class="game-top">
         <button class="round-btn" id="balloonBack" type="button" aria-label="بازگشت به دنیا">›</button>
         <div class="game-head">
-          <h2><span class="emoji">🎈</span> بادکنک‌ترکوندن</h2>
+          <h2><span class="emoji">🎈</span> بادکنک‌ترکوندن<span class="en-sub" dir="ltr" lang="en">Balloon Pop</span></h2>
           <small id="balloonWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="balloonTip" type="button" data-tip="balloon" aria-label="راهنمای والدین">❓</button>
@@ -4296,7 +4748,7 @@ body.no-scroll {
           <span class="balloon-round" id="balloonRound">۱ از ۵</span>
         </div>
         <div class="reveal-box">
-          <button class="reveal-btn" id="balloonRevealBtn" type="button" aria-expanded="false" aria-controls="balloonRevealPill">👁️ نمایش جمله</button>
+          <button class="reveal-btn" id="balloonRevealBtn" type="button" aria-expanded="false" aria-controls="balloonRevealPill"><span class="btn-copy">👁️ نمایش جمله<span class="en-sub" dir="ltr" lang="en">Show Sentence</span></span></button>
           <div class="reveal-pill hidden" id="balloonRevealPill" role="status" aria-live="polite">
             <span class="rp-en" id="balloonRevealEn" dir="ltr" lang="en"></span>
             <span class="rp-fa" id="balloonRevealFa"></span>
@@ -4307,11 +4759,12 @@ body.no-scroll {
 
       <div class="finish-card hidden" id="balloonDone">
         <div class="finish-emoji">🎈✨</div>
-        <h3 class="finish-title">ترررک!</h3>
+        <h3 class="finish-title finish-praise-en" id="balloonPraiseEn" dir="ltr" lang="en"></h3>
+        <p class="finish-praise-fa" id="balloonPraiseFa"></p>
         <p class="finish-text" id="balloonDoneText">همهٔ بادکنک‌ها را ترکوندی!</p>
         <div class="finish-actions">
-          <button class="candy-btn btn-mint wide" id="balloonAgain" type="button"><span>🔁 یک دور دیگه</span></button>
-          <button class="candy-btn btn-sky wide" id="balloonDoneBack" type="button"><span>برگرد به دنیا</span></button>
+          <button class="candy-btn btn-mint wide" id="balloonAgain" type="button"><span class="btn-copy">🔁 یک دور دیگه<span class="en-sub" dir="ltr" lang="en">Play Again</span></span></button>
+          <button class="candy-btn btn-sky wide" id="balloonDoneBack" type="button"><span class="btn-copy">برگرد به دنیا<span class="en-sub" dir="ltr" lang="en">Back to World</span></span></button>
         </div>
       </div>
     </section>
@@ -4321,7 +4774,7 @@ body.no-scroll {
       <div class="game-top">
         <button class="round-btn" id="feedBack" type="button" aria-label="بازگشت به دنیا">›</button>
         <div class="game-head">
-          <h2><span class="emoji">🍎</span> غذا دادن به دوست</h2>
+          <h2><span class="emoji">🍎</span> غذا دادن به دوست<span class="en-sub" dir="ltr" lang="en">Feed the Friend</span></h2>
           <small id="feedWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="feedTip" type="button" data-tip="feed" aria-label="راهنمای والدین">❓</button>
@@ -4365,7 +4818,7 @@ body.no-scroll {
         </div>
         <div class="feed-options" id="feedOptions"></div>
         <div class="reveal-box">
-          <button class="reveal-btn" id="feedRevealBtn" type="button" aria-expanded="false" aria-controls="feedRevealPill">👁️ نمایش جمله</button>
+          <button class="reveal-btn" id="feedRevealBtn" type="button" aria-expanded="false" aria-controls="feedRevealPill"><span class="btn-copy">👁️ نمایش جمله<span class="en-sub" dir="ltr" lang="en">Show Sentence</span></span></button>
           <div class="reveal-pill hidden" id="feedRevealPill" role="status" aria-live="polite">
             <span class="rp-en" id="feedRevealEn" dir="ltr" lang="en"></span>
             <span class="rp-fa" id="feedRevealFa"></span>
@@ -4375,11 +4828,12 @@ body.no-scroll {
 
       <div class="finish-card hidden" id="feedDone">
         <div class="finish-emoji">😋💛</div>
-        <h3 class="finish-title">نوش جان!</h3>
+        <h3 class="finish-title finish-praise-en" id="feedPraiseEn" dir="ltr" lang="en"></h3>
+        <p class="finish-praise-fa" id="feedPraiseFa"></p>
         <p class="finish-text" id="feedDoneText">دوست کوچولو سیر شد!</p>
         <div class="finish-actions">
-          <button class="candy-btn btn-mint wide" id="feedAgain" type="button"><span>🔁 یک دور دیگه</span></button>
-          <button class="candy-btn btn-sky wide" id="feedDoneBack" type="button"><span>برگرد به دنیا</span></button>
+          <button class="candy-btn btn-mint wide" id="feedAgain" type="button"><span class="btn-copy">🔁 یک دور دیگه<span class="en-sub" dir="ltr" lang="en">Play Again</span></span></button>
+          <button class="candy-btn btn-sky wide" id="feedDoneBack" type="button"><span class="btn-copy">برگرد به دنیا<span class="en-sub" dir="ltr" lang="en">Back to World</span></span></button>
         </div>
       </div>
     </section>
@@ -4389,7 +4843,7 @@ body.no-scroll {
       <div class="game-top">
         <button class="round-btn" id="sayBack" type="button" aria-label="بازگشت به دنیا">›</button>
         <div class="game-head">
-          <h2><span class="emoji">🎤</span> بگو و بشنو</h2>
+          <h2><span class="emoji">🎤</span> بگو و بشنو<span class="en-sub" dir="ltr" lang="en">Say &amp; Compare</span></h2>
           <small id="sayWorldName">دنیا</small>
         </div>
         <button class="tip-btn" id="sayTip" type="button" data-tip="say" aria-label="راهنمای والدین">❓</button>
@@ -4422,7 +4876,7 @@ body.no-scroll {
           </svg>
         </div>
         <div class="say-listen-row">
-          <button class="soft-btn" id="sayListen" type="button"><span class="emoji">🔊</span> گوش کن</button>
+          <button class="soft-btn" id="sayListen" type="button"><span class="btn-copy"><span class="emoji">🔊</span> گوش کن<span class="en-sub" dir="ltr" lang="en">Listen</span></span></button>
         </div>
         <div class="say-mic-row">
           <button class="mic-btn" id="sayMic" type="button" aria-label="ضبط صدا و تکرار">🎤</button>
@@ -4435,12 +4889,12 @@ body.no-scroll {
       </div>
 
       <div class="say-foot">
-        <button class="candy-btn btn-butter" id="sayReplaySelf" type="button"><span>🔁 صدای من</span></button>
-        <button class="candy-btn btn-mint" id="sayNext" type="button"><span>‹ بعدی</span></button>
+        <button class="candy-btn btn-butter" id="sayReplaySelf" type="button"><span class="btn-copy">🔁 صدای من<span class="en-sub" dir="ltr" lang="en">My Voice</span></span></button>
+        <button class="candy-btn btn-mint" id="sayNext" type="button"><span class="btn-copy">‹ بعدی<span class="en-sub" dir="ltr" lang="en">Next</span></span></button>
       </div>
       <div class="garden-count" id="sayRound" style="margin-top:8px;">۱ از ۳</div>
       <div class="reveal-box">
-        <button class="reveal-btn" id="sayRevealBtn" type="button" aria-expanded="false" aria-controls="sayRevealPill">👁️ نمایش جمله</button>
+        <button class="reveal-btn" id="sayRevealBtn" type="button" aria-expanded="false" aria-controls="sayRevealPill"><span class="btn-copy">👁️ نمایش جمله<span class="en-sub" dir="ltr" lang="en">Show Sentence</span></span></button>
         <div class="reveal-pill hidden" id="sayRevealPill" role="status" aria-live="polite">
           <span class="rp-en" id="sayRevealEn" dir="ltr" lang="en"></span>
           <span class="rp-fa" id="sayRevealFa"></span>
@@ -4453,7 +4907,7 @@ body.no-scroll {
       <div class="game-top">
         <button class="round-btn" id="gardenBack" type="button" aria-label="بازگشت به خانه">›</button>
         <div class="game-head">
-          <h2><span class="emoji">🌷</span> باغچهٔ من</h2>
+          <h2><span class="emoji">🌷</span> باغچهٔ من<span class="en-sub" dir="ltr" lang="en">My Garden</span></h2>
           <small>با ستاره‌ها برچسب بگیر و در باغچه بچین</small>
         </div>
         <button class="tip-btn" id="gardenTip" type="button" data-tip="garden" aria-label="راهنمای والدین">❓</button>
@@ -4520,20 +4974,20 @@ body.no-scroll {
 <div class="overlay" id="tipOverlay">
   <div class="sheet sheet-tip">
     <div class="tip-ico" aria-hidden="true">💡</div>
-    <h3 class="tip-title" id="tipTitle">راهنمای والدین</h3>
+    <h3 class="tip-title"><span id="tipTitle">راهنمای والدین</span><span class="en-sub" id="tipEn" dir="ltr" lang="en">Parent Tip</span></h3>
     <p class="tip-text" id="tipText"></p>
-    <button class="candy-btn btn-sky wide" id="tipClose" type="button"><span>فهمیدم</span></button>
+    <button class="candy-btn btn-sky wide" id="tipClose" type="button"><span class="btn-copy">فهمیدم<span class="en-sub" dir="ltr" lang="en">Got It</span></span></button>
   </div>
 </div>
 
 <div class="overlay" id="previewOverlay">
   <div class="sheet sheet-preview">
     <div class="pv-lock" aria-hidden="true">🔒</div>
-    <h3 class="pv-title">این کلمه در نسخهٔ کامل است</h3>
+    <h3 class="pv-title"><span>این کلمه در نسخهٔ کامل است</span><span class="en-sub" dir="ltr" lang="en">Full Version</span></h3>
     <p class="pv-text" id="previewText">نسخه کامل در کافه‌بازار — بیش از ۳۰۰ کلمه در نسخهٔ نهایی!</p>
     <div class="pv-actions">
-      <button class="candy-btn btn-butter wide" id="previewGoParent" type="button"><span>🔐 بزرگ‌ترها: ورود به بخش والدین</span></button>
-      <button class="candy-btn btn-sky wide" id="previewClose" type="button"><span>باشه، بعداً</span></button>
+      <button class="candy-btn btn-butter wide" id="previewGoParent" type="button"><span class="btn-copy">🔐 بزرگ‌ترها: ورود به بخش والدین<span class="en-sub" dir="ltr" lang="en">Parents · Enter</span></span></button>
+      <button class="candy-btn btn-sky wide" id="previewClose" type="button"><span class="btn-copy">باشه، بعداً<span class="en-sub" dir="ltr" lang="en">Maybe Later</span></span></button>
     </div>
   </div>
 </div>
@@ -4543,7 +4997,7 @@ body.no-scroll {
     <div class="gate-mascot" aria-hidden="true">
       <svg viewBox="0 0 140 150"><use href="#mascot"></use></svg>
     </div>
-    <h2 class="gate-title">بخش والدین</h2>
+    <h2 class="gate-title"><span>بخش والدین</span><span class="en-sub" dir="ltr" lang="en">Parents</span></h2>
     <p class="gate-sub">برای اطمینان از اینکه بزرگ‌ترها اینجا هستید، جواب حساب را بزنید.</p>
     <p class="gate-q" id="gateQuestion" dir="ltr">۷ + ۵ = ?</p>
     <div class="gate-answer empty" id="gateAnswer" dir="ltr" aria-live="polite">؟</div>
@@ -4562,15 +5016,15 @@ body.no-scroll {
       <button class="key ok" data-key="ok" type="button">✓</button>
     </div>
     <p class="gate-msg" id="gateMsg" aria-live="polite">برای ورود، جواب مسئله را روی صفحه‌کلید بزن:</p>
-    <button class="btn-no" id="gateCancel" type="button">بازگشت</button>
+    <button class="btn-no" id="gateCancel" type="button">بازگشت<span class="en-sub" dir="ltr" lang="en">Back</span></button>
   </div>
 </div>
 
 <div class="overlay" id="parentOverlay">
   <div class="sheet" id="parentSheet">
     <div class="sheet-head">
-      <h2>🔐 داشبورد والدین</h2>
-      <button class="sheet-close" id="parentClose" type="button" aria-label="بستن">×</button>
+      <h2><span>🔐 داشبورد والدین</span><span class="en-sub" dir="ltr" lang="en">Parent Dashboard</span></h2>
+      <button class="sheet-close" id="parentClose" type="button" aria-label="بستن / Close">×</button>
     </div>
     <p class="sheet-sub">پیشرفت یارِ کوچولوی شما در «انگلیسینو»</p>
 
@@ -4578,32 +5032,32 @@ body.no-scroll {
       <div class="pd-stat">
         <div class="ps-ico" aria-hidden="true">⭐</div>
         <b id="pdStars">۰</b>
-        <span>ستاره</span>
+        <span>ستاره<span class="en-sub" dir="ltr" lang="en">Stars</span></span>
       </div>
       <div class="pd-stat">
         <div class="ps-ico" aria-hidden="true">📚</div>
         <b id="pdWords">۰ از ۶۴</b>
-        <span>کلمهٔ تمرین‌شده</span>
+        <span>کلمهٔ تمرین‌شده<span class="en-sub" dir="ltr" lang="en">Words Practiced</span></span>
       </div>
       <div class="pd-stat">
         <div class="ps-ico" aria-hidden="true">🌷</div>
         <b id="pdStickers">۰ از ۱۲</b>
-        <span>برچسب باغچه</span>
+        <span>برچسب باغچه<span class="en-sub" dir="ltr" lang="en">Garden Stickers</span></span>
       </div>
     </div>
 
     <div class="pd-card">
-      <h3>🎛️ تنظیمات</h3>
+      <h3><span>🎛️ تنظیمات</span><span class="en-sub" dir="ltr" lang="en">Settings</span></h3>
       <div class="pd-toggle-row">
         <div class="pt-text">
-          <b>باز کردن همه (حالت تست)</b>
+          <b>باز کردن همه (حالت تست)<span class="en-sub" dir="ltr" lang="en">Unlock All (Test Mode)</span></b>
           <span id="pdUnlockState">روشن — همهٔ ۸ دنیا و ۶۴ کلمه برای تست باز است (پیش‌فرض حالت تست).</span>
         </div>
         <button class="switch" id="pdUnlockAll" type="button" role="switch" aria-checked="true" aria-label="باز کردن همه (حالت تست)"></button>
       </div>
       <div class="pd-toggle-row">
         <div class="pt-text">
-          <b>صدا و گفتار انگلیسی</b>
+          <b>صدا و گفتار انگلیسی<span class="en-sub" dir="ltr" lang="en">Sound &amp; English Speech</span></b>
           <span id="pdSoundState">روشن — با خاموش کردن، همهٔ صداها و تلفظ قطع می‌شود.</span>
         </div>
         <button class="switch" id="pdSoundToggle" type="button" role="switch" aria-checked="true" aria-label="صدا و گفتار انگلیسی"></button>
@@ -4611,17 +5065,17 @@ body.no-scroll {
     </div>
 
     <div class="pd-card">
-      <h3>🗺️ پیشرفت دنیاها</h3>
+      <h3><span>🗺️ پیشرفت دنیاها</span><span class="en-sub" dir="ltr" lang="en">World Progress</span></h3>
       <div id="pdWorlds"></div>
     </div>
 
     <div class="pd-card">
-      <h3>📖 همهٔ کلمه‌ها (۶۴ کلمه)</h3>
+      <h3><span>📖 همهٔ کلمه‌ها (۶۴ کلمه)</span><span class="en-sub" dir="ltr" lang="en">All 64 Words</span></h3>
       <div id="pdWordsList"></div>
     </div>
 
     <div class="pd-card">
-      <h3>🎓 ساختار آموزشی</h3>
+      <h3><span>🎓 ساختار آموزشی</span><span class="en-sub" dir="ltr" lang="en">Curriculum</span></h3>
       <p class="sheet-sub" style="margin-bottom:0;">بر اساس چارچوب Cambridge Pre-A1 Starters با ۳ سطح: سطح ۱ (۳–۴ سال) کلمهٔ تنها، سطح ۲ (۴–۵ سال) قطعه‌های دوکلمه‌ای و سطح ۳ (۵–۷ سال) جمله‌های کوتاه کامل. پیشرفت: رنگ‌ها و شکل‌ها ← حیوانات ← خوراکی ← پارک و شهربازی ← احساسات و حرکت ← خانه و اسباب‌بازی ← اعداد و شمارش ← لباس و بدن.</p>
     </div>
 
@@ -4637,16 +5091,16 @@ body.no-scroll {
       <div class="rv-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
       <p class="rv-text">مامان یا بابای عزیز! اگه کوچولوتون با «انگلیسینو» ذوق کرد، یه ۵ ستارهٔ خوشگل توی کافه‌بازار مهمونمون نمی‌کنید؟ ⭐⭐⭐⭐⭐</p>
       <div class="rv-actions">
-        <button class="candy-btn btn-mint wide" id="pdReviewBtn" type="button" data-bazaar-app="bazaar://details?id=ir.ziyar.kidsenglish" data-bazaar-web="https://cafebazaar.ir"><span>⭐ حتماً! ثبت نظر</span></button>
-        <button class="rv-later" id="pdReviewLater" type="button">الان نه، بعداً</button>
+        <button class="candy-btn btn-mint wide" id="pdReviewBtn" type="button" data-bazaar-app="bazaar://details?id=ir.ziyar.kidsenglish" data-bazaar-web="https://cafebazaar.ir"><span class="btn-copy">⭐ حتماً! ثبت نظر<span class="en-sub" dir="ltr" lang="en">Rate Us</span></span></button>
+        <button class="rv-later" id="pdReviewLater" type="button">الان نه، بعداً<span class="en-sub" dir="ltr" lang="en">Not Now</span></button>
       </div>
     </div>
 
-    <button class="btn-soft-danger" id="pdResetBtn" type="button" style="margin-top:8px;">🗑️ پاک کردن همهٔ پیشرفت</button>
+    <button class="btn-soft-danger" id="pdResetBtn" type="button" style="margin-top:8px;">🗑️ پاک کردن همهٔ پیشرفت<span class="en-sub" dir="ltr" lang="en">Reset Progress</span></button>
     <div class="confirm-box hidden" id="pdResetConfirm">
       <p>مطمئنید؟ همهٔ ستاره‌ها، کلمه‌های تمرین‌شده و برچسب‌های باغچه پاک می‌شوند و برنمی‌گردند.</p>
-      <button class="btn-yes-danger" id="pdResetConfirmBtn" type="button">بله، پاک کن</button>
-      <button class="btn-no" id="pdResetCancel" type="button">نه، بی‌خیال</button>
+      <button class="btn-yes-danger" id="pdResetConfirmBtn" type="button">بله، پاک کن<span class="en-sub" dir="ltr" lang="en">Yes, Reset</span></button>
+      <button class="btn-no" id="pdResetCancel" type="button">نه، بی‌خیال<span class="en-sub" dir="ltr" lang="en">Cancel</span></button>
     </div>
   </div>
 </div>
@@ -4656,19 +5110,42 @@ body.no-scroll {
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* =====================================================================
-   انگلیسینو — نسخهٔ ۲.۲ (v2.2)
+   انگلیسینو — نسخهٔ ۲.۳ (v2.3)
    منطق بازی (vanilla JS، بدون هیچ کتابخانهٔ خارجی)
    سازگار با Android 9 WebView (ES2015/ES2019-safe) — بدون متغیرهای جست‌وجوی پیشرفته
    ===================================================================== */
 (function () {
   'use strict';
 
-  /* ---------------------------------------------------------------- release switch (v2.2) */
+  /* ---------------------------------------------------------------- release switch (v2.2/v2.3) */
   /* RELEASE_FREEMIUM = false → حالت تستِ کاملاً باز: همهٔ ۸ دنیا و ۶۴ کلمه از همان اول باز است.
      برای انتشار در کافه‌بازار (قفل طلایی فری‌میوم روی دنیاهای ۲ تا ۸) این مقدار را true کنید؛
      با true شدن، پیش‌فرض هر دستگاه «دنیای ۱ رایگان + دنیاهای ۲–۸ سه کلمهٔ اول باز و ۵ کلمهٔ بعدی قفل طلایی» می‌شود.
      کلید «باز کردن همه (حالت تست)» در داشبورد والدین همچنان برای پیش‌نمایش قفل یا باز کردن موقت کار می‌کند. */
   var RELEASE_FREEMIUM = false;
+
+  /* ---------------------------------------------------------------- v2.3: celebratory English praise */
+  /* ۸ عبارت کوتاه و شاد انگلیسی + ترجمهٔ فارسی؛ هر بار تصادفی و بدون تکرار پشت‌سرهم. */
+  var PRAISE = [
+    { en: 'Wooow, great job!', fa: 'وای، عالی انجام دادی!' },
+    { en: 'Awesome! You did it!', fa: 'معرکه‌ای! تونستی!' },
+    { en: 'Superstar!', fa: 'ستارهٔ درخشان!' },
+    { en: 'Yay, high five!', fa: 'هورا، بزن قدش!' },
+    { en: 'Amazing work!', fa: 'کارت فوق‌العاده بود!' },
+    { en: 'Bravo, champion!', fa: 'آفرین قهرمان!' },
+    { en: 'You rock!', fa: 'محشری!' },
+    { en: 'Way to go!', fa: 'آفرین، عالی پیش رفتی!' }
+  ];
+  var praiseState = { lastIndex: -1, timer: null, current: null };
+
+  function pickPraise() {
+    var idx = Math.floor(Math.random() * PRAISE.length);
+    if (PRAISE.length > 1 && idx === praiseState.lastIndex) {
+      idx = (idx + 1) % PRAISE.length;
+    }
+    praiseState.lastIndex = idx;
+    return { index: idx, en: PRAISE[idx].en, fa: PRAISE[idx].fa };
+  }
 
   /* ---------------------------------------------------------------- helpers */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -5212,8 +5689,9 @@ body.no-scroll {
       }
       return bestScore >= 0 ? best : null;
     },
-    /* speak(key, text, slow) — key مثل 'red-l1' ؛ اگر studio audio برایش بود پخش می‌کند، وگرنه TTS */
-    speak: function (key, text, slow) {
+    /* speak(key, text, slow, opts) — key مثل 'red-l1' ؛ اگر studio audio برایش بود پخش می‌کند، وگرنه TTS
+       opts اختیاری: { rate: 0.96, pitch: 1.18 } برای عبارت‌های شاد تشویق */
+    speak: function (key, text, slow, opts) {
       if (!state.soundOn) return false;
       if (typeof text === 'undefined' || text === null || text === '') { text = key; key = null; }
       if (typeof key === 'string' && this.studio && this.studio[key] === true) {
@@ -5228,7 +5706,7 @@ body.no-scroll {
           var fallback = function () {
             if (fellBack) return;
             fellBack = true;
-            self.tts(text, slow);
+            self.tts(text, slow, opts);
           };
           audio.onerror = fallback;
           if (slow) audio.playbackRate = 0.75;
@@ -5237,7 +5715,7 @@ body.no-scroll {
           return true;
         } catch (err) { /* fall through to TTS */ }
       }
-      return this.tts(text, slow);
+      return this.tts(text, slow, opts);
     },
     /* v2.1: تلفظ عادی 0.94؛ آهستهٔ واقعاً کند: 0.42 برای عبارت/جمله (با مکث ... بین کلمه‌ها)،
        0.40 برای تک‌کلمه + یک بار تکرار آرام بعد از ~450ms اگر همان صفحه باز باشد */
@@ -5262,7 +5740,7 @@ body.no-scroll {
       u.volume = 1;
       return u;
     },
-    tts: function (text, slow) {
+    tts: function (text, slow, opts) {
       if (!state.soundOn) return false;
       var synth = window.speechSynthesis;
       if (!synth || typeof window.SpeechSynthesisUtterance === 'undefined') return false;
@@ -5274,7 +5752,9 @@ body.no-scroll {
         var str = String(text).replace(/\s+/g, ' ').trim();
         if (!str) str = String(text);
         if (!slow) {
-          synth.speak(this.makeUtterance(str, 0.94, 1.05));
+          var rate = (opts && typeof opts.rate === 'number') ? opts.rate : 0.94;
+          var pitch = (opts && typeof opts.pitch === 'number') ? opts.pitch : 1.05;
+          synth.speak(this.makeUtterance(str, rate, pitch));
           this.lastSpoken = str;
           return true;
         }
@@ -5313,6 +5793,28 @@ body.no-scroll {
   function speakItem(item, slow, kind) {
     if (!item) return false;
     return Speech.speak(speechKey(item), levelText(item), !!slow);
+  }
+
+  /* v2.3: نمایش تشویق تصادفی روی صفحهٔ برد + خواندن انگلیسی بعد از صدای جشن (با تأخیر کوتاه) */
+  function celebrateWin(prefix, finishId, screenId) {
+    var p = pickPraise();
+    var enEl = document.getElementById(prefix + 'PraiseEn');
+    var faEl = document.getElementById(prefix + 'PraiseFa');
+    if (enEl) enEl.textContent = p.en;
+    if (faEl) faEl.textContent = p.fa;
+    praiseState.current = p;
+    if (praiseState.timer) {
+      try { clearTimeout(praiseState.timer); } catch (e) {}
+      praiseState.timer = null;
+    }
+    praiseState.timer = setTimeout(function () {
+      praiseState.timer = null;
+      var card = document.getElementById(finishId);
+      var scr = document.getElementById(screenId);
+      if (!card || card.classList.contains('hidden')) return;
+      if (scr && !scr.classList.contains('active')) return;
+      Speech.speak('praise-' + p.index, p.en, false, { rate: 0.96, pitch: 1.18 });
+    }, 1000);
   }
 
   /* ---------------------------------------------------------------- confetti */
@@ -5809,6 +6311,8 @@ body.no-scroll {
     revealOpen[game] = !!show;
     btn.setAttribute('aria-expanded', show ? 'true' : 'false');
     btn.classList.toggle('open', !!show);
+    var enSub = btn.querySelector('.en-sub');
+    if (enSub) enSub.textContent = show ? 'Hide Sentence' : 'Show Sentence';
     pill.classList.toggle('hidden', !show);
   }
 
@@ -5907,7 +6411,9 @@ body.no-scroll {
       fb.innerHTML = 'آفرین! درست بود! <span class="emoji">⭐</span>';
       var next = document.getElementById('quizNext');
       var last = quiz.qIndex >= quiz.pool.length - 1;
-      next.innerHTML = last ? '<span>دیدن نتیجه <span class="emoji">🎉</span></span>' : '<span>سؤال بعدی ‹</span>';
+      next.innerHTML = last
+        ? '<span class="btn-copy">دیدن نتیجه <span class="emoji">🎉</span><span class="en-sub" dir="ltr" lang="en">See Result</span></span>'
+        : '<span class="btn-copy">سؤال بعدی ‹<span class="en-sub" dir="ltr" lang="en">Next Question</span></span>';
       next.classList.remove('hidden');
     } else {
       btn.classList.add('wrong');
@@ -5928,6 +6434,7 @@ body.no-scroll {
     document.getElementById('quizFinish').classList.remove('hidden');
     document.getElementById('quizFinishText').textContent = 'دنیای «' + quiz.world.title + '» را کامل جواب دادی!';
     Sfx.fanfare();
+    celebrateWin('quiz', 'quizFinish', 'screen-quiz');
     confettiFullBurst();
     addStar(1, '<span class="emoji">🎉</span> دور کامل شد! +۱ <span class="emoji">⭐</span>');
     renderWorlds();
@@ -6040,6 +6547,7 @@ body.no-scroll {
 
   function memoryComplete() {
     Sfx.fanfare();
+    celebrateWin('memory', 'memoryDone', 'screen-memory');
     confettiFullBurst();
     addStar(1, '<span class="emoji">🧠</span> آفرین! حافظه‌ات عالی است! +۱ <span class="emoji">⭐</span>');
     document.getElementById('memoryGrid').classList.add('hidden');
@@ -6152,6 +6660,7 @@ body.no-scroll {
     document.getElementById('balloonDone').classList.remove('hidden');
     document.getElementById('balloonDoneText').textContent = 'هر ' + faNum(balloon.total) + ' بادکنک را ترکوندی!';
     Sfx.fanfare();
+    celebrateWin('balloon', 'balloonDone', 'screen-balloon');
     confettiFullBurst();
     addStar(1, '<span class="emoji">🎈</span> همه را ترکوندی! +۱ <span class="emoji">⭐</span>');
     renderWorlds();
@@ -6278,6 +6787,7 @@ body.no-scroll {
     document.getElementById('feedDone').classList.remove('hidden');
     document.getElementById('feedDoneText').textContent = 'دوست کوچولو ' + faNum(feed.total) + ' لقمه خورد و سیر شد!';
     Sfx.fanfare();
+    celebrateWin('feed', 'feedDone', 'screen-feed');
     confettiFullBurst();
     addStar(1, '<span class="emoji">🍎</span> نوش جان! +۱ <span class="emoji">⭐</span>');
     renderWorlds();
@@ -6603,7 +7113,10 @@ body.no-scroll {
     var text = TIPS[key] || '';
     document.getElementById('tipText').textContent = text;
     var titles = { explore: 'راهنمای کشف کن', quiz: 'راهنمای بشنو و بزن', memory: 'راهنمای حافظهٔ جفتی', balloon: 'راهنمای بادکنک‌ترکوندن', feed: 'راهنمای غذا دادن به دوست', say: 'راهنمای بگو و بشنو', garden: 'راهنمای باغچهٔ من' };
+    var titlesEn = { explore: 'Explore Guide', quiz: 'Listen & Tap Guide', memory: 'Memory Match Guide', balloon: 'Balloon Pop Guide', feed: 'Feed the Friend Guide', say: 'Say & Compare Guide', garden: 'My Garden Guide' };
     document.getElementById('tipTitle').textContent = titles[key] || 'راهنمای والدین';
+    var tipEn = document.getElementById('tipEn');
+    if (tipEn) tipEn.textContent = titlesEn[key] || 'Parent Tip';
     openOverlay('tipOverlay');
     Sfx.pop();
   }
@@ -7114,6 +7627,10 @@ body.no-scroll {
       WORLDS: WORLDS,
       STICKERS: STICKERS,
       TIPS: TIPS,
+      PRAISE: PRAISE,
+      getPraise: function () {
+        return praiseState.current ? { en: praiseState.current.en, fa: praiseState.current.fa, index: praiseState.current.index, lastIndex: praiseState.lastIndex } : null;
+      },
       levelNames: LEVEL_NAMES,
       getState: function () { return JSON.parse(JSON.stringify(state)); },
       isLocked: isLocked,
