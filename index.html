@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#FFF3DF">
-<meta name="description" content="انگلیسینو — بازی‌محور، شاد و کاربردی — آموزش زبان کودکان؛ کاملاً آفلاین و بدون تبلیغ برای کودکان ۳ تا ۷ سال؛ ۸ دنیا، ۶۴ کلمه، ۳ سطح آموزشی (کلمه / دوکلمه / جمله) و ۶ بازی کودکانه.">
+<meta name="description" content="انگلیسینو — بازی‌محور، شاد و کاربردی — آموزش زبان کودکان؛ کاملاً آفلاین و بدون تبلیغ برای کودکان ۳ تا ۷ سال؛ ۱۲ دنیا، ۹۶ کلمه، ۳ سطح آموزشی (کلمه / دوکلمه / جمله) و ۷ بازی کودکانه.">
 <title>انگلیسینو — بازی‌محور، شاد و کاربردی — آموزش زبان کودکان</title>
 <meta property="og:title" content="انگلیسینو — بازی‌محور، شاد و کاربردی — آموزش زبان کودکان">
 <meta property="og:description" content="بازی‌محور، شاد و کاربردی — آموزش زبان کودکان؛ کاملاً آفلاین، بدون تبلیغ و بدون ثبت‌نام.">
@@ -812,6 +812,55 @@ input, select, textarea {
 .wc-tag.free {
   background: #EFFFF5;
   color: #1F8A5E;
+}
+
+/* v4.1: نشان شمارهٔ گرد دنیا (۱ تا ۱۲) کنار نشان رایگان/قفل در گوشهٔ بالای کارت */
+.wc-side {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: end;
+  -webkit-align-items: flex-end;
+  align-items: flex-end;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  min-width: 0;
+}
+.wc-num {
+  display: -webkit-inline-box;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 5px;
+  margin-bottom: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFE680, #FFB93D);
+  color: #6B3E00;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 0 #C98A00, 0 3px 8px rgba(120, 80, 0, 0.22);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-flex: none;
+  flex: none;
+}
+.world-card.state-completed .wc-num {
+  background: linear-gradient(180deg, #FFF3B0, #FFD24D);
+  border-color: #FFFFFF;
+  color: #6B3E00;
 }
 
 .wc-title {
@@ -7318,13 +7367,13 @@ body.no-scroll {
 
       <div class="section-head">
         <h2><span>دنیاهای بازی</span><span class="en-sub" dir="ltr" lang="en">Game Worlds</span></h2>
-        <span class="section-note"><span>۸ دنیا · ۶۴ کلمه</span><span class="en-sub" dir="ltr" lang="en">8 Worlds · 64 Words</span></span>
+        <span class="section-note"><span>۱۲ دنیا · ۹۶ کلمه</span><span class="en-sub" dir="ltr" lang="en">12 Worlds · 96 Words</span></span>
       </div>
       <div class="worlds" id="worldsGrid"></div>
 
       <footer class="home-footer">
         <button class="about-link" id="openAboutHomeBtn" type="button">دربارهٔ ما<span class="en-sub" dir="ltr" lang="en">About Us</span></button>
-        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.0</p>
+        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.1</p>
       </footer>
     </section>
 
@@ -7907,7 +7956,7 @@ body.no-scroll {
   <div class="sheet sheet-preview">
     <div class="pv-lock" aria-hidden="true">🔒</div>
     <h3 class="pv-title"><span>این کلمه در نسخهٔ کامل است</span><span class="en-sub" dir="ltr" lang="en">Full Version</span></h3>
-    <p class="pv-text" id="previewText">با یک باز کردن یک‌باره، هر ۸ دنیا و همهٔ ۶۴ کلمه همیشه باز می‌ماند — بدون سکه، بدون پرداخت مرحله‌به‌مرحله و بدون نیاز به اینترنت.</p>
+    <p class="pv-text" id="previewText">با یک باز کردن یک‌باره، هر ۱۲ دنیا و همهٔ ۹۶ کلمه همیشه باز می‌ماند — بدون سکه، بدون پرداخت مرحله‌به‌مرحله و بدون نیاز به اینترنت.</p>
     <div class="pv-actions">
       <button class="candy-btn btn-butter wide" id="previewGoParent" type="button"><span class="btn-copy">🔐 بزرگ‌ترها: ورود به بخش والدین<span class="en-sub" dir="ltr" lang="en">Parents · Enter</span></span></button>
       <button class="candy-btn btn-sky wide" id="previewClose" type="button"><span class="btn-copy">باشه، بعداً<span class="en-sub" dir="ltr" lang="en">Maybe Later</span></span></button>
@@ -7959,7 +8008,7 @@ body.no-scroll {
       </div>
       <div class="pd-stat">
         <div class="ps-ico" aria-hidden="true">📚</div>
-        <b id="pdWords">۰ از ۶۴</b>
+        <b id="pdWords">۰ از ۹۶</b>
         <span>کلمهٔ تمرین‌شده<span class="en-sub" dir="ltr" lang="en">Words Practiced</span></span>
       </div>
       <div class="pd-stat">
@@ -7987,9 +8036,9 @@ body.no-scroll {
       <h3><span>🏅 کارنامهٔ پیشرفت</span><span class="en-sub" dir="ltr" lang="en">Progress Report Card</span></h3>
       <div class="pr-grid">
         <div class="pr-item"><span class="pr-ico" aria-hidden="true">⭐</span><b id="prStars">۰</b><span>ستاره<span class="en-sub" dir="ltr" lang="en">Stars</span></span></div>
-        <div class="pr-item"><span class="pr-ico" aria-hidden="true">🗺️</span><b id="prWorlds">۰ از ۸</b><span>دنیای کشف‌شده<span class="en-sub" dir="ltr" lang="en">Worlds Explored</span></span></div>
+        <div class="pr-item"><span class="pr-ico" aria-hidden="true">🗺️</span><b id="prWorlds">۰ از ۱۲</b><span>دنیای کشف‌شده<span class="en-sub" dir="ltr" lang="en">Worlds Explored</span></span></div>
         <div class="pr-item"><span class="pr-ico" aria-hidden="true">🌷</span><b id="prStickers">۰ از ۱۲</b><span>برچسب<span class="en-sub" dir="ltr" lang="en">Stickers</span></span></div>
-        <div class="pr-item"><span class="pr-ico" aria-hidden="true">📚</span><b id="prWords">۰ از ۶۴</b><span>کلمهٔ تمرین‌شده<span class="en-sub" dir="ltr" lang="en">Words Practiced</span></span></div>
+        <div class="pr-item"><span class="pr-ico" aria-hidden="true">📚</span><b id="prWords">۰ از ۹۶</b><span>کلمهٔ تمرین‌شده<span class="en-sub" dir="ltr" lang="en">Words Practiced</span></span></div>
         <div class="pr-item"><span class="pr-ico" aria-hidden="true">🎨</span><b id="prColoring">۰ از ۴</b><span>تصویر رنگ‌شده<span class="en-sub" dir="ltr" lang="en">Coloring Done</span></span></div>
         <div class="pr-item"><span class="pr-ico" aria-hidden="true">🎓</span><b id="prLevel">سطح ۱</b><span>سطح فعلی<span class="en-sub" dir="ltr" lang="en">Level Reached</span></span></div>
       </div>
@@ -8001,7 +8050,7 @@ body.no-scroll {
       <div class="pd-toggle-row">
         <div class="pt-text">
           <b>باز کردن همه (حالت تست)<span class="en-sub" dir="ltr" lang="en">Unlock All (Test Mode)</span></b>
-          <span id="pdUnlockState">روشن — همهٔ ۸ دنیا و ۶۴ کلمه برای تست باز است (پیش‌فرض حالت تست).</span>
+          <span id="pdUnlockState">روشن — همهٔ ۱۲ دنیا و ۹۶ کلمه برای تست باز است (پیش‌فرض حالت تست).</span>
         </div>
         <button class="switch" id="pdUnlockAll" type="button" role="switch" aria-checked="true" aria-label="باز کردن همه (حالت تست)"></button>
       </div>
@@ -8020,13 +8069,13 @@ body.no-scroll {
     </div>
 
     <div class="pd-card">
-      <h3><span>📖 همهٔ کلمه‌ها (۶۴ کلمه)</span><span class="en-sub" dir="ltr" lang="en">All 64 Words</span></h3>
+      <h3><span>📖 همهٔ کلمه‌ها (۹۶ کلمه)</span><span class="en-sub" dir="ltr" lang="en">All 96 Words</span></h3>
       <div id="pdWordsList"></div>
     </div>
 
     <div class="pd-card">
       <h3><span>🎓 ساختار آموزشی</span><span class="en-sub" dir="ltr" lang="en">Curriculum</span></h3>
-      <p class="sheet-sub" style="margin-bottom:0;">بر اساس استاندارد جهانی آموزش انگلیسی کودکان (سطح Pre-A1) با ۳ سطح: سطح ۱ (۳–۴ سال) کلمهٔ تنها، سطح ۲ (۴–۵ سال) قطعه‌های دوکلمه‌ای و سطح ۳ (۵–۷ سال) جمله‌های کوتاه کامل. پیشرفت: رنگ‌ها و شکل‌ها ← حیوانات ← خوراکی ← پارک و شهربازی ← احساسات و حرکت ← خانه و اسباب‌بازی ← اعداد و شمارش ← لباس و بدن.</p>
+      <p class="sheet-sub" style="margin-bottom:0;">بر اساس استاندارد جهانی آموزش انگلیسی کودکان (سطح Pre-A1) با ۳ سطح: سطح ۱ (۳–۴ سال) کلمهٔ تنها، سطح ۲ (۴–۵ سال) قطعه‌های دوکلمه‌ای و سطح ۳ (۵–۷ سال) جمله‌های کوتاه کامل. پیشرفت: رنگ‌ها ← شکل‌ها ← حیوانات ← خوراکی ← پارک و شهربازی ← احساسات و حرکت ← خانه و اسباب‌بازی ← اعداد و شمارش ← لباس و بدن ← خانواده و دوستان ← وسایل نقلیه ← طبیعت و آب‌وهوا.</p>
     </div>
 
     <div class="pd-card pd-support" id="pdSupport">
@@ -8142,7 +8191,7 @@ body.no-scroll {
     <div class="about-brand">
       <div class="brand-badge about-logo" aria-hidden="true"><svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg></div>
       <div class="about-brand-txt">
-        <b>انگلیسینو</b><span class="about-ver" dir="ltr">v4.0</span>
+        <b>انگلیسینو</b><span class="about-ver" dir="ltr">v4.1</span>
         <span class="en-sub" dir="ltr" lang="en">Englisino · English for Kids</span>
       </div>
     </div>
@@ -8222,10 +8271,10 @@ body.no-scroll {
   'use strict';
 
   /* ---------------------------------------------------------------- release switch (v2.2/v2.3) */
-  /* RELEASE_FREEMIUM = false → حالت تستِ کاملاً باز: همهٔ ۸ دنیا و ۶۴ کلمه از همان اول باز است.
+  /* RELEASE_FREEMIUM = false → حالت تستِ کاملاً باز: همهٔ ۱۲ دنیا و ۹۶ کلمه از همان اول باز است.
      برای انتشار در کافه‌بازار این مقدار را true کنید؛ با true شدن:
-       • دنیای ۱ و دنیای ۲ (۲ دنیا) ۱۰۰٪ رایگان و باز می‌مانند؛
-       • دنیاهای ۳ تا ۸ فقط با «یک باز کردن یک‌بارهٔ شفاف» باز می‌شوند —
+       • دنیای ۱ و دنیای ۲ (رنگ‌ها و شکل‌ها — ۲ دنیا) ۱۰۰٪ رایگان و باز می‌مانند؛
+       • دنیاهای ۳ تا ۱۲ فقط با «یک باز کردن یک‌بارهٔ شفاف» باز می‌شوند —
          هرگز سکه، هرگز پرداخت مرحله‌به‌مرحله، و پس از باز شدن بدون نیاز به اینترنت همیشه باز می‌مانند
          (بازیابی آفلاین؛ هیچ وابستگی به نت برای فعال‌سازی نیست).
      کلید «باز کردن همه (حالت تست)» در داشبورد والدین همچنان برای پیش‌نمایش قفل یا باز کردن موقت کار می‌کند. */
@@ -8312,25 +8361,44 @@ body.no-scroll {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /* ---------------------------------------------------------------- curriculum data (8 worlds × 8 words = 64) */
+  /* ---------------------------------------------------------------- curriculum data (12 worlds × 8 words = 96) */
   var WORLDS = [
     {
       id: 'colors',
       emoji: '🎨',
-      title: 'رنگ‌ها و شکل‌ها',
-      en: 'Colors & Shapes',
+      title: 'رنگ‌ها',
+      en: 'Colors',
       chant: ["Twinkle, twinkle, little star,", "How I wonder what you are!"],
       chantFa: 'بدرخش، بدرخش، ستارهٔ کوچولو! / چقدر دلم می‌خواد بدونم تو چی هستی!',
       wa: '#FFE3E7', wb: '#FFD9C2', wd: '#F2B9A6', ink: '#CF4A5E',
       items: [
-        { id: 'red', emoji: '🔴', word: 'Red', chunk: 'Red ball!', phrase: "It's a red ball!", fa1: 'قرمز', fa2: 'توپ قرمز!', fa3: 'یه توپ قرمزه!', faPron: 'رِد' },
-        { id: 'blue', emoji: '🔵', word: 'Blue', chunk: 'Blue star!', phrase: 'I see a blue star!', fa1: 'آبی', fa2: 'ستارهٔ آبی!', fa3: 'یه ستارهٔ آبی می‌بینم!', faPron: 'بلو' },
+        { id: 'red', emoji: '🔴', word: 'Red', chunk: 'Red apple!', phrase: "It's a red apple!", fa1: 'قرمز', fa2: 'سیب قرمز!', fa3: 'یه سیب قرمزه!', faPron: 'رِد' },
+        { id: 'blue', emoji: '🔵', word: 'Blue', chunk: 'Blue balloon!', phrase: 'The balloon is blue!', fa1: 'آبی', fa2: 'بادکنک آبی!', fa3: 'بادکنک آبیه!', faPron: 'بلو' },
         { id: 'yellow', emoji: '🟡', word: 'Yellow', chunk: 'Yellow sun!', phrase: 'The sun is yellow!', fa1: 'زرد', fa2: 'خورشید زرد!', fa3: 'خورشید زرده!', faPron: 'یِلُو' },
-        { id: 'green', emoji: '🟢', word: 'Green', chunk: 'Green apple!', phrase: 'I like green apples!', fa1: 'سبز', fa2: 'سیب سبز!', fa3: 'سیب‌های سبز رو دوست دارم!', faPron: 'گرین' },
-        { id: 'star', emoji: '⭐', word: 'Star', chunk: 'Little star!', phrase: "It's a little star!", fa1: 'ستاره', fa2: 'ستارهٔ کوچولو!', fa3: 'یه ستارهٔ کوچولوئه!', faPron: 'اِستار' },
-        { id: 'heart', emoji: '❤️', word: 'Heart', chunk: 'Big heart!', phrase: 'I love you with all my heart!', fa1: 'قلب', fa2: 'قلب بزرگ!', fa3: 'با تمام قلبم دوستت دارم!', faPron: 'هارت' },
-        { id: 'circle', emoji: '⭕', word: 'Circle', chunk: 'Big circle!', phrase: 'Draw a big circle!', fa1: 'دایره', fa2: 'دایرهٔ بزرگ!', fa3: 'یه دایرهٔ بزرگ بکش!', faPron: 'سِرکِل' },
-        { id: 'triangle', emoji: '🔺', word: 'Triangle', chunk: 'Little triangle!', phrase: 'This is a triangle!', fa1: 'مثلث', fa2: 'مثلث کوچولو!', fa3: 'این یه مثلثه!', faPron: 'ترای‌اَنگِل' }
+        { id: 'green', emoji: '🟢', word: 'Green', chunk: 'Green leaf!', phrase: 'The leaf is green!', fa1: 'سبز', fa2: 'برگ سبز!', fa3: 'برگ سبزه!', faPron: 'گرین' },
+        { id: 'orange', emoji: '🟠', word: 'Orange', chunk: 'Orange carrot!', phrase: 'I like orange carrots!', fa1: 'نارنجی', fa2: 'هویج نارنجی!', fa3: 'هویج‌های نارنجی رو دوست دارم!', faPron: 'اُرِنج' },
+        { id: 'purple', emoji: '🟣', word: 'Purple', chunk: 'Purple flower!', phrase: 'The flower is purple!', fa1: 'بنفش', fa2: 'گل بنفش!', fa3: 'گل بنفشه!', faPron: 'پِرپُل' },
+        { id: 'pink', emoji: '🌸', word: 'Pink', chunk: 'Pink dress!', phrase: 'She has a pink dress!', fa1: 'صورتی', fa2: 'لباس صورتی!', fa3: 'یه لباس صورتی داره!', faPron: 'پینک' },
+        { id: 'black', emoji: '⚫', word: 'Black', chunk: 'Black cat!', phrase: 'Look at the black cat!', fa1: 'مشکی', fa2: 'گربهٔ مشکی!', fa3: 'به گربهٔ مشکی نگاه کن!', faPron: 'بلاک' }
+      ]
+    },
+    {
+      id: 'shapes',
+      emoji: '🔷',
+      title: 'شکل‌ها',
+      en: 'Shapes',
+      chant: ["Circle, square and triangle too,", "Shapes are fun for me and you!"],
+      chantFa: 'دایره، مربع و مثلث هم، / شکل‌ها برای من و تو باحالن!',
+      wa: '#E3EEFF', wb: '#E6F7FF', wd: '#9CC2EE', ink: '#2B6CB0',
+      items: [
+        { id: 'circle', emoji: '⭕', word: 'Circle', chunk: 'Round circle!', phrase: 'Draw a round circle!', fa1: 'دایره', fa2: 'دایرهٔ گرد!', fa3: 'یه دایرهٔ گرد بکش!', faPron: 'سِرکِل' },
+        { id: 'square', emoji: '🟩', word: 'Square', chunk: 'Green square!', phrase: 'The square is green!', fa1: 'مربع', fa2: 'مربع سبز!', fa3: 'مربع سبزه!', faPron: 'اِسکوئِر' },
+        { id: 'triangle', emoji: '🔺', word: 'Triangle', chunk: 'Orange triangle!', phrase: "It's an orange triangle!", fa1: 'مثلث', fa2: 'مثلث نارنجی!', fa3: 'این یه مثلث نارنجیه!', faPron: 'ترای‌اَنگِل' },
+        { id: 'star', emoji: '⭐', word: 'Star', chunk: 'Purple star!', phrase: 'I see a purple star!', fa1: 'ستاره', fa2: 'ستارهٔ بنفش!', fa3: 'یه ستارهٔ بنفش می‌بینم!', faPron: 'اِستار' },
+        { id: 'heart', emoji: '❤️', word: 'Heart', chunk: 'Pink heart!', phrase: 'I have a pink heart!', fa1: 'قلب', fa2: 'قلب صورتی!', fa3: 'یه قلب صورتی دارم!', faPron: 'هارت' },
+        { id: 'rectangle', emoji: '📏', word: 'Rectangle', chunk: 'Long rectangle!', phrase: 'A long rectangle!', fa1: 'مستطیل', fa2: 'مستطیل بلند!', fa3: 'یه مستطیل بلنده!', faPron: 'رِکتَنگِل' },
+        { id: 'diamond', emoji: '💠', word: 'Diamond', chunk: 'Gold diamond!', phrase: 'A gold diamond!', fa1: 'لوزی', fa2: 'لوزی طلایی!', fa3: 'یه لوزی طلاییه!', faPron: 'دای‌مِند' },
+        { id: 'oval', emoji: '🥚', word: 'Oval', chunk: 'Brown oval!', phrase: 'An egg is an oval!', fa1: 'بیضی', fa2: 'بیضی قهوه‌ای!', fa3: 'تخم‌مرغ یه بیضیه!', faPron: 'اُوِل' }
       ]
     },
     {
@@ -8424,7 +8492,7 @@ body.no-scroll {
         { id: 'chair', emoji: '🪑', word: 'Chair', chunk: 'Little chair!', phrase: 'Sit on the chair!', fa1: 'صندلی', fa2: 'صندلی کوچولو!', fa3: 'روی صندلی بشین!', faPron: 'چِر' },
         { id: 'ball', emoji: '⚽', word: 'Ball', chunk: 'Big ball!', phrase: 'Throw the ball to me!', fa1: 'توپ', fa2: 'توپ بزرگ!', fa3: 'توپ رو به من بنداز!', faPron: 'بال' },
         { id: 'teddy', emoji: '🧸', word: 'Teddy', chunk: 'Soft teddy!', phrase: 'I hug my teddy bear!', fa1: 'عروسک خرس', fa2: 'خرس نرم و ناز!', fa3: 'عروسک خرسمو بغل می‌کنم!', faPron: 'تِدی' },
-        { id: 'train', emoji: '🚂', word: 'Train', chunk: 'Choo train!', phrase: 'The train goes choo-choo!', fa1: 'قطار', fa2: 'قطار چوچو!', fa3: 'قطار می‌گه چوچو!', faPron: 'تِرِین' },
+        { id: 'toytrain', emoji: '🚂', word: 'Train', chunk: 'Choo train!', phrase: 'The train goes choo-choo!', fa1: 'قطار', fa2: 'قطار چوچو!', fa3: 'قطار می‌گه چوچو!', faPron: 'تِرِین' },
         { id: 'blocks', emoji: '🧱', word: 'Blocks', chunk: 'Build blocks!', phrase: "Let's build with blocks!", fa1: 'مکعب‌ها', fa2: 'مکعب‌چینی!', fa3: 'بیا با مکعب‌ها بسازیم!', faPron: 'بلاکس' }
       ]
     },
@@ -8464,6 +8532,63 @@ body.no-scroll {
         { id: 'hand', emoji: '✋', word: 'Hand', chunk: 'Two hands!', phrase: 'Wash your hands!', fa1: 'دست', fa2: 'دو دست!', fa3: 'دست‌هات رو بشور!', faPron: 'هَند' },
         { id: 'eyes', emoji: '👀', word: 'Eyes', chunk: 'Big eyes!', phrase: 'I see with my eyes!', fa1: 'چشم‌ها', fa2: 'چشم‌های بزرگ!', fa3: 'با چشم‌هام می‌بینم!', faPron: 'آیز' },
         { id: 'nose', emoji: '👃', word: 'Nose', chunk: 'Little nose!', phrase: 'Touch your nose!', fa1: 'بینی', fa2: 'بینی کوچولو!', fa3: 'بینیت رو لمس کن!', faPron: 'نوز' }
+      ]
+    },
+    {
+      id: 'family',
+      emoji: '👨‍👩‍👧',
+      title: 'خانواده و دوستان',
+      en: 'Family & Friends',
+      chant: ["Family, family, near and dear,", "I love my family, year by year!"],
+      chantFa: 'خانواده، خانواده، نزدیک و عزیز، / سال به سال خانواده‌ام رو دوست دارم!',
+      wa: '#FFF0DC', wb: '#FFE3EE', wd: '#E8BD93', ink: '#A8572B',
+      items: [
+        { id: 'mom', emoji: '👩', word: 'Mom', chunk: 'My mom!', phrase: 'I love my mom!', fa1: 'مامان', fa2: 'مامان من!', fa3: 'مامانم رو دوست دارم!', faPron: 'مام' },
+        { id: 'dad', emoji: '👨', word: 'Dad', chunk: 'My dad!', phrase: 'My dad is strong!', fa1: 'بابا', fa2: 'بابای من!', fa3: 'بابام قویه!', faPron: 'دَد' },
+        { id: 'sister', emoji: '👧', word: 'Sister', chunk: 'My sister!', phrase: 'My sister is kind!', fa1: 'خواهر', fa2: 'خواهر من!', fa3: 'خواهرم مهربونه!', faPron: 'سیستِر' },
+        { id: 'brother', emoji: '👦', word: 'Brother', chunk: 'My brother!', phrase: 'My brother can run!', fa1: 'برادر', fa2: 'برادر من!', fa3: 'برادرم می‌تونه بدوه!', faPron: 'برادِر' },
+        { id: 'grandma', emoji: '👵', word: 'Grandma', chunk: 'Kind grandma!', phrase: 'My grandma is kind!', fa1: 'مادربزرگ', fa2: 'مادربزرگ مهربون!', fa3: 'مادربزرگم مهربونه!', faPron: 'گرَنماما' },
+        { id: 'grandpa', emoji: '👴', word: 'Grandpa', chunk: 'My grandpa!', phrase: 'My grandpa tells stories!', fa1: 'پدربزرگ', fa2: 'پدربزرگ من!', fa3: 'پدربزرگم قصه می‌گه!', faPron: 'گرَنپاپا' },
+        { id: 'baby', emoji: '👶', word: 'Baby', chunk: 'Little baby!', phrase: 'The baby is sleeping!', fa1: 'نوزاد', fa2: 'نوزاد کوچولو!', fa3: 'نوزاد خوابیده!', faPron: 'بِیبی' },
+        { id: 'friend', emoji: '🤝', word: 'Friend', chunk: 'My friend!', phrase: 'You are my friend!', fa1: 'دوست', fa2: 'دوست من!', fa3: 'تو دوست منی!', faPron: 'فِرِند' }
+      ]
+    },
+    {
+      id: 'transport',
+      emoji: '🚗',
+      title: 'وسایل نقلیه',
+      en: 'Transport & Vehicles',
+      chant: ["Buses, cars and planes that fly,", "Trains and boats go rolling by!"],
+      chantFa: 'اتوبوس و ماشین و هواپیمای پرنده، / قطار و قایق رد می‌شن!',
+      wa: '#E2F2FF', wb: '#FFF4D8', wd: '#9ECBE8', ink: '#1E6FA8',
+      items: [
+        { id: 'car', emoji: '🚗', word: 'Car', chunk: 'Fast car!', phrase: 'My car goes fast!', fa1: 'ماشین', fa2: 'ماشین تندرو!', fa3: 'ماشینم سریع می‌ره!', faPron: 'کار' },
+        { id: 'bus', emoji: '🚌', word: 'Bus', chunk: 'Big bus!', phrase: 'The bus is big!', fa1: 'اتوبوس', fa2: 'اتوبوس بزرگ!', fa3: 'اتوبوس بزرگه!', faPron: 'باس' },
+        { id: 'train', emoji: '🚂', word: 'Train', chunk: 'Long train!', phrase: 'The train goes choo-choo!', fa1: 'قطار', fa2: 'قطار بلند!', fa3: 'قطار می‌گه چوچو!', faPron: 'تِرِین' },
+        { id: 'plane', emoji: '✈️', word: 'Plane', chunk: 'Blue plane!', phrase: 'The plane can fly!', fa1: 'هواپیما', fa2: 'هواپیمای آبی!', fa3: 'هواپیما می‌تونه پرواز کنه!', faPron: 'پلِین' },
+        { id: 'bike', emoji: '🚲', word: 'Bike', chunk: 'My bike!', phrase: 'I ride my bike!', fa1: 'دوچرخه', fa2: 'دوچرخهٔ من!', fa3: 'دوچرخه‌ام رو می‌رونم!', faPron: 'بایک' },
+        { id: 'boat', emoji: '⛵', word: 'Boat', chunk: 'Little boat!', phrase: 'The boat is on the water!', fa1: 'قایق', fa2: 'قایق کوچولو!', fa3: 'قایق روی آبه!', faPron: 'بُوت' },
+        { id: 'truck', emoji: '🚚', word: 'Truck', chunk: 'Big truck!', phrase: 'The truck is so big!', fa1: 'کامیون', fa2: 'کامیون بزرگ!', fa3: 'کامیون خیلی بزرگه!', faPron: 'تراک' },
+        { id: 'motorbike', emoji: '🏍️', word: 'Motorbike', chunk: 'Fast motorbike!', phrase: 'The motorbike goes fast!', fa1: 'موتورسیکلت', fa2: 'موتورسیکلت تندرو!', fa3: 'موتورسیکلت سریع می‌ره!', faPron: 'موتُربایک' }
+      ]
+    },
+    {
+      id: 'nature',
+      emoji: '☀️',
+      title: 'طبیعت و آب‌وهوا',
+      en: 'Nature & Weather',
+      chant: ["Sun and rain and clouds so high,", "Rainbow, snow and wind go by!"],
+      chantFa: 'خورشید و بارون و ابرای بالا، / رنگین‌کمان و برف و باد میان!',
+      wa: '#E4F7EA', wb: '#DBF0FF', wd: '#9BD3BC', ink: '#227D5C',
+      items: [
+        { id: 'sun', emoji: '☀️', word: 'Sun', chunk: 'Bright sun!', phrase: 'The sun is bright!', fa1: 'خورشید', fa2: 'خورشید درخشان!', fa3: 'خورشید روشنه!', faPron: 'سان' },
+        { id: 'rain', emoji: '🌧️', word: 'Rain', chunk: 'Cool rain!', phrase: 'I like the cool rain!', fa1: 'باران', fa2: 'باران خنک!', fa3: 'بارون خنک رو دوست دارم!', faPron: 'رِین' },
+        { id: 'cloud', emoji: '☁️', word: 'Cloud', chunk: 'White cloud!', phrase: 'The cloud is white!', fa1: 'ابر', fa2: 'ابر سفید!', fa3: 'ابر سفیده!', faPron: 'کلاود' },
+        { id: 'snow', emoji: '❄️', word: 'Snow', chunk: 'Cold snow!', phrase: 'I play in the snow!', fa1: 'برف', fa2: 'برف سرد!', fa3: 'توی برف بازی می‌کنم!', faPron: 'اِسنو' },
+        { id: 'rainbow', emoji: '🌈', word: 'Rainbow', chunk: 'Pretty rainbow!', phrase: 'Look at the rainbow!', fa1: 'رنگین‌کمان', fa2: 'رنگین‌کمان قشنگ!', fa3: 'به رنگین‌کمان نگاه کن!', faPron: 'رِین‌بُو' },
+        { id: 'tree', emoji: '🌳', word: 'Tree', chunk: 'Big tree!', phrase: 'The tree is green!', fa1: 'درخت', fa2: 'درخت بزرگ!', fa3: 'درخته سبزه!', faPron: 'تری' },
+        { id: 'flower', emoji: '🌸', word: 'Flower', chunk: 'Pink flower!', phrase: 'The flower smells sweet!', fa1: 'گل', fa2: 'گل صورتی!', fa3: 'گل بوی خوبی می‌ده!', faPron: 'فلاوِر' },
+        { id: 'wind', emoji: '🌬️', word: 'Wind', chunk: 'Soft wind!', phrase: 'The wind blows softly!', fa1: 'باد', fa2: 'باد آرام!', fa3: 'باد آروم می‌وزه!', faPron: 'ویند' }
       ]
     }
   ];
@@ -8876,12 +9001,12 @@ body.no-scroll {
   WORLDS.forEach(function (w) {
     w.items.forEach(function (it) { ALL_ITEMS.push(it); });
   });
-  var TOTAL_WORDS = ALL_ITEMS.length; /* 64 */
+  var TOTAL_WORDS = ALL_ITEMS.length; /* 96 */
 
   var LEVEL_NAMES = { 1: 'کلمه', 2: 'دوکلمه', 3: 'جمله' };
 
   /* ---------------------------------------------------------------- v3.6: language pack (جدا شدن هستهٔ اپ از پک زبان) */
-  /* همهٔ محتوای زبانی انگلیسی (دنیاها، ۶۴ کلمه، ترجمه‌ها، faPron، تشویق‌ها، آهنگ‌ها) در
+  /* همهٔ محتوای زبانی انگلیسی (دنیاها، ۹۶ کلمه، ترجمه‌ها، faPron، تشویق‌ها، آهنگ‌ها) در
      assets/packs/en/pack.json نگه داشته می‌شود و در sw.js پیش‌کش می‌شود.
      هستهٔ index.html یک کپی همگام داخلی (fallback) دارد تا در file:// یا هر مرورگر عجیبی هم
      ۱۰۰٪ بی‌شبکه کار کند؛ اگر fetch موفق شود pack.json خوانده و (در صورت تفاوت) جایگزین می‌شود.
@@ -8895,7 +9020,7 @@ body.no-scroll {
       dir: 'ltr',
       uiLang: 'fa',
       uiDir: 'rtl',
-      version: '4.0',
+      version: '4.1',
       songBase: 'assets/songs/',
       praiseBase: 'assets/praise/',
       praises: PRAISE,
@@ -9241,6 +9366,86 @@ body.no-scroll {
      همهٔ کدهای قبلی بدون تغییر روی آینه‌ها کار می‌کنند و با هر saveState همگام می‌شوند. */
   var LEVEL_KEYS = ['1', '2', '3'];
 
+  /* v4.1: تفکیک دنیای قدیمی «رنگ‌ها و شکل‌ها» به colors (۸ رنگ) و shapes (۸ شکل) + یکتاشدن idهای تازه
+     (قطار خانه train → toytrain). این مهاجرت فقط یک بار روی حالت‌های قدیمی (بدون v41Migrated) اجرا می‌شود
+     و هیچ ستاره، تیک یا پیشرفتی را حذف نمی‌کند. */
+  var V41_SPLIT_SHAPES = ['circle', 'star', 'triangle', 'heart'];
+
+  function v41MigrateExploreByLevel(byLevel) {
+    var out = {};
+    if (!byLevel || typeof byLevel !== 'object') return out;
+    LEVEL_KEYS.forEach(function (lk) {
+      var m = byLevel[lk];
+      if (!m || typeof m !== 'object') return;
+      var copy = {};
+      for (var w in m) { if (m.hasOwnProperty(w) && Array.isArray(m[w])) copy[w] = m[w].slice(); }
+      if (Array.isArray(copy.colors)) {
+        var moved = copy.colors.filter(function (id) { return V41_SPLIT_SHAPES.indexOf(id) !== -1; });
+        if (moved.length) {
+          copy.colors = copy.colors.filter(function (id) { return V41_SPLIT_SHAPES.indexOf(id) === -1; });
+          var sh = Array.isArray(copy.shapes) ? copy.shapes.slice() : [];
+          moved.forEach(function (id) { if (sh.indexOf(id) === -1) sh.push(id); });
+          copy.shapes = sh;
+        }
+      }
+      if (Array.isArray(copy.home) && copy.home.indexOf('train') !== -1) {
+        copy.home = copy.home.map(function (id) { return id === 'train' ? 'toytrain' : id; });
+      }
+      out[lk] = copy;
+    });
+    return out;
+  }
+
+  function v41RemapTrain(arr) {
+    if (!Array.isArray(arr)) return arr;
+    return arr.map(function (id) { return id === 'train' ? 'toytrain' : id; });
+  }
+
+  function v41MigrateStarAwards(map) {
+    if (!map || typeof map !== 'object') return map;
+    var out = {};
+    for (var lk in map) {
+      if (!map.hasOwnProperty(lk)) continue;
+      var src = map[lk], dst = {};
+      if (src && typeof src === 'object') {
+        for (var k in src) {
+          if (!src.hasOwnProperty(k)) continue;
+          var nk = k, parts = k.split(':');
+          if (parts.length === 3 && parts[1] === 'colors' && V41_SPLIT_SHAPES.indexOf(parts[2]) !== -1 &&
+              (parts[0] === 'quiz' || parts[0] === 'balloon' || parts[0] === 'feed' || parts[0] === 'say')) {
+            nk = parts[0] + ':shapes:' + parts[2];
+          } else if (parts.length === 3 && parts[1] === 'home' && parts[2] === 'train') {
+            nk = parts[0] + ':home:toytrain';
+          } else if (k === 'explore:train') {
+            nk = 'explore:toytrain';
+          }
+          dst[nk] = src[k];
+        }
+      }
+      out[lk] = dst;
+    }
+    return out;
+  }
+
+  function migrateV41Progress(p) {
+    var c = {};
+    for (var k in p) { if (p.hasOwnProperty(k)) c[k] = p[k]; }
+    if (p.practicedByLevel && typeof p.practicedByLevel === 'object') {
+      var pm = {};
+      LEVEL_KEYS.forEach(function (lk) { pm[lk] = v41RemapTrain(p.practicedByLevel[lk]); });
+      c.practicedByLevel = pm;
+    }
+    if (Array.isArray(p.practiced)) c.practiced = v41RemapTrain(p.practiced);
+    if (p.exploreByLevel && typeof p.exploreByLevel === 'object') c.exploreByLevel = v41MigrateExploreByLevel(p.exploreByLevel);
+    if (p.shop && typeof p.shop === 'object') {
+      var sh = {};
+      for (var sk in p.shop) { if (p.shop.hasOwnProperty(sk)) sh[sk] = p.shop[sk]; }
+      sh.starAwardsByLevel = v41MigrateStarAwards(p.shop.starAwardsByLevel);
+      c.shop = sh;
+    }
+    return c;
+  }
+
   function emptyLevelArrays() { return { '1': [], '2': [], '3': [] }; }
   function emptyLevelObjects() { return { '1': {}, '2': {}, '3': {} }; }
   function emptyLevelStrings() { return { '1': '', '2': '', '3': '' }; }
@@ -9328,6 +9533,7 @@ body.no-scroll {
   function defaultState() {
     return {
       schemaVersion: STORAGE_VERSION,
+      v41Migrated: true,
       stars: 0,
       practiced: [],
       soundOn: true,
@@ -9482,6 +9688,9 @@ body.no-scroll {
   /* v3.7: خواندن همهٔ فیلدهای امن از یک آبجکت state (هم loadState هم بازیابی پشتیبان از همین استفاده می‌کنند) */
   function applyStateFields(st, p) {
     if (!p || typeof p !== 'object') return st;
+    /* v4.1: حالت‌های v4.0 و قدیمی‌تر یک بار به نقشهٔ دنیایی تازه (colors/shapes + toytrain) منتقل می‌شوند */
+    if (p.v41Migrated !== true) p = migrateV41Progress(p);
+    st.v41Migrated = true;
     if (typeof p.stars === 'number' && p.stars >= 0 && isFinite(p.stars)) st.stars = Math.floor(p.stars);
     if (typeof p.soundOn === 'boolean') st.soundOn = p.soundOn;
     if (typeof p.sfxOn === 'boolean') st.sfxOn = p.sfxOn;
@@ -9599,8 +9808,8 @@ body.no-scroll {
 
   function isLocked(worldIndex, itemIndex) {
     if (state.unlockAll) return false;
-    /* v3: در انتشار واقعی (RELEASE_FREEMIUM = true) دنیای ۱ و ۲ (۲ دنیا) ۱۰۰٪ رایگان‌اند و
-       دنیاهای ۳ تا ۸ با یک «باز کردن یک‌بارهٔ شفاف» باز می‌شوند — بدون سکه و بدون پرداخت مرحله‌به‌مرحله. */
+    /* v3: در انتشار واقعی (RELEASE_FREEMIUM = true) دنیای ۱ و ۲ (رنگ‌ها و شکل‌ها) ۱۰۰٪ رایگان‌اند و
+       دنیاهای ۳ تا ۱۲ با یک «باز کردن یک‌بارهٔ شفاف» باز می‌شوند — بدون سکه و بدون پرداخت مرحله‌به‌مرحله. */
     if (worldIndex <= 1) return false;
     return true;
   }
@@ -9795,16 +10004,92 @@ body.no-scroll {
     return s;
   }
 
+  /* ================================================================ v4.1: هنر دست‌ساز دنیاهای تازه */
+  /* همهٔ SVGهای این بخش ۱۰۰٪ دست‌ساز و اورژینال انگلیسینو هستند (viewBox 0 0 100 100، بدون هیچ فایل بیرونی).
+     • رنگ‌ها (colors): فقط ۸ رنگ — قلم‌موی رنگی (سطح ۱) + شیء هم‌رنگ (سطح ۲/۳)؛ هیچ شکلی در این دنیا نیست.
+     • شکل‌ها (shapes): فقط ۸ شکل هندسی — هر شکل رنگ متمایز خودش را دارد (هیچ‌کدام قرمز نیست).
+     • خانواده، وسایل نقلیه و طبیعت: هر کلمه ۳ تصویر SVG دست‌ساز منحصربه‌فرد. */
+
+  /* ---------- رنگ‌ها: بادکنک آبی، برگ سبز، هویج نارنجی، گل بنفش، لباس صورتی، گربهٔ مشکی ---------- */
+  function v41BalloonArt(hex, dark, lite, sparkle) {
+    return '<ellipse cx="50" cy="93" rx="22" ry="4" fill="#3E2C1D" opacity="0.10"/>'
+      + '<path d="M50 80 Q44 88 49 95" fill="none" stroke="#9A7B5A" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<path d="M50 77 L44 85 L56 85 Z" fill="' + dark + '"/>'
+      + '<ellipse cx="50" cy="43" rx="30" ry="35" fill="' + hex + '" stroke="' + dark + '" stroke-width="4"/>'
+      + '<ellipse cx="36" cy="27" rx="8" ry="5.5" fill="' + lite + '" opacity="0.7" transform="rotate(-30 36 27)"/>'
+      + v37Face(41, 51)
+      + (sparkle ? v37Sparkle(86, 16, 8, '#FFD24D') + v37Sparkle(14, 74, 5, '#FFFFFF') : '');
+  }
+
+  function v41LeafArt(hex, dark, lite, sparkle) {
+    return '<path d="M18 80 C16 42 46 14 86 12 C86 54 60 86 18 80 Z" fill="' + hex + '" stroke="' + dark + '" stroke-width="4" stroke-linejoin="round"/>'
+      + '<path d="M22 78 C40 58 58 38 82 16" fill="none" stroke="' + dark + '" stroke-width="3" stroke-linecap="round" opacity="0.6"/>'
+      + '<path d="M38 62 L30 58 M46 54 L38 48 M56 44 L48 38" fill="none" stroke="' + dark + '" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>'
+      + '<ellipse cx="52" cy="62" rx="8" ry="4.2" fill="' + lite + '" opacity="0.6" transform="rotate(-32 52 62)"/>'
+      + '<circle cx="45" cy="49" r="2.6" fill="#FFFFFF"/><circle cx="57" cy="43" r="2.6" fill="#FFFFFF"/>'
+      + '<path d="M47 56 Q52 60 57 55" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>'
+      + (sparkle ? v37Sparkle(84, 78, 7, '#FFD24D') + v37Sparkle(14, 24, 5, '#FFFFFF') : '');
+  }
+
+  function v41CarrotArt(hex, dark, lite, sparkle) {
+    return '<path d="M50 94 C38 78 30 58 33 38 L67 38 C70 58 62 78 50 94 Z" fill="' + hex + '" stroke="' + dark + '" stroke-width="4" stroke-linejoin="round"/>'
+      + '<path d="M36 52 L46 54 M42 68 L52 70 M60 52 L66 50" fill="none" stroke="' + dark + '" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>'
+      + '<path d="M43 36 Q36 20 43 8" fill="none" stroke="#3FA97A" stroke-width="5" stroke-linecap="round"/>'
+      + '<path d="M51 36 Q52 18 58 10" fill="none" stroke="#5ED6A0" stroke-width="5" stroke-linecap="round"/>'
+      + '<path d="M58 36 Q68 24 76 20" fill="none" stroke="#3FA97A" stroke-width="4.5" stroke-linecap="round"/>'
+      + '<circle cx="43" cy="52" r="2.6" fill="#3E2C1D"/><circle cx="57" cy="52" r="2.6" fill="#3E2C1D"/>'
+      + '<path d="M43 60 Q50 66 57 60" fill="none" stroke="#3E2C1D" stroke-width="2.4" stroke-linecap="round"/>'
+      + (sparkle ? v37Sparkle(84, 52, 7, '#FFD24D') + v37Sparkle(16, 66, 5, '#FFFFFF') : '');
+  }
+
+  function v41FlowerArt(hex, dark, lite, sparkle) {
+    var petals = '';
+    for (var i = 0; i < 6; i++) {
+      var ang = i * Math.PI / 3 - Math.PI / 2;
+      var px = 50 + Math.cos(ang) * 15, py = 40 + Math.sin(ang) * 15;
+      petals += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="11.5" fill="' + hex + '" stroke="' + dark + '" stroke-width="3"/>';
+    }
+    return '<path d="M50 56 V93" fill="none" stroke="#3FA97A" stroke-width="5.5" stroke-linecap="round"/>'
+      + '<path d="M52 76 Q66 66 76 74 Q66 86 52 82 Z" fill="#5ED6A0" stroke="#2FA06B" stroke-width="2.5" stroke-linejoin="round"/>'
+      + petals
+      + '<circle cx="50" cy="40" r="13" fill="' + lite + '" stroke="' + dark + '" stroke-width="3"/>'
+      + v37Face(37, 44)
+      + (sparkle ? v37Sparkle(86, 20, 8, '#FFD24D') + v37Sparkle(14, 30, 5, '#FFFFFF') : '');
+  }
+
+  function v41DressArt(hex, dark, lite, sparkle) {
+    return '<path d="M37 16 L50 25 L63 16 L79 25 L73 40 L68 40 L85 88 L15 88 L32 40 L27 40 L21 25 Z" fill="' + hex + '" stroke="' + dark + '" stroke-width="4" stroke-linejoin="round"/>'
+      + '<path d="M34 44 H66" fill="none" stroke="' + dark + '" stroke-width="3" stroke-linecap="round" opacity="0.6"/>'
+      + '<circle cx="38" cy="64" r="3.4" fill="' + lite + '"/><circle cx="62" cy="64" r="3.4" fill="' + lite + '"/>'
+      + '<circle cx="50" cy="76" r="3.4" fill="' + lite + '"/><circle cx="44" cy="56" r="2.2" fill="' + lite + '"/><circle cx="58" cy="56" r="2.2" fill="' + lite + '"/>'
+      + (sparkle ? v37Sparkle(84, 18, 8, '#FFD24D') + v37Sparkle(16, 34, 5, '#FFFFFF') : '');
+  }
+
+  function v41BlackCatArt(hex, dark, lite, sparkle) {
+    return '<ellipse cx="50" cy="94" rx="30" ry="4" fill="#3E2C1D" opacity="0.10"/>'
+      + '<path d="M73 78 Q92 82 88 62" fill="none" stroke="' + hex + '" stroke-width="7" stroke-linecap="round"/>'
+      + '<path d="M29 38 L24 12 L45 25 Z" fill="' + hex + '" stroke="' + dark + '" stroke-width="3.5" stroke-linejoin="round"/>'
+      + '<path d="M71 38 L76 12 L55 25 Z" fill="' + hex + '" stroke="' + dark + '" stroke-width="3.5" stroke-linejoin="round"/>'
+      + '<circle cx="50" cy="50" r="29" fill="' + hex + '" stroke="' + dark + '" stroke-width="4"/>'
+      + '<path d="M31 40 L28 26 L40 33 Z" fill="#FFB6C8" opacity="0.7"/><path d="M69 40 L72 26 L60 33 Z" fill="#FFB6C8" opacity="0.7"/>'
+      + '<circle cx="39" cy="48" r="6.5" fill="#FFE066"/><circle cx="61" cy="48" r="6.5" fill="#FFE066"/>'
+      + '<circle cx="39" cy="48" r="2.7" fill="#20222B"/><circle cx="61" cy="48" r="2.7" fill="#20222B"/>'
+      + '<path d="M46 56 L54 56 L50 60 Z" fill="#F9A8C4"/>'
+      + '<path d="M44 63 Q47 66 50 63 Q53 66 56 63" fill="none" stroke="' + lite + '" stroke-width="2.2" stroke-linecap="round"/>'
+      + '<path d="M20 52 L8 49 M20 58 L9 61 M80 52 L92 49 M80 58 L91 61" fill="none" stroke="' + lite + '" stroke-width="2" stroke-linecap="round"/>'
+      + (sparkle ? v37Sparkle(84, 20, 8, '#FFE066') + v37Sparkle(16, 28, 5, '#FFFFFF') : '');
+  }
+
   var V37_COLOR_ART = {
     red: {
       1: v37Svg(v37Paint('#DC4444', '#A62828', '#FFB0B0')),
-      2: v37Svg(v37Ball('#DC4444', '#A62828', '#FFB0B0', false)),
-      3: v37Svg(v37Ball('#DC4444', '#A62828', '#FFB0B0', true))
+      2: v37Svg(v37Apple('#DC4444', '#A62828', '#FFB0B0', false)),
+      3: v37Svg(v37Apple('#DC4444', '#A62828', '#FFB0B0', true))
     },
     blue: {
       1: v37Svg(v37Paint('#3E9BFF', '#1F6BC4', '#B8DCFF')),
-      2: v37Svg(v37Star('#3E9BFF', '#1F6BC4', '#B8DCFF', false, false)),
-      3: v37Svg(v37Star('#3E9BFF', '#1F6BC4', '#B8DCFF', false, true))
+      2: v37Svg(v41BalloonArt('#3E9BFF', '#1F6BC4', '#B8DCFF', false)),
+      3: v37Svg(v41BalloonArt('#3E9BFF', '#1F6BC4', '#B8DCFF', true))
     },
     yellow: {
       1: v37Svg(v37Paint('#FFC928', '#D99A00', '#FFF0A8')),
@@ -9813,29 +10098,405 @@ body.no-scroll {
     },
     green: {
       1: v37Svg(v37Paint('#35B96B', '#1E8A4B', '#A8EFC4')),
-      2: v37Svg(v37Apple('#35B96B', '#1E8A4B', '#A8EFC4', false)),
-      3: v37Svg(v37Apple('#35B96B', '#1E8A4B', '#A8EFC4', true))
+      2: v37Svg(v41LeafArt('#35B96B', '#1E8A4B', '#A8EFC4', false)),
+      3: v37Svg(v41LeafArt('#35B96B', '#1E8A4B', '#A8EFC4', true))
     },
-    star: {
-      1: v37Svg(v37Star('#B07BFF', '#7442C8', '#E8D8FF', false, false)),
-      2: v37Svg(v37Star('#FFC928', '#D99A00', '#FFF0A8', true, false)),
-      3: v37Svg(v37Star('#FFC928', '#D99A00', '#FFF0A8', true, true))
+    orange: {
+      1: v37Svg(v37Paint('#FF9F43', '#D9741E', '#FFD9B0')),
+      2: v37Svg(v41CarrotArt('#FF9F43', '#D9741E', '#FFD9B0', false)),
+      3: v37Svg(v41CarrotArt('#FF9F43', '#D9741E', '#FFD9B0', true))
     },
-    heart: {
-      1: v37Svg(v37HeartShape('#F0608F', '#BC3A68', '#FFD0DE', false, false)),
-      2: v37Svg(v37HeartShape('#F0608F', '#BC3A68', '#FFD0DE', true, false)),
-      3: v37Svg(v37HeartShape('#F0608F', '#BC3A68', '#FFD0DE', true, true))
+    purple: {
+      1: v37Svg(v37Paint('#A78BFA', '#7048C8', '#E4D8FF')),
+      2: v37Svg(v41FlowerArt('#A78BFA', '#7048C8', '#E4D8FF', false)),
+      3: v37Svg(v41FlowerArt('#A78BFA', '#7048C8', '#E4D8FF', true))
     },
-    circle: {
-      1: v37Svg(v37CircleShape('#6C8CFF', '#4C55CC', false, false)),
-      2: v37Svg(v37CircleShape('#6C8CFF', '#4C55CC', true, false)),
-      3: v37Svg(v37CircleShape('#6C8CFF', '#4C55CC', true, true))
+    pink: {
+      1: v37Svg(v37Paint('#F7A1C4', '#C96A92', '#FFDCEA')),
+      2: v37Svg(v41DressArt('#F7A1C4', '#C96A92', '#FFDCEA', false)),
+      3: v37Svg(v41DressArt('#F7A1C4', '#C96A92', '#FFDCEA', true))
     },
-    triangle: {
-      1: v37Svg(v37TriangleShape('#FF9F43', '#D9741E', false, false)),
-      2: v37Svg(v37TriangleShape('#FF9F43', '#D9741E', true, false)),
-      3: v37Svg(v37TriangleShape('#FF9F43', '#D9741E', false, true))
+    black: {
+      1: v37Svg(v37Paint('#3A3E52', '#22242F', '#8B90A8')),
+      2: v37Svg(v41BlackCatArt('#3A3E52', '#22242F', '#9DA2B8', false)),
+      3: v37Svg(v41BlackCatArt('#3A3E52', '#22242F', '#9DA2B8', true))
     }
+  };
+
+  /* ---------- شکل‌ها: ۴ شکل تازه با SVG هندسی + صورت خندان (هر شکل یک رنگ متمایز و غیرقرمز) ---------- */
+  function v41SquareShape(hex, dark, lite, small, ring) {
+    var sc = small ? ' transform="translate(50 50) scale(0.76) translate(-50 -50)"' : '';
+    return '<g' + sc + '>'
+      + '<rect x="16" y="16" width="68" height="68" rx="9" fill="' + hex + '" stroke="' + dark + '" stroke-width="5"/>'
+      + '<ellipse cx="33" cy="30" rx="7" ry="4.5" fill="' + lite + '" opacity="0.7" transform="rotate(-25 33 30)"/>'
+      + v37Face(46, 54, '#FFFFFF')
+      + '</g>'
+      + (ring ? '<rect x="7" y="7" width="86" height="86" rx="15" fill="none" stroke="' + dark + '" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/>' + v37Sparkle(86, 14, 7, '#FFD24D') : '');
+  }
+
+  function v41RectShape(hex, dark, lite, narrow, ring) {
+    var w = narrow ? 74 : 84, h = narrow ? 34 : 40, x = (100 - w) / 2, y = (100 - h) / 2;
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + hex + '" stroke="' + dark + '" stroke-width="5"/>'
+      + '<ellipse cx="' + (x + 14) + '" cy="' + (y + 12) + '" rx="7" ry="4" fill="' + lite + '" opacity="0.7" transform="rotate(-20 ' + (x + 14) + ' ' + (y + 12) + ')"/>'
+      + v37Face(46, 54, '#FFFFFF')
+      + (ring ? '<rect x="4" y="18" width="92" height="64" rx="16" fill="none" stroke="' + dark + '" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/>' + v37Sparkle(87, 12, 7, '#FFD24D') : '');
+  }
+
+  function v41DiamondShape(hex, dark, lite, small, ring) {
+    var sc = small ? ' transform="translate(50 50) scale(0.74) translate(-50 -50)"' : '';
+    return '<g' + sc + '>'
+      + '<polygon points="50,6 94,50 50,94 6,50" fill="' + hex + '" stroke="' + dark + '" stroke-width="5" stroke-linejoin="round"/>'
+      + '<ellipse cx="34" cy="34" rx="7" ry="4.2" fill="' + lite + '" opacity="0.7" transform="rotate(-35 34 34)"/>'
+      + v37Face(46, 54, '#FFFFFF')
+      + '</g>'
+      + (ring ? '<circle cx="50" cy="50" r="46" fill="none" stroke="' + dark + '" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/>' + v37Sparkle(88, 14, 7, '#FFD24D') : '');
+  }
+
+  function v41OvalShape(hex, dark, lite, big, ring) {
+    var rx = big ? 43 : 38, ry = big ? 30 : 26;
+    return '<ellipse cx="50" cy="50" rx="' + rx + '" ry="' + ry + '" fill="' + hex + '" stroke="' + dark + '" stroke-width="5"/>'
+      + '<ellipse cx="33" cy="38" rx="8" ry="4" fill="' + lite + '" opacity="0.7" transform="rotate(-25 33 38)"/>'
+      + v37Face(46, 54, '#FFFFFF')
+      + (ring ? '<ellipse cx="50" cy="50" rx="47" ry="42" fill="none" stroke="' + dark + '" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/>' + v37Sparkle(88, 12, 7, '#FFD24D') : '');
+  }
+
+  /* هر شکل رنگ یگانه و غیرقرمز خودش را دارد: دایره آبی، مربع سبز، مثلث نارنجی، ستاره بنفش،
+     قلب صورتی، مستطیل فیروزه‌ای، لوزی طلایی، بیضی قهوه‌ای — هیچ‌کدام #DC4444 (قرمز) نیستند. */
+  var V41_SHAPE_ART = {
+    circle: { 1: v37Svg(v37CircleShape('#3E9BFF', '#1F6BC4', false, false)), 2: v37Svg(v37CircleShape('#3E9BFF', '#1F6BC4', true, false)), 3: v37Svg(v37CircleShape('#3E9BFF', '#1F6BC4', true, true)) },
+    square: { 1: v37Svg(v41SquareShape('#35B96B', '#1E8A4B', '#A8EFC4', false, false)), 2: v37Svg(v41SquareShape('#35B96B', '#1E8A4B', '#A8EFC4', true, false)), 3: v37Svg(v41SquareShape('#35B96B', '#1E8A4B', '#A8EFC4', false, true)) },
+    triangle: { 1: v37Svg(v37TriangleShape('#FF9F43', '#D9741E', false, false)), 2: v37Svg(v37TriangleShape('#FF9F43', '#D9741E', true, false)), 3: v37Svg(v37TriangleShape('#FF9F43', '#D9741E', false, true)) },
+    star: { 1: v37Svg(v37Star('#B07BFF', '#7442C8', '#E8D8FF', false, false)), 2: v37Svg(v37Star('#B07BFF', '#7442C8', '#E8D8FF', true, false)), 3: v37Svg(v37Star('#B07BFF', '#7442C8', '#E8D8FF', false, true)) },
+    heart: { 1: v37Svg(v37HeartShape('#F0608F', '#BC3A68', '#FFD0DE', false, false)), 2: v37Svg(v37HeartShape('#F0608F', '#BC3A68', '#FFD0DE', true, false)), 3: v37Svg(v37HeartShape('#F0608F', '#BC3A68', '#FFD0DE', true, true)) },
+    rectangle: { 1: v37Svg(v41RectShape('#00B8A9', '#007E73', '#A6F0E8', false, false)), 2: v37Svg(v41RectShape('#00B8A9', '#007E73', '#A6F0E8', true, false)), 3: v37Svg(v41RectShape('#00B8A9', '#007E73', '#A6F0E8', false, true)) },
+    diamond: { 1: v37Svg(v41DiamondShape('#F2B705', '#B37F00', '#FFE9A0', false, false)), 2: v37Svg(v41DiamondShape('#F2B705', '#B37F00', '#FFE9A0', true, false)), 3: v37Svg(v41DiamondShape('#F2B705', '#B37F00', '#FFE9A0', false, true)) },
+    oval: { 1: v37Svg(v41OvalShape('#B98A5E', '#7E5A34', '#E8CBA8', false, false)), 2: v37Svg(v41OvalShape('#B98A5E', '#7E5A34', '#E8CBA8', true, false)), 3: v37Svg(v41OvalShape('#B98A5E', '#7E5A34', '#E8CBA8', false, true)) }
+  };
+
+  /* ---------- خانواده و دوستان: چهره‌های کارتونی دست‌ساز ---------- */
+  function v41BodyShape(shirt, dark) {
+    return '<path d="M25 96 Q25 66 50 66 Q75 66 75 96 Z" fill="' + shirt + '" stroke="' + dark + '" stroke-width="3.5" stroke-linejoin="round"/>'
+      + '<path d="M42 71 Q50 77 58 71" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>';
+  }
+
+  function v41HeadShape(skin, hairSvg, over) {
+    return '<circle cx="50" cy="42" r="20" fill="' + skin + '" stroke="#3E2C1D" stroke-width="3.2"/>'
+      + hairSvg
+      + '<circle cx="42" cy="43" r="2.6" fill="#3E2C1D"/><circle cx="58" cy="43" r="2.6" fill="#3E2C1D"/>'
+      + '<circle cx="35" cy="50" r="3.2" fill="#FFB6C8" opacity="0.7"/><circle cx="65" cy="50" r="3.2" fill="#FFB6C8" opacity="0.7"/>'
+      + '<path d="M42 52 Q50 59 58 52" fill="none" stroke="#3E2C1D" stroke-width="2.6" stroke-linecap="round"/>'
+      + (over || '');
+  }
+
+  function v41FamHairCap(hair) {
+    return '<path d="M29 41 Q29 17 50 17 Q71 17 71 41 Q60 27 50 27 Q40 27 29 41 Z" fill="' + hair + '"/>';
+  }
+
+  function v41Love(lv) {
+    if (lv === 2) return '<path d="M80 14 C80 10 85 9 88 12 C91 9 96 10 96 14 C96 20 88 25 88 25 C88 25 80 20 80 14 Z" fill="#FF6B8B"/>';
+    if (lv === 3) return v37Sparkle(86, 16, 7, '#FFD24D') + v37Sparkle(12, 24, 5, '#FF9FC0') + '<path d="M82 20 C82 17 86 16 88 19 C90 16 94 17 94 20 C94 25 88 29 88 29 C88 29 82 25 82 20 Z" fill="#FF6B8B"/>';
+    return '';
+  }
+
+  function v41Mom(lv) {
+    var hair = '#7A4A28';
+    var hs = v41FamHairCap(hair)
+      + '<path d="M29 38 Q22 52 26 66" fill="none" stroke="' + hair + '" stroke-width="6.5" stroke-linecap="round"/>'
+      + '<path d="M71 38 Q78 52 74 66" fill="none" stroke="' + hair + '" stroke-width="6.5" stroke-linecap="round"/>'
+      + '<circle cx="68" cy="26" r="4.5" fill="#FFD24D"/><circle cx="63" cy="24" r="3.2" fill="#FF8FB3"/>';
+    return v41BodyShape('#FF8FB3', '#D45E86') + v41HeadShape('#FFD9B8', hs) + v41Love(lv);
+  }
+
+  function v41Dad(lv) {
+    var hair = '#3B2A20';
+    var hs = v41FamHairCap(hair) + '<path d="M50 17 Q54 10 60 12" fill="none" stroke="' + hair + '" stroke-width="4" stroke-linecap="round"/>';
+    return v41BodyShape('#4F9BE8', '#2B6FB8') + v41HeadShape('#F5C9A4', hs) + v41Love(lv);
+  }
+
+  function v41Sister(lv) {
+    var hair = '#8A5A2B';
+    var hs = v41FamHairCap(hair)
+      + '<circle cx="23" cy="43" r="8" fill="' + hair + '"/><circle cx="77" cy="43" r="8" fill="' + hair + '"/>'
+      + '<circle cx="28" cy="35" r="3" fill="#FF8FB3"/><circle cx="72" cy="35" r="3" fill="#FF8FB3"/>';
+    return v41BodyShape('#FFD24D', '#D9A800') + v41HeadShape('#FFD9B8', hs) + v41Love(lv);
+  }
+
+  function v41Brother(lv) {
+    var cap = '<path d="M29 39 Q30 16 50 16 Q70 16 71 39 Z" fill="#3FA9C9" stroke="#2A7F99" stroke-width="3"/>'
+      + '<path d="M71 39 Q88 37 90 45 L69 45 Z" fill="#3FA9C9" stroke="#2A7F99" stroke-width="3" stroke-linejoin="round"/>'
+      + '<circle cx="50" cy="17" r="3.2" fill="#FFE066"/>';
+    return v41BodyShape('#5ED6A0', '#2FA06B') + v41HeadShape('#F5C9A4', cap) + v41Love(lv);
+  }
+
+  function v41Grandma(lv) {
+    var hair = '#D8D8E2';
+    var hs = v41FamHairCap(hair)
+      + '<circle cx="50" cy="14" r="8" fill="' + hair + '" stroke="#B9B9C9" stroke-width="2.5"/>'
+      + '<path d="M29 38 Q23 48 26 60" fill="none" stroke="' + hair + '" stroke-width="6" stroke-linecap="round"/>'
+      + '<path d="M71 38 Q77 48 74 60" fill="none" stroke="' + hair + '" stroke-width="6" stroke-linecap="round"/>';
+    var glasses = '<circle cx="42" cy="43" r="6.6" fill="none" stroke="#5A5A6E" stroke-width="2.2"/><circle cx="58" cy="43" r="6.6" fill="none" stroke="#5A5A6E" stroke-width="2.2"/><path d="M48.6 43 H51.4" stroke="#5A5A6E" stroke-width="2.2"/>';
+    return v41BodyShape('#B07BFF', '#7C4CC9') + v41HeadShape('#F5C9A4', hs, glasses) + v41Love(lv);
+  }
+
+  function v41Grandpa(lv) {
+    var hair = '#D8D8E2';
+    var hs = v41FamHairCap(hair) + '<path d="M32 46 Q33 72 50 74 Q67 72 68 46 Q60 58 50 58 Q40 58 32 46 Z" fill="' + hair + '" opacity="0.95"/>';
+    var cane = '<path d="M82 66 V95" fill="none" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round"/><path d="M82 66 Q82 58 90 60" fill="none" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round"/>';
+    return v41BodyShape('#FF9F43', '#D9741E') + v41HeadShape('#F5C9A4', hs) + cane + v41Love(lv);
+  }
+
+  function v41Baby(lv) {
+    var s = '<ellipse cx="50" cy="82" rx="17" ry="15" fill="#9BE7C4" stroke="#4DB58A" stroke-width="3.5"/>'
+      + '<path d="M43 74 Q50 80 57 74" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>'
+      + '<circle cx="50" cy="45" r="19" fill="#FFD9B8" stroke="#3E2C1D" stroke-width="3.2"/>'
+      + '<path d="M47 27 Q50 15 60 18" fill="none" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round"/>'
+      + '<circle cx="42" cy="46" r="2.7" fill="#3E2C1D"/><circle cx="58" cy="46" r="2.7" fill="#3E2C1D"/>'
+      + '<circle cx="35" cy="53" r="3.2" fill="#FFB6C8" opacity="0.7"/><circle cx="65" cy="53" r="3.2" fill="#FFB6C8" opacity="0.7"/>'
+      + '<circle cx="50" cy="55" r="4" fill="#FF8FB3" stroke="#D45E86" stroke-width="1.6"/>';
+    return s + v41Love(lv);
+  }
+
+  function v41Friend(lv) {
+    var s = '<circle cx="31" cy="50" r="14" fill="#FFD9B8" stroke="#3E2C1D" stroke-width="3"/>'
+      + '<path d="M18 48 Q18 33 31 33 Q44 33 44 48 Q37 39 31 39 Q25 39 18 48 Z" fill="#5B3A24"/>'
+      + '<circle cx="27" cy="51" r="2" fill="#3E2C1D"/><circle cx="36" cy="51" r="2" fill="#3E2C1D"/>'
+      + '<path d="M27 56 Q31 59 36 56" fill="none" stroke="#3E2C1D" stroke-width="2" stroke-linecap="round"/>'
+      + '<path d="M20 96 Q20 70 31 68 Q42 70 42 96 Z" fill="#5BB8FF" stroke="#2B78B8" stroke-width="3"/>'
+      + '<circle cx="69" cy="50" r="14" fill="#F5C9A4" stroke="#3E2C1D" stroke-width="3"/>'
+      + '<path d="M56 46 Q56 33 69 33 Q82 33 82 46 Q75 38 69 38 Q63 38 56 46 Z" fill="#2A2220"/>'
+      + '<circle cx="64" cy="51" r="2" fill="#3E2C1D"/><circle cx="73" cy="51" r="2" fill="#3E2C1D"/>'
+      + '<path d="M64 56 Q69 59 73 56" fill="none" stroke="#3E2C1D" stroke-width="2" stroke-linecap="round"/>'
+      + '<path d="M58 96 Q58 70 69 68 Q80 70 80 96 Z" fill="#FF8FB3" stroke="#D45E86" stroke-width="3"/>'
+      + '<path d="M41 78 Q50 84 58 78" fill="none" stroke="#FFD9B8" stroke-width="5" stroke-linecap="round"/>';
+    if (lv === 1) s += '<path d="M50 26 C50 22 55 21 58 24 C61 21 66 22 66 26 C66 31 58 36 58 36 C58 36 50 31 50 26 Z" fill="#FF6B8B"/>';
+    return s + v41Love(lv);
+  }
+
+  /* ---------- وسایل نقلیه ---------- */
+  function v41CarArt(lv) {
+    var s = '<ellipse cx="50" cy="88" rx="38" ry="5" fill="#3E2C1D" opacity="0.10"/>'
+      + '<path d="M14 64 Q14 52 26 50 L35 35 Q38 30 44 30 L62 30 Q68 30 71 35 L80 50 Q88 52 88 64 L88 72 Q88 76 84 76 L16 76 Q12 76 12 72 Z" fill="#FF6B8A" stroke="#C43D5C" stroke-width="3.5" stroke-linejoin="round"/>'
+      + '<path d="M41 35 L61 35 L69 48 L34 48 Z" fill="#D6EEFF" stroke="#C43D5C" stroke-width="2.5" stroke-linejoin="round"/>'
+      + '<path d="M51 35 V48" fill="none" stroke="#C43D5C" stroke-width="2.2"/>'
+      + '<circle cx="30" cy="76" r="11" fill="#3E3E4A"/><circle cx="30" cy="76" r="4.5" fill="#D9DEE8"/>'
+      + '<circle cx="70" cy="76" r="11" fill="#3E3E4A"/><circle cx="70" cy="76" r="4.5" fill="#D9DEE8"/>'
+      + '<circle cx="83" cy="62" r="3.5" fill="#FFE066"/>';
+    if (lv === 2) s += '<path d="M2 42 H12 M1 52 H9" fill="none" stroke="#9EC9E8" stroke-width="3" stroke-linecap="round"/>';
+    if (lv === 3) s += '<path d="M2 42 H12 M1 52 H9" fill="none" stroke="#9EC9E8" stroke-width="3" stroke-linecap="round"/>' + v37Sparkle(86, 18, 7, '#FFD24D') + '<circle cx="18" cy="24" r="4" fill="#FFFFFF" opacity="0.9"/>';
+    return s;
+  }
+
+  function v41BusArt(lv) {
+    var s = '<ellipse cx="50" cy="88" rx="40" ry="5" fill="#3E2C1D" opacity="0.10"/>'
+      + '<rect x="10" y="26" width="80" height="48" rx="11" fill="#FFC928" stroke="#C99A00" stroke-width="3.5"/>'
+      + '<rect x="17" y="34" width="16" height="14" rx="3" fill="#D6EEFF" stroke="#C99A00" stroke-width="2"/>'
+      + '<rect x="38" y="34" width="16" height="14" rx="3" fill="#D6EEFF" stroke="#C99A00" stroke-width="2"/>'
+      + '<rect x="59" y="34" width="16" height="14" rx="3" fill="#D6EEFF" stroke="#C99A00" stroke-width="2"/>'
+      + '<path d="M17 58 H83" stroke="#C99A00" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>'
+      + '<circle cx="28" cy="74" r="10" fill="#3E3E4A"/><circle cx="28" cy="74" r="4" fill="#D9DEE8"/>'
+      + '<circle cx="72" cy="74" r="10" fill="#3E3E4A"/><circle cx="72" cy="74" r="4" fill="#D9DEE8"/>'
+      + '<circle cx="85" cy="62" r="3.2" fill="#FFE066"/>';
+    if (lv >= 2) s += '<path d="M4 84 H96" fill="none" stroke="#9EC9E8" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>';
+    if (lv === 3) s += v37Sparkle(86, 16, 7, '#FFD24D') + '<circle cx="14" cy="18" r="4" fill="#FFFFFF" opacity="0.9"/>';
+    return s;
+  }
+
+  function v41TrainArt(lv) {
+    var s = '<ellipse cx="50" cy="88" rx="40" ry="5" fill="#3E2C1D" opacity="0.10"/>'
+      + '<path d="M4 82 H96" fill="none" stroke="#C2A98A" stroke-width="3" stroke-linecap="round"/>'
+      + '<rect x="34" y="30" width="12" height="16" rx="4" fill="#2B6FB8"/>'
+      + '<rect x="58" y="30" width="20" height="24" rx="6" fill="#4F9BE8" stroke="#2B6FB8" stroke-width="3.5"/>'
+      + '<rect x="63" y="35" width="11" height="11" rx="3" fill="#D6EEFF"/>'
+      + '<rect x="22" y="40" width="52" height="34" rx="8" fill="#4F9BE8" stroke="#2B6FB8" stroke-width="3.5"/>'
+      + '<circle cx="32" cy="76" r="9" fill="#3E3E4A"/><circle cx="32" cy="76" r="3.6" fill="#D9DEE8"/>'
+      + '<circle cx="60" cy="76" r="9" fill="#3E3E4A"/><circle cx="60" cy="76" r="3.6" fill="#D9DEE8"/>'
+      + '<circle cx="40" cy="21" r="6" fill="#FFFFFF" opacity="0.9"/>';
+    if (lv >= 2) s += '<circle cx="30" cy="15" r="4" fill="#FFFFFF" opacity="0.85"/><circle cx="23" cy="22" r="3" fill="#FFFFFF" opacity="0.75"/>';
+    if (lv === 3) s += v37Sparkle(84, 16, 7, '#FFD24D') + v37Sparkle(12, 34, 5, '#FFE9A0');
+    return s;
+  }
+
+  function v41PlaneArt(lv) {
+    var s = '<path d="M34 52 L8 68 L34 64 Z" fill="#8ED0FF" stroke="#2B78B8" stroke-width="3" stroke-linejoin="round"/>'
+      + '<path d="M66 52 L92 68 L66 64 Z" fill="#8ED0FF" stroke="#2B78B8" stroke-width="3" stroke-linejoin="round"/>'
+      + '<path d="M44 78 L50 92 L56 78 Z" fill="#8ED0FF" stroke="#2B78B8" stroke-width="3" stroke-linejoin="round"/>'
+      + '<path d="M50 20 Q66 30 66 50 Q66 70 50 80 Q34 70 34 50 Q34 30 50 20 Z" fill="#5BB8FF" stroke="#2B78B8" stroke-width="3.5" stroke-linejoin="round"/>'
+      + '<circle cx="50" cy="42" r="7" fill="#D6EEFF" stroke="#2B78B8" stroke-width="2.5"/>'
+      + '<circle cx="50" cy="30" r="2.8" fill="#FFE066"/>';
+    if (lv >= 2) s += '<ellipse cx="18" cy="32" rx="12" ry="7" fill="#FFFFFF"/><ellipse cx="28" cy="34" rx="9" ry="6" fill="#FFFFFF"/>';
+    if (lv === 3) s += v37Sparkle(84, 18, 7, '#FFD24D') + '<ellipse cx="84" cy="82" rx="10" ry="6" fill="#FFFFFF" opacity="0.9"/>';
+    return s;
+  }
+
+  function v41BikeArt(lv) {
+    var s = '<ellipse cx="50" cy="90" rx="38" ry="4" fill="#3E2C1D" opacity="0.10"/>'
+      + '<circle cx="26" cy="66" r="16" fill="none" stroke="#3E3E4A" stroke-width="5"/>'
+      + '<circle cx="74" cy="66" r="16" fill="none" stroke="#3E3E4A" stroke-width="5"/>'
+      + '<circle cx="26" cy="66" r="4" fill="#9DA2B8"/><circle cx="74" cy="66" r="4" fill="#9DA2B8"/>'
+      + '<path d="M26 66 L42 42 L66 42 L50 66 Z" fill="none" stroke="#FF8FB3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+      + '<path d="M66 42 L74 66" fill="none" stroke="#FF8FB3" stroke-width="5" stroke-linecap="round"/>'
+      + '<path d="M34 36 H48" fill="none" stroke="#3E3E4A" stroke-width="5" stroke-linecap="round"/>'
+      + '<path d="M66 42 L62 30 L74 28" fill="none" stroke="#3E3E4A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    if (lv >= 2) s += '<circle cx="50" cy="50" r="6" fill="#FFD24D" stroke="#C99A00" stroke-width="2"/>';
+    if (lv === 3) s += v37Sparkle(86, 16, 7, '#FFD24D') + v37Sparkle(12, 28, 5, '#9ED6FF');
+    return s;
+  }
+
+  function v41BoatArt(lv) {
+    var s = '<path d="M50 20 V66" stroke="#8A5A2B" stroke-width="4.5" stroke-linecap="round"/>'
+      + '<path d="M53 24 L80 60 H53 Z" fill="#FFFFFF" stroke="#7FA6C9" stroke-width="3" stroke-linejoin="round"/>'
+      + '<path d="M47 30 L22 60 H47 Z" fill="#FFD24D" stroke="#C99A00" stroke-width="3" stroke-linejoin="round"/>'
+      + '<path d="M12 66 H88 L76 84 H24 Z" fill="#E8734A" stroke="#B24A28" stroke-width="3.5" stroke-linejoin="round"/>'
+      + '<path d="M4 88 Q14 84 24 88 T44 88 T64 88 T84 88 T98 88" fill="none" stroke="#5BB8FF" stroke-width="4" stroke-linecap="round"/>';
+    if (lv >= 2) s += '<path d="M50 20 L64 24 L50 28 Z" fill="#5ED6A0"/>' + '<path d="M8 95 Q18 91 28 95 T48 95 T68 95 T88 95" fill="none" stroke="#9ED6FF" stroke-width="3" stroke-linecap="round"/>';
+    if (lv === 3) s += v37Sparkle(84, 14, 7, '#FFD24D') + v37Sparkle(12, 30, 5, '#FFFFFF');
+    return s;
+  }
+
+  function v41TruckArt(lv) {
+    var s = '<ellipse cx="50" cy="88" rx="40" ry="5" fill="#3E2C1D" opacity="0.10"/>'
+      + '<rect x="10" y="34" width="50" height="38" rx="6" fill="#5ED6A0" stroke="#2FA06B" stroke-width="3.5"/>'
+      + '<path d="M60 46 H78 Q84 46 86 52 L90 60 Q92 62 92 66 V72 H60 Z" fill="#FF9F43" stroke="#D9741E" stroke-width="3.5" stroke-linejoin="round"/>'
+      + '<rect x="66" y="50" width="14" height="12" rx="3" fill="#D6EEFF" stroke="#D9741E" stroke-width="2"/>'
+      + '<circle cx="28" cy="74" r="10" fill="#3E3E4A"/><circle cx="28" cy="74" r="4" fill="#D9DEE8"/>'
+      + '<circle cx="76" cy="74" r="10" fill="#3E3E4A"/><circle cx="76" cy="74" r="4" fill="#D9DEE8"/>'
+      + '<path d="M18 46 H52" stroke="#A8EFC4" stroke-width="3" stroke-linecap="round" opacity="0.85"/>';
+    if (lv >= 2) s += '<path d="M2 50 H8 M1 62 H7" fill="none" stroke="#9EC9E8" stroke-width="3" stroke-linecap="round"/>';
+    if (lv === 3) s += v37Sparkle(86, 18, 7, '#FFD24D') + '<circle cx="14" cy="24" r="4" fill="#FFFFFF" opacity="0.9"/>';
+    return s;
+  }
+
+  function v41MotorbikeArt(lv) {
+    var s = '<ellipse cx="50" cy="88" rx="36" ry="4" fill="#3E2C1D" opacity="0.10"/>'
+      + '<circle cx="24" cy="68" r="15" fill="none" stroke="#3E3E4A" stroke-width="5.5"/>'
+      + '<circle cx="76" cy="68" r="15" fill="none" stroke="#3E3E4A" stroke-width="5.5"/>'
+      + '<circle cx="24" cy="68" r="4" fill="#9DA2B8"/><circle cx="76" cy="68" r="4" fill="#9DA2B8"/>'
+      + '<path d="M24 68 L44 50 L66 50 L76 68 L58 68 L44 60 Z" fill="#7C6CF0" stroke="#4A3DC0" stroke-width="3.5" stroke-linejoin="round"/>'
+      + '<path d="M62 50 L70 32 L84 30" fill="none" stroke="#3E3E4A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<circle cx="84" cy="30" r="4.5" fill="#FFE066" stroke="#3E3E4A" stroke-width="2"/>'
+      + '<path d="M36 44 H58" fill="none" stroke="#2E2A55" stroke-width="6" stroke-linecap="round"/>';
+    if (lv >= 2) s += '<path d="M2 46 H10 M1 58 H8" fill="none" stroke="#9EC9E8" stroke-width="3" stroke-linecap="round"/>';
+    if (lv === 3) s += v37Sparkle(86, 14, 7, '#FFD24D') + v37Sparkle(12, 24, 5, '#FFE9A0');
+    return s;
+  }
+
+  /* ---------- طبیعت و آب‌وهوا ---------- */
+  function v41SunArt(lv) {
+    var rays = '';
+    for (var i = 0; i < 8; i++) {
+      var a = i * Math.PI / 4;
+      var x1 = 50 + Math.cos(a) * 30, y1 = 50 + Math.sin(a) * 30;
+      var x2 = 50 + Math.cos(a) * 41, y2 = 50 + Math.sin(a) * 41;
+      rays += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>';
+    }
+    var s = '<g stroke="#FFB300" stroke-width="5.5" stroke-linecap="round">' + rays + '</g>'
+      + '<circle cx="50" cy="50" r="24" fill="#FFD24D" stroke="#E0A800" stroke-width="4"/>'
+      + '<circle cx="42" cy="47" r="2.8" fill="#3E2C1D"/><circle cx="58" cy="47" r="2.8" fill="#3E2C1D"/>'
+      + '<circle cx="35" cy="55" r="3.4" fill="#FF9F68" opacity="0.7"/><circle cx="65" cy="55" r="3.4" fill="#FF9F68" opacity="0.7"/>'
+      + '<path d="M42 56 Q50 64 58 56" fill="none" stroke="#3E2C1D" stroke-width="2.8" stroke-linecap="round"/>';
+    if (lv >= 2) s += '<ellipse cx="80" cy="24" rx="14" ry="8" fill="#FFFFFF" opacity="0.95"/><ellipse cx="90" cy="26" rx="9" ry="6" fill="#FFFFFF" opacity="0.95"/>';
+    if (lv === 3) s += v37Sparkle(16, 20, 7, '#FFD24D') + v37Sparkle(84, 76, 6, '#FFFFFF');
+    return s;
+  }
+
+  function v41RainArt(lv) {
+    var s = '<ellipse cx="36" cy="38" rx="20" ry="15" fill="#CFE6FF" stroke="#7FA6C9" stroke-width="3"/>'
+      + '<ellipse cx="58" cy="32" rx="18" ry="14" fill="#E3F1FF" stroke="#7FA6C9" stroke-width="3"/>'
+      + '<ellipse cx="48" cy="46" rx="24" ry="12" fill="#DCEBFF" stroke="#7FA6C9" stroke-width="3"/>'
+      + '<path d="M32 62 L29 72" stroke="#4FA8FF" stroke-width="4" stroke-linecap="round"/>'
+      + '<path d="M44 62 L41 75" stroke="#4FA8FF" stroke-width="4" stroke-linecap="round"/>'
+      + '<path d="M56 62 L53 72" stroke="#4FA8FF" stroke-width="4" stroke-linecap="round"/>'
+      + '<path d="M68 62 L65 75" stroke="#4FA8FF" stroke-width="4" stroke-linecap="round"/>';
+    if (lv >= 2) s += '<path d="M50 62 L47 75" stroke="#9ED6FF" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="88" rx="24" ry="5" fill="#9ED6FF"/>';
+    if (lv === 3) s += v37Sparkle(84, 18, 7, '#FFD24D') + v37Sparkle(14, 26, 5, '#FFFFFF');
+    return s;
+  }
+
+  function v41CloudArt(lv) {
+    var s = '<path d="M24 62 Q10 62 10 50 Q10 38 24 38 Q26 24 42 24 Q54 22 60 32 Q74 28 80 40 Q92 42 90 54 Q90 62 78 62 Z" fill="#FFFFFF" stroke="#8DB6D9" stroke-width="3.5" stroke-linejoin="round"/>'
+      + '<circle cx="40" cy="48" r="2.8" fill="#3E2C1D"/><circle cx="60" cy="48" r="2.8" fill="#3E2C1D"/>'
+      + '<circle cx="33" cy="55" r="3.2" fill="#FFB6C8" opacity="0.7"/><circle cx="67" cy="55" r="3.2" fill="#FFB6C8" opacity="0.7"/>'
+      + '<path d="M42 55 Q50 62 58 55" fill="none" stroke="#3E2C1D" stroke-width="2.6" stroke-linecap="round"/>';
+    if (lv === 2) s += '<ellipse cx="20" cy="18" rx="11" ry="6" fill="#FFFFFF" stroke="#B8D4EC" stroke-width="2.5"/>';
+    if (lv === 3) s += '<circle cx="82" cy="18" r="9" fill="#FFD24D" stroke="#E0A800" stroke-width="2.5"/>' + v37Sparkle(16, 20, 6, '#FFD24D');
+    return s;
+  }
+
+  function v41Flake(cx, cy, r, col, w) {
+    var s = '';
+    for (var i = 0; i < 3; i++) {
+      var a = i * Math.PI / 3;
+      s += '<line x1="' + (cx - Math.cos(a) * r).toFixed(1) + '" y1="' + (cy - Math.sin(a) * r).toFixed(1) + '" x2="' + (cx + Math.cos(a) * r).toFixed(1) + '" y2="' + (cy + Math.sin(a) * r).toFixed(1) + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"/>';
+    }
+    return '<g>' + s + '</g>';
+  }
+
+  function v41SnowArt(lv) {
+    var s = v41Flake(30, 30, 13, '#5BB8FF', 4) + v41Flake(68, 42, 10, '#8ED0FF', 3.5) + v41Flake(44, 70, 9, '#5BB8FF', 3.5);
+    if (lv >= 2) s += v41Flake(80, 76, 7, '#8ED0FF', 3) + '<ellipse cx="50" cy="92" rx="34" ry="5" fill="#E3F1FF"/>';
+    if (lv === 3) s += v37Sparkle(84, 18, 7, '#FFD24D') + v37Sparkle(14, 52, 5, '#FFFFFF');
+    return s;
+  }
+
+  function v41RainbowArt(lv) {
+    var cols = ['#FF6B7A', '#FF9F43', '#FFD24D', '#5ED6A0', '#5BB8FF', '#A78BFA'];
+    var arcs = '';
+    for (var i = 0; i < cols.length; i++) {
+      var r = 40 - i * 5.5;
+      arcs += '<path d="M' + (50 - r) + ' 68 A' + r + ' ' + r + ' 0 0 1 ' + (50 + r) + ' 68" fill="none" stroke="' + cols[i] + '" stroke-width="6" stroke-linecap="round"/>';
+    }
+    var s = arcs
+      + '<ellipse cx="13" cy="74" rx="13" ry="8" fill="#FFFFFF" stroke="#B8D4EC" stroke-width="2.5"/>'
+      + '<ellipse cx="87" cy="76" rx="12" ry="7" fill="#FFFFFF" stroke="#B8D4EC" stroke-width="2.5"/>';
+    if (lv >= 2) s += '<circle cx="84" cy="18" r="8" fill="#FFD24D" stroke="#E0A800" stroke-width="2.5"/>';
+    if (lv === 3) s += v37Sparkle(16, 20, 7, '#FFD24D') + v37Sparkle(50, 14, 5, '#FFFFFF');
+    return s;
+  }
+
+  function v41TreeArt(lv) {
+    var s = '<rect x="44" y="62" width="12" height="32" rx="4" fill="#9A6B3F" stroke="#6E4A26" stroke-width="3"/>'
+      + '<circle cx="30" cy="52" r="14" fill="#5ED6A0" stroke="#2FA06B" stroke-width="3"/>'
+      + '<circle cx="70" cy="52" r="14" fill="#5ED6A0" stroke="#2FA06B" stroke-width="3"/>'
+      + '<circle cx="50" cy="40" r="24" fill="#5ED6A0" stroke="#2FA06B" stroke-width="3.5"/>'
+      + '<circle cx="42" cy="34" r="4" fill="#FF6B7A"/><circle cx="58" cy="46" r="4" fill="#FF6B7A"/>';
+    if (lv >= 2) s += '<circle cx="56" cy="28" r="3.6" fill="#FF6B7A"/><path d="M10 94 Q20 88 30 94 M70 94 Q80 88 90 94" fill="none" stroke="#5ED6A0" stroke-width="3" stroke-linecap="round"/>';
+    if (lv === 3) s += v37Sparkle(84, 18, 7, '#FFD24D') + v37Sparkle(14, 28, 5, '#FFFFFF');
+    return s;
+  }
+
+  function v41NatFlowerArt(lv) {
+    var petals = '';
+    for (var i = 0; i < 5; i++) {
+      var ang = i * 2 * Math.PI / 5 - Math.PI / 2;
+      var px = 50 + Math.cos(ang) * 14, py = 36 + Math.sin(ang) * 14;
+      petals += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="10.5" fill="#FF8FB3" stroke="#D45E86" stroke-width="3"/>';
+    }
+    var s = '<path d="M50 56 V92" fill="none" stroke="#3FA97A" stroke-width="5" stroke-linecap="round"/>'
+      + '<path d="M52 78 Q64 68 74 74 Q66 86 52 82 Z" fill="#5ED6A0" stroke="#2FA06B" stroke-width="2.5"/>'
+      + petals
+      + '<circle cx="50" cy="36" r="11" fill="#FFD24D" stroke="#E0A800" stroke-width="3"/>'
+      + '<circle cx="46" cy="35" r="2.2" fill="#3E2C1D"/><circle cx="54" cy="35" r="2.2" fill="#3E2C1D"/>'
+      + '<path d="M46 41 Q50 45 54 41" fill="none" stroke="#3E2C1D" stroke-width="2.2" stroke-linecap="round"/>';
+    if (lv >= 2) s += '<ellipse cx="20" cy="26" rx="6" ry="8" fill="#B07BFF"/><ellipse cx="32" cy="26" rx="6" ry="8" fill="#B07BFF"/><path d="M26 28 V40" fill="none" stroke="#3E2C1D" stroke-width="2"/>';
+    if (lv === 3) s += v37Sparkle(84, 20, 7, '#FFD24D') + v37Sparkle(14, 52, 5, '#FFFFFF');
+    return s;
+  }
+
+  function v41WindArt(lv) {
+    var s = '<path d="M14 38 H58 Q70 38 70 28 Q70 18 60 18 Q52 18 52 26" fill="none" stroke="#9ED6FF" stroke-width="5" stroke-linecap="round"/>'
+      + '<path d="M10 54 H74 Q88 54 88 64 Q88 74 78 74 Q70 74 70 66" fill="none" stroke="#5BB8FF" stroke-width="5" stroke-linecap="round"/>'
+      + '<path d="M18 70 H52 Q62 70 62 78 Q62 86 54 86 Q48 86 48 80" fill="none" stroke="#9ED6FF" stroke-width="4.5" stroke-linecap="round"/>'
+      + '<path d="M28 22 Q34 12 44 14 Q40 24 28 22 Z" fill="#5ED6A0"/>';
+    if (lv >= 2) s += '<path d="M74 42 Q80 34 88 36 Q84 46 74 42 Z" fill="#FFD24D"/><path d="M8 82 H24 M4 90 H18" fill="none" stroke="#B8D4EC" stroke-width="3" stroke-linecap="round"/>';
+    if (lv === 3) s += v37Sparkle(86, 16, 7, '#FFD24D') + '<ellipse cx="24" cy="88" rx="10" ry="5" fill="#FFFFFF" opacity="0.9"/>';
+    return s;
+  }
+
+  /* جدول هنر دنیاهای تازه: هر تابع با سطح (1/2/3) داخل SVG 100×100 برمی‌گردد */
+  var V41_ART = {
+    family: { mom: v41Mom, dad: v41Dad, sister: v41Sister, brother: v41Brother, grandma: v41Grandma, grandpa: v41Grandpa, baby: v41Baby, friend: v41Friend },
+    transport: { car: v41CarArt, bus: v41BusArt, train: v41TrainArt, plane: v41PlaneArt, bike: v41BikeArt, boat: v41BoatArt, truck: v41TruckArt, motorbike: v41MotorbikeArt },
+    nature: { sun: v41SunArt, rain: v41RainArt, cloud: v41CloudArt, snow: v41SnowArt, rainbow: v41RainbowArt, tree: v41TreeArt, flower: v41NatFlowerArt, wind: v41WindArt }
   };
 
   /* مشخصات تصویر سطح ۲ و ۳ بقیهٔ دنیاها (m: ایموجی اصلی، b/b2: نشان، tint: پس‌زمینهٔ رنگی،
@@ -9888,7 +10549,7 @@ body.no-scroll {
       chair:  { 2: { m: '🪑', little: true }, 3: { m: '🪑', b: '🧍' } },
       ball:   { 2: { m: '⚽', big: true }, 3: { m: '⚽', b: '🤾' } },
       teddy:  { 2: { m: '🧸', b: '☁️' }, 3: { m: '🧸', b: '🤗' } },
-      train:  { 2: { m: '🚂', b: '💨' }, 3: { m: '🚂', b: '💬' } },
+      toytrain: { 2: { m: '🚂', b: '💨' }, 3: { m: '🚂', b: '💬' } },
       blocks: { 2: { m: '🧱', b: '🏗️' }, 3: { m: '🧱', b: '🏰' } }
     },
     numbers: {
@@ -9956,6 +10617,13 @@ body.no-scroll {
       var ca = V37_COLOR_ART[item.id];
       if (ca && ca[lv]) return ca[lv];
     }
+    if (worldId === 'shapes') {
+      var sa = V41_SHAPE_ART[item.id];
+      if (sa && sa[lv]) return sa[lv];
+    }
+    if (V41_ART[worldId] && V41_ART[worldId][item.id]) {
+      return v37Svg(V41_ART[worldId][item.id](lv));
+    }
     var spec = V37_SPEC[worldId] && V37_SPEC[worldId][item.id];
     if (spec && spec[lv]) {
       var sp = spec[lv];
@@ -9971,14 +10639,18 @@ body.no-scroll {
   /* هر کلمه یک نوع انیمیشن متناسب با معنی دارد (پرش، تکان، تاب، شنا، درخشش، تپش، چرخش، رقص) —
      فقط با transform/opacity (GPU-سبک)، بدون هیچ فایل ویدیویی و با حجم ناچیز. */
   var V38_ANIM = {
-    colors: { red: 'sway', blue: 'sway', yellow: 'sway', green: 'sway', star: 'twinkle', heart: 'pulse', circle: 'spin', triangle: 'wiggle' },
+    colors: { red: 'sway', blue: 'float', yellow: 'twinkle', green: 'sway', orange: 'bounce', purple: 'sway', pink: 'dance', black: 'float' },
+    shapes: { circle: 'spin', square: 'pulse', triangle: 'wiggle', star: 'twinkle', heart: 'pulse', rectangle: 'sway', diamond: 'spin', oval: 'bounce' },
     animals: { cat: 'float', dog: 'bounce', duck: 'wiggle', rabbit: 'bounce', fish: 'sway', bird: 'float', cow: 'pulse', bear: 'float' },
     food: { apple: 'bounce', milk: 'pulse', bread: 'sway', water: 'float', egg: 'wiggle', banana: 'sway', juice: 'float', cake: 'twinkle' },
     park: { slide: 'bounce', swing: 'sway', seesaw: 'wiggle', balloon: 'float', carousel: 'spin', kite: 'sway', icecream: 'bounce', sandbox: 'pulse' },
     feelings: { happy: 'bounce', sleepy: 'float', sad: 'pulse', laugh: 'wiggle', jump: 'bounce', dance: 'dance', run: 'wiggle', hug: 'pulse' },
-    home: { house: 'pulse', bed: 'float', door: 'wiggle', chair: 'sway', ball: 'bounce', teddy: 'sway', train: 'float', blocks: 'bounce' },
+    home: { house: 'pulse', bed: 'float', door: 'wiggle', chair: 'sway', ball: 'bounce', teddy: 'sway', toytrain: 'float', blocks: 'bounce' },
     numbers: { one: 'bounce', two: 'bounce', three: 'bounce', four: 'bounce', five: 'bounce', six: 'bounce', seven: 'bounce', eight: 'bounce' },
-    clothes: { hat: 'sway', shoes: 'wiggle', shirt: 'sway', socks: 'float', dress: 'dance', hand: 'wiggle', eyes: 'twinkle', nose: 'pulse' }
+    clothes: { hat: 'sway', shoes: 'wiggle', shirt: 'sway', socks: 'float', dress: 'dance', hand: 'wiggle', eyes: 'twinkle', nose: 'pulse' },
+    family: { mom: 'sway', dad: 'bounce', sister: 'dance', brother: 'bounce', grandma: 'sway', grandpa: 'float', baby: 'sway', friend: 'pulse' },
+    transport: { car: 'bounce', bus: 'sway', train: 'float', plane: 'float', bike: 'spin', boat: 'sway', truck: 'bounce', motorbike: 'wiggle' },
+    nature: { sun: 'twinkle', rain: 'float', cloud: 'float', snow: 'twinkle', rainbow: 'sway', tree: 'sway', flower: 'sway', wind: 'sway' }
   };
 
   function animKindFor(worldId, item) {
@@ -10800,7 +11472,7 @@ body.no-scroll {
     renderLevelPills();
     renderWorlds();
     if (currentWorld && document.getElementById('screen-world').classList.contains('active')) renderWorldScreen();
-    var msg = n === 1 ? 'سطح ۱ — کلمه‌های تنهایی مثل Red!' : (n === 2 ? 'سطح ۲ — دوکلمه‌ای‌ها مثل Red ball!' : "سطح ۳ — جمله‌های کوتاه مثل It's a red ball!");
+    var msg = n === 1 ? 'سطح ۱ — کلمه‌های تنهایی مثل Red!' : (n === 2 ? 'سطح ۲ — دوکلمه‌ای‌ها مثل Red apple!' : "سطح ۳ — جمله‌های کوتاه مثل It's a red apple!");
     showToast(msg);
   }
 
@@ -10865,15 +11537,23 @@ body.no-scroll {
     return c;
   }
 
+  /* v4.1: دنیایی که هنوز آهنگ اختصاصی ندارد (مثلاً shapes/family/transport/nature در فاز ۱)
+     بخش آهنگ را «لازم» نمی‌بیند تا قابل تکمیل باشد؛ به‌محض اضافه‌شدن آهنگ، بخش آهنگ خودکار برمی‌گردد. */
+  function worldHasSong(w) {
+    return !!(w && songById(w.id));
+  }
+
   function worldSections(w) {
     var p = worldProgress(w);
     var total = w.items.length;
     var gDone = worldGamesDoneCount(w);
+    var hasSong = worldHasSong(w);
     return {
       words: total > 0 && p >= total,
       games: gDone === ALL_GAME_KEYS.length,
       color: state.worldColor[w.id] === true,
-      song: state.songsPlayed.indexOf(w.id) !== -1,
+      song: hasSong ? state.songsPlayed.indexOf(w.id) !== -1 : true,
+      hasSong: hasSong,
       gamesCount: gDone,
       gamesTotal: ALL_GAME_KEYS.length
     };
@@ -10883,17 +11563,19 @@ body.no-scroll {
     var p = worldProgress(w);
     var total = w.items.length;
     var sec = worldSections(w);
+    var hasSong = sec.hasSong;
     var five = worldGamesDone(w.id).length;
-    var units = p + five + (sec.color ? 1 : 0) + (sec.song ? 1 : 0);
-    var maxUnits = total + 5 + 2;
+    var songDone = hasSong && sec.song;
+    var units = p + five + (sec.color ? 1 : 0) + (songDone ? 1 : 0);
+    var maxUnits = total + 5 + 1 + (hasSong ? 1 : 0);
     var pct = maxUnits > 0 ? Math.round((units / maxUnits) * 100) : 0;
     var completed = sec.words && sec.games && sec.color && sec.song;
-    var started = p > 0 || five > 0 || sec.color || sec.song;
-    var doneCount = (sec.words ? 1 : 0) + (sec.games ? 1 : 0) + (sec.color ? 1 : 0) + (sec.song ? 1 : 0);
+    var started = p > 0 || five > 0 || sec.color || songDone;
+    var doneCount = (sec.words ? 1 : 0) + (sec.games ? 1 : 0) + (sec.color ? 1 : 0) + (songDone ? 1 : 0);
     return {
       p: p, total: total, pct: pct, completed: completed, started: started,
       state: completed ? 'completed' : (started ? 'in-progress' : 'not-started'),
-      sections: sec, stars: [sec.words, sec.games && sec.color, sec.song], doneCount: doneCount,
+      sections: sec, stars: [sec.words, sec.games && sec.color, hasSong ? sec.song : (sec.words && sec.games && sec.color)], doneCount: doneCount,
       gamesCount: sec.gamesCount, gamesTotal: sec.gamesTotal
     };
   }
@@ -11026,9 +11708,12 @@ body.no-scroll {
         statusHtml = '<span class="wc-status"><b>✅ تکمیل شد</b><span class="en-sub" dir="ltr" lang="en">Completed</span></span>';
       }
       if (isNext) nextHtml = '<span class="wc-next-badge">بعدی!<span class="en-sub" dir="ltr" lang="en">Next</span></span>';
-      html += '<button class="' + cls + '" type="button" data-world="' + w.id + '" data-state="' + j.state + '" '
+      /* v4.1: نشان شمارهٔ گرد دنیا (۱ تا ۱۲) در گوشهٔ بالای کارت */
+      var numFa = faNum(wi + 1);
+      var numBadge = '<span class="wc-num" aria-label="دنیای شمارهٔ ' + numFa + '" title="دنیای شمارهٔ ' + numFa + '">' + numFa + '</span>';
+      html += '<button class="' + cls + '" type="button" data-world="' + w.id + '" data-state="' + j.state + '" data-num="' + (wi + 1) + '" '
         + 'style="--wa:' + w.wa + ';--wb:' + w.wb + ';--wd:' + w.wd + ';--w-ink:' + w.ink + ';">'
-        + '<span class="wc-top"><span class="wc-orb" aria-hidden="true">' + w.emoji + '</span>' + tag + '</span>'
+        + '<span class="wc-top"><span class="wc-orb" aria-hidden="true">' + w.emoji + '</span><span class="wc-side">' + numBadge + tag + '</span></span>'
         + '<span class="wc-title">' + w.title + '</span>'
         + '<span class="wc-en" dir="ltr" lang="en">' + w.en + '</span>'
         + '<span class="wc-prog-row"><span class="wc-prog"><i style="width:' + pct + '%"></i></span>' + ringHtml + '</span>'
@@ -11119,6 +11804,7 @@ body.no-scroll {
     if (box) {
       var html = '';
       SECTION_ORDER.forEach(function (key) {
+        if (key === 'song' && !sec.hasSong) return;
         var meta = SECTION_NAMES[key];
         var extra = key === 'games'
           ? '<span class="wss-count" id="wssGamesCount">' + faNum(sec.gamesCount) + ' از ' + faNum(sec.gamesTotal) + ' بازی</span>'
@@ -11168,7 +11854,11 @@ body.no-scroll {
     var wschk = document.getElementById('wsCheck');
     if (wschk) wschk.classList.toggle('hidden', !sec.song);
     var nextKey = '';
-    for (var i = 0; i < SECTION_ORDER.length; i++) { if (!sec[SECTION_ORDER[i]]) { nextKey = SECTION_ORDER[i]; break; } }
+    for (var i = 0; i < SECTION_ORDER.length; i++) {
+      var sk = SECTION_ORDER[i];
+      if (sk === 'song' && !sec.hasSong) continue;
+      if (!sec[sk]) { nextKey = sk; break; }
+    }
     worldNextSection = nextKey || 'next-world';
     var btn = document.getElementById('nextStepBtn');
     var lbl = document.getElementById('nextStepLabel');
@@ -13374,8 +14064,8 @@ body.no-scroll {
     var sw = document.getElementById('pdUnlockAll');
     sw.setAttribute('aria-checked', state.unlockAll ? 'true' : 'false');
     document.getElementById('pdUnlockState').textContent = state.unlockAll
-      ? 'روشن — همهٔ ۸ دنیا و ۶۴ کلمه برای تست باز است' + (RELEASE_FREEMIUM ? '.' : ' (پیش‌فرض حالت تست).')
-      : 'خاموش — پیش‌نمایش فری‌میوم: دنیاهای ۱ و ۲ رایگان‌اند و دنیاهای ۳ تا ۸ با یک باز کردن یک‌باره باز می‌شوند.';
+      ? 'روشن — همهٔ ۱۲ دنیا و ۹۶ کلمه برای تست باز است' + (RELEASE_FREEMIUM ? '.' : ' (پیش‌فرض حالت تست).')
+      : 'خاموش — پیش‌نمایش فری‌میوم: دنیاهای ۱ و ۲ رایگان‌اند و دنیاهای ۳ تا ۱۲ با یک باز کردن یک‌باره باز می‌شوند.';
   }
 
   function renderReviewCard() {
@@ -13671,7 +14361,7 @@ body.no-scroll {
     return {
       app: 'englisino',
       kind: 'progress-backup',
-      version: '4.0',
+      version: '4.1',
       exportedAt: new Date().toISOString(),
       state: JSON.parse(JSON.stringify(state))
     };

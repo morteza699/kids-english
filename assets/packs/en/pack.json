@@ -6,7 +6,7 @@
   "dir": "ltr",
   "uiLang": "fa",
   "uiDir": "rtl",
-  "version": "4.0",
+  "version": "4.1",
   "songBase": "assets/songs/",
   "praiseBase": "assets/praise/",
   "praises": [
@@ -457,8 +457,8 @@
     {
       "id": "colors",
       "emoji": "🎨",
-      "title": "رنگ‌ها و شکل‌ها",
-      "en": "Colors & Shapes",
+      "title": "رنگ‌ها",
+      "en": "Colors",
       "chant": [
         "Twinkle, twinkle, little star,",
         "How I wonder what you are!"
@@ -473,22 +473,22 @@
           "id": "red",
           "emoji": "🔴",
           "word": "Red",
-          "chunk": "Red ball!",
-          "phrase": "It's a red ball!",
+          "chunk": "Red apple!",
+          "phrase": "It's a red apple!",
           "fa1": "قرمز",
-          "fa2": "توپ قرمز!",
-          "fa3": "یه توپ قرمزه!",
+          "fa2": "سیب قرمز!",
+          "fa3": "یه سیب قرمزه!",
           "faPron": "رِد"
         },
         {
           "id": "blue",
           "emoji": "🔵",
           "word": "Blue",
-          "chunk": "Blue star!",
-          "phrase": "I see a blue star!",
+          "chunk": "Blue balloon!",
+          "phrase": "The balloon is blue!",
           "fa1": "آبی",
-          "fa2": "ستارهٔ آبی!",
-          "fa3": "یه ستارهٔ آبی می‌بینم!",
+          "fa2": "بادکنک آبی!",
+          "fa3": "بادکنک آبیه!",
           "faPron": "بلو"
         },
         {
@@ -506,56 +506,161 @@
           "id": "green",
           "emoji": "🟢",
           "word": "Green",
-          "chunk": "Green apple!",
-          "phrase": "I like green apples!",
+          "chunk": "Green leaf!",
+          "phrase": "The leaf is green!",
           "fa1": "سبز",
-          "fa2": "سیب سبز!",
-          "fa3": "سیب‌های سبز رو دوست دارم!",
+          "fa2": "برگ سبز!",
+          "fa3": "برگ سبزه!",
           "faPron": "گرین"
+        },
+        {
+          "id": "orange",
+          "emoji": "🟠",
+          "word": "Orange",
+          "chunk": "Orange carrot!",
+          "phrase": "I like orange carrots!",
+          "fa1": "نارنجی",
+          "fa2": "هویج نارنجی!",
+          "fa3": "هویج‌های نارنجی رو دوست دارم!",
+          "faPron": "اُرِنج"
+        },
+        {
+          "id": "purple",
+          "emoji": "🟣",
+          "word": "Purple",
+          "chunk": "Purple flower!",
+          "phrase": "The flower is purple!",
+          "fa1": "بنفش",
+          "fa2": "گل بنفش!",
+          "fa3": "گل بنفشه!",
+          "faPron": "پِرپُل"
+        },
+        {
+          "id": "pink",
+          "emoji": "🌸",
+          "word": "Pink",
+          "chunk": "Pink dress!",
+          "phrase": "She has a pink dress!",
+          "fa1": "صورتی",
+          "fa2": "لباس صورتی!",
+          "fa3": "یه لباس صورتی داره!",
+          "faPron": "پینک"
+        },
+        {
+          "id": "black",
+          "emoji": "⚫",
+          "word": "Black",
+          "chunk": "Black cat!",
+          "phrase": "Look at the black cat!",
+          "fa1": "مشکی",
+          "fa2": "گربهٔ مشکی!",
+          "fa3": "به گربهٔ مشکی نگاه کن!",
+          "faPron": "بلاک"
+        }
+      ]
+    },
+    {
+      "id": "shapes",
+      "emoji": "🔷",
+      "title": "شکل‌ها",
+      "en": "Shapes",
+      "chant": [
+        "Circle, square and triangle too,",
+        "Shapes are fun for me and you!"
+      ],
+      "chantFa": "دایره، مربع و مثلث هم، / شکل‌ها برای من و تو باحالن!",
+      "wa": "#E3EEFF",
+      "wb": "#E6F7FF",
+      "wd": "#9CC2EE",
+      "ink": "#2B6CB0",
+      "items": [
+        {
+          "id": "circle",
+          "emoji": "⭕",
+          "word": "Circle",
+          "chunk": "Round circle!",
+          "phrase": "Draw a round circle!",
+          "fa1": "دایره",
+          "fa2": "دایرهٔ گرد!",
+          "fa3": "یه دایرهٔ گرد بکش!",
+          "faPron": "سِرکِل"
+        },
+        {
+          "id": "square",
+          "emoji": "🟩",
+          "word": "Square",
+          "chunk": "Green square!",
+          "phrase": "The square is green!",
+          "fa1": "مربع",
+          "fa2": "مربع سبز!",
+          "fa3": "مربع سبزه!",
+          "faPron": "اِسکوئِر"
+        },
+        {
+          "id": "triangle",
+          "emoji": "🔺",
+          "word": "Triangle",
+          "chunk": "Orange triangle!",
+          "phrase": "It's an orange triangle!",
+          "fa1": "مثلث",
+          "fa2": "مثلث نارنجی!",
+          "fa3": "این یه مثلث نارنجیه!",
+          "faPron": "ترای‌اَنگِل"
         },
         {
           "id": "star",
           "emoji": "⭐",
           "word": "Star",
-          "chunk": "Little star!",
-          "phrase": "It's a little star!",
+          "chunk": "Purple star!",
+          "phrase": "I see a purple star!",
           "fa1": "ستاره",
-          "fa2": "ستارهٔ کوچولو!",
-          "fa3": "یه ستارهٔ کوچولوئه!",
+          "fa2": "ستارهٔ بنفش!",
+          "fa3": "یه ستارهٔ بنفش می‌بینم!",
           "faPron": "اِستار"
         },
         {
           "id": "heart",
           "emoji": "❤️",
           "word": "Heart",
-          "chunk": "Big heart!",
-          "phrase": "I love you with all my heart!",
+          "chunk": "Pink heart!",
+          "phrase": "I have a pink heart!",
           "fa1": "قلب",
-          "fa2": "قلب بزرگ!",
-          "fa3": "با تمام قلبم دوستت دارم!",
+          "fa2": "قلب صورتی!",
+          "fa3": "یه قلب صورتی دارم!",
           "faPron": "هارت"
         },
         {
-          "id": "circle",
-          "emoji": "⭕",
-          "word": "Circle",
-          "chunk": "Big circle!",
-          "phrase": "Draw a big circle!",
-          "fa1": "دایره",
-          "fa2": "دایرهٔ بزرگ!",
-          "fa3": "یه دایرهٔ بزرگ بکش!",
-          "faPron": "سِرکِل"
+          "id": "rectangle",
+          "emoji": "📏",
+          "word": "Rectangle",
+          "chunk": "Long rectangle!",
+          "phrase": "A long rectangle!",
+          "fa1": "مستطیل",
+          "fa2": "مستطیل بلند!",
+          "fa3": "یه مستطیل بلنده!",
+          "faPron": "رِکتَنگِل"
         },
         {
-          "id": "triangle",
-          "emoji": "🔺",
-          "word": "Triangle",
-          "chunk": "Little triangle!",
-          "phrase": "This is a triangle!",
-          "fa1": "مثلث",
-          "fa2": "مثلث کوچولو!",
-          "fa3": "این یه مثلثه!",
-          "faPron": "ترای‌اَنگِل"
+          "id": "diamond",
+          "emoji": "💠",
+          "word": "Diamond",
+          "chunk": "Gold diamond!",
+          "phrase": "A gold diamond!",
+          "fa1": "لوزی",
+          "fa2": "لوزی طلایی!",
+          "fa3": "یه لوزی طلاییه!",
+          "faPron": "دای‌مِند"
+        },
+        {
+          "id": "oval",
+          "emoji": "🥚",
+          "word": "Oval",
+          "chunk": "Brown oval!",
+          "phrase": "An egg is an oval!",
+          "fa1": "بیضی",
+          "fa2": "بیضی قهوه‌ای!",
+          "fa3": "تخم‌مرغ یه بیضیه!",
+          "faPron": "اُوِل"
         }
       ]
     },
@@ -1065,7 +1170,7 @@
           "faPron": "تِدی"
         },
         {
-          "id": "train",
+          "id": "toytrain",
           "emoji": "🚂",
           "word": "Train",
           "chunk": "Choo train!",
@@ -1295,6 +1400,321 @@
           "fa2": "بینی کوچولو!",
           "fa3": "بینیت رو لمس کن!",
           "faPron": "نوز"
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "emoji": "👨‍👩‍👧",
+      "title": "خانواده و دوستان",
+      "en": "Family & Friends",
+      "chant": [
+        "Family, family, near and dear,",
+        "I love my family, year by year!"
+      ],
+      "chantFa": "خانواده، خانواده، نزدیک و عزیز، / سال به سال خانواده‌ام رو دوست دارم!",
+      "wa": "#FFF0DC",
+      "wb": "#FFE3EE",
+      "wd": "#E8BD93",
+      "ink": "#A8572B",
+      "items": [
+        {
+          "id": "mom",
+          "emoji": "👩",
+          "word": "Mom",
+          "chunk": "My mom!",
+          "phrase": "I love my mom!",
+          "fa1": "مامان",
+          "fa2": "مامان من!",
+          "fa3": "مامانم رو دوست دارم!",
+          "faPron": "مام"
+        },
+        {
+          "id": "dad",
+          "emoji": "👨",
+          "word": "Dad",
+          "chunk": "My dad!",
+          "phrase": "My dad is strong!",
+          "fa1": "بابا",
+          "fa2": "بابای من!",
+          "fa3": "بابام قویه!",
+          "faPron": "دَد"
+        },
+        {
+          "id": "sister",
+          "emoji": "👧",
+          "word": "Sister",
+          "chunk": "My sister!",
+          "phrase": "My sister is kind!",
+          "fa1": "خواهر",
+          "fa2": "خواهر من!",
+          "fa3": "خواهرم مهربونه!",
+          "faPron": "سیستِر"
+        },
+        {
+          "id": "brother",
+          "emoji": "👦",
+          "word": "Brother",
+          "chunk": "My brother!",
+          "phrase": "My brother can run!",
+          "fa1": "برادر",
+          "fa2": "برادر من!",
+          "fa3": "برادرم می‌تونه بدوه!",
+          "faPron": "برادِر"
+        },
+        {
+          "id": "grandma",
+          "emoji": "👵",
+          "word": "Grandma",
+          "chunk": "Kind grandma!",
+          "phrase": "My grandma is kind!",
+          "fa1": "مادربزرگ",
+          "fa2": "مادربزرگ مهربون!",
+          "fa3": "مادربزرگم مهربونه!",
+          "faPron": "گرَنماما"
+        },
+        {
+          "id": "grandpa",
+          "emoji": "👴",
+          "word": "Grandpa",
+          "chunk": "My grandpa!",
+          "phrase": "My grandpa tells stories!",
+          "fa1": "پدربزرگ",
+          "fa2": "پدربزرگ من!",
+          "fa3": "پدربزرگم قصه می‌گه!",
+          "faPron": "گرَنپاپا"
+        },
+        {
+          "id": "baby",
+          "emoji": "👶",
+          "word": "Baby",
+          "chunk": "Little baby!",
+          "phrase": "The baby is sleeping!",
+          "fa1": "نوزاد",
+          "fa2": "نوزاد کوچولو!",
+          "fa3": "نوزاد خوابیده!",
+          "faPron": "بِیبی"
+        },
+        {
+          "id": "friend",
+          "emoji": "🤝",
+          "word": "Friend",
+          "chunk": "My friend!",
+          "phrase": "You are my friend!",
+          "fa1": "دوست",
+          "fa2": "دوست من!",
+          "fa3": "تو دوست منی!",
+          "faPron": "فِرِند"
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "emoji": "🚗",
+      "title": "وسایل نقلیه",
+      "en": "Transport & Vehicles",
+      "chant": [
+        "Buses, cars and planes that fly,",
+        "Trains and boats go rolling by!"
+      ],
+      "chantFa": "اتوبوس و ماشین و هواپیمای پرنده، / قطار و قایق رد می‌شن!",
+      "wa": "#E2F2FF",
+      "wb": "#FFF4D8",
+      "wd": "#9ECBE8",
+      "ink": "#1E6FA8",
+      "items": [
+        {
+          "id": "car",
+          "emoji": "🚗",
+          "word": "Car",
+          "chunk": "Fast car!",
+          "phrase": "My car goes fast!",
+          "fa1": "ماشین",
+          "fa2": "ماشین تندرو!",
+          "fa3": "ماشینم سریع می‌ره!",
+          "faPron": "کار"
+        },
+        {
+          "id": "bus",
+          "emoji": "🚌",
+          "word": "Bus",
+          "chunk": "Big bus!",
+          "phrase": "The bus is big!",
+          "fa1": "اتوبوس",
+          "fa2": "اتوبوس بزرگ!",
+          "fa3": "اتوبوس بزرگه!",
+          "faPron": "باس"
+        },
+        {
+          "id": "train",
+          "emoji": "🚂",
+          "word": "Train",
+          "chunk": "Long train!",
+          "phrase": "The train goes choo-choo!",
+          "fa1": "قطار",
+          "fa2": "قطار بلند!",
+          "fa3": "قطار می‌گه چوچو!",
+          "faPron": "تِرِین"
+        },
+        {
+          "id": "plane",
+          "emoji": "✈️",
+          "word": "Plane",
+          "chunk": "Blue plane!",
+          "phrase": "The plane can fly!",
+          "fa1": "هواپیما",
+          "fa2": "هواپیمای آبی!",
+          "fa3": "هواپیما می‌تونه پرواز کنه!",
+          "faPron": "پلِین"
+        },
+        {
+          "id": "bike",
+          "emoji": "🚲",
+          "word": "Bike",
+          "chunk": "My bike!",
+          "phrase": "I ride my bike!",
+          "fa1": "دوچرخه",
+          "fa2": "دوچرخهٔ من!",
+          "fa3": "دوچرخه‌ام رو می‌رونم!",
+          "faPron": "بایک"
+        },
+        {
+          "id": "boat",
+          "emoji": "⛵",
+          "word": "Boat",
+          "chunk": "Little boat!",
+          "phrase": "The boat is on the water!",
+          "fa1": "قایق",
+          "fa2": "قایق کوچولو!",
+          "fa3": "قایق روی آبه!",
+          "faPron": "بُوت"
+        },
+        {
+          "id": "truck",
+          "emoji": "🚚",
+          "word": "Truck",
+          "chunk": "Big truck!",
+          "phrase": "The truck is so big!",
+          "fa1": "کامیون",
+          "fa2": "کامیون بزرگ!",
+          "fa3": "کامیون خیلی بزرگه!",
+          "faPron": "تراک"
+        },
+        {
+          "id": "motorbike",
+          "emoji": "🏍️",
+          "word": "Motorbike",
+          "chunk": "Fast motorbike!",
+          "phrase": "The motorbike goes fast!",
+          "fa1": "موتورسیکلت",
+          "fa2": "موتورسیکلت تندرو!",
+          "fa3": "موتورسیکلت سریع می‌ره!",
+          "faPron": "موتُربایک"
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "emoji": "☀️",
+      "title": "طبیعت و آب‌وهوا",
+      "en": "Nature & Weather",
+      "chant": [
+        "Sun and rain and clouds so high,",
+        "Rainbow, snow and wind go by!"
+      ],
+      "chantFa": "خورشید و بارون و ابرای بالا، / رنگین‌کمان و برف و باد میان!",
+      "wa": "#E4F7EA",
+      "wb": "#DBF0FF",
+      "wd": "#9BD3BC",
+      "ink": "#227D5C",
+      "items": [
+        {
+          "id": "sun",
+          "emoji": "☀️",
+          "word": "Sun",
+          "chunk": "Bright sun!",
+          "phrase": "The sun is bright!",
+          "fa1": "خورشید",
+          "fa2": "خورشید درخشان!",
+          "fa3": "خورشید روشنه!",
+          "faPron": "سان"
+        },
+        {
+          "id": "rain",
+          "emoji": "🌧️",
+          "word": "Rain",
+          "chunk": "Cool rain!",
+          "phrase": "I like the cool rain!",
+          "fa1": "باران",
+          "fa2": "باران خنک!",
+          "fa3": "بارون خنک رو دوست دارم!",
+          "faPron": "رِین"
+        },
+        {
+          "id": "cloud",
+          "emoji": "☁️",
+          "word": "Cloud",
+          "chunk": "White cloud!",
+          "phrase": "The cloud is white!",
+          "fa1": "ابر",
+          "fa2": "ابر سفید!",
+          "fa3": "ابر سفیده!",
+          "faPron": "کلاود"
+        },
+        {
+          "id": "snow",
+          "emoji": "❄️",
+          "word": "Snow",
+          "chunk": "Cold snow!",
+          "phrase": "I play in the snow!",
+          "fa1": "برف",
+          "fa2": "برف سرد!",
+          "fa3": "توی برف بازی می‌کنم!",
+          "faPron": "اِسنو"
+        },
+        {
+          "id": "rainbow",
+          "emoji": "🌈",
+          "word": "Rainbow",
+          "chunk": "Pretty rainbow!",
+          "phrase": "Look at the rainbow!",
+          "fa1": "رنگین‌کمان",
+          "fa2": "رنگین‌کمان قشنگ!",
+          "fa3": "به رنگین‌کمان نگاه کن!",
+          "faPron": "رِین‌بُو"
+        },
+        {
+          "id": "tree",
+          "emoji": "🌳",
+          "word": "Tree",
+          "chunk": "Big tree!",
+          "phrase": "The tree is green!",
+          "fa1": "درخت",
+          "fa2": "درخت بزرگ!",
+          "fa3": "درخته سبزه!",
+          "faPron": "تری"
+        },
+        {
+          "id": "flower",
+          "emoji": "🌸",
+          "word": "Flower",
+          "chunk": "Pink flower!",
+          "phrase": "The flower smells sweet!",
+          "fa1": "گل",
+          "fa2": "گل صورتی!",
+          "fa3": "گل بوی خوبی می‌ده!",
+          "faPron": "فلاوِر"
+        },
+        {
+          "id": "wind",
+          "emoji": "🌬️",
+          "word": "Wind",
+          "chunk": "Soft wind!",
+          "phrase": "The wind blows softly!",
+          "fa1": "باد",
+          "fa2": "باد آرام!",
+          "fa3": "باد آروم می‌وزه!",
+          "faPron": "ویند"
         }
       ]
     }
