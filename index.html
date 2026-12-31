@@ -7233,6 +7233,159 @@ body.no-scroll {
   margin-bottom: 0;
 }
 
+
+/* =====================================================================
+   v4.2 Phase B — سطح ۴ (مکالمه): خط پرسش کارت کشف + تب‌بندی ۴ سطحی والدین
+   ===================================================================== */
+.ex-q4 {
+  display: block;
+  margin: 4px auto 2px;
+  max-width: 92%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #EEF6FF;
+  border: 2px solid #CDE6FF;
+  color: #235C93;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+  direction: ltr;
+  white-space: normal;
+}
+.ex-q4.hidden {
+  display: none;
+}
+/* سطح ۴: کارت کشف کمی جادارتر تا گفتگوی دوخطی راحت بنشیند */
+.flip-card.lv4 {
+  min-height: 342px;
+}
+.flip-card.lv4 .ex-art {
+  height: 92px;
+  margin-bottom: 4px;
+}
+.flip-card.lv4 .ex-art svg {
+  width: 92px;
+  height: 92px;
+}
+.flip-card.lv4 .ex-text.long {
+  font-size: 23px;
+}
+.flip-card.lv4 .ex-fa.long {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.flip-card.lv4 .ex-fa-big.long {
+  font-size: 13px;
+}
+.flip-card.lv4 .ex-pron {
+  margin-top: 4px;
+  font-size: 11px;
+}
+.pd-level-tabs {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  margin: 2px -3px 10px;
+}
+.pd-lt {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  margin: 0 3px;
+  padding: 5px 2px 6px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid #F0E2CC;
+  box-shadow: 0 3px 0 #EBD9C2;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.pd-lt .en-sub {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #99846F;
+  margin-top: 0;
+}
+.pd-lt.active {
+  background: linear-gradient(180deg, #FFE99A, #FFC94D);
+  border-color: #FFC94D;
+  box-shadow: 0 3px 0 #DB8F14;
+  color: #6B3E08;
+}
+.pd-lt.active .en-sub {
+  color: #7A4A16;
+}
+.pd-level-panel {
+  border-radius: 18px;
+  background: #FFF9EF;
+  border: 2px solid #F3E6D2;
+  padding: 10px 10px 8px;
+}
+.pd-lp-head {
+  font-size: 13px;
+  font-weight: 900;
+  color: #6B3E08;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.pd-lp-head .en-sub {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  color: #99846F;
+}
+.pd-lp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 8px;
+}
+.pd-lp-item {
+  border-radius: 16px;
+  background: #fff;
+  border: 2px solid #F0E2CC;
+  padding: 7px 8px 6px;
+  text-align: center;
+}
+.pd-lp-item .pl-ico {
+  display: block;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.pd-lp-item b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #3E2C1D;
+  line-height: 1.5;
+}
+.pd-lp-item span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7D6853;
+  line-height: 1.35;
+}
+.pd-lp-item .en-sub {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #99846F;
+  letter-spacing: 0.1px;
+}
+.pd-lp-note {
+  margin: 8px 2px 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: #8B7561;
+  text-align: center;
+  line-height: 1.6;
+}
+
 </style>
 </head>
 <body>
@@ -7615,6 +7768,7 @@ body.no-scroll {
         <button class="lvl-pill" data-level="1" type="button"><b>سطح ۱</b><small>۳–۴ سال · کلمه</small><span class="en-sub" dir="ltr" lang="en">Level 1 · Word</span></button>
         <button class="lvl-pill" data-level="2" type="button"><b>سطح ۲</b><small>۴–۵ سال · دوکلمه</small><span class="en-sub" dir="ltr" lang="en">Level 2 · Two words</span></button>
         <button class="lvl-pill" data-level="3" type="button"><b>سطح ۳</b><small>۵–۷ سال · جمله</small><span class="en-sub" dir="ltr" lang="en">Level 3 · Sentence</span></button>
+        <button class="lvl-pill" data-level="4" type="button"><b>سطح ۴</b><small>۷+ سال · مکالمه</small><span class="en-sub" dir="ltr" lang="en">Level 4 · Talk</span></button>
       </div>
 
       <div class="hero">
@@ -7851,6 +8005,7 @@ body.no-scroll {
         <button class="flip-card" id="flipCard" type="button" aria-label="کارت کلمه">
           <span class="ex-level-tag" id="exLevelTag">سطح ۱ · کلمه</span>
           <span class="cf cf-a is-on" id="faceA" aria-hidden="false">
+            <span class="ex-q4 hidden" id="exQ4" dir="ltr" lang="en"></span>
             <span class="ex-art" id="exArt">🔴</span>
             <span class="ex-word-row" id="exWordRow">
               <span class="ex-aa" id="exAa" dir="ltr" lang="en" title="Aa">Aa</span>
@@ -7861,6 +8016,7 @@ body.no-scroll {
             <span class="swap-ico" aria-hidden="true">🔄</span>
           </span>
           <span class="cf cf-b" id="faceB" aria-hidden="true">
+            <span class="ex-q4 hidden" id="exQ4B" dir="ltr" lang="en"></span>
             <span class="ex-art small" id="exArtB">🔴</span>
             <span class="ex-fa-big" id="exFaB">قرمز</span>
             <span class="ex-small-en" id="exTextB" dir="ltr" lang="en">Red</span>
@@ -8478,6 +8634,18 @@ body.no-scroll {
       </div>
     </div>
 
+    <!-- v4.2: تب‌بندی ۴ سطحی پیشرفت (دنیاهای کامل‌شده، درس‌ها، کلمه‌ها، بازی‌های همان سطح) -->
+    <div class="pd-card" id="pdLevelsCard">
+      <h3><span>📊 پیشرفت هر سطح</span><span class="en-sub" dir="ltr" lang="en">Progress by Level</span></h3>
+      <div class="pd-level-tabs" id="pdLevelTabs" role="tablist" aria-label="سطوح آموزشی">
+        <button class="pd-lt" data-lvl="1" type="button" role="tab">سطح ۱<span class="en-sub" dir="ltr" lang="en">Level 1</span></button>
+        <button class="pd-lt" data-lvl="2" type="button" role="tab">سطح ۲<span class="en-sub" dir="ltr" lang="en">Level 2</span></button>
+        <button class="pd-lt" data-lvl="3" type="button" role="tab">سطح ۳<span class="en-sub" dir="ltr" lang="en">Level 3</span></button>
+        <button class="pd-lt" data-lvl="4" type="button" role="tab">سطح ۴<span class="en-sub" dir="ltr" lang="en">Level 4</span></button>
+      </div>
+      <div class="pd-level-panel" id="pdLevelPanel"></div>
+    </div>
+
     <div class="pd-card">
       <h3><span>🗺️ پیشرفت دنیاها</span><span class="en-sub" dir="ltr" lang="en">World Progress</span></h3>
       <div id="pdWorlds"></div>
@@ -8490,7 +8658,7 @@ body.no-scroll {
 
     <div class="pd-card">
       <h3><span>🎓 ساختار آموزشی</span><span class="en-sub" dir="ltr" lang="en">Curriculum</span></h3>
-      <p class="sheet-sub" style="margin-bottom:0;">بر اساس استاندارد جهانی آموزش انگلیسی کودکان (سطح Pre-A1) با ۳ سطح: سطح ۱ (۳–۴ سال) کلمهٔ تنها، سطح ۲ (۴–۵ سال) قطعه‌های دوکلمه‌ای و سطح ۳ (۵–۷ سال) جمله‌های کوتاه کامل. پیشرفت: رنگ‌ها ← شکل‌ها ← حیوانات ← خوراکی ← پارک و شهربازی ← احساسات و حرکت ← خانه و اسباب‌بازی ← اعداد و شمارش ← لباس و بدن ← خانواده و دوستان ← وسایل نقلیه ← طبیعت و آب‌وهوا.</p>
+      <p class="sheet-sub" style="margin-bottom:0;">بر اساس استاندارد جهانی آموزش انگلیسی کودکان (سطح Pre-A1) با ۴ سطح: سطح ۱ (۳–۴ سال) کلمهٔ تنها، سطح ۲ (۴–۵ سال) قطعه‌های دوکلمه‌ای، سطح ۳ (۵–۷ سال) جمله‌های کوتاه کامل و سطح ۴ (۷+ سال و مبتدی) گفتگوی کوتاه پرسش‌وپاسخ. پیشرفت: رنگ‌ها ← شکل‌ها ← حیوانات ← خوراکی ← پارک و شهربازی ← احساسات و حرکت ← خانه و اسباب‌بازی ← اعداد و شمارش ← لباس و بدن ← خانواده و دوستان ← وسایل نقلیه ← طبیعت و آب‌وهوا.</p>
     </div>
 
     <div class="pd-card pd-support" id="pdSupport">
@@ -8788,14 +8956,14 @@ body.no-scroll {
       chantFa: 'بدرخش، بدرخش، ستارهٔ کوچولو! / چقدر دلم می‌خواد بدونم تو چی هستی!',
       wa: '#FFE3E7', wb: '#FFD9C2', wd: '#F2B9A6', ink: '#CF4A5E',
       items: [
-        { id: 'red', emoji: '🔴', word: 'Red', chunk: 'Red apple!', phrase: "It's a red apple!", fa1: 'قرمز', fa2: 'سیب قرمز!', fa3: 'یه سیب قرمزه!', faPron: 'رِد' },
-        { id: 'blue', emoji: '🔵', word: 'Blue', chunk: 'Blue balloon!', phrase: 'The balloon is blue!', fa1: 'آبی', fa2: 'بادکنک آبی!', fa3: 'بادکنک آبیه!', faPron: 'بلو' },
-        { id: 'yellow', emoji: '🟡', word: 'Yellow', chunk: 'Yellow sun!', phrase: 'The sun is yellow!', fa1: 'زرد', fa2: 'خورشید زرد!', fa3: 'خورشید زرده!', faPron: 'یِلُو' },
-        { id: 'green', emoji: '🟢', word: 'Green', chunk: 'Green leaf!', phrase: 'The leaf is green!', fa1: 'سبز', fa2: 'برگ سبز!', fa3: 'برگ سبزه!', faPron: 'گرین' },
-        { id: 'orange', emoji: '🟠', word: 'Orange', chunk: 'Orange carrot!', phrase: 'I like orange carrots!', fa1: 'نارنجی', fa2: 'هویج نارنجی!', fa3: 'هویج‌های نارنجی رو دوست دارم!', faPron: 'اُرِنج' },
-        { id: 'purple', emoji: '🟣', word: 'Purple', chunk: 'Purple flower!', phrase: 'The flower is purple!', fa1: 'بنفش', fa2: 'گل بنفش!', fa3: 'گل بنفشه!', faPron: 'پِرپُل' },
-        { id: 'pink', emoji: '🌸', word: 'Pink', chunk: 'Pink dress!', phrase: 'She has a pink dress!', fa1: 'صورتی', fa2: 'لباس صورتی!', fa3: 'یه لباس صورتی داره!', faPron: 'پینک' },
-        { id: 'black', emoji: '⚫', word: 'Black', chunk: 'Black cat!', phrase: 'Look at the black cat!', fa1: 'مشکی', fa2: 'گربهٔ مشکی!', fa3: 'به گربهٔ مشکی نگاه کن!', faPron: 'بلاک' }
+        { id: 'red', emoji: '🔴', word: 'Red', chunk: 'Red apple!', phrase: "It's a red apple!", fa1: 'قرمز', fa2: 'سیب قرمز!', fa3: 'یه سیب قرمزه!', faPron: 'رِد', q4: "What color is an apple?", a4: "It's red!", fa4: "سیب چه رنگی است؟ — قرمز است!", en4: "What color is an apple? It's red!" },
+        { id: 'blue', emoji: '🔵', word: 'Blue', chunk: 'Blue balloon!', phrase: 'The balloon is blue!', fa1: 'آبی', fa2: 'بادکنک آبی!', fa3: 'بادکنک آبیه!', faPron: 'بلو', q4: "What color is the sky?", a4: "It's blue!", fa4: "آسمان چه رنگی است؟ — آبی است!", en4: "What color is the sky? It's blue!" },
+        { id: 'yellow', emoji: '🟡', word: 'Yellow', chunk: 'Yellow sun!', phrase: 'The sun is yellow!', fa1: 'زرد', fa2: 'خورشید زرد!', fa3: 'خورشید زرده!', faPron: 'یِلُو', q4: "What color is the sun?", a4: "It's yellow!", fa4: "خورشید چه رنگی است؟ — زرد است!", en4: "What color is the sun? It's yellow!" },
+        { id: 'green', emoji: '🟢', word: 'Green', chunk: 'Green leaf!', phrase: 'The leaf is green!', fa1: 'سبز', fa2: 'برگ سبز!', fa3: 'برگ سبزه!', faPron: 'گرین', q4: "What color is a leaf?", a4: "It's green!", fa4: "برگ چه رنگی است؟ — سبز است!", en4: "What color is a leaf? It's green!" },
+        { id: 'orange', emoji: '🟠', word: 'Orange', chunk: 'Orange carrot!', phrase: 'I like orange carrots!', fa1: 'نارنجی', fa2: 'هویج نارنجی!', fa3: 'هویج‌های نارنجی رو دوست دارم!', faPron: 'اُرِنج', q4: "What color is a carrot?", a4: "It's orange!", fa4: "هویج چه رنگی است؟ — نارنجی است!", en4: "What color is a carrot? It's orange!" },
+        { id: 'purple', emoji: '🟣', word: 'Purple', chunk: 'Purple flower!', phrase: 'The flower is purple!', fa1: 'بنفش', fa2: 'گل بنفش!', fa3: 'گل بنفشه!', faPron: 'پِرپُل', q4: "What color is this flower?", a4: "It's purple!", fa4: "این گل چه رنگی است؟ — بنفش است!", en4: "What color is this flower? It's purple!" },
+        { id: 'pink', emoji: '🌸', word: 'Pink', chunk: 'Pink dress!', phrase: 'She has a pink dress!', fa1: 'صورتی', fa2: 'لباس صورتی!', fa3: 'یه لباس صورتی داره!', faPron: 'پینک', q4: "What color is her dress?", a4: "It's pink!", fa4: "لباسش چه رنگی است؟ — صورتی است!", en4: "What color is her dress? It's pink!" },
+        { id: 'black', emoji: '⚫', word: 'Black', chunk: 'Black cat!', phrase: 'Look at the black cat!', fa1: 'مشکی', fa2: 'گربهٔ مشکی!', fa3: 'به گربهٔ مشکی نگاه کن!', faPron: 'بلاک', q4: "What color is the cat?", a4: "It's black!", fa4: "گربه چه رنگی است؟ — مشکی است!", en4: "What color is the cat? It's black!" }
       ]
     },
     {
@@ -8807,14 +8975,14 @@ body.no-scroll {
       chantFa: 'دایره، مربع و مثلث هم، / شکل‌ها برای من و تو باحالن!',
       wa: '#E3EEFF', wb: '#E6F7FF', wd: '#9CC2EE', ink: '#2B6CB0',
       items: [
-        { id: 'circle', emoji: '⭕', word: 'Circle', chunk: 'Round circle!', phrase: 'Draw a round circle!', fa1: 'دایره', fa2: 'دایرهٔ گرد!', fa3: 'یه دایرهٔ گرد بکش!', faPron: 'سِرکِل' },
-        { id: 'square', emoji: '🟩', word: 'Square', chunk: 'Green square!', phrase: 'The square is green!', fa1: 'مربع', fa2: 'مربع سبز!', fa3: 'مربع سبزه!', faPron: 'اِسکوئِر' },
-        { id: 'triangle', emoji: '🔺', word: 'Triangle', chunk: 'Orange triangle!', phrase: "It's an orange triangle!", fa1: 'مثلث', fa2: 'مثلث نارنجی!', fa3: 'این یه مثلث نارنجیه!', faPron: 'ترای‌اَنگِل' },
-        { id: 'star', emoji: '⭐', word: 'Star', chunk: 'Purple star!', phrase: 'I see a purple star!', fa1: 'ستاره', fa2: 'ستارهٔ بنفش!', fa3: 'یه ستارهٔ بنفش می‌بینم!', faPron: 'اِستار' },
-        { id: 'heart', emoji: '❤️', word: 'Heart', chunk: 'Pink heart!', phrase: 'I have a pink heart!', fa1: 'قلب', fa2: 'قلب صورتی!', fa3: 'یه قلب صورتی دارم!', faPron: 'هارت' },
-        { id: 'rectangle', emoji: '📏', word: 'Rectangle', chunk: 'Long rectangle!', phrase: 'A long rectangle!', fa1: 'مستطیل', fa2: 'مستطیل بلند!', fa3: 'یه مستطیل بلنده!', faPron: 'رِکتَنگِل' },
-        { id: 'diamond', emoji: '💠', word: 'Diamond', chunk: 'Gold diamond!', phrase: 'A gold diamond!', fa1: 'لوزی', fa2: 'لوزی طلایی!', fa3: 'یه لوزی طلاییه!', faPron: 'دای‌مِند' },
-        { id: 'oval', emoji: '🥚', word: 'Oval', chunk: 'Brown oval!', phrase: 'An egg is an oval!', fa1: 'بیضی', fa2: 'بیضی قهوه‌ای!', fa3: 'تخم‌مرغ یه بیضیه!', faPron: 'اُوِل' }
+        { id: 'circle', emoji: '⭕', word: 'Circle', chunk: 'Round circle!', phrase: 'Draw a round circle!', fa1: 'دایره', fa2: 'دایرهٔ گرد!', fa3: 'یه دایرهٔ گرد بکش!', faPron: 'سِرکِل', q4: "What shape is this?", a4: "It's a circle!", fa4: "این چه شکلی است؟ — دایره است!", en4: "What shape is this? It's a circle!" },
+        { id: 'square', emoji: '🟩', word: 'Square', chunk: 'Green square!', phrase: 'The square is green!', fa1: 'مربع', fa2: 'مربع سبز!', fa3: 'مربع سبزه!', faPron: 'اِسکوئِر', q4: "Is the square green?", a4: "Yes, it's green!", fa4: "مربع سبز است؟ — بله، سبز است!", en4: "Is the square green? Yes, it's green!" },
+        { id: 'triangle', emoji: '🔺', word: 'Triangle', chunk: 'Orange triangle!', phrase: "It's an orange triangle!", fa1: 'مثلث', fa2: 'مثلث نارنجی!', fa3: 'این یه مثلث نارنجیه!', faPron: 'ترای‌اَنگِل', q4: "How many sides has a triangle?", a4: "It has three sides!", fa4: "مثلث چند ضلع دارد؟ — سه ضلع دارد!", en4: "How many sides has a triangle? It has three sides!" },
+        { id: 'star', emoji: '⭐', word: 'Star', chunk: 'Purple star!', phrase: 'I see a purple star!', fa1: 'ستاره', fa2: 'ستارهٔ بنفش!', fa3: 'یه ستارهٔ بنفش می‌بینم!', faPron: 'اِستار', q4: "What do you see?", a4: "I see a purple star!", fa4: "چه می‌بینی؟ — یک ستارهٔ بنفش می‌بینم!", en4: "What do you see? I see a purple star!" },
+        { id: 'heart', emoji: '❤️', word: 'Heart', chunk: 'Pink heart!', phrase: 'I have a pink heart!', fa1: 'قلب', fa2: 'قلب صورتی!', fa3: 'یه قلب صورتی دارم!', faPron: 'هارت', q4: "Do you have a heart?", a4: "Yes, I have a pink heart!", fa4: "قلب داری؟ — بله، یک قلب صورتی دارم!", en4: "Do you have a heart? Yes, I have a pink heart!" },
+        { id: 'rectangle', emoji: '📏', word: 'Rectangle', chunk: 'Long rectangle!', phrase: 'A long rectangle!', fa1: 'مستطیل', fa2: 'مستطیل بلند!', fa3: 'یه مستطیل بلنده!', faPron: 'رِکتَنگِل', q4: "Is it a rectangle?", a4: "Yes, it's long!", fa4: "مستطیل است؟ — بله، بلند است!", en4: "Is it a rectangle? Yes, it's long!" },
+        { id: 'diamond', emoji: '💠', word: 'Diamond', chunk: 'Gold diamond!', phrase: 'A gold diamond!', fa1: 'لوزی', fa2: 'لوزی طلایی!', fa3: 'یه لوزی طلاییه!', faPron: 'دای‌مِند', q4: "What shape is it?", a4: "It's a gold diamond!", fa4: "چه شکلی است؟ — لوزی طلایی است!", en4: "What shape is it? It's a gold diamond!" },
+        { id: 'oval', emoji: '🥚', word: 'Oval', chunk: 'Brown oval!', phrase: 'An egg is an oval!', fa1: 'بیضی', fa2: 'بیضی قهوه‌ای!', fa3: 'تخم‌مرغ یه بیضیه!', faPron: 'اُوِل', q4: "Is an egg an oval?", a4: "Yes, eggs are ovals!", fa4: "تخم‌مرغ بیضی است؟ — بله، تخم‌مرغ‌ها بیضی‌اند!", en4: "Is an egg an oval? Yes, eggs are ovals!" }
       ]
     },
     {
@@ -8826,14 +8994,14 @@ body.no-scroll {
       chantFa: 'پیرمرد مک‌دونالد یه مزرعه داشت، ای‌آی‌ای‌آی‌او! / و توی مزرعه‌اش یه گاو داشت، ای‌آی‌ای‌آی‌او!',
       wa: '#DFF8EC', wb: '#C9F2DA', wd: '#8FD9B4', ink: '#1E8A63',
       items: [
-        { id: 'cat', emoji: '🐱', word: 'Cat', chunk: 'Sleepy cat!', phrase: 'The cat is sleepy!', fa1: 'گربه', fa2: 'گربهٔ خواب‌آلود!', fa3: 'گربه خوابش میاد!', faPron: 'کَت' },
-        { id: 'dog', emoji: '🐶', word: 'Dog', chunk: 'Happy dog!', phrase: 'The dog says woof!', fa1: 'سگ', fa2: 'سگ شاد!', fa3: 'سگ می‌گه ووف!', faPron: 'داگ' },
-        { id: 'duck', emoji: '🦆', word: 'Duck', chunk: 'Yellow duck!', phrase: 'The duck can swim!', fa1: 'اردک', fa2: 'اردک زرد!', fa3: 'اردک می‌تونه شنا کنه!', faPron: 'داک' },
-        { id: 'rabbit', emoji: '🐰', word: 'Rabbit', chunk: 'Fast rabbit!', phrase: 'Hop like a rabbit!', fa1: 'خرگوش', fa2: 'خرگوش تندرو!', fa3: 'مثل خرگوش بپر!', faPron: 'رَبیت' },
-        { id: 'fish', emoji: '🐟', word: 'Fish', chunk: 'Little fish!', phrase: 'The fish can swim fast!', fa1: 'ماهی', fa2: 'ماهی کوچولو!', fa3: 'ماهی خیلی سریع شنا می‌کنه!', faPron: 'فیش' },
-        { id: 'bird', emoji: '🐦', word: 'Bird', chunk: 'Singing bird!', phrase: 'The bird can sing!', fa1: 'پرنده', fa2: 'پرندهٔ آوازخوان!', fa3: 'پرنده می‌تونه آواز بخونه!', faPron: 'بِرد' },
-        { id: 'cow', emoji: '🐮', word: 'Cow', chunk: 'Big cow!', phrase: 'The cow says moo!', fa1: 'گاو', fa2: 'گاو بزرگ!', fa3: 'گاو می‌گه موو!', faPron: 'کاو' },
-        { id: 'bear', emoji: '🐻', word: 'Bear', chunk: 'Brown bear!', phrase: 'I like my brown bear!', fa1: 'خرس', fa2: 'خرس قهوه‌ای!', fa3: 'خرس قهوه‌ای‌ام رو دوست دارم!', faPron: 'بِر' }
+        { id: 'cat', emoji: '🐱', word: 'Cat', chunk: 'Sleepy cat!', phrase: 'The cat is sleepy!', fa1: 'گربه', fa2: 'گربهٔ خواب‌آلود!', fa3: 'گربه خوابش میاد!', faPron: 'کَت', q4: "Where is the cat?", a4: "The cat is sleepy.", fa4: "گربه کجاست؟ — گربه خواب‌آلود است.", en4: "Where is the cat? The cat is sleepy." },
+        { id: 'dog', emoji: '🐶', word: 'Dog', chunk: 'Happy dog!', phrase: 'The dog says woof!', fa1: 'سگ', fa2: 'سگ شاد!', fa3: 'سگ می‌گه ووف!', faPron: 'داگ', q4: "What does the dog say?", a4: "The dog says woof!", fa4: "سگ چه می‌گوید؟ — ووف!", en4: "What does the dog say? The dog says woof!" },
+        { id: 'duck', emoji: '🦆', word: 'Duck', chunk: 'Yellow duck!', phrase: 'The duck can swim!', fa1: 'اردک', fa2: 'اردک زرد!', fa3: 'اردک می‌تونه شنا کنه!', faPron: 'داک', q4: "Can the duck swim?", a4: "Yes, it can swim!", fa4: "اردک می‌تواند شنا کند؟ — بله!", en4: "Can the duck swim? Yes, it can swim!" },
+        { id: 'rabbit', emoji: '🐰', word: 'Rabbit', chunk: 'Fast rabbit!', phrase: 'Hop like a rabbit!', fa1: 'خرگوش', fa2: 'خرگوش تندرو!', fa3: 'مثل خرگوش بپر!', faPron: 'رَبیت', q4: "Can the rabbit hop?", a4: "Yes, it hops fast!", fa4: "خرگوش می‌تواند بپرد؟ — بله، تند می‌پرد!", en4: "Can the rabbit hop? Yes, it hops fast!" },
+        { id: 'fish', emoji: '🐟', word: 'Fish', chunk: 'Little fish!', phrase: 'The fish can swim fast!', fa1: 'ماهی', fa2: 'ماهی کوچولو!', fa3: 'ماهی خیلی سریع شنا می‌کنه!', faPron: 'فیش', q4: "Can the fish swim fast?", a4: "Yes, it swims fast!", fa4: "ماهی تند شنا می‌کند؟ — بله!", en4: "Can the fish swim fast? Yes, it swims fast!" },
+        { id: 'bird', emoji: '🐦', word: 'Bird', chunk: 'Singing bird!', phrase: 'The bird can sing!', fa1: 'پرنده', fa2: 'پرندهٔ آوازخوان!', fa3: 'پرنده می‌تونه آواز بخونه!', faPron: 'بِرد', q4: "What can the bird do?", a4: "It can sing!", fa4: "پرنده چه کار می‌کند؟ — آواز می‌خواند!", en4: "What can the bird do? It can sing!" },
+        { id: 'cow', emoji: '🐮', word: 'Cow', chunk: 'Big cow!', phrase: 'The cow says moo!', fa1: 'گاو', fa2: 'گاو بزرگ!', fa3: 'گاو می‌گه موو!', faPron: 'کاو', q4: "What does the cow say?", a4: "The cow says moo!", fa4: "گاو چه می‌گوید؟ — موو!", en4: "What does the cow say? The cow says moo!" },
+        { id: 'bear', emoji: '🐻', word: 'Bear', chunk: 'Brown bear!', phrase: 'I like my brown bear!', fa1: 'خرس', fa2: 'خرس قهوه‌ای!', fa3: 'خرس قهوه‌ای‌ام رو دوست دارم!', faPron: 'بِر', q4: "Do you like your bear?", a4: "Yes, I like my brown bear!", fa4: "خرست را دوست داری؟ — بله، خرس قهوه‌ای‌ام را دوست دارم!", en4: "Do you like your bear? Yes, I like my brown bear!" }
       ]
     },
     {
@@ -8845,14 +9013,14 @@ body.no-scroll {
       chantFa: 'کیک‌بزنی، کیک‌بزنی، مردِ نانوا! / یه کیک برام بپز، هر چه سریع‌تر که می‌تونی!',
       wa: '#E1F3FF', wb: '#FFEFC2', wd: '#EBCB8A', ink: '#2B78B8',
       items: [
-        { id: 'apple', emoji: '🍎', word: 'Apple', chunk: 'Yummy apple!', phrase: 'I like red apples!', fa1: 'سیب', fa2: 'سیب خوشمزه!', fa3: 'سیب‌های قرمز رو دوست دارم!', faPron: 'اَپِل' },
-        { id: 'milk', emoji: '🥛', word: 'Milk', chunk: 'Cold milk!', phrase: 'I want milk, please!', fa1: 'شیر', fa2: 'شیر سرد!', fa3: 'لطفاً شیر می‌خوام!', faPron: 'میلک' },
-        { id: 'bread', emoji: '🍞', word: 'Bread', chunk: 'Warm bread!', phrase: 'I eat bread for breakfast!', fa1: 'نان', fa2: 'نان گرم!', fa3: 'صبحونه نان می‌خورم!', faPron: 'بِرِد' },
-        { id: 'water', emoji: '💧', word: 'Water', chunk: 'Cool water!', phrase: 'May I have water, please?', fa1: 'آب', fa2: 'آب خنک!', fa3: 'می‌شه لطفاً آب بدی؟', faPron: 'واتِر' },
-        { id: 'egg', emoji: '🥚', word: 'Egg', chunk: 'Boiled egg!', phrase: 'I want a boiled egg!', fa1: 'تخم‌مرغ', fa2: 'تخم‌مرغ آب‌پز!', fa3: 'یه تخم‌مرغ آب‌پز می‌خوام!', faPron: 'اِگ' },
-        { id: 'banana', emoji: '🍌', word: 'Banana', chunk: 'Yummy banana!', phrase: 'The banana is yellow!', fa1: 'موز', fa2: 'موز خوشمزه!', fa3: 'موز زرده!', faPron: 'بَنانا' },
-        { id: 'juice', emoji: '🧃', word: 'Juice', chunk: 'Orange juice!', phrase: 'I like orange juice!', fa1: 'آب‌میوه', fa2: 'آب‌پرتقال!', fa3: 'آب‌پرتقال رو دوست دارم!', faPron: 'جوس' },
-        { id: 'cake', emoji: '🎂', word: 'Cake', chunk: 'Birthday cake!', phrase: "It's a birthday cake!", fa1: 'کیک', fa2: 'کیک تولد!', fa3: 'این کیک تولده!', faPron: 'کِیک' }
+        { id: 'apple', emoji: '🍎', word: 'Apple', chunk: 'Yummy apple!', phrase: 'I like red apples!', fa1: 'سیب', fa2: 'سیب خوشمزه!', fa3: 'سیب‌های قرمز رو دوست دارم!', faPron: 'اَپِل', q4: "Do you like apples?", a4: "Yes, I like red apples!", fa4: "سیب دوست داری؟ — بله، سیب‌های قرمز را دوست دارم!", en4: "Do you like apples? Yes, I like red apples!" },
+        { id: 'milk', emoji: '🥛', word: 'Milk', chunk: 'Cold milk!', phrase: 'I want milk, please!', fa1: 'شیر', fa2: 'شیر سرد!', fa3: 'لطفاً شیر می‌خوام!', faPron: 'میلک', q4: "Do you want milk?", a4: "Yes, cold milk, please!", fa4: "شیر می‌خواهی؟ — بله، لطفاً شیر سرد!", en4: "Do you want milk? Yes, cold milk, please!" },
+        { id: 'bread', emoji: '🍞', word: 'Bread', chunk: 'Warm bread!', phrase: 'I eat bread for breakfast!', fa1: 'نان', fa2: 'نان گرم!', fa3: 'صبحونه نان می‌خورم!', faPron: 'بِرِد', q4: "What do you eat for breakfast?", a4: "I eat bread for breakfast!", fa4: "صبحانه چه می‌خوری؟ — صبحانه نان می‌خورم!", en4: "What do you eat for breakfast? I eat bread for breakfast!" },
+        { id: 'water', emoji: '💧', word: 'Water', chunk: 'Cool water!', phrase: 'May I have water, please?', fa1: 'آب', fa2: 'آب خنک!', fa3: 'می‌شه لطفاً آب بدی؟', faPron: 'واتِر', q4: "May I have water?", a4: "Yes, here is your water!", fa4: "می‌شود آب بدهم؟ — بله، این هم آب تو!", en4: "May I have water? Yes, here is your water!" },
+        { id: 'egg', emoji: '🥚', word: 'Egg', chunk: 'Boiled egg!', phrase: 'I want a boiled egg!', fa1: 'تخم‌مرغ', fa2: 'تخم‌مرغ آب‌پز!', fa3: 'یه تخم‌مرغ آب‌پز می‌خوام!', faPron: 'اِگ', q4: "Do you want an egg?", a4: "Yes, a boiled egg, please!", fa4: "تخم‌مرغ می‌خواهی؟ — بله، لطفاً یک تخم‌مرغ آب‌پز!", en4: "Do you want an egg? Yes, a boiled egg, please!" },
+        { id: 'banana', emoji: '🍌', word: 'Banana', chunk: 'Yummy banana!', phrase: 'The banana is yellow!', fa1: 'موز', fa2: 'موز خوشمزه!', fa3: 'موز زرده!', faPron: 'بَنانا', q4: "Is the banana yellow?", a4: "Yes, the banana is yellow!", fa4: "موز زرد است؟ — بله، موز زرد است!", en4: "Is the banana yellow? Yes, the banana is yellow!" },
+        { id: 'juice', emoji: '🧃', word: 'Juice', chunk: 'Orange juice!', phrase: 'I like orange juice!', fa1: 'آب‌میوه', fa2: 'آب‌پرتقال!', fa3: 'آب‌پرتقال رو دوست دارم!', faPron: 'جوس', q4: "What juice do you like?", a4: "I like orange juice!", fa4: "چه آبی‌میوه‌ای دوست داری؟ — آب‌پرتقال دوست دارم!", en4: "What juice do you like? I like orange juice!" },
+        { id: 'cake', emoji: '🎂', word: 'Cake', chunk: 'Birthday cake!', phrase: "It's a birthday cake!", fa1: 'کیک', fa2: 'کیک تولد!', fa3: 'این کیک تولده!', faPron: 'کِیک', q4: "Is this a birthday cake?", a4: "Yes, it's a birthday cake!", fa4: "این کیک تولد است؟ — بله، کیک تولد است!", en4: "Is this a birthday cake? Yes, it's a birthday cake!" }
       ]
     },
     {
@@ -8864,14 +9032,14 @@ body.no-scroll {
       chantFa: 'پارو بزن، پارو بزن، پارو بزن قایقت رو! / آروم و نرم برو جلو توی رودخونه!',
       wa: '#FFF0B8', wb: '#BDEBFF', wd: '#E6C67C', ink: '#A86200',
       items: [
-        { id: 'slide', art: 'slide', emoji: '🛝', word: 'Slide', chunk: 'Fast slide!', phrase: "Let's go down the slide!", fa1: 'سرسره', fa2: 'سرسرهٔ تند!', fa3: 'بیا از سرسره سُر بخوریم!', faPron: 'اِسلاید' },
-        { id: 'swing', art: 'swing', emoji: '🪀', word: 'Swing', chunk: 'High swing!', phrase: 'I swing very high!', fa1: 'تاب', fa2: 'تاب بلند!', fa3: 'من خیلی بالا تاب می‌خورم!', faPron: 'اِسوینگ' },
-        { id: 'seesaw', art: 'seesaw', emoji: '⚖️', word: 'Seesaw', chunk: 'Fun seesaw!', phrase: "Let's play on the seesaw!", fa1: 'الاکلنگ', fa2: 'الاکلنگ بامزه!', fa3: 'بیا روی الاکلنگ بازی کنیم!', faPron: 'سی‌سو' },
-        { id: 'balloon', emoji: '🎈', word: 'Balloon', chunk: 'Red balloon!', phrase: 'I have a red balloon!', fa1: 'بادکنک', fa2: 'بادکنک قرمز!', fa3: 'یه بادکنک قرمز دارم!', faPron: 'بَلون' },
-        { id: 'carousel', emoji: '🎠', word: 'Carousel', chunk: 'Merry carousel!', phrase: 'I ride the merry-go-round!', fa1: 'چرخ‌فلک', fa2: 'چرخ‌فلک شاد!', fa3: 'سوار چرخ‌فلک می‌شم!', faPron: 'کَرُوسِل' },
-        { id: 'kite', art: 'kite', emoji: '🪁', word: 'Kite', chunk: 'High kite!', phrase: 'My kite flies high!', fa1: 'بادبادک', fa2: 'بادبادک بلند!', fa3: 'بادبادکم بالا می‌پره!', faPron: 'کایت' },
-        { id: 'icecream', emoji: '🍦', word: 'Ice cream', chunk: 'Ice cream!', phrase: 'I love ice cream!', fa1: 'بستنی', fa2: 'بستنی خوشمزه!', fa3: 'بستنی رو دوست دارم!', faPron: 'آیس‌کریم' },
-        { id: 'sandbox', emoji: '🏖️', word: 'Sandbox', chunk: 'Big sandbox!', phrase: 'I play in the sandbox!', fa1: 'جعبه‌شنی', fa2: 'جعبه‌شنی بزرگ!', fa3: 'توی جعبه‌شنی بازی می‌کنم!', faPron: 'سَندباکس' }
+        { id: 'slide', art: 'slide', emoji: '🛝', word: 'Slide', chunk: 'Fast slide!', phrase: "Let's go down the slide!", fa1: 'سرسره', fa2: 'سرسرهٔ تند!', fa3: 'بیا از سرسره سُر بخوریم!', faPron: 'اِسلاید', q4: "What can we do on the slide?", a4: "Let's go down the slide!", fa4: "روی سرسره چه کار کنیم؟ — بیا از سرسره سُر بخوریم!", en4: "What can we do on the slide? Let's go down the slide!" },
+        { id: 'swing', art: 'swing', emoji: '🪀', word: 'Swing', chunk: 'High swing!', phrase: 'I swing very high!', fa1: 'تاب', fa2: 'تاب بلند!', fa3: 'من خیلی بالا تاب می‌خورم!', faPron: 'اِسوینگ', q4: "Do you like the swing?", a4: "Yes, I swing very high!", fa4: "تاب دوست داری؟ — بله، خیلی بالا تاب می‌خورم!", en4: "Do you like the swing? Yes, I swing very high!" },
+        { id: 'seesaw', art: 'seesaw', emoji: '⚖️', word: 'Seesaw', chunk: 'Fun seesaw!', phrase: "Let's play on the seesaw!", fa1: 'الاکلنگ', fa2: 'الاکلنگ بامزه!', fa3: 'بیا روی الاکلنگ بازی کنیم!', faPron: 'سی‌سو', q4: "What is this?", a4: "It's a seesaw!", fa4: "این چیست؟ — الاکلنگ است!", en4: "What is this? It's a seesaw!" },
+        { id: 'balloon', emoji: '🎈', word: 'Balloon', chunk: 'Red balloon!', phrase: 'I have a red balloon!', fa1: 'بادکنک', fa2: 'بادکنک قرمز!', fa3: 'یه بادکنک قرمز دارم!', faPron: 'بَلون', q4: "What balloon do you have?", a4: "I have a red balloon!", fa4: "چه بادکنکی داری؟ — یک بادکنک قرمز دارم!", en4: "What balloon do you have? I have a red balloon!" },
+        { id: 'carousel', emoji: '🎠', word: 'Carousel', chunk: 'Merry carousel!', phrase: 'I ride the merry-go-round!', fa1: 'چرخ‌فلک', fa2: 'چرخ‌فلک شاد!', fa3: 'سوار چرخ‌فلک می‌شم!', faPron: 'کَرُوسِل', q4: "Do you like the carousel?", a4: "Yes, I ride the merry-go-round!", fa4: "چرخ‌فلک دوست داری؟ — بله، سوار چرخ‌فلک می‌شوم!", en4: "Do you like the carousel? Yes, I ride the merry-go-round!" },
+        { id: 'kite', art: 'kite', emoji: '🪁', word: 'Kite', chunk: 'High kite!', phrase: 'My kite flies high!', fa1: 'بادبادک', fa2: 'بادبادک بلند!', fa3: 'بادبادکم بالا می‌پره!', faPron: 'کایت', q4: "Where is your kite?", a4: "My kite flies high!", fa4: "بادبادکت کجاست؟ — بادبادکم بالا می‌پرد!", en4: "Where is your kite? My kite flies high!" },
+        { id: 'icecream', emoji: '🍦', word: 'Ice cream', chunk: 'Ice cream!', phrase: 'I love ice cream!', fa1: 'بستنی', fa2: 'بستنی خوشمزه!', fa3: 'بستنی رو دوست دارم!', faPron: 'آیس‌کریم', q4: "Do you like ice cream?", a4: "Yes, I love ice cream!", fa4: "بستنی دوست داری؟ — بله، بستنی را دوست دارم!", en4: "Do you like ice cream? Yes, I love ice cream!" },
+        { id: 'sandbox', emoji: '🏖️', word: 'Sandbox', chunk: 'Big sandbox!', phrase: 'I play in the sandbox!', fa1: 'جعبه‌شنی', fa2: 'جعبه‌شنی بزرگ!', fa3: 'توی جعبه‌شنی بازی می‌کنم!', faPron: 'سَندباکس', q4: "Where do you play?", a4: "I play in the sandbox!", fa4: "کجا بازی می‌کنی؟ — در جعبه‌شنی بازی می‌کنم!", en4: "Where do you play? I play in the sandbox!" }
       ]
     },
     {
@@ -8883,14 +9051,14 @@ body.no-scroll {
       chantFa: 'اگه خوشحالی و می‌دونی، دست‌هات رو بزن! / اگه خوشحالی و می‌دونی، دست‌هات رو بزن!',
       wa: '#EFE8FF', wb: '#FFDFF0', wd: '#CDB5EE', ink: '#7452C8',
       items: [
-        { id: 'happy', emoji: '😄', word: 'Happy', chunk: 'Happy face!', phrase: "I'm happy!", fa1: 'خوشحال', fa2: 'صورت خندان!', fa3: 'من خوشحالم!', faPron: 'هَپی' },
-        { id: 'sleepy', emoji: '😴', word: 'Sleepy', chunk: 'So sleepy!', phrase: "I'm sleepy now!", fa1: 'خواب‌آلود', fa2: 'خیلی خواب‌آلود!', fa3: 'الان خوابم میاد!', faPron: 'اِسلیپی' },
-        { id: 'sad', emoji: '😢', word: 'Sad', chunk: 'Sad face!', phrase: "Don't be sad!", fa1: 'غمگین', fa2: 'صورت غمگین!', fa3: 'غمگین نباش!', faPron: 'سَد' },
-        { id: 'laugh', emoji: '😂', word: 'Laugh', chunk: 'Funny laugh!', phrase: 'We laugh out loud!', fa1: 'خندیدن', fa2: 'خندهٔ بامزه!', fa3: 'ما بلند می‌خندیم!', faPron: 'لاف' },
-        { id: 'jump', emoji: '🤸', word: 'Jump', chunk: 'Jump high!', phrase: "Let's jump high!", fa1: 'پریدن', fa2: 'بلند بپر!', fa3: 'بیا بلند بپریم!', faPron: 'جامپ' },
-        { id: 'dance', emoji: '💃', word: 'Dance', chunk: 'Dance party!', phrase: "Let's dance and sing!", fa1: 'رقصیدن', fa2: 'جشن رقص!', fa3: 'بیا برقصیم و بخونیم!', faPron: 'دَنس' },
-        { id: 'run', emoji: '🏃', word: 'Run', chunk: 'Run fast!', phrase: 'I can run fast!', fa1: 'دویدن', fa2: 'تند بدو!', fa3: 'من می‌تونم سریع بدوم!', faPron: 'ران' },
-        { id: 'hug', emoji: '🤗', word: 'Hug', chunk: 'Big hug!', phrase: 'I need a big hug!', fa1: 'بغل کردن', fa2: 'بغل بزرگ!', fa3: 'یه بغل بزرگ لازم دارم!', faPron: 'هاگ' }
+        { id: 'happy', emoji: '😄', word: 'Happy', chunk: 'Happy face!', phrase: "I'm happy!", fa1: 'خوشحال', fa2: 'صورت خندان!', fa3: 'من خوشحالم!', faPron: 'هَپی', q4: "How do you feel?", a4: "I'm happy!", fa4: "چه حالی داری؟ — من خوشحالم!", en4: "How do you feel? I'm happy!" },
+        { id: 'sleepy', emoji: '😴', word: 'Sleepy', chunk: 'So sleepy!', phrase: "I'm sleepy now!", fa1: 'خواب‌آلود', fa2: 'خیلی خواب‌آلود!', fa3: 'الان خوابم میاد!', faPron: 'اِسلیپی', q4: "Are you sleepy?", a4: "Yes, I'm sleepy now!", fa4: "خوابت می‌آید؟ — بله، الان خوابم می‌آید!", en4: "Are you sleepy? Yes, I'm sleepy now!" },
+        { id: 'sad', emoji: '😢', word: 'Sad', chunk: 'Sad face!', phrase: "Don't be sad!", fa1: 'غمگین', fa2: 'صورت غمگین!', fa3: 'غمگین نباش!', faPron: 'سَد', q4: "Are you sad?", a4: "No, don't be sad!", fa4: "غمگینی؟ — نه، غمگین نباش!", en4: "Are you sad? No, don't be sad!" },
+        { id: 'laugh', emoji: '😂', word: 'Laugh', chunk: 'Funny laugh!', phrase: 'We laugh out loud!', fa1: 'خندیدن', fa2: 'خندهٔ بامزه!', fa3: 'ما بلند می‌خندیم!', faPron: 'لاف', q4: "What do you do?", a4: "We laugh out loud!", fa4: "چه کار می‌کنید؟ — بلند می‌خندیم!", en4: "What do you do? We laugh out loud!" },
+        { id: 'jump', emoji: '🤸', word: 'Jump', chunk: 'Jump high!', phrase: "Let's jump high!", fa1: 'پریدن', fa2: 'بلند بپر!', fa3: 'بیا بلند بپریم!', faPron: 'جامپ', q4: "Can you jump?", a4: "Yes, I jump high!", fa4: "می‌توانی بپری؟ — بله، بلند می‌پرم!", en4: "Can you jump? Yes, I jump high!" },
+        { id: 'dance', emoji: '💃', word: 'Dance', chunk: 'Dance party!', phrase: "Let's dance and sing!", fa1: 'رقصیدن', fa2: 'جشن رقص!', fa3: 'بیا برقصیم و بخونیم!', faPron: 'دَنس', q4: "Do you like to dance?", a4: "Yes, let's dance and sing!", fa4: "رقصیدن دوست داری؟ — بله، بیا برقصیم و بخوانیم!", en4: "Do you like to dance? Yes, let's dance and sing!" },
+        { id: 'run', emoji: '🏃', word: 'Run', chunk: 'Run fast!', phrase: 'I can run fast!', fa1: 'دویدن', fa2: 'تند بدو!', fa3: 'من می‌تونم سریع بدوم!', faPron: 'ران', q4: "Can you run fast?", a4: "Yes, I can run fast!", fa4: "می‌توانی تند بدوی؟ — بله، تند می‌دوم!", en4: "Can you run fast? Yes, I can run fast!" },
+        { id: 'hug', emoji: '🤗', word: 'Hug', chunk: 'Big hug!', phrase: 'I need a big hug!', fa1: 'بغل کردن', fa2: 'بغل بزرگ!', fa3: 'یه بغل بزرگ لازم دارم!', faPron: 'هاگ', q4: "What do you need?", a4: "I need a big hug!", fa4: "چه لازم داری؟ — یک بغل بزرگ لازم دارم!", en4: "What do you need? I need a big hug!" }
       ]
     },
     {
@@ -8902,14 +9070,14 @@ body.no-scroll {
       chantFa: 'تیک‌تاک، تیک‌تاک، ساعتِ دیواری! / موشه دوید و رفت روی ساعت!',
       wa: '#FFEAD9', wb: '#FFF6D9', wd: '#EBCBAE', ink: '#B0602C',
       items: [
-        { id: 'house', emoji: '🏠', word: 'House', chunk: 'Happy house!', phrase: 'This is my happy house!', fa1: 'خانه', fa2: 'خانهٔ شاد!', fa3: 'این خونهٔ شاد منه!', faPron: 'هاوس' },
-        { id: 'bed', emoji: '🛏️', word: 'Bed', chunk: 'Soft bed!', phrase: 'I jump into my bed!', fa1: 'تخت‌خواب', fa2: 'تخت نرم!', fa3: 'می‌پرم روی تخت‌خوابم!', faPron: 'بِد' },
-        { id: 'door', emoji: '🚪', word: 'Door', chunk: 'Open door!', phrase: 'Please open the door!', fa1: 'در', fa2: 'درِ باز!', fa3: 'لطفاً در رو باز کن!', faPron: 'دور' },
-        { id: 'chair', emoji: '🪑', word: 'Chair', chunk: 'Little chair!', phrase: 'Sit on the chair!', fa1: 'صندلی', fa2: 'صندلی کوچولو!', fa3: 'روی صندلی بشین!', faPron: 'چِر' },
-        { id: 'ball', emoji: '⚽', word: 'Ball', chunk: 'Big ball!', phrase: 'Throw the ball to me!', fa1: 'توپ', fa2: 'توپ بزرگ!', fa3: 'توپ رو به من بنداز!', faPron: 'بال' },
-        { id: 'teddy', emoji: '🧸', word: 'Teddy', chunk: 'Soft teddy!', phrase: 'I hug my teddy bear!', fa1: 'عروسک خرس', fa2: 'خرس نرم و ناز!', fa3: 'عروسک خرسمو بغل می‌کنم!', faPron: 'تِدی' },
-        { id: 'toytrain', emoji: '🚂', word: 'Train', chunk: 'Choo train!', phrase: 'The train goes choo-choo!', fa1: 'قطار', fa2: 'قطار چوچو!', fa3: 'قطار می‌گه چوچو!', faPron: 'تِرِین' },
-        { id: 'blocks', emoji: '🧱', word: 'Blocks', chunk: 'Build blocks!', phrase: "Let's build with blocks!", fa1: 'مکعب‌ها', fa2: 'مکعب‌چینی!', fa3: 'بیا با مکعب‌ها بسازیم!', faPron: 'بلاکس' }
+        { id: 'house', emoji: '🏠', word: 'House', chunk: 'Happy house!', phrase: 'This is my happy house!', fa1: 'خانه', fa2: 'خانهٔ شاد!', fa3: 'این خونهٔ شاد منه!', faPron: 'هاوس', q4: "Where do you live?", a4: "I live in this happy house!", fa4: "کجا زندگی می‌کنی؟ — در این خانهٔ شاد زندگی می‌کنم!", en4: "Where do you live? I live in this happy house!" },
+        { id: 'bed', emoji: '🛏️', word: 'Bed', chunk: 'Soft bed!', phrase: 'I jump into my bed!', fa1: 'تخت‌خواب', fa2: 'تخت نرم!', fa3: 'می‌پرم روی تخت‌خوابم!', faPron: 'بِد', q4: "Where do you sleep?", a4: "I sleep in my bed!", fa4: "کجا می‌خوابی؟ — در تختم می‌خوابم!", en4: "Where do you sleep? I sleep in my bed!" },
+        { id: 'door', emoji: '🚪', word: 'Door', chunk: 'Open door!', phrase: 'Please open the door!', fa1: 'در', fa2: 'درِ باز!', fa3: 'لطفاً در رو باز کن!', faPron: 'دور', q4: "Can you open the door?", a4: "Yes, I open the door!", fa4: "می‌توانی در را باز کنی؟ — بله، در را باز می‌کنم!", en4: "Can you open the door? Yes, I open the door!" },
+        { id: 'chair', emoji: '🪑', word: 'Chair', chunk: 'Little chair!', phrase: 'Sit on the chair!', fa1: 'صندلی', fa2: 'صندلی کوچولو!', fa3: 'روی صندلی بشین!', faPron: 'چِر', q4: "Where do you sit?", a4: "I sit on the chair!", fa4: "کجا می‌نشینی؟ — روی صندلی می‌نشینم!", en4: "Where do you sit? I sit on the chair!" },
+        { id: 'ball', emoji: '⚽', word: 'Ball', chunk: 'Big ball!', phrase: 'Throw the ball to me!', fa1: 'توپ', fa2: 'توپ بزرگ!', fa3: 'توپ رو به من بنداز!', faPron: 'بال', q4: "What do you do with the ball?", a4: "Throw the ball to me!", fa4: "با توپ چه کار می‌کنی؟ — توپ را به من بینداز!", en4: "What do you do with the ball? Throw the ball to me!" },
+        { id: 'teddy', emoji: '🧸', word: 'Teddy', chunk: 'Soft teddy!', phrase: 'I hug my teddy bear!', fa1: 'عروسک خرس', fa2: 'خرس نرم و ناز!', fa3: 'عروسک خرسمو بغل می‌کنم!', faPron: 'تِدی', q4: "What do you hug?", a4: "I hug my teddy bear!", fa4: "چه چیزی را بغل می‌کنی؟ — عروسک خرس را بغل می‌کنم!", en4: "What do you hug? I hug my teddy bear!" },
+        { id: 'toytrain', emoji: '🚂', word: 'Train', chunk: 'Choo train!', phrase: 'The train goes choo-choo!', fa1: 'قطار', fa2: 'قطار چوچو!', fa3: 'قطار می‌گه چوچو!', faPron: 'تِرِین', q4: "What does the train say?", a4: "The train says choo-choo!", fa4: "قطار چه می‌گوید؟ — چوچو!", en4: "What does the train say? The train says choo-choo!" },
+        { id: 'blocks', emoji: '🧱', word: 'Blocks', chunk: 'Build blocks!', phrase: "Let's build with blocks!", fa1: 'مکعب‌ها', fa2: 'مکعب‌چینی!', fa3: 'بیا با مکعب‌ها بسازیم!', faPron: 'بلاکس', q4: "What do you build?", a4: "I build with blocks!", fa4: "چه می‌سازی؟ — با مکعب‌ها می‌سازم!", en4: "What do you build? I build with blocks!" }
       ]
     },
     {
@@ -8921,14 +9089,14 @@ body.no-scroll {
       chantFa: 'یک، دو، بندِ کفشم رو ببند! / سه، چهار، در بزن به خونه!',
       wa: '#DFF3FF', wb: '#E4F8E8', wd: '#9FD4E8', ink: '#2670A8',
       items: [
-        { id: 'one', emoji: '1️⃣', word: 'One', chunk: 'One sun!', phrase: 'I see one sun!', fa1: 'یک', fa2: 'یک خورشید!', fa3: 'یه خورشید می‌بینم!', faPron: 'وان' },
-        { id: 'two', emoji: '2️⃣', word: 'Two', chunk: 'Two cats!', phrase: 'I see two cats!', fa1: 'دو', fa2: 'دو گربه!', fa3: 'دو گربه می‌بینم!', faPron: 'تو' },
-        { id: 'three', emoji: '3️⃣', word: 'Three', chunk: 'Three ducks!', phrase: 'I see three ducks!', fa1: 'سه', fa2: 'سه اردک!', fa3: 'سه اردک می‌بینم!', faPron: 'ثری' },
-        { id: 'four', emoji: '4️⃣', word: 'Four', chunk: 'Four stars!', phrase: 'I see four stars!', fa1: 'چهار', fa2: 'چهار ستاره!', fa3: 'چهار ستاره می‌بینم!', faPron: 'فور' },
-        { id: 'five', emoji: '5️⃣', word: 'Five', chunk: 'Five fingers!', phrase: 'I have five fingers!', fa1: 'پنج', fa2: 'پنج انگشت!', fa3: 'پنج تا انگشت دارم!', faPron: 'فایو' },
-        { id: 'six', emoji: '6️⃣', word: 'Six', chunk: 'Six balloons!', phrase: 'I count six balloons!', fa1: 'شش', fa2: 'شش بادکنک!', fa3: 'شش بادکنک می‌شمارم!', faPron: 'سیکس' },
-        { id: 'seven', emoji: '7️⃣', word: 'Seven', chunk: 'Seven candies!', phrase: 'I count seven candies!', fa1: 'هفت', fa2: 'هفت شکلات!', fa3: 'هفت شکلات می‌شمارم!', faPron: 'سِوِن' },
-        { id: 'eight', emoji: '8️⃣', word: 'Eight', chunk: 'Eight apples!', phrase: 'I count eight apples!', fa1: 'هشت', fa2: 'هشت سیب!', fa3: 'هشت سیب می‌شمارم!', faPron: 'اِیت' }
+        { id: 'one', emoji: '1️⃣', word: 'One', chunk: 'One sun!', phrase: 'I see one sun!', fa1: 'یک', fa2: 'یک خورشید!', fa3: 'یه خورشید می‌بینم!', faPron: 'وان', q4: "How many suns do you see?", a4: "I see one sun!", fa4: "چند خورشید می‌بینی؟ — یک خورشید می‌بینم!", en4: "How many suns do you see? I see one sun!" },
+        { id: 'two', emoji: '2️⃣', word: 'Two', chunk: 'Two cats!', phrase: 'I see two cats!', fa1: 'دو', fa2: 'دو گربه!', fa3: 'دو گربه می‌بینم!', faPron: 'تو', q4: "How many cats do you see?", a4: "I see two cats!", fa4: "چند گربه می‌بینی؟ — دو گربه می‌بینم!", en4: "How many cats do you see? I see two cats!" },
+        { id: 'three', emoji: '3️⃣', word: 'Three', chunk: 'Three ducks!', phrase: 'I see three ducks!', fa1: 'سه', fa2: 'سه اردک!', fa3: 'سه اردک می‌بینم!', faPron: 'ثری', q4: "How many ducks are there?", a4: "There are three ducks!", fa4: "چند اردک آنجاست؟ — سه اردک است!", en4: "How many ducks are there? There are three ducks!" },
+        { id: 'four', emoji: '4️⃣', word: 'Four', chunk: 'Four stars!', phrase: 'I see four stars!', fa1: 'چهار', fa2: 'چهار ستاره!', fa3: 'چهار ستاره می‌بینم!', faPron: 'فور', q4: "How many stars are there?", a4: "There are four stars!", fa4: "چند ستاره آنجاست؟ — چهار ستاره است!", en4: "How many stars are there? There are four stars!" },
+        { id: 'five', emoji: '5️⃣', word: 'Five', chunk: 'Five fingers!', phrase: 'I have five fingers!', fa1: 'پنج', fa2: 'پنج انگشت!', fa3: 'پنج تا انگشت دارم!', faPron: 'فایو', q4: "How many fingers do you have?", a4: "I have five fingers!", fa4: "چند انگشت داری؟ — پنج انگشت دارم!", en4: "How many fingers do you have? I have five fingers!" },
+        { id: 'six', emoji: '6️⃣', word: 'Six', chunk: 'Six balloons!', phrase: 'I count six balloons!', fa1: 'شش', fa2: 'شش بادکنک!', fa3: 'شش بادکنک می‌شمارم!', faPron: 'سیکس', q4: "How many balloons are there?", a4: "There are six balloons!", fa4: "چند بادکنک است؟ — شش بادکنک است!", en4: "How many balloons are there? There are six balloons!" },
+        { id: 'seven', emoji: '7️⃣', word: 'Seven', chunk: 'Seven candies!', phrase: 'I count seven candies!', fa1: 'هفت', fa2: 'هفت شکلات!', fa3: 'هفت شکلات می‌شمارم!', faPron: 'سِوِن', q4: "How many candies are there?", a4: "There are seven candies!", fa4: "چند شکلات است؟ — هفت شکلات است!", en4: "How many candies are there? There are seven candies!" },
+        { id: 'eight', emoji: '8️⃣', word: 'Eight', chunk: 'Eight apples!', phrase: 'I count eight apples!', fa1: 'هشت', fa2: 'هشت سیب!', fa3: 'هشت سیب می‌شمارم!', faPron: 'اِیت', q4: "How many apples are there?", a4: "There are eight apples!", fa4: "چند سیب است؟ — هشت سیب است!", en4: "How many apples are there? There are eight apples!" }
       ]
     },
     {
@@ -8940,14 +9108,14 @@ body.no-scroll {
       chantFa: 'سر، شونه‌ها، زانوها و انگشت‌های پا! / زانوها و انگشت‌های پا!',
       wa: '#FFE5EF', wb: '#E8E9FF', wd: '#D8B6D6', ink: '#9A4A86',
       items: [
-        { id: 'hat', emoji: '🧢', word: 'Hat', chunk: 'Red hat!', phrase: 'I wear a red hat!', fa1: 'کلاه', fa2: 'کلاه قرمز!', fa3: 'من یه کلاه قرمز می‌ذارم!', faPron: 'هَت' },
-        { id: 'shoes', emoji: '👟', word: 'Shoes', chunk: 'New shoes!', phrase: 'I put on my shoes!', fa1: 'کفش', fa2: 'کفش نو!', fa3: 'کفش‌هام رو می‌پوشم!', faPron: 'شوز' },
-        { id: 'shirt', emoji: '👕', word: 'Shirt', chunk: 'Blue shirt!', phrase: 'I wear a blue shirt!', fa1: 'پیراهن', fa2: 'پیراهن آبی!', fa3: 'من یه پیراهن آبی می‌پوشم!', faPron: 'شِرت' },
-        { id: 'socks', emoji: '🧦', word: 'Socks', chunk: 'Warm socks!', phrase: 'These socks are warm!', fa1: 'جوراب', fa2: 'جوراب گرم!', fa3: 'این جوراب‌ها گرم‌اند!', faPron: 'ساکس' },
-        { id: 'dress', emoji: '👗', word: 'Dress', chunk: 'Pretty dress!', phrase: 'She wears a pretty dress!', fa1: 'لباس', fa2: 'لباس قشنگ!', fa3: 'او یه لباس قشنگ پوشیده!', faPron: 'دِرِس' },
-        { id: 'hand', emoji: '✋', word: 'Hand', chunk: 'Two hands!', phrase: 'Wash your hands!', fa1: 'دست', fa2: 'دو دست!', fa3: 'دست‌هات رو بشور!', faPron: 'هَند' },
-        { id: 'eyes', emoji: '👀', word: 'Eyes', chunk: 'Big eyes!', phrase: 'I see with my eyes!', fa1: 'چشم‌ها', fa2: 'چشم‌های بزرگ!', fa3: 'با چشم‌هام می‌بینم!', faPron: 'آیز' },
-        { id: 'nose', emoji: '👃', word: 'Nose', chunk: 'Little nose!', phrase: 'Touch your nose!', fa1: 'بینی', fa2: 'بینی کوچولو!', fa3: 'بینیت رو لمس کن!', faPron: 'نوز' }
+        { id: 'hat', emoji: '🧢', word: 'Hat', chunk: 'Red hat!', phrase: 'I wear a red hat!', fa1: 'کلاه', fa2: 'کلاه قرمز!', fa3: 'من یه کلاه قرمز می‌ذارم!', faPron: 'هَت', q4: "What do you wear?", a4: "I wear a red hat!", fa4: "چه می‌پوشی؟ — یک کلاه قرمز می‌گذارم!", en4: "What do you wear? I wear a red hat!" },
+        { id: 'shoes', emoji: '👟', word: 'Shoes', chunk: 'New shoes!', phrase: 'I put on my shoes!', fa1: 'کفش', fa2: 'کفش نو!', fa3: 'کفش‌هام رو می‌پوشم!', faPron: 'شوز', q4: "What do you put on?", a4: "I put on my shoes!", fa4: "چه می‌پوشی؟ — کفش‌هایم را می‌پوشم!", en4: "What do you put on? I put on my shoes!" },
+        { id: 'shirt', emoji: '👕', word: 'Shirt', chunk: 'Blue shirt!', phrase: 'I wear a blue shirt!', fa1: 'پیراهن', fa2: 'پیراهن آبی!', fa3: 'من یه پیراهن آبی می‌پوشم!', faPron: 'شِرت', q4: "What color is your shirt?", a4: "It's blue!", fa4: "پیراهنت چه رنگی است؟ — آبی است!", en4: "What color is your shirt? It's blue!" },
+        { id: 'socks', emoji: '🧦', word: 'Socks', chunk: 'Warm socks!', phrase: 'These socks are warm!', fa1: 'جوراب', fa2: 'جوراب گرم!', fa3: 'این جوراب‌ها گرم‌اند!', faPron: 'ساکس', q4: "Are your socks warm?", a4: "Yes, my socks are warm!", fa4: "جوراب‌هایت گرم است؟ — بله، جوراب‌هایم گرم است!", en4: "Are your socks warm? Yes, my socks are warm!" },
+        { id: 'dress', emoji: '👗', word: 'Dress', chunk: 'Pretty dress!', phrase: 'She wears a pretty dress!', fa1: 'لباس', fa2: 'لباس قشنگ!', fa3: 'او یه لباس قشنگ پوشیده!', faPron: 'دِرِس', q4: "What does she wear?", a4: "She wears a pretty dress!", fa4: "او چه می‌پوشد؟ — یک لباس قشنگ پوشیده!", en4: "What does she wear? She wears a pretty dress!" },
+        { id: 'hand', emoji: '✋', word: 'Hand', chunk: 'Two hands!', phrase: 'Wash your hands!', fa1: 'دست', fa2: 'دو دست!', fa3: 'دست‌هات رو بشور!', faPron: 'هَند', q4: "What do you do with your hands?", a4: "I wash my hands!", fa4: "با دست‌هایت چه می‌کنی؟ — دست‌هایم را می‌شویم!", en4: "What do you do with your hands? I wash my hands!" },
+        { id: 'eyes', emoji: '👀', word: 'Eyes', chunk: 'Big eyes!', phrase: 'I see with my eyes!', fa1: 'چشم‌ها', fa2: 'چشم‌های بزرگ!', fa3: 'با چشم‌هام می‌بینم!', faPron: 'آیز', q4: "What do you see with?", a4: "I see with my eyes!", fa4: "با چه می‌بینی؟ — با چشم‌هایم می‌بینم!", en4: "What do you see with? I see with my eyes!" },
+        { id: 'nose', emoji: '👃', word: 'Nose', chunk: 'Little nose!', phrase: 'Touch your nose!', fa1: 'بینی', fa2: 'بینی کوچولو!', fa3: 'بینیت رو لمس کن!', faPron: 'نوز', q4: "Can you touch your nose?", a4: "Yes, I touch my nose!", fa4: "می‌توانی بینی‌ات را لمس کنی؟ — بله، بینی‌ام را لمس می‌کنم!", en4: "Can you touch your nose? Yes, I touch my nose!" }
       ]
     },
     {
@@ -8959,14 +9127,14 @@ body.no-scroll {
       chantFa: 'خانواده، خانواده، نزدیک و عزیز، / سال به سال خانواده‌ام رو دوست دارم!',
       wa: '#FFF0DC', wb: '#FFE3EE', wd: '#E8BD93', ink: '#A8572B',
       items: [
-        { id: 'mom', emoji: '👩', word: 'Mom', chunk: 'My mom!', phrase: 'I love my mom!', fa1: 'مامان', fa2: 'مامان من!', fa3: 'مامانم رو دوست دارم!', faPron: 'مام' },
-        { id: 'dad', emoji: '👨', word: 'Dad', chunk: 'My dad!', phrase: 'My dad is strong!', fa1: 'بابا', fa2: 'بابای من!', fa3: 'بابام قویه!', faPron: 'دَد' },
-        { id: 'sister', emoji: '👧', word: 'Sister', chunk: 'My sister!', phrase: 'My sister is kind!', fa1: 'خواهر', fa2: 'خواهر من!', fa3: 'خواهرم مهربونه!', faPron: 'سیستِر' },
-        { id: 'brother', emoji: '👦', word: 'Brother', chunk: 'My brother!', phrase: 'My brother can run!', fa1: 'برادر', fa2: 'برادر من!', fa3: 'برادرم می‌تونه بدوه!', faPron: 'برادِر' },
-        { id: 'grandma', emoji: '👵', word: 'Grandma', chunk: 'Kind grandma!', phrase: 'My grandma is kind!', fa1: 'مادربزرگ', fa2: 'مادربزرگ مهربون!', fa3: 'مادربزرگم مهربونه!', faPron: 'گرَنماما' },
-        { id: 'grandpa', emoji: '👴', word: 'Grandpa', chunk: 'My grandpa!', phrase: 'My grandpa tells stories!', fa1: 'پدربزرگ', fa2: 'پدربزرگ من!', fa3: 'پدربزرگم قصه می‌گه!', faPron: 'گرَنپاپا' },
-        { id: 'baby', emoji: '👶', word: 'Baby', chunk: 'Little baby!', phrase: 'The baby is sleeping!', fa1: 'نوزاد', fa2: 'نوزاد کوچولو!', fa3: 'نوزاد خوابیده!', faPron: 'بِیبی' },
-        { id: 'friend', emoji: '🤝', word: 'Friend', chunk: 'My friend!', phrase: 'You are my friend!', fa1: 'دوست', fa2: 'دوست من!', fa3: 'تو دوست منی!', faPron: 'فِرِند' }
+        { id: 'mom', emoji: '👩', word: 'Mom', chunk: 'My mom!', phrase: 'I love my mom!', fa1: 'مامان', fa2: 'مامان من!', fa3: 'مامانم رو دوست دارم!', faPron: 'مام', q4: "Who is she?", a4: "She is my mom!", fa4: "او کیست؟ — مامانم است!", en4: "Who is she? She is my mom!" },
+        { id: 'dad', emoji: '👨', word: 'Dad', chunk: 'My dad!', phrase: 'My dad is strong!', fa1: 'بابا', fa2: 'بابای من!', fa3: 'بابام قویه!', faPron: 'دَد', q4: "Is your dad strong?", a4: "Yes, my dad is strong!", fa4: "بابات قوی است؟ — بله، بابام قوی است!", en4: "Is your dad strong? Yes, my dad is strong!" },
+        { id: 'sister', emoji: '👧', word: 'Sister', chunk: 'My sister!', phrase: 'My sister is kind!', fa1: 'خواهر', fa2: 'خواهر من!', fa3: 'خواهرم مهربونه!', faPron: 'سیستِر', q4: "Who is she?", a4: "She is my sister!", fa4: "او کیست؟ — خواهرم است!", en4: "Who is she? She is my sister!" },
+        { id: 'brother', emoji: '👦', word: 'Brother', chunk: 'My brother!', phrase: 'My brother can run!', fa1: 'برادر', fa2: 'برادر من!', fa3: 'برادرم می‌تونه بدوه!', faPron: 'برادِر', q4: "Can your brother run?", a4: "Yes, he can run!", fa4: "برادرت می‌تواند بدود؟ — بله، می‌تواند!", en4: "Can your brother run? Yes, he can run!" },
+        { id: 'grandma', emoji: '👵', word: 'Grandma', chunk: 'Kind grandma!', phrase: 'My grandma is kind!', fa1: 'مادربزرگ', fa2: 'مادربزرگ مهربون!', fa3: 'مادربزرگم مهربونه!', faPron: 'گرَنماما', q4: "Who is she?", a4: "She is my grandma!", fa4: "او کیست؟ — مادربزرگم است!", en4: "Who is she? She is my grandma!" },
+        { id: 'grandpa', emoji: '👴', word: 'Grandpa', chunk: 'My grandpa!', phrase: 'My grandpa tells stories!', fa1: 'پدربزرگ', fa2: 'پدربزرگ من!', fa3: 'پدربزرگم قصه می‌گه!', faPron: 'گرَنپاپا', q4: "What does grandpa do?", a4: "He tells stories!", fa4: "پدربزرگ چه کار می‌کند؟ — قصه می‌گوید!", en4: "What does grandpa do? He tells stories!" },
+        { id: 'baby', emoji: '👶', word: 'Baby', chunk: 'Little baby!', phrase: 'The baby is sleeping!', fa1: 'نوزاد', fa2: 'نوزاد کوچولو!', fa3: 'نوزاد خوابیده!', faPron: 'بِیبی', q4: "What is the baby doing?", a4: "The baby is sleeping!", fa4: "نوزاد چه کار می‌کند؟ — نوزاد خوابیده!", en4: "What is the baby doing? The baby is sleeping!" },
+        { id: 'friend', emoji: '🤝', word: 'Friend', chunk: 'My friend!', phrase: 'You are my friend!', fa1: 'دوست', fa2: 'دوست من!', fa3: 'تو دوست منی!', faPron: 'فِرِند', q4: "Who is your friend?", a4: "You are my friend!", fa4: "دوستت کیست؟ — تو دوست منی!", en4: "Who is your friend? You are my friend!" }
       ]
     },
     {
@@ -8978,14 +9146,14 @@ body.no-scroll {
       chantFa: 'اتوبوس و ماشین و هواپیمای پرنده، / قطار و قایق رد می‌شن!',
       wa: '#E2F2FF', wb: '#FFF4D8', wd: '#9ECBE8', ink: '#1E6FA8',
       items: [
-        { id: 'car', emoji: '🚗', word: 'Car', chunk: 'Fast car!', phrase: 'My car goes fast!', fa1: 'ماشین', fa2: 'ماشین تندرو!', fa3: 'ماشینم سریع می‌ره!', faPron: 'کار' },
-        { id: 'bus', emoji: '🚌', word: 'Bus', chunk: 'Big bus!', phrase: 'The bus is big!', fa1: 'اتوبوس', fa2: 'اتوبوس بزرگ!', fa3: 'اتوبوس بزرگه!', faPron: 'باس' },
-        { id: 'train', emoji: '🚂', word: 'Train', chunk: 'Long train!', phrase: 'The train goes choo-choo!', fa1: 'قطار', fa2: 'قطار بلند!', fa3: 'قطار می‌گه چوچو!', faPron: 'تِرِین' },
-        { id: 'plane', emoji: '✈️', word: 'Plane', chunk: 'Blue plane!', phrase: 'The plane can fly!', fa1: 'هواپیما', fa2: 'هواپیمای آبی!', fa3: 'هواپیما می‌تونه پرواز کنه!', faPron: 'پلِین' },
-        { id: 'bike', emoji: '🚲', word: 'Bike', chunk: 'My bike!', phrase: 'I ride my bike!', fa1: 'دوچرخه', fa2: 'دوچرخهٔ من!', fa3: 'دوچرخه‌ام رو می‌رونم!', faPron: 'بایک' },
-        { id: 'boat', emoji: '⛵', word: 'Boat', chunk: 'Little boat!', phrase: 'The boat is on the water!', fa1: 'قایق', fa2: 'قایق کوچولو!', fa3: 'قایق روی آبه!', faPron: 'بُوت' },
-        { id: 'truck', emoji: '🚚', word: 'Truck', chunk: 'Big truck!', phrase: 'The truck is so big!', fa1: 'کامیون', fa2: 'کامیون بزرگ!', fa3: 'کامیون خیلی بزرگه!', faPron: 'تراک' },
-        { id: 'motorbike', emoji: '🏍️', word: 'Motorbike', chunk: 'Fast motorbike!', phrase: 'The motorbike goes fast!', fa1: 'موتورسیکلت', fa2: 'موتورسیکلت تندرو!', fa3: 'موتورسیکلت سریع می‌ره!', faPron: 'موتُربایک' }
+        { id: 'car', emoji: '🚗', word: 'Car', chunk: 'Fast car!', phrase: 'My car goes fast!', fa1: 'ماشین', fa2: 'ماشین تندرو!', fa3: 'ماشینم سریع می‌ره!', faPron: 'کار', q4: "How does your car go?", a4: "It goes fast!", fa4: "ماشینت چطور می‌رود؟ — تند می‌رود!", en4: "How does your car go? It goes fast!" },
+        { id: 'bus', emoji: '🚌', word: 'Bus', chunk: 'Big bus!', phrase: 'The bus is big!', fa1: 'اتوبوس', fa2: 'اتوبوس بزرگ!', fa3: 'اتوبوس بزرگه!', faPron: 'باس', q4: "Is the bus big?", a4: "Yes, the bus is big!", fa4: "اتوبوس بزرگ است؟ — بله، بزرگ است!", en4: "Is the bus big? Yes, the bus is big!" },
+        { id: 'train', emoji: '🚂', word: 'Train', chunk: 'Long train!', phrase: 'The train goes choo-choo!', fa1: 'قطار', fa2: 'قطار بلند!', fa3: 'قطار می‌گه چوچو!', faPron: 'تِرِین', q4: "What does the train say?", a4: "It goes choo-choo!", fa4: "قطار چه می‌گوید؟ — چوچو!", en4: "What does the train say? It goes choo-choo!" },
+        { id: 'plane', emoji: '✈️', word: 'Plane', chunk: 'Blue plane!', phrase: 'The plane can fly!', fa1: 'هواپیما', fa2: 'هواپیمای آبی!', fa3: 'هواپیما می‌تونه پرواز کنه!', faPron: 'پلِین', q4: "Can the plane fly?", a4: "Yes, it can fly!", fa4: "هواپیما می‌تواند پرواز کند؟ — بله!", en4: "Can the plane fly? Yes, it can fly!" },
+        { id: 'bike', emoji: '🚲', word: 'Bike', chunk: 'My bike!', phrase: 'I ride my bike!', fa1: 'دوچرخه', fa2: 'دوچرخهٔ من!', fa3: 'دوچرخه‌ام رو می‌رونم!', faPron: 'بایک', q4: "What do you ride?", a4: "I ride my bike!", fa4: "سوار چه می‌شوی؟ — دوچرخه‌ام را می‌رانم!", en4: "What do you ride? I ride my bike!" },
+        { id: 'boat', emoji: '⛵', word: 'Boat', chunk: 'Little boat!', phrase: 'The boat is on the water!', fa1: 'قایق', fa2: 'قایق کوچولو!', fa3: 'قایق روی آبه!', faPron: 'بُوت', q4: "Where is the boat?", a4: "It's on the water!", fa4: "قایق کجاست؟ — روی آب است!", en4: "Where is the boat? It's on the water!" },
+        { id: 'truck', emoji: '🚚', word: 'Truck', chunk: 'Big truck!', phrase: 'The truck is so big!', fa1: 'کامیون', fa2: 'کامیون بزرگ!', fa3: 'کامیون خیلی بزرگه!', faPron: 'تراک', q4: "How big is the truck?", a4: "The truck is so big!", fa4: "کامیون چقدر بزرگ است؟ — خیلی بزرگ است!", en4: "How big is the truck? The truck is so big!" },
+        { id: 'motorbike', emoji: '🏍️', word: 'Motorbike', chunk: 'Fast motorbike!', phrase: 'The motorbike goes fast!', fa1: 'موتورسیکلت', fa2: 'موتورسیکلت تندرو!', fa3: 'موتورسیکلت سریع می‌ره!', faPron: 'موتُربایک', q4: "How does the motorbike go?", a4: "It goes fast!", fa4: "موتورسیکلت چطور می‌رود؟ — تند می‌رود!", en4: "How does the motorbike go? It goes fast!" }
       ]
     },
     {
@@ -8997,14 +9165,14 @@ body.no-scroll {
       chantFa: 'خورشید و بارون و ابرای بالا، / رنگین‌کمان و برف و باد میان!',
       wa: '#E4F7EA', wb: '#DBF0FF', wd: '#9BD3BC', ink: '#227D5C',
       items: [
-        { id: 'sun', emoji: '☀️', word: 'Sun', chunk: 'Bright sun!', phrase: 'The sun is bright!', fa1: 'خورشید', fa2: 'خورشید درخشان!', fa3: 'خورشید روشنه!', faPron: 'سان' },
-        { id: 'rain', emoji: '🌧️', word: 'Rain', chunk: 'Cool rain!', phrase: 'I like the cool rain!', fa1: 'باران', fa2: 'باران خنک!', fa3: 'بارون خنک رو دوست دارم!', faPron: 'رِین' },
-        { id: 'cloud', emoji: '☁️', word: 'Cloud', chunk: 'White cloud!', phrase: 'The cloud is white!', fa1: 'ابر', fa2: 'ابر سفید!', fa3: 'ابر سفیده!', faPron: 'کلاود' },
-        { id: 'snow', emoji: '❄️', word: 'Snow', chunk: 'Cold snow!', phrase: 'I play in the snow!', fa1: 'برف', fa2: 'برف سرد!', fa3: 'توی برف بازی می‌کنم!', faPron: 'اِسنو' },
-        { id: 'rainbow', emoji: '🌈', word: 'Rainbow', chunk: 'Pretty rainbow!', phrase: 'Look at the rainbow!', fa1: 'رنگین‌کمان', fa2: 'رنگین‌کمان قشنگ!', fa3: 'به رنگین‌کمان نگاه کن!', faPron: 'رِین‌بُو' },
-        { id: 'tree', emoji: '🌳', word: 'Tree', chunk: 'Big tree!', phrase: 'The tree is green!', fa1: 'درخت', fa2: 'درخت بزرگ!', fa3: 'درخته سبزه!', faPron: 'تری' },
-        { id: 'flower', emoji: '🌸', word: 'Flower', chunk: 'Pink flower!', phrase: 'The flower smells sweet!', fa1: 'گل', fa2: 'گل صورتی!', fa3: 'گل بوی خوبی می‌ده!', faPron: 'فلاوِر' },
-        { id: 'wind', emoji: '🌬️', word: 'Wind', chunk: 'Soft wind!', phrase: 'The wind blows softly!', fa1: 'باد', fa2: 'باد آرام!', fa3: 'باد آروم می‌وزه!', faPron: 'ویند' }
+        { id: 'sun', emoji: '☀️', word: 'Sun', chunk: 'Bright sun!', phrase: 'The sun is bright!', fa1: 'خورشید', fa2: 'خورشید درخشان!', fa3: 'خورشید روشنه!', faPron: 'سان', q4: "How is the sun?", a4: "The sun is bright!", fa4: "خورشید چطور است؟ — روشن است!", en4: "How is the sun? The sun is bright!" },
+        { id: 'rain', emoji: '🌧️', word: 'Rain', chunk: 'Cool rain!', phrase: 'I like the cool rain!', fa1: 'باران', fa2: 'باران خنک!', fa3: 'بارون خنک رو دوست دارم!', faPron: 'رِین', q4: "Do you like the rain?", a4: "Yes, I like the cool rain!", fa4: "باران دوست داری؟ — بله، باران خنک را دوست دارم!", en4: "Do you like the rain? Yes, I like the cool rain!" },
+        { id: 'cloud', emoji: '☁️', word: 'Cloud', chunk: 'White cloud!', phrase: 'The cloud is white!', fa1: 'ابر', fa2: 'ابر سفید!', fa3: 'ابر سفیده!', faPron: 'کلاود', q4: "What color is the cloud?", a4: "The cloud is white!", fa4: "ابر چه رنگی است؟ — سفید است!", en4: "What color is the cloud? The cloud is white!" },
+        { id: 'snow', emoji: '❄️', word: 'Snow', chunk: 'Cold snow!', phrase: 'I play in the snow!', fa1: 'برف', fa2: 'برف سرد!', fa3: 'توی برف بازی می‌کنم!', faPron: 'اِسنو', q4: "Where do you play in winter?", a4: "I play in the snow!", fa4: "زمستان کجا بازی می‌کنی؟ — در برف بازی می‌کنم!", en4: "Where do you play in winter? I play in the snow!" },
+        { id: 'rainbow', emoji: '🌈', word: 'Rainbow', chunk: 'Pretty rainbow!', phrase: 'Look at the rainbow!', fa1: 'رنگین‌کمان', fa2: 'رنگین‌کمان قشنگ!', fa3: 'به رنگین‌کمان نگاه کن!', faPron: 'رِین‌بُو', q4: "What do you see?", a4: "Look at the rainbow!", fa4: "چه می‌بینی؟ — به رنگین‌کمان نگاه کن!", en4: "What do you see? Look at the rainbow!" },
+        { id: 'tree', emoji: '🌳', word: 'Tree', chunk: 'Big tree!', phrase: 'The tree is green!', fa1: 'درخت', fa2: 'درخت بزرگ!', fa3: 'درخته سبزه!', faPron: 'تری', q4: "What color is the tree?", a4: "The tree is green!", fa4: "درخت چه رنگی است؟ — سبز است!", en4: "What color is the tree? The tree is green!" },
+        { id: 'flower', emoji: '🌸', word: 'Flower', chunk: 'Pink flower!', phrase: 'The flower smells sweet!', fa1: 'گل', fa2: 'گل صورتی!', fa3: 'گل بوی خوبی می‌ده!', faPron: 'فلاوِر', q4: "How does the flower smell?", a4: "It smells sweet!", fa4: "گل چه بویی دارد؟ — بوی شیرین می‌دهد!", en4: "How does the flower smell? It smells sweet!" },
+        { id: 'wind', emoji: '🌬️', word: 'Wind', chunk: 'Soft wind!', phrase: 'The wind blows softly!', fa1: 'باد', fa2: 'باد آرام!', fa3: 'باد آروم می‌وزه!', faPron: 'ویند', q4: "How does the wind blow?", a4: "It blows softly!", fa4: "باد چطور می‌وزد؟ — آرام می‌وزد!", en4: "How does the wind blow? It blows softly!" }
       ]
     }
   ];
@@ -9619,7 +9787,7 @@ body.no-scroll {
   });
   var TOTAL_WORDS = ALL_ITEMS.length; /* 96 */
 
-  var LEVEL_NAMES = { 1: 'کلمه', 2: 'دوکلمه', 3: 'جمله' };
+  var LEVEL_NAMES = { 1: 'کلمه', 2: 'دوکلمه', 3: 'جمله', 4: 'مکالمه' };
 
   /* ---------------------------------------------------------------- v3.6: language pack (جدا شدن هستهٔ اپ از پک زبان) */
   /* همهٔ محتوای زبانی انگلیسی (دنیاها، ۹۶ کلمه، ترجمه‌ها، faPron، تشویق‌ها، آهنگ‌ها) در
@@ -9982,7 +10150,7 @@ body.no-scroll {
      state.practiced / worldGames / worldDone / nextWorld آینهٔ «سطح فعال» هستند و
      نقشه‌های practicedByLevel / gamesByLevel / worldDoneByLevel / nextWorldByLevel مرجع اصلی‌اند.
      همهٔ کدهای قبلی بدون تغییر روی آینه‌ها کار می‌کنند و با هر saveState همگام می‌شوند. */
-  var LEVEL_KEYS = ['1', '2', '3'];
+  var LEVEL_KEYS = ['1', '2', '3', '4'];
 
   /* v4.1: تفکیک دنیای قدیمی «رنگ‌ها و شکل‌ها» به colors (۸ رنگ) و shapes (۸ شکل) + یکتاشدن idهای تازه
      (قطار خانه train → toytrain). این مهاجرت فقط یک بار روی حالت‌های قدیمی (بدون v41Migrated) اجرا می‌شود
@@ -10064,9 +10232,9 @@ body.no-scroll {
     return c;
   }
 
-  function emptyLevelArrays() { return { '1': [], '2': [], '3': [] }; }
-  function emptyLevelObjects() { return { '1': {}, '2': {}, '3': {} }; }
-  function emptyLevelStrings() { return { '1': '', '2': '', '3': '' }; }
+  function emptyLevelArrays() { return { '1': [], '2': [], '3': [], '4': [] }; }
+  function emptyLevelObjects() { return { '1': {}, '2': {}, '3': {}, '4': {} }; }
+  function emptyLevelStrings() { return { '1': '', '2': '', '3': '', '4': '' }; }
 
   /* v4.0: وضعیت فروشگاه ستاره‌ای — همه‌چیز با ستارهٔ بازی به دست می‌آید، صفر پول واقعی.
      starAwardsByLevel: هر کلید در هر سطح فقط یک بار ستاره می‌دهد (ضد تکرار/ضد فارمینگ). */
@@ -10316,7 +10484,7 @@ body.no-scroll {
     if (typeof p.stars === 'number' && p.stars >= 0 && isFinite(p.stars)) st.stars = Math.floor(p.stars);
     if (typeof p.soundOn === 'boolean') st.soundOn = p.soundOn;
     if (typeof p.sfxOn === 'boolean') st.sfxOn = p.sfxOn;
-    if (p.level === 1 || p.level === 2 || p.level === 3) st.level = p.level;
+    if (p.level === 1 || p.level === 2 || p.level === 3 || p.level === 4) st.level = p.level;
     /* v2.2: پیش‌فرض بر اساس RELEASE_FREEMIUM است؛ فقط انتخاب دستی والدین (unlockManual) حفظ می‌شود */
     if (p.unlockManual === true && typeof p.unlockAll === 'boolean') {
       st.unlockManual = true;
@@ -10417,7 +10585,26 @@ body.no-scroll {
   function levelText(item) {
     if (state.level === 1) return item.word + '!';
     if (state.level === 2) return item.chunk;
+    if (state.level === 4) return item.a4 || item.phrase;
     return item.phrase;
+  }
+
+  /* v4.2: سطح ۴ — متن پرسش (برای بشنو و بزن / بادکنک / غذا) و نمایش کامل گفتگو در جعبهٔ «نمایش جمله» */
+  function levelAskText(item) {
+    if (!item) return '';
+    if (state.level === 4 && item.q4) return item.q4;
+    return levelText(item);
+  }
+
+  function levelRevealEn(item) {
+    if (!item) return '';
+    if (state.level === 4 && item.q4 && item.a4) return item.q4 + ' — ' + item.a4;
+    return levelText(item);
+  }
+
+  /* v4.2: جایزهٔ ستارهٔ پلکانی هر سطح — ۱: ⭐۱ · ۲: ⭐۱ · ۳: ⭐۲ · ۴: ⭐۳ (قفل ستارهٔ تکراری همچنان فعال) */
+  function starReward() {
+    return state.level === 4 ? 3 : (state.level === 3 ? 2 : 1);
   }
 
   /* v2.2: ترجمهٔ فارسی هم‌سطح — سطح ۱ تک‌کلمه (fa1)، سطح ۲ دوکلمه (fa2)، سطح ۳ جملهٔ کامل (fa3) */
@@ -10425,6 +10612,7 @@ body.no-scroll {
     if (!item) return '';
     if (state.level === 1) return item.fa1;
     if (state.level === 2) return item.fa2;
+    if (state.level === 4) return item.fa4 || item.fa3;
     return item.fa3;
   }
 
@@ -11274,7 +11462,9 @@ body.no-scroll {
   /* v3.7: تنها منبع تصویر آیتم‌ها در همهٔ بازی‌ها — کشف کن، بشنو و بزن، حافظهٔ جفتی، بادکنک‌ترکوندن، غذا دادن و … */
   function itemVisualHtml(worldId, item, level) {
     if (!item) return '';
-    var lv = (level === 1 || level === 2 || level === 3) ? level : state.level;
+    /* v4.2: سطح ۴ (مکالمه) همان تصویر تمام‌جزئیات سطح ۳ را نشان می‌دهد */
+    var want = (level === 1 || level === 2 || level === 3 || level === 4) ? level : state.level;
+    var lv = want === 4 ? 3 : want;
     if (worldId === 'colors') {
       var ca = V37_COLOR_ART[item.id];
       if (ca && ca[lv]) return ca[lv];
@@ -11779,6 +11969,18 @@ body.no-scroll {
 
   function speakItem(item, slow, kind) {
     if (!item) return false;
+    /* v4.2: سطح ۴ — اول سؤال، کمی بعد جواب؛ گفتگوی دوخطی طبیعی */
+    if (state.level === 4 && item.q4 && item.a4) {
+      Speech.speak(speechKey(item) + '-q', item.q4, !!slow);
+      var keyId = item.id;
+      setTimeout(function () {
+        var again = itemById(keyId);
+        if (again && again === item && state.level === 4 && !say.recording) {
+          Speech.speak(speechKey(item) + '-a', item.a4, !!slow);
+        }
+      }, slow ? 2500 : 1750);
+      return true;
+    }
     return Speech.speak(speechKey(item), levelText(item), !!slow);
   }
 
@@ -12039,6 +12241,18 @@ body.no-scroll {
     return false;
   }
 
+  /* v4.2: هر جایزه در سطح فعال، به اندازهٔ ستارهٔ پلکانی همان سطح (۱/۱/۲/۳) ستاره می‌دهد */
+  function awardStarAuto(key, toastText) {
+    var n = starReward();
+    if (takeStarAward(key)) {
+      addStar(n, toastText + ' ⭐ +' + faNum(n) + ' ستاره');
+      return true;
+    }
+    Sfx.sparkle();
+    showToast('<span class="emoji">🎉</span> آفرین! دوباره عالی بود!');
+    return false;
+  }
+
   function markPracticed(itemId) {
     if (state.practiced.indexOf(itemId) === -1) {
       state.practiced.push(itemId);
@@ -12123,7 +12337,7 @@ body.no-scroll {
   }
 
   function setLevel(n) {
-    if (n !== 1 && n !== 2 && n !== 3) return;
+    if (n !== 1 && n !== 2 && n !== 3 && n !== 4) return;
     if (state.level === n) return;
     /* v3.7: پیشرفت سطح قبلی در نقشهٔ همان سطح ذخیره و پیشرفت سطح جدید در آینه‌ها نشانده می‌شود */
     storeLevelMaps(state);
@@ -12134,7 +12348,7 @@ body.no-scroll {
     renderLevelPills();
     renderWorlds();
     if (currentWorld && document.getElementById('screen-world').classList.contains('active')) renderWorldScreen();
-    var msg = n === 1 ? 'سطح ۱ — کلمه‌های تنهایی مثل Red!' : (n === 2 ? 'سطح ۲ — دوکلمه‌ای‌ها مثل Red apple!' : "سطح ۳ — جمله‌های کوتاه مثل It's a red apple!");
+    var msg = n === 1 ? 'سطح ۱ — کلمه‌های تنهایی مثل Red!' : (n === 2 ? 'سطح ۲ — دوکلمه‌ای‌ها مثل Red apple!' : (n === 3 ? "سطح ۳ — جمله‌های کوتاه مثل It's a red apple!" : 'سطح ۴ — گفتگوی کوتاه مثل What color is an apple? It\'s red!'));
     showToast(msg);
   }
 
@@ -13096,7 +13310,8 @@ body.no-scroll {
         saveState();
       }
       if (takeStarAward('song:' + sKey)) {
-        addStar(1, '<span class="emoji">🎉</span> آهنگ کامل شد! ⭐ +۱ ستاره');
+        var songStars = starReward();
+        addStar(songStars, '<span class="emoji">🎉</span> آهنگ کامل شد! ⭐ +' + faNum(songStars) + ' ستاره');
       } else if (!freshSong) {
         Sfx.sparkle();
         showToast('<span class="emoji">🎉</span> آفرین! آهنگ را دوباره کامل شنیدی!');
@@ -13211,8 +13426,17 @@ body.no-scroll {
     }
 
     tag.textContent = 'سطح ' + faNum(state.level) + ' · ' + LEVEL_NAMES[state.level];
+    card.classList.toggle('lv4', state.level === 4);
+    tag.classList.toggle('lv4', state.level === 4);
     var txt = levelText(item);
     var faTxt = levelFa(item);
+    /* v4.2: سطح ۴ — خط پرسش بالای کارت تا بچه گفتگوی دوخطی را ببیند و بشنود */
+    ['exQ4', 'exQ4B'].forEach(function (qid) {
+      var q4El = document.getElementById(qid);
+      if (!q4El) return;
+      if (state.level === 4 && item.q4) { q4El.textContent = '❓ ' + item.q4; q4El.classList.remove('hidden'); }
+      else { q4El.textContent = ''; q4El.classList.add('hidden'); }
+    });
     var art = itemVisualAnimated(w.id, item, state.level);
     exArt.innerHTML = art;
     exArtB.innerHTML = art;
@@ -13232,8 +13456,8 @@ body.no-scroll {
     var letterPair = /[A-Za-z]/.test(firstCh) ? (firstCh.toUpperCase() + firstCh.toLowerCase()) : 'Aa';
     exAa.textContent = letterPair;
     exAa.setAttribute('title', letterPair + ' · ' + item.word);
-    exPron.textContent = '🗣️ تلفظ فارسی: ' + item.faPron;
-    exPronB.textContent = '🗣️ تلفظ فارسی: ' + item.faPron;
+    exPron.textContent = state.level === 4 ? ('💬 گفتگوی کوتاه · 🗣️ ' + item.faPron) : ('🗣️ تلفظ فارسی: ' + item.faPron);
+    exPronB.textContent = state.level === 4 ? ('💬 گفتگوی کوتاه · 🗣️ ' + item.faPron) : ('🗣️ تلفظ فارسی: ' + item.faPron);
     card.setAttribute('aria-label', 'کارت ' + item.word + ' — بزن تا معنی را ببینی');
     if (autoSpeak) {
       /* v3.7: همین لحظه که تلفظ خودکار کارت پخش می‌شود، کلمه «دیده/شنیده‌شده» ثبت و دایرهٔ پیشرفت سبز/تیک‌دار می‌شود
@@ -13252,7 +13476,7 @@ body.no-scroll {
     var fresh = markPracticed(item.id);
     var seenFresh = markExploreSeen(explore.world, item.id);
     if (fresh) {
-      awardStarOnce('explore:' + item.id, 1, '<span class="emoji">⭐</span> آفرین! یک کلمهٔ تازه یاد گرفتی');
+      awardStarAuto('explore:' + item.id, '<span class="emoji">⭐</span> آفرین! یک کلمهٔ تازه یاد گرفتی');
     }
     if (fresh || seenFresh) {
       saveState();
@@ -13333,9 +13557,9 @@ body.no-scroll {
     var en = document.getElementById(game + 'RevealEn');
     var fa = document.getElementById(game + 'RevealFa');
     var pron = document.getElementById(game + 'RevealPron');
-    if (en) en.textContent = item ? levelText(item) : '';
+    if (en) en.textContent = item ? levelRevealEn(item) : '';
     if (fa) fa.textContent = item ? levelFa(item) : '';
-    if (pron) pron.textContent = item ? ('Aa · 🗣️ تلفظ فارسی: ' + item.faPron) : '';
+    if (pron) pron.textContent = item ? ((state.level === 4 ? '💬 گفتگوی کوتاه · 🗣️ ' : 'Aa · 🗣️ تلفظ فارسی: ') + (state.level === 4 ? '' : '') + item.faPron) : '';
     setReveal(game, false);
   }
 
@@ -13373,7 +13597,8 @@ body.no-scroll {
     document.getElementById('quizStep').textContent = 'سؤال ' + faNum(quiz.qIndex + 1) + ' از ' + faNum(pool.length);
     document.getElementById('quizModeHint').innerHTML = state.level === 1
       ? '<span class="emoji">🎧</span> یک کلمه گوش کن'
-      : (state.level === 2 ? '<span class="emoji">🎧</span> دو کلمه گوش کن' : '<span class="emoji">🎧</span> یک جمله گوش کن');
+      : (state.level === 2 ? '<span class="emoji">🎧</span> دو کلمه گوش کن'
+        : (state.level === 4 ? '<span class="emoji">🎧</span> گفتگو گوش کن و پاسخ را بزن' : '<span class="emoji">🎧</span> یک جمله گوش کن'));
 
     var opts = '';
     quiz.options.forEach(function (it) {
@@ -13421,7 +13646,7 @@ body.no-scroll {
       Sfx.match();
       confettiAtEl(btn, 26);
       markPracticed(quiz.target.id);
-      awardStarOnce('quiz:' + worldKey(quiz.world) + ':' + quiz.target.id, 1, '<span class="emoji">⭐</span> آفرین! درست بود!');
+      awardStarAuto('quiz:' + worldKey(quiz.world) + ':' + quiz.target.id, '<span class="emoji">⭐</span> آفرین! درست بود!');
       renderWorlds();
       if (currentWorld) renderWorldScreen();
       fb.className = 'quiz-feedback ok';
@@ -13454,7 +13679,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('quiz', 'quizFinish', 'screen-quiz');
     confettiFullBurst();
-    awardStarOnce('quizfinish:' + worldKey(quiz.world), 1, '<span class="emoji">🎉</span> دور کامل شد! +۱ <span class="emoji">⭐</span>');
+    awardStarAuto('quizfinish:' + worldKey(quiz.world), '<span class="emoji">🎉</span> دور کامل شد!');
     afterWorldProgress(quiz.world);
   }
 
@@ -13588,7 +13813,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('memory', 'memoryDone', 'screen-memory');
     confettiFullBurst();
-    awardStarOnce('memory:' + worldKey(mem.world), 1, '<span class="emoji">🧠</span> آفرین! حافظه‌ات عالی است! +۱ <span class="emoji">⭐</span>');
+    awardStarAuto('memory:' + worldKey(mem.world), '<span class="emoji">🧠</span> آفرین! حافظه‌ات عالی است!');
     document.getElementById('memoryGrid').classList.add('hidden');
     document.getElementById('memHint').classList.add('hidden');
     var done = document.getElementById('memoryDone');
@@ -13640,7 +13865,7 @@ body.no-scroll {
     var chosen = shuffleArr([target].concat(others.slice(0, count - 1)));
     var positions = shuffleArr(BALLOON_POS).slice(0, chosen.length);
 
-    document.getElementById('balloonAsk').textContent = 'Find: ' + levelText(target);
+    document.getElementById('balloonAsk').textContent = 'Find: ' + levelAskText(target);
     document.getElementById('balloonRound').textContent = faNum(balloon.rounds + 1) + ' از ' + faNum(balloon.total);
 
     var html = '';
@@ -13675,7 +13900,7 @@ body.no-scroll {
       Sfx.balloonPop();
       confettiAtEl(btn, 28);
       markPracticed(balloon.target.id);
-      awardStarOnce('balloon:' + worldKey(balloon.world) + ':' + balloon.target.id, 1, '<span class="emoji">🎈</span> آفرین! بادکنک درست را ترکوندی!');
+      awardStarAuto('balloon:' + worldKey(balloon.world) + ':' + balloon.target.id, '<span class="emoji">🎈</span> آفرین! بادکنک درست را ترکوندی!');
       balloon.rounds++;
       setTimeout(function () {
         if (balloon.rounds >= balloon.total) finishBalloon();
@@ -13703,7 +13928,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('balloon', 'balloonDone', 'screen-balloon');
     confettiFullBurst();
-    awardStarOnce('balloonfinish:' + worldKey(balloon.world), 1, '<span class="emoji">🎈</span> همه را ترکوندی! +۱ <span class="emoji">⭐</span>');
+    awardStarAuto('balloonfinish:' + worldKey(balloon.world), '<span class="emoji">🎈</span> همه را ترکوندی!');
     afterWorldProgress(balloon.world);
   }
 
@@ -13741,7 +13966,7 @@ body.no-scroll {
     var others = shuffleArr(pool.filter(function (it) { return it.id !== target.id; }));
     var count = Math.min(3, pool.length);
     var opts = shuffleArr([target].concat(others.slice(0, count - 1)));
-    var txt = levelText(target);
+    var txt = levelAskText(target);
     var bubble = document.getElementById('feedBubble');
     bubble.textContent = txt;
     bubble.classList.toggle('long', txt.length > 14);
@@ -13806,7 +14031,7 @@ body.no-scroll {
         kitty.classList.add('happy');
         confettiAtEl(kitty, 24);
         markPracticed(item.id);
-        awardStarOnce('feed:' + worldKey(feed.world) + ':' + item.id, 1, '<span class="emoji">🍎</span> آفرین! نوش جان!');
+        awardStarAuto('feed:' + worldKey(feed.world) + ':' + item.id, '<span class="emoji">🍎</span> آفرین! نوش جان!');
         feed.rounds++;
         setTimeout(function () {
           kitty.classList.remove('munching');
@@ -13837,7 +14062,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('feed', 'feedDone', 'screen-feed');
     confettiFullBurst();
-    awardStarOnce('feedfinish:' + worldKey(feed.world), 1, '<span class="emoji">🍎</span> نوش جان! +۱ <span class="emoji">⭐</span>');
+    awardStarAuto('feedfinish:' + worldKey(feed.world), '<span class="emoji">🍎</span> نوش جان!');
     afterWorldProgress(feed.world);
   }
 
@@ -13984,7 +14209,7 @@ body.no-scroll {
     say.awarded[item.id] = true;
     Sfx.sparkle();
     markPracticed(item.id);
-    awardStarOnce('say:' + worldKey(say.world) + ':' + item.id, 1, '<span class="emoji">🌟</span> ' + (toastMsg || 'آفرین! صدای قشنگت را شنیدم'));
+    awardStarAuto('say:' + worldKey(say.world) + ':' + item.id, '<span class="emoji">🌟</span> ' + (toastMsg || 'آفرین! صدای قشنگت را شنیدم'));
     markWorldGame(say.world, 'say');
     afterWorldProgress(say.world);
     confettiAtEl(document.getElementById('sayMic'), 18);
@@ -14324,7 +14549,8 @@ body.no-scroll {
     }
     /* v4.0: هر نقاشی در هر سطح فقط بار اول ستاره دارد؛ رنگ‌آمیزی دوباره جشن می‌گیرد ولی ستارهٔ تکراری نه */
     if (takeStarAward('color:' + d.id)) {
-      addStar(1, '<span class="emoji">🎨</span> آفرین! تصویر ' + d.fa + ' رنگی شد');
+      var colorStars = starReward();
+      addStar(colorStars, '<span class="emoji">🎨</span> آفرین! تصویر ' + d.fa + ' رنگی شد ⭐ +' + faNum(colorStars) + ' ستاره');
     } else {
       showToast('<span class="emoji">🎨</span> ' + (fresh ? 'آفرین! تصویر ' : 'تصویر ') + d.fa + (fresh ? ' رنگی شد!' : ' دوباره رنگی شد!'));
     }
@@ -14960,6 +15186,64 @@ body.no-scroll {
   }
 
   /* ---------------------------------------------------------------- parent dashboard */
+  /* v4.2: آمار دقیق هر سطح (زنده از نقشه‌های همان سطح: practicedByLevel / gamesByLevel / exploreByLevel + مشترک‌ها) */
+  var pdLevelUi = { tab: 0 };
+
+  function levelStats(lk) {
+    var arr = (state.practicedByLevel && state.practicedByLevel[lk]) || [];
+    var words = 0;
+    ALL_ITEMS.forEach(function (it) { if (arr.indexOf(it.id) !== -1) words++; });
+    var games = (state.gamesByLevel && state.gamesByLevel[lk]) || {};
+    var seenMap = (state.exploreByLevel && state.exploreByLevel[lk]) || {};
+    var worldsDone = 0, lessonsDone = 0, stepsDone = 0, stepsTotal = 0, worldsStarted = 0;
+    WORLDS.forEach(function (w) {
+      var items = w.items;
+      var seen = seenMap[w.id] || [];
+      var exploreDone = items.length > 0 && items.every(function (it) { return seen.indexOf(it.id) !== -1; });
+      var gm = games[w.id] || {};
+      var stepCount = 0;
+      if (exploreDone) stepCount++;
+      WORLD_GAME_KEYS.forEach(function (k) { if (gm[k] === true) stepCount++; });
+      var songDone = worldHasSong(w) && state.songsPlayed.indexOf(w.id) !== -1;
+      if (songDone) stepCount++;
+      var colorDone = state.worldColor[w.id] === true;
+      var wordsDone = items.length > 0 && items.every(function (it) { return arr.indexOf(it.id) !== -1; });
+      var lessonDone = exploreDone && stepCount === STEP_KEYS.length && colorDone;
+      stepsDone += stepCount + (colorDone ? 1 : 0);
+      stepsTotal += STEP_KEYS.length + 1;
+      if (lessonDone) lessonsDone++;
+      if (lessonDone) worldsDone++;
+      if (stepCount > 0 || wordsDone || colorDone) worldsStarted++;
+    });
+    return { level: lk, name: LEVEL_NAMES[parseInt(lk, 10)] || '', worldsDone: worldsDone, worldsTotal: WORLDS.length,
+      lessonsDone: lessonsDone, lessonsTotal: WORLDS.length, words: words, wordsTotal: TOTAL_WORDS,
+      stepsDone: stepsDone, stepsTotal: stepsTotal, worldsStarted: worldsStarted };
+  }
+
+  function renderParentLevels() {
+    var tabs = document.getElementById('pdLevelTabs');
+    var panel = document.getElementById('pdLevelPanel');
+    if (!tabs || !panel) return;
+    if (!pdLevelUi.tab) pdLevelUi.tab = state.level;
+    $$('.pd-lt', tabs).forEach(function (b) {
+      var on = parseInt(b.getAttribute('data-lvl'), 10) === pdLevelUi.tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var st = levelStats(String(pdLevelUi.tab));
+    var lvN = parseInt(st.level, 10) || 1;
+    var lvEn = lvN === 4 ? 'Conversation' : (lvN === 3 ? 'Sentence' : (lvN === 2 ? 'Two words' : 'Word'));
+    panel.innerHTML = '<div class="pd-lp-head">سطح ' + faNum(lvN) + ' · ' + st.name + '<span class="en-sub" dir="ltr" lang="en">Level ' + lvN + ' · ' + lvEn + '</span></div>'
+      + '<div class="pd-lp-grid">'
+      + '<div class="pd-lp-item"><span class="pl-ico" aria-hidden="true">🗺️</span><b>' + faNum(st.worldsDone) + ' از ' + faNum(st.worldsTotal) + '</b><span>دنیای کامل‌شده<span class="en-sub" dir="ltr" lang="en">Worlds Done</span></span></div>'
+      + '<div class="pd-lp-item"><span class="pl-ico" aria-hidden="true">📖</span><b>' + faNum(st.lessonsDone) + ' از ' + faNum(st.lessonsTotal) + '</b><span>درس کامل‌شده<span class="en-sub" dir="ltr" lang="en">Lessons Done</span></span></div>'
+      + '<div class="pd-lp-item"><span class="pl-ico" aria-hidden="true">📚</span><b>' + faNum(st.words) + ' از ' + faNum(st.wordsTotal) + '</b><span>کلمهٔ تمرین‌شده<span class="en-sub" dir="ltr" lang="en">Words Practiced</span></span></div>'
+      + '<div class="pd-lp-item"><span class="pl-ico" aria-hidden="true">🎮</span><b>' + faNum(st.stepsDone) + ' از ' + faNum(st.stepsTotal) + '</b><span>بازی تکمیل‌شده<span class="en-sub" dir="ltr" lang="en">Games Done</span></span></div>'
+      + '</div>'
+      + '<p class="pd-lp-note">ستاره‌های این سطح: ⭐ ' + (lvN === 4 ? '۳' : (lvN === 3 ? '۲' : '۱')) + ' برای هر جایزه · کیف پول، فروشگاه و باغچه بین همهٔ سطح‌ها مشترک است.</p>';
+    window.__pdLevelStats = st;
+  }
+
   function renderSoundToggle() {
     var sw = document.getElementById('pdSoundToggle');
     sw.setAttribute('aria-checked', state.soundOn ? 'true' : 'false');
@@ -15032,6 +15316,7 @@ body.no-scroll {
     setText('prLevel', 'سطح ' + faNum(state.level) + ' · ' + LEVEL_NAMES[state.level]);
     setText('prNote', 'این کارنامه خودکار ذخیره می‌شود و با آپدیت‌های بعدی پاک نمی‌شود (طرح‌وارهٔ ذخیره‌سازی نسخهٔ ' + faNum(STORAGE_VERSION) + ').');
 
+    renderParentLevels();
     renderSoundToggle();
     renderUnlockToggle();
     renderReviewCard();
@@ -15940,6 +16225,13 @@ body.no-scroll {
       renderParent();
       showToast(state.unlockAll ? 'همهٔ دنیاها و کلمه‌ها باز شد (حالت تست)' : 'پیش‌نمایش قفل فری‌میوم روشن شد');
     });
+    $$('#pdLevelTabs .pd-lt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        pdLevelUi.tab = parseInt(b.getAttribute('data-lvl'), 10) || 1;
+        Sfx.tap();
+        renderParentLevels();
+      });
+    });
     document.getElementById('pdSoundToggle').addEventListener('click', function () {
       state.soundOn = !state.soundOn;
       saveState();
@@ -16282,10 +16574,10 @@ body.no-scroll {
         return { mode: mem.mode, cards: mem.cards.map(function (c) { return { itemId: c.itemId, kind: c.kind }; }), matched: mem.matched, moves: mem.moves };
       },
       getBalloon: function () {
-        return balloon.target ? { targetId: balloon.target.id, ask: levelText(balloon.target), rounds: balloon.rounds, finished: balloon.finished } : null;
+        return balloon.target ? { targetId: balloon.target.id, ask: levelAskText(balloon.target), rounds: balloon.rounds, finished: balloon.finished } : null;
       },
       getFeed: function () {
-        return feed.target ? { targetId: feed.target.id, ask: levelText(feed.target), rounds: feed.rounds, finished: feed.finished } : null;
+        return feed.target ? { targetId: feed.target.id, ask: levelAskText(feed.target), rounds: feed.rounds, finished: feed.finished } : null;
       },
       getSay: function () {
         if (!say.world || !say.pool.length) return null;
@@ -16328,6 +16620,11 @@ body.no-scroll {
           moving: !!window.__mascotMoving, pending: state.mascotAnimPending === true
         };
         return out;
+      },
+      getLevelStats: function (lk) { return levelStats(String(lk || state.level)); },
+      getPdLevelPanel: function () {
+        var p = document.getElementById('pdLevelPanel');
+        return { tab: pdLevelUi.tab, text: p ? p.innerText : '', stats: window.__pdLevelStats || null };
       },
       getSteps: function () {
         return $$('#gameCards .step-card').map(function (b) {

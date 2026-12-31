@@ -678,7 +678,11 @@
           "fa1": "قرمز",
           "fa2": "سیب قرمز!",
           "fa3": "یه سیب قرمزه!",
-          "faPron": "رِد"
+          "faPron": "رِد",
+          "q4": "What color is an apple?",
+          "a4": "It's red!",
+          "fa4": "سیب چه رنگی است؟ — قرمز است!",
+          "en4": "What color is an apple? It's red!"
         },
         {
           "id": "blue",
@@ -689,7 +693,11 @@
           "fa1": "آبی",
           "fa2": "بادکنک آبی!",
           "fa3": "بادکنک آبیه!",
-          "faPron": "بلو"
+          "faPron": "بلو",
+          "q4": "What color is the sky?",
+          "a4": "It's blue!",
+          "fa4": "آسمان چه رنگی است؟ — آبی است!",
+          "en4": "What color is the sky? It's blue!"
         },
         {
           "id": "yellow",
@@ -700,7 +708,11 @@
           "fa1": "زرد",
           "fa2": "خورشید زرد!",
           "fa3": "خورشید زرده!",
-          "faPron": "یِلُو"
+          "faPron": "یِلُو",
+          "q4": "What color is the sun?",
+          "a4": "It's yellow!",
+          "fa4": "خورشید چه رنگی است؟ — زرد است!",
+          "en4": "What color is the sun? It's yellow!"
         },
         {
           "id": "green",
@@ -711,7 +723,11 @@
           "fa1": "سبز",
           "fa2": "برگ سبز!",
           "fa3": "برگ سبزه!",
-          "faPron": "گرین"
+          "faPron": "گرین",
+          "q4": "What color is a leaf?",
+          "a4": "It's green!",
+          "fa4": "برگ چه رنگی است؟ — سبز است!",
+          "en4": "What color is a leaf? It's green!"
         },
         {
           "id": "orange",
@@ -722,7 +738,11 @@
           "fa1": "نارنجی",
           "fa2": "هویج نارنجی!",
           "fa3": "هویج‌های نارنجی رو دوست دارم!",
-          "faPron": "اُرِنج"
+          "faPron": "اُرِنج",
+          "q4": "What color is a carrot?",
+          "a4": "It's orange!",
+          "fa4": "هویج چه رنگی است؟ — نارنجی است!",
+          "en4": "What color is a carrot? It's orange!"
         },
         {
           "id": "purple",
@@ -733,7 +753,11 @@
           "fa1": "بنفش",
           "fa2": "گل بنفش!",
           "fa3": "گل بنفشه!",
-          "faPron": "پِرپُل"
+          "faPron": "پِرپُل",
+          "q4": "What color is this flower?",
+          "a4": "It's purple!",
+          "fa4": "این گل چه رنگی است؟ — بنفش است!",
+          "en4": "What color is this flower? It's purple!"
         },
         {
           "id": "pink",
@@ -744,7 +768,11 @@
           "fa1": "صورتی",
           "fa2": "لباس صورتی!",
           "fa3": "یه لباس صورتی داره!",
-          "faPron": "پینک"
+          "faPron": "پینک",
+          "q4": "What color is her dress?",
+          "a4": "It's pink!",
+          "fa4": "لباسش چه رنگی است؟ — صورتی است!",
+          "en4": "What color is her dress? It's pink!"
         },
         {
           "id": "black",
@@ -755,7 +783,11 @@
           "fa1": "مشکی",
           "fa2": "گربهٔ مشکی!",
           "fa3": "به گربهٔ مشکی نگاه کن!",
-          "faPron": "بلاک"
+          "faPron": "بلاک",
+          "q4": "What color is the cat?",
+          "a4": "It's black!",
+          "fa4": "گربه چه رنگی است؟ — مشکی است!",
+          "en4": "What color is the cat? It's black!"
         }
       ]
     },
@@ -783,7 +815,11 @@
           "fa1": "دایره",
           "fa2": "دایرهٔ گرد!",
           "fa3": "یه دایرهٔ گرد بکش!",
-          "faPron": "سِرکِل"
+          "faPron": "سِرکِل",
+          "q4": "What shape is this?",
+          "a4": "It's a circle!",
+          "fa4": "این چه شکلی است؟ — دایره است!",
+          "en4": "What shape is this? It's a circle!"
         },
         {
           "id": "square",
@@ -794,7 +830,11 @@
           "fa1": "مربع",
           "fa2": "مربع سبز!",
           "fa3": "مربع سبزه!",
-          "faPron": "اِسکوئِر"
+          "faPron": "اِسکوئِر",
+          "q4": "Is the square green?",
+          "a4": "Yes, it's green!",
+          "fa4": "مربع سبز است؟ — بله، سبز است!",
+          "en4": "Is the square green? Yes, it's green!"
         },
         {
           "id": "triangle",
@@ -805,7 +845,11 @@
           "fa1": "مثلث",
           "fa2": "مثلث نارنجی!",
           "fa3": "این یه مثلث نارنجیه!",
-          "faPron": "ترای‌اَنگِل"
+          "faPron": "ترای‌اَنگِل",
+          "q4": "How many sides has a triangle?",
+          "a4": "It has three sides!",
+          "fa4": "مثلث چند ضلع دارد؟ — سه ضلع دارد!",
+          "en4": "How many sides has a triangle? It has three sides!"
         },
         {
           "id": "star",
@@ -816,7 +860,11 @@
           "fa1": "ستاره",
           "fa2": "ستارهٔ بنفش!",
           "fa3": "یه ستارهٔ بنفش می‌بینم!",
-          "faPron": "اِستار"
+          "faPron": "اِستار",
+          "q4": "What do you see?",
+          "a4": "I see a purple star!",
+          "fa4": "چه می‌بینی؟ — یک ستارهٔ بنفش می‌بینم!",
+          "en4": "What do you see? I see a purple star!"
         },
         {
           "id": "heart",
@@ -827,7 +875,11 @@
           "fa1": "قلب",
           "fa2": "قلب صورتی!",
           "fa3": "یه قلب صورتی دارم!",
-          "faPron": "هارت"
+          "faPron": "هارت",
+          "q4": "Do you have a heart?",
+          "a4": "Yes, I have a pink heart!",
+          "fa4": "قلب داری؟ — بله، یک قلب صورتی دارم!",
+          "en4": "Do you have a heart? Yes, I have a pink heart!"
         },
         {
           "id": "rectangle",
@@ -838,7 +890,11 @@
           "fa1": "مستطیل",
           "fa2": "مستطیل بلند!",
           "fa3": "یه مستطیل بلنده!",
-          "faPron": "رِکتَنگِل"
+          "faPron": "رِکتَنگِل",
+          "q4": "Is it a rectangle?",
+          "a4": "Yes, it's long!",
+          "fa4": "مستطیل است؟ — بله، بلند است!",
+          "en4": "Is it a rectangle? Yes, it's long!"
         },
         {
           "id": "diamond",
@@ -849,7 +905,11 @@
           "fa1": "لوزی",
           "fa2": "لوزی طلایی!",
           "fa3": "یه لوزی طلاییه!",
-          "faPron": "دای‌مِند"
+          "faPron": "دای‌مِند",
+          "q4": "What shape is it?",
+          "a4": "It's a gold diamond!",
+          "fa4": "چه شکلی است؟ — لوزی طلایی است!",
+          "en4": "What shape is it? It's a gold diamond!"
         },
         {
           "id": "oval",
@@ -860,7 +920,11 @@
           "fa1": "بیضی",
           "fa2": "بیضی قهوه‌ای!",
           "fa3": "تخم‌مرغ یه بیضیه!",
-          "faPron": "اُوِل"
+          "faPron": "اُوِل",
+          "q4": "Is an egg an oval?",
+          "a4": "Yes, eggs are ovals!",
+          "fa4": "تخم‌مرغ بیضی است؟ — بله، تخم‌مرغ‌ها بیضی‌اند!",
+          "en4": "Is an egg an oval? Yes, eggs are ovals!"
         }
       ]
     },
@@ -888,7 +952,11 @@
           "fa1": "گربه",
           "fa2": "گربهٔ خواب‌آلود!",
           "fa3": "گربه خوابش میاد!",
-          "faPron": "کَت"
+          "faPron": "کَت",
+          "q4": "Where is the cat?",
+          "a4": "The cat is sleepy.",
+          "fa4": "گربه کجاست؟ — گربه خواب‌آلود است.",
+          "en4": "Where is the cat? The cat is sleepy."
         },
         {
           "id": "dog",
@@ -899,7 +967,11 @@
           "fa1": "سگ",
           "fa2": "سگ شاد!",
           "fa3": "سگ می‌گه ووف!",
-          "faPron": "داگ"
+          "faPron": "داگ",
+          "q4": "What does the dog say?",
+          "a4": "The dog says woof!",
+          "fa4": "سگ چه می‌گوید؟ — ووف!",
+          "en4": "What does the dog say? The dog says woof!"
         },
         {
           "id": "duck",
@@ -910,7 +982,11 @@
           "fa1": "اردک",
           "fa2": "اردک زرد!",
           "fa3": "اردک می‌تونه شنا کنه!",
-          "faPron": "داک"
+          "faPron": "داک",
+          "q4": "Can the duck swim?",
+          "a4": "Yes, it can swim!",
+          "fa4": "اردک می‌تواند شنا کند؟ — بله!",
+          "en4": "Can the duck swim? Yes, it can swim!"
         },
         {
           "id": "rabbit",
@@ -921,7 +997,11 @@
           "fa1": "خرگوش",
           "fa2": "خرگوش تندرو!",
           "fa3": "مثل خرگوش بپر!",
-          "faPron": "رَبیت"
+          "faPron": "رَبیت",
+          "q4": "Can the rabbit hop?",
+          "a4": "Yes, it hops fast!",
+          "fa4": "خرگوش می‌تواند بپرد؟ — بله، تند می‌پرد!",
+          "en4": "Can the rabbit hop? Yes, it hops fast!"
         },
         {
           "id": "fish",
@@ -932,7 +1012,11 @@
           "fa1": "ماهی",
           "fa2": "ماهی کوچولو!",
           "fa3": "ماهی خیلی سریع شنا می‌کنه!",
-          "faPron": "فیش"
+          "faPron": "فیش",
+          "q4": "Can the fish swim fast?",
+          "a4": "Yes, it swims fast!",
+          "fa4": "ماهی تند شنا می‌کند؟ — بله!",
+          "en4": "Can the fish swim fast? Yes, it swims fast!"
         },
         {
           "id": "bird",
@@ -943,7 +1027,11 @@
           "fa1": "پرنده",
           "fa2": "پرندهٔ آوازخوان!",
           "fa3": "پرنده می‌تونه آواز بخونه!",
-          "faPron": "بِرد"
+          "faPron": "بِرد",
+          "q4": "What can the bird do?",
+          "a4": "It can sing!",
+          "fa4": "پرنده چه کار می‌کند؟ — آواز می‌خواند!",
+          "en4": "What can the bird do? It can sing!"
         },
         {
           "id": "cow",
@@ -954,7 +1042,11 @@
           "fa1": "گاو",
           "fa2": "گاو بزرگ!",
           "fa3": "گاو می‌گه موو!",
-          "faPron": "کاو"
+          "faPron": "کاو",
+          "q4": "What does the cow say?",
+          "a4": "The cow says moo!",
+          "fa4": "گاو چه می‌گوید؟ — موو!",
+          "en4": "What does the cow say? The cow says moo!"
         },
         {
           "id": "bear",
@@ -965,7 +1057,11 @@
           "fa1": "خرس",
           "fa2": "خرس قهوه‌ای!",
           "fa3": "خرس قهوه‌ای‌ام رو دوست دارم!",
-          "faPron": "بِر"
+          "faPron": "بِر",
+          "q4": "Do you like your bear?",
+          "a4": "Yes, I like my brown bear!",
+          "fa4": "خرست را دوست داری؟ — بله، خرس قهوه‌ای‌ام را دوست دارم!",
+          "en4": "Do you like your bear? Yes, I like my brown bear!"
         }
       ]
     },
@@ -993,7 +1089,11 @@
           "fa1": "سیب",
           "fa2": "سیب خوشمزه!",
           "fa3": "سیب‌های قرمز رو دوست دارم!",
-          "faPron": "اَپِل"
+          "faPron": "اَپِل",
+          "q4": "Do you like apples?",
+          "a4": "Yes, I like red apples!",
+          "fa4": "سیب دوست داری؟ — بله، سیب‌های قرمز را دوست دارم!",
+          "en4": "Do you like apples? Yes, I like red apples!"
         },
         {
           "id": "milk",
@@ -1004,7 +1104,11 @@
           "fa1": "شیر",
           "fa2": "شیر سرد!",
           "fa3": "لطفاً شیر می‌خوام!",
-          "faPron": "میلک"
+          "faPron": "میلک",
+          "q4": "Do you want milk?",
+          "a4": "Yes, cold milk, please!",
+          "fa4": "شیر می‌خواهی؟ — بله، لطفاً شیر سرد!",
+          "en4": "Do you want milk? Yes, cold milk, please!"
         },
         {
           "id": "bread",
@@ -1015,7 +1119,11 @@
           "fa1": "نان",
           "fa2": "نان گرم!",
           "fa3": "صبحونه نان می‌خورم!",
-          "faPron": "بِرِد"
+          "faPron": "بِرِد",
+          "q4": "What do you eat for breakfast?",
+          "a4": "I eat bread for breakfast!",
+          "fa4": "صبحانه چه می‌خوری؟ — صبحانه نان می‌خورم!",
+          "en4": "What do you eat for breakfast? I eat bread for breakfast!"
         },
         {
           "id": "water",
@@ -1026,7 +1134,11 @@
           "fa1": "آب",
           "fa2": "آب خنک!",
           "fa3": "می‌شه لطفاً آب بدی؟",
-          "faPron": "واتِر"
+          "faPron": "واتِر",
+          "q4": "May I have water?",
+          "a4": "Yes, here is your water!",
+          "fa4": "می‌شود آب بدهم؟ — بله، این هم آب تو!",
+          "en4": "May I have water? Yes, here is your water!"
         },
         {
           "id": "egg",
@@ -1037,7 +1149,11 @@
           "fa1": "تخم‌مرغ",
           "fa2": "تخم‌مرغ آب‌پز!",
           "fa3": "یه تخم‌مرغ آب‌پز می‌خوام!",
-          "faPron": "اِگ"
+          "faPron": "اِگ",
+          "q4": "Do you want an egg?",
+          "a4": "Yes, a boiled egg, please!",
+          "fa4": "تخم‌مرغ می‌خواهی؟ — بله، لطفاً یک تخم‌مرغ آب‌پز!",
+          "en4": "Do you want an egg? Yes, a boiled egg, please!"
         },
         {
           "id": "banana",
@@ -1048,7 +1164,11 @@
           "fa1": "موز",
           "fa2": "موز خوشمزه!",
           "fa3": "موز زرده!",
-          "faPron": "بَنانا"
+          "faPron": "بَنانا",
+          "q4": "Is the banana yellow?",
+          "a4": "Yes, the banana is yellow!",
+          "fa4": "موز زرد است؟ — بله، موز زرد است!",
+          "en4": "Is the banana yellow? Yes, the banana is yellow!"
         },
         {
           "id": "juice",
@@ -1059,7 +1179,11 @@
           "fa1": "آب‌میوه",
           "fa2": "آب‌پرتقال!",
           "fa3": "آب‌پرتقال رو دوست دارم!",
-          "faPron": "جوس"
+          "faPron": "جوس",
+          "q4": "What juice do you like?",
+          "a4": "I like orange juice!",
+          "fa4": "چه آبی‌میوه‌ای دوست داری؟ — آب‌پرتقال دوست دارم!",
+          "en4": "What juice do you like? I like orange juice!"
         },
         {
           "id": "cake",
@@ -1070,7 +1194,11 @@
           "fa1": "کیک",
           "fa2": "کیک تولد!",
           "fa3": "این کیک تولده!",
-          "faPron": "کِیک"
+          "faPron": "کِیک",
+          "q4": "Is this a birthday cake?",
+          "a4": "Yes, it's a birthday cake!",
+          "fa4": "این کیک تولد است؟ — بله، کیک تولد است!",
+          "en4": "Is this a birthday cake? Yes, it's a birthday cake!"
         }
       ]
     },
@@ -1099,7 +1227,11 @@
           "fa1": "سرسره",
           "fa2": "سرسرهٔ تند!",
           "fa3": "بیا از سرسره سُر بخوریم!",
-          "faPron": "اِسلاید"
+          "faPron": "اِسلاید",
+          "q4": "What can we do on the slide?",
+          "a4": "Let's go down the slide!",
+          "fa4": "روی سرسره چه کار کنیم؟ — بیا از سرسره سُر بخوریم!",
+          "en4": "What can we do on the slide? Let's go down the slide!"
         },
         {
           "id": "swing",
@@ -1111,7 +1243,11 @@
           "fa1": "تاب",
           "fa2": "تاب بلند!",
           "fa3": "من خیلی بالا تاب می‌خورم!",
-          "faPron": "اِسوینگ"
+          "faPron": "اِسوینگ",
+          "q4": "Do you like the swing?",
+          "a4": "Yes, I swing very high!",
+          "fa4": "تاب دوست داری؟ — بله، خیلی بالا تاب می‌خورم!",
+          "en4": "Do you like the swing? Yes, I swing very high!"
         },
         {
           "id": "seesaw",
@@ -1123,7 +1259,11 @@
           "fa1": "الاکلنگ",
           "fa2": "الاکلنگ بامزه!",
           "fa3": "بیا روی الاکلنگ بازی کنیم!",
-          "faPron": "سی‌سو"
+          "faPron": "سی‌سو",
+          "q4": "What is this?",
+          "a4": "It's a seesaw!",
+          "fa4": "این چیست؟ — الاکلنگ است!",
+          "en4": "What is this? It's a seesaw!"
         },
         {
           "id": "balloon",
@@ -1134,7 +1274,11 @@
           "fa1": "بادکنک",
           "fa2": "بادکنک قرمز!",
           "fa3": "یه بادکنک قرمز دارم!",
-          "faPron": "بَلون"
+          "faPron": "بَلون",
+          "q4": "What balloon do you have?",
+          "a4": "I have a red balloon!",
+          "fa4": "چه بادکنکی داری؟ — یک بادکنک قرمز دارم!",
+          "en4": "What balloon do you have? I have a red balloon!"
         },
         {
           "id": "carousel",
@@ -1145,7 +1289,11 @@
           "fa1": "چرخ‌فلک",
           "fa2": "چرخ‌فلک شاد!",
           "fa3": "سوار چرخ‌فلک می‌شم!",
-          "faPron": "کَرُوسِل"
+          "faPron": "کَرُوسِل",
+          "q4": "Do you like the carousel?",
+          "a4": "Yes, I ride the merry-go-round!",
+          "fa4": "چرخ‌فلک دوست داری؟ — بله، سوار چرخ‌فلک می‌شوم!",
+          "en4": "Do you like the carousel? Yes, I ride the merry-go-round!"
         },
         {
           "id": "kite",
@@ -1157,7 +1305,11 @@
           "fa1": "بادبادک",
           "fa2": "بادبادک بلند!",
           "fa3": "بادبادکم بالا می‌پره!",
-          "faPron": "کایت"
+          "faPron": "کایت",
+          "q4": "Where is your kite?",
+          "a4": "My kite flies high!",
+          "fa4": "بادبادکت کجاست؟ — بادبادکم بالا می‌پرد!",
+          "en4": "Where is your kite? My kite flies high!"
         },
         {
           "id": "icecream",
@@ -1168,7 +1320,11 @@
           "fa1": "بستنی",
           "fa2": "بستنی خوشمزه!",
           "fa3": "بستنی رو دوست دارم!",
-          "faPron": "آیس‌کریم"
+          "faPron": "آیس‌کریم",
+          "q4": "Do you like ice cream?",
+          "a4": "Yes, I love ice cream!",
+          "fa4": "بستنی دوست داری؟ — بله، بستنی را دوست دارم!",
+          "en4": "Do you like ice cream? Yes, I love ice cream!"
         },
         {
           "id": "sandbox",
@@ -1179,7 +1335,11 @@
           "fa1": "جعبه‌شنی",
           "fa2": "جعبه‌شنی بزرگ!",
           "fa3": "توی جعبه‌شنی بازی می‌کنم!",
-          "faPron": "سَندباکس"
+          "faPron": "سَندباکس",
+          "q4": "Where do you play?",
+          "a4": "I play in the sandbox!",
+          "fa4": "کجا بازی می‌کنی؟ — در جعبه‌شنی بازی می‌کنم!",
+          "en4": "Where do you play? I play in the sandbox!"
         }
       ]
     },
@@ -1207,7 +1367,11 @@
           "fa1": "خوشحال",
           "fa2": "صورت خندان!",
           "fa3": "من خوشحالم!",
-          "faPron": "هَپی"
+          "faPron": "هَپی",
+          "q4": "How do you feel?",
+          "a4": "I'm happy!",
+          "fa4": "چه حالی داری؟ — من خوشحالم!",
+          "en4": "How do you feel? I'm happy!"
         },
         {
           "id": "sleepy",
@@ -1218,7 +1382,11 @@
           "fa1": "خواب‌آلود",
           "fa2": "خیلی خواب‌آلود!",
           "fa3": "الان خوابم میاد!",
-          "faPron": "اِسلیپی"
+          "faPron": "اِسلیپی",
+          "q4": "Are you sleepy?",
+          "a4": "Yes, I'm sleepy now!",
+          "fa4": "خوابت می‌آید؟ — بله، الان خوابم می‌آید!",
+          "en4": "Are you sleepy? Yes, I'm sleepy now!"
         },
         {
           "id": "sad",
@@ -1229,7 +1397,11 @@
           "fa1": "غمگین",
           "fa2": "صورت غمگین!",
           "fa3": "غمگین نباش!",
-          "faPron": "سَد"
+          "faPron": "سَد",
+          "q4": "Are you sad?",
+          "a4": "No, don't be sad!",
+          "fa4": "غمگینی؟ — نه، غمگین نباش!",
+          "en4": "Are you sad? No, don't be sad!"
         },
         {
           "id": "laugh",
@@ -1240,7 +1412,11 @@
           "fa1": "خندیدن",
           "fa2": "خندهٔ بامزه!",
           "fa3": "ما بلند می‌خندیم!",
-          "faPron": "لاف"
+          "faPron": "لاف",
+          "q4": "What do you do?",
+          "a4": "We laugh out loud!",
+          "fa4": "چه کار می‌کنید؟ — بلند می‌خندیم!",
+          "en4": "What do you do? We laugh out loud!"
         },
         {
           "id": "jump",
@@ -1251,7 +1427,11 @@
           "fa1": "پریدن",
           "fa2": "بلند بپر!",
           "fa3": "بیا بلند بپریم!",
-          "faPron": "جامپ"
+          "faPron": "جامپ",
+          "q4": "Can you jump?",
+          "a4": "Yes, I jump high!",
+          "fa4": "می‌توانی بپری؟ — بله، بلند می‌پرم!",
+          "en4": "Can you jump? Yes, I jump high!"
         },
         {
           "id": "dance",
@@ -1262,7 +1442,11 @@
           "fa1": "رقصیدن",
           "fa2": "جشن رقص!",
           "fa3": "بیا برقصیم و بخونیم!",
-          "faPron": "دَنس"
+          "faPron": "دَنس",
+          "q4": "Do you like to dance?",
+          "a4": "Yes, let's dance and sing!",
+          "fa4": "رقصیدن دوست داری؟ — بله، بیا برقصیم و بخوانیم!",
+          "en4": "Do you like to dance? Yes, let's dance and sing!"
         },
         {
           "id": "run",
@@ -1273,7 +1457,11 @@
           "fa1": "دویدن",
           "fa2": "تند بدو!",
           "fa3": "من می‌تونم سریع بدوم!",
-          "faPron": "ران"
+          "faPron": "ران",
+          "q4": "Can you run fast?",
+          "a4": "Yes, I can run fast!",
+          "fa4": "می‌توانی تند بدوی؟ — بله، تند می‌دوم!",
+          "en4": "Can you run fast? Yes, I can run fast!"
         },
         {
           "id": "hug",
@@ -1284,7 +1472,11 @@
           "fa1": "بغل کردن",
           "fa2": "بغل بزرگ!",
           "fa3": "یه بغل بزرگ لازم دارم!",
-          "faPron": "هاگ"
+          "faPron": "هاگ",
+          "q4": "What do you need?",
+          "a4": "I need a big hug!",
+          "fa4": "چه لازم داری؟ — یک بغل بزرگ لازم دارم!",
+          "en4": "What do you need? I need a big hug!"
         }
       ]
     },
@@ -1312,7 +1504,11 @@
           "fa1": "خانه",
           "fa2": "خانهٔ شاد!",
           "fa3": "این خونهٔ شاد منه!",
-          "faPron": "هاوس"
+          "faPron": "هاوس",
+          "q4": "Where do you live?",
+          "a4": "I live in this happy house!",
+          "fa4": "کجا زندگی می‌کنی؟ — در این خانهٔ شاد زندگی می‌کنم!",
+          "en4": "Where do you live? I live in this happy house!"
         },
         {
           "id": "bed",
@@ -1323,7 +1519,11 @@
           "fa1": "تخت‌خواب",
           "fa2": "تخت نرم!",
           "fa3": "می‌پرم روی تخت‌خوابم!",
-          "faPron": "بِد"
+          "faPron": "بِد",
+          "q4": "Where do you sleep?",
+          "a4": "I sleep in my bed!",
+          "fa4": "کجا می‌خوابی؟ — در تختم می‌خوابم!",
+          "en4": "Where do you sleep? I sleep in my bed!"
         },
         {
           "id": "door",
@@ -1334,7 +1534,11 @@
           "fa1": "در",
           "fa2": "درِ باز!",
           "fa3": "لطفاً در رو باز کن!",
-          "faPron": "دور"
+          "faPron": "دور",
+          "q4": "Can you open the door?",
+          "a4": "Yes, I open the door!",
+          "fa4": "می‌توانی در را باز کنی؟ — بله، در را باز می‌کنم!",
+          "en4": "Can you open the door? Yes, I open the door!"
         },
         {
           "id": "chair",
@@ -1345,7 +1549,11 @@
           "fa1": "صندلی",
           "fa2": "صندلی کوچولو!",
           "fa3": "روی صندلی بشین!",
-          "faPron": "چِر"
+          "faPron": "چِر",
+          "q4": "Where do you sit?",
+          "a4": "I sit on the chair!",
+          "fa4": "کجا می‌نشینی؟ — روی صندلی می‌نشینم!",
+          "en4": "Where do you sit? I sit on the chair!"
         },
         {
           "id": "ball",
@@ -1356,7 +1564,11 @@
           "fa1": "توپ",
           "fa2": "توپ بزرگ!",
           "fa3": "توپ رو به من بنداز!",
-          "faPron": "بال"
+          "faPron": "بال",
+          "q4": "What do you do with the ball?",
+          "a4": "Throw the ball to me!",
+          "fa4": "با توپ چه کار می‌کنی؟ — توپ را به من بینداز!",
+          "en4": "What do you do with the ball? Throw the ball to me!"
         },
         {
           "id": "teddy",
@@ -1367,7 +1579,11 @@
           "fa1": "عروسک خرس",
           "fa2": "خرس نرم و ناز!",
           "fa3": "عروسک خرسمو بغل می‌کنم!",
-          "faPron": "تِدی"
+          "faPron": "تِدی",
+          "q4": "What do you hug?",
+          "a4": "I hug my teddy bear!",
+          "fa4": "چه چیزی را بغل می‌کنی؟ — عروسک خرس را بغل می‌کنم!",
+          "en4": "What do you hug? I hug my teddy bear!"
         },
         {
           "id": "toytrain",
@@ -1378,7 +1594,11 @@
           "fa1": "قطار",
           "fa2": "قطار چوچو!",
           "fa3": "قطار می‌گه چوچو!",
-          "faPron": "تِرِین"
+          "faPron": "تِرِین",
+          "q4": "What does the train say?",
+          "a4": "The train says choo-choo!",
+          "fa4": "قطار چه می‌گوید؟ — چوچو!",
+          "en4": "What does the train say? The train says choo-choo!"
         },
         {
           "id": "blocks",
@@ -1389,7 +1609,11 @@
           "fa1": "مکعب‌ها",
           "fa2": "مکعب‌چینی!",
           "fa3": "بیا با مکعب‌ها بسازیم!",
-          "faPron": "بلاکس"
+          "faPron": "بلاکس",
+          "q4": "What do you build?",
+          "a4": "I build with blocks!",
+          "fa4": "چه می‌سازی؟ — با مکعب‌ها می‌سازم!",
+          "en4": "What do you build? I build with blocks!"
         }
       ]
     },
@@ -1417,7 +1641,11 @@
           "fa1": "یک",
           "fa2": "یک خورشید!",
           "fa3": "یه خورشید می‌بینم!",
-          "faPron": "وان"
+          "faPron": "وان",
+          "q4": "How many suns do you see?",
+          "a4": "I see one sun!",
+          "fa4": "چند خورشید می‌بینی؟ — یک خورشید می‌بینم!",
+          "en4": "How many suns do you see? I see one sun!"
         },
         {
           "id": "two",
@@ -1428,7 +1656,11 @@
           "fa1": "دو",
           "fa2": "دو گربه!",
           "fa3": "دو گربه می‌بینم!",
-          "faPron": "تو"
+          "faPron": "تو",
+          "q4": "How many cats do you see?",
+          "a4": "I see two cats!",
+          "fa4": "چند گربه می‌بینی؟ — دو گربه می‌بینم!",
+          "en4": "How many cats do you see? I see two cats!"
         },
         {
           "id": "three",
@@ -1439,7 +1671,11 @@
           "fa1": "سه",
           "fa2": "سه اردک!",
           "fa3": "سه اردک می‌بینم!",
-          "faPron": "ثری"
+          "faPron": "ثری",
+          "q4": "How many ducks are there?",
+          "a4": "There are three ducks!",
+          "fa4": "چند اردک آنجاست؟ — سه اردک است!",
+          "en4": "How many ducks are there? There are three ducks!"
         },
         {
           "id": "four",
@@ -1450,7 +1686,11 @@
           "fa1": "چهار",
           "fa2": "چهار ستاره!",
           "fa3": "چهار ستاره می‌بینم!",
-          "faPron": "فور"
+          "faPron": "فور",
+          "q4": "How many stars are there?",
+          "a4": "There are four stars!",
+          "fa4": "چند ستاره آنجاست؟ — چهار ستاره است!",
+          "en4": "How many stars are there? There are four stars!"
         },
         {
           "id": "five",
@@ -1461,7 +1701,11 @@
           "fa1": "پنج",
           "fa2": "پنج انگشت!",
           "fa3": "پنج تا انگشت دارم!",
-          "faPron": "فایو"
+          "faPron": "فایو",
+          "q4": "How many fingers do you have?",
+          "a4": "I have five fingers!",
+          "fa4": "چند انگشت داری؟ — پنج انگشت دارم!",
+          "en4": "How many fingers do you have? I have five fingers!"
         },
         {
           "id": "six",
@@ -1472,7 +1716,11 @@
           "fa1": "شش",
           "fa2": "شش بادکنک!",
           "fa3": "شش بادکنک می‌شمارم!",
-          "faPron": "سیکس"
+          "faPron": "سیکس",
+          "q4": "How many balloons are there?",
+          "a4": "There are six balloons!",
+          "fa4": "چند بادکنک است؟ — شش بادکنک است!",
+          "en4": "How many balloons are there? There are six balloons!"
         },
         {
           "id": "seven",
@@ -1483,7 +1731,11 @@
           "fa1": "هفت",
           "fa2": "هفت شکلات!",
           "fa3": "هفت شکلات می‌شمارم!",
-          "faPron": "سِوِن"
+          "faPron": "سِوِن",
+          "q4": "How many candies are there?",
+          "a4": "There are seven candies!",
+          "fa4": "چند شکلات است؟ — هفت شکلات است!",
+          "en4": "How many candies are there? There are seven candies!"
         },
         {
           "id": "eight",
@@ -1494,7 +1746,11 @@
           "fa1": "هشت",
           "fa2": "هشت سیب!",
           "fa3": "هشت سیب می‌شمارم!",
-          "faPron": "اِیت"
+          "faPron": "اِیت",
+          "q4": "How many apples are there?",
+          "a4": "There are eight apples!",
+          "fa4": "چند سیب است؟ — هشت سیب است!",
+          "en4": "How many apples are there? There are eight apples!"
         }
       ]
     },
@@ -1522,7 +1778,11 @@
           "fa1": "کلاه",
           "fa2": "کلاه قرمز!",
           "fa3": "من یه کلاه قرمز می‌ذارم!",
-          "faPron": "هَت"
+          "faPron": "هَت",
+          "q4": "What do you wear?",
+          "a4": "I wear a red hat!",
+          "fa4": "چه می‌پوشی؟ — یک کلاه قرمز می‌گذارم!",
+          "en4": "What do you wear? I wear a red hat!"
         },
         {
           "id": "shoes",
@@ -1533,7 +1793,11 @@
           "fa1": "کفش",
           "fa2": "کفش نو!",
           "fa3": "کفش‌هام رو می‌پوشم!",
-          "faPron": "شوز"
+          "faPron": "شوز",
+          "q4": "What do you put on?",
+          "a4": "I put on my shoes!",
+          "fa4": "چه می‌پوشی؟ — کفش‌هایم را می‌پوشم!",
+          "en4": "What do you put on? I put on my shoes!"
         },
         {
           "id": "shirt",
@@ -1544,7 +1808,11 @@
           "fa1": "پیراهن",
           "fa2": "پیراهن آبی!",
           "fa3": "من یه پیراهن آبی می‌پوشم!",
-          "faPron": "شِرت"
+          "faPron": "شِرت",
+          "q4": "What color is your shirt?",
+          "a4": "It's blue!",
+          "fa4": "پیراهنت چه رنگی است؟ — آبی است!",
+          "en4": "What color is your shirt? It's blue!"
         },
         {
           "id": "socks",
@@ -1555,7 +1823,11 @@
           "fa1": "جوراب",
           "fa2": "جوراب گرم!",
           "fa3": "این جوراب‌ها گرم‌اند!",
-          "faPron": "ساکس"
+          "faPron": "ساکس",
+          "q4": "Are your socks warm?",
+          "a4": "Yes, my socks are warm!",
+          "fa4": "جوراب‌هایت گرم است؟ — بله، جوراب‌هایم گرم است!",
+          "en4": "Are your socks warm? Yes, my socks are warm!"
         },
         {
           "id": "dress",
@@ -1566,7 +1838,11 @@
           "fa1": "لباس",
           "fa2": "لباس قشنگ!",
           "fa3": "او یه لباس قشنگ پوشیده!",
-          "faPron": "دِرِس"
+          "faPron": "دِرِس",
+          "q4": "What does she wear?",
+          "a4": "She wears a pretty dress!",
+          "fa4": "او چه می‌پوشد؟ — یک لباس قشنگ پوشیده!",
+          "en4": "What does she wear? She wears a pretty dress!"
         },
         {
           "id": "hand",
@@ -1577,7 +1853,11 @@
           "fa1": "دست",
           "fa2": "دو دست!",
           "fa3": "دست‌هات رو بشور!",
-          "faPron": "هَند"
+          "faPron": "هَند",
+          "q4": "What do you do with your hands?",
+          "a4": "I wash my hands!",
+          "fa4": "با دست‌هایت چه می‌کنی؟ — دست‌هایم را می‌شویم!",
+          "en4": "What do you do with your hands? I wash my hands!"
         },
         {
           "id": "eyes",
@@ -1588,7 +1868,11 @@
           "fa1": "چشم‌ها",
           "fa2": "چشم‌های بزرگ!",
           "fa3": "با چشم‌هام می‌بینم!",
-          "faPron": "آیز"
+          "faPron": "آیز",
+          "q4": "What do you see with?",
+          "a4": "I see with my eyes!",
+          "fa4": "با چه می‌بینی؟ — با چشم‌هایم می‌بینم!",
+          "en4": "What do you see with? I see with my eyes!"
         },
         {
           "id": "nose",
@@ -1599,7 +1883,11 @@
           "fa1": "بینی",
           "fa2": "بینی کوچولو!",
           "fa3": "بینیت رو لمس کن!",
-          "faPron": "نوز"
+          "faPron": "نوز",
+          "q4": "Can you touch your nose?",
+          "a4": "Yes, I touch my nose!",
+          "fa4": "می‌توانی بینی‌ات را لمس کنی؟ — بله، بینی‌ام را لمس می‌کنم!",
+          "en4": "Can you touch your nose? Yes, I touch my nose!"
         }
       ]
     },
@@ -1627,7 +1915,11 @@
           "fa1": "مامان",
           "fa2": "مامان من!",
           "fa3": "مامانم رو دوست دارم!",
-          "faPron": "مام"
+          "faPron": "مام",
+          "q4": "Who is she?",
+          "a4": "She is my mom!",
+          "fa4": "او کیست؟ — مامانم است!",
+          "en4": "Who is she? She is my mom!"
         },
         {
           "id": "dad",
@@ -1638,7 +1930,11 @@
           "fa1": "بابا",
           "fa2": "بابای من!",
           "fa3": "بابام قویه!",
-          "faPron": "دَد"
+          "faPron": "دَد",
+          "q4": "Is your dad strong?",
+          "a4": "Yes, my dad is strong!",
+          "fa4": "بابات قوی است؟ — بله، بابام قوی است!",
+          "en4": "Is your dad strong? Yes, my dad is strong!"
         },
         {
           "id": "sister",
@@ -1649,7 +1945,11 @@
           "fa1": "خواهر",
           "fa2": "خواهر من!",
           "fa3": "خواهرم مهربونه!",
-          "faPron": "سیستِر"
+          "faPron": "سیستِر",
+          "q4": "Who is she?",
+          "a4": "She is my sister!",
+          "fa4": "او کیست؟ — خواهرم است!",
+          "en4": "Who is she? She is my sister!"
         },
         {
           "id": "brother",
@@ -1660,7 +1960,11 @@
           "fa1": "برادر",
           "fa2": "برادر من!",
           "fa3": "برادرم می‌تونه بدوه!",
-          "faPron": "برادِر"
+          "faPron": "برادِر",
+          "q4": "Can your brother run?",
+          "a4": "Yes, he can run!",
+          "fa4": "برادرت می‌تواند بدود؟ — بله، می‌تواند!",
+          "en4": "Can your brother run? Yes, he can run!"
         },
         {
           "id": "grandma",
@@ -1671,7 +1975,11 @@
           "fa1": "مادربزرگ",
           "fa2": "مادربزرگ مهربون!",
           "fa3": "مادربزرگم مهربونه!",
-          "faPron": "گرَنماما"
+          "faPron": "گرَنماما",
+          "q4": "Who is she?",
+          "a4": "She is my grandma!",
+          "fa4": "او کیست؟ — مادربزرگم است!",
+          "en4": "Who is she? She is my grandma!"
         },
         {
           "id": "grandpa",
@@ -1682,7 +1990,11 @@
           "fa1": "پدربزرگ",
           "fa2": "پدربزرگ من!",
           "fa3": "پدربزرگم قصه می‌گه!",
-          "faPron": "گرَنپاپا"
+          "faPron": "گرَنپاپا",
+          "q4": "What does grandpa do?",
+          "a4": "He tells stories!",
+          "fa4": "پدربزرگ چه کار می‌کند؟ — قصه می‌گوید!",
+          "en4": "What does grandpa do? He tells stories!"
         },
         {
           "id": "baby",
@@ -1693,7 +2005,11 @@
           "fa1": "نوزاد",
           "fa2": "نوزاد کوچولو!",
           "fa3": "نوزاد خوابیده!",
-          "faPron": "بِیبی"
+          "faPron": "بِیبی",
+          "q4": "What is the baby doing?",
+          "a4": "The baby is sleeping!",
+          "fa4": "نوزاد چه کار می‌کند؟ — نوزاد خوابیده!",
+          "en4": "What is the baby doing? The baby is sleeping!"
         },
         {
           "id": "friend",
@@ -1704,7 +2020,11 @@
           "fa1": "دوست",
           "fa2": "دوست من!",
           "fa3": "تو دوست منی!",
-          "faPron": "فِرِند"
+          "faPron": "فِرِند",
+          "q4": "Who is your friend?",
+          "a4": "You are my friend!",
+          "fa4": "دوستت کیست؟ — تو دوست منی!",
+          "en4": "Who is your friend? You are my friend!"
         }
       ]
     },
@@ -1732,7 +2052,11 @@
           "fa1": "ماشین",
           "fa2": "ماشین تندرو!",
           "fa3": "ماشینم سریع می‌ره!",
-          "faPron": "کار"
+          "faPron": "کار",
+          "q4": "How does your car go?",
+          "a4": "It goes fast!",
+          "fa4": "ماشینت چطور می‌رود؟ — تند می‌رود!",
+          "en4": "How does your car go? It goes fast!"
         },
         {
           "id": "bus",
@@ -1743,7 +2067,11 @@
           "fa1": "اتوبوس",
           "fa2": "اتوبوس بزرگ!",
           "fa3": "اتوبوس بزرگه!",
-          "faPron": "باس"
+          "faPron": "باس",
+          "q4": "Is the bus big?",
+          "a4": "Yes, the bus is big!",
+          "fa4": "اتوبوس بزرگ است؟ — بله، بزرگ است!",
+          "en4": "Is the bus big? Yes, the bus is big!"
         },
         {
           "id": "train",
@@ -1754,7 +2082,11 @@
           "fa1": "قطار",
           "fa2": "قطار بلند!",
           "fa3": "قطار می‌گه چوچو!",
-          "faPron": "تِرِین"
+          "faPron": "تِرِین",
+          "q4": "What does the train say?",
+          "a4": "It goes choo-choo!",
+          "fa4": "قطار چه می‌گوید؟ — چوچو!",
+          "en4": "What does the train say? It goes choo-choo!"
         },
         {
           "id": "plane",
@@ -1765,7 +2097,11 @@
           "fa1": "هواپیما",
           "fa2": "هواپیمای آبی!",
           "fa3": "هواپیما می‌تونه پرواز کنه!",
-          "faPron": "پلِین"
+          "faPron": "پلِین",
+          "q4": "Can the plane fly?",
+          "a4": "Yes, it can fly!",
+          "fa4": "هواپیما می‌تواند پرواز کند؟ — بله!",
+          "en4": "Can the plane fly? Yes, it can fly!"
         },
         {
           "id": "bike",
@@ -1776,7 +2112,11 @@
           "fa1": "دوچرخه",
           "fa2": "دوچرخهٔ من!",
           "fa3": "دوچرخه‌ام رو می‌رونم!",
-          "faPron": "بایک"
+          "faPron": "بایک",
+          "q4": "What do you ride?",
+          "a4": "I ride my bike!",
+          "fa4": "سوار چه می‌شوی؟ — دوچرخه‌ام را می‌رانم!",
+          "en4": "What do you ride? I ride my bike!"
         },
         {
           "id": "boat",
@@ -1787,7 +2127,11 @@
           "fa1": "قایق",
           "fa2": "قایق کوچولو!",
           "fa3": "قایق روی آبه!",
-          "faPron": "بُوت"
+          "faPron": "بُوت",
+          "q4": "Where is the boat?",
+          "a4": "It's on the water!",
+          "fa4": "قایق کجاست؟ — روی آب است!",
+          "en4": "Where is the boat? It's on the water!"
         },
         {
           "id": "truck",
@@ -1798,7 +2142,11 @@
           "fa1": "کامیون",
           "fa2": "کامیون بزرگ!",
           "fa3": "کامیون خیلی بزرگه!",
-          "faPron": "تراک"
+          "faPron": "تراک",
+          "q4": "How big is the truck?",
+          "a4": "The truck is so big!",
+          "fa4": "کامیون چقدر بزرگ است؟ — خیلی بزرگ است!",
+          "en4": "How big is the truck? The truck is so big!"
         },
         {
           "id": "motorbike",
@@ -1809,7 +2157,11 @@
           "fa1": "موتورسیکلت",
           "fa2": "موتورسیکلت تندرو!",
           "fa3": "موتورسیکلت سریع می‌ره!",
-          "faPron": "موتُربایک"
+          "faPron": "موتُربایک",
+          "q4": "How does the motorbike go?",
+          "a4": "It goes fast!",
+          "fa4": "موتورسیکلت چطور می‌رود؟ — تند می‌رود!",
+          "en4": "How does the motorbike go? It goes fast!"
         }
       ]
     },
@@ -1837,7 +2189,11 @@
           "fa1": "خورشید",
           "fa2": "خورشید درخشان!",
           "fa3": "خورشید روشنه!",
-          "faPron": "سان"
+          "faPron": "سان",
+          "q4": "How is the sun?",
+          "a4": "The sun is bright!",
+          "fa4": "خورشید چطور است؟ — روشن است!",
+          "en4": "How is the sun? The sun is bright!"
         },
         {
           "id": "rain",
@@ -1848,7 +2204,11 @@
           "fa1": "باران",
           "fa2": "باران خنک!",
           "fa3": "بارون خنک رو دوست دارم!",
-          "faPron": "رِین"
+          "faPron": "رِین",
+          "q4": "Do you like the rain?",
+          "a4": "Yes, I like the cool rain!",
+          "fa4": "باران دوست داری؟ — بله، باران خنک را دوست دارم!",
+          "en4": "Do you like the rain? Yes, I like the cool rain!"
         },
         {
           "id": "cloud",
@@ -1859,7 +2219,11 @@
           "fa1": "ابر",
           "fa2": "ابر سفید!",
           "fa3": "ابر سفیده!",
-          "faPron": "کلاود"
+          "faPron": "کلاود",
+          "q4": "What color is the cloud?",
+          "a4": "The cloud is white!",
+          "fa4": "ابر چه رنگی است؟ — سفید است!",
+          "en4": "What color is the cloud? The cloud is white!"
         },
         {
           "id": "snow",
@@ -1870,7 +2234,11 @@
           "fa1": "برف",
           "fa2": "برف سرد!",
           "fa3": "توی برف بازی می‌کنم!",
-          "faPron": "اِسنو"
+          "faPron": "اِسنو",
+          "q4": "Where do you play in winter?",
+          "a4": "I play in the snow!",
+          "fa4": "زمستان کجا بازی می‌کنی؟ — در برف بازی می‌کنم!",
+          "en4": "Where do you play in winter? I play in the snow!"
         },
         {
           "id": "rainbow",
@@ -1881,7 +2249,11 @@
           "fa1": "رنگین‌کمان",
           "fa2": "رنگین‌کمان قشنگ!",
           "fa3": "به رنگین‌کمان نگاه کن!",
-          "faPron": "رِین‌بُو"
+          "faPron": "رِین‌بُو",
+          "q4": "What do you see?",
+          "a4": "Look at the rainbow!",
+          "fa4": "چه می‌بینی؟ — به رنگین‌کمان نگاه کن!",
+          "en4": "What do you see? Look at the rainbow!"
         },
         {
           "id": "tree",
@@ -1892,7 +2264,11 @@
           "fa1": "درخت",
           "fa2": "درخت بزرگ!",
           "fa3": "درخته سبزه!",
-          "faPron": "تری"
+          "faPron": "تری",
+          "q4": "What color is the tree?",
+          "a4": "The tree is green!",
+          "fa4": "درخت چه رنگی است؟ — سبز است!",
+          "en4": "What color is the tree? The tree is green!"
         },
         {
           "id": "flower",
@@ -1903,7 +2279,11 @@
           "fa1": "گل",
           "fa2": "گل صورتی!",
           "fa3": "گل بوی خوبی می‌ده!",
-          "faPron": "فلاوِر"
+          "faPron": "فلاوِر",
+          "q4": "How does the flower smell?",
+          "a4": "It smells sweet!",
+          "fa4": "گل چه بویی دارد؟ — بوی شیرین می‌دهد!",
+          "en4": "How does the flower smell? It smells sweet!"
         },
         {
           "id": "wind",
@@ -1914,7 +2294,11 @@
           "fa1": "باد",
           "fa2": "باد آرام!",
           "fa3": "باد آروم می‌وزه!",
-          "faPron": "ویند"
+          "faPron": "ویند",
+          "q4": "How does the wind blow?",
+          "a4": "It blows softly!",
+          "fa4": "باد چطور می‌وزد؟ — آرام می‌وزد!",
+          "en4": "How does the wind blow? It blows softly!"
         }
       ]
     }
