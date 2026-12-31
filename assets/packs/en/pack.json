@@ -6,7 +6,7 @@
   "dir": "ltr",
   "uiLang": "fa",
   "uiDir": "rtl",
-  "version": "4.1.1",
+  "version": "4.1.2",
   "songBase": "assets/songs/",
   "praiseBase": "assets/praise/",
   "praises": [
@@ -55,50 +55,50 @@
     {
       "id": "colors",
       "file": "colors.mp3",
-      "titleEn": "Colors & Shapes",
-      "titleFa": "رنگ‌ها و شکل‌ها",
-      "duration": 40.296,
-      "bytes": 242300,
+      "titleEn": "Colors",
+      "titleFa": "رنگ‌ها",
+      "duration": 48.072,
+      "bytes": 288956,
       "lines": [
         {
-          "en": "Red like an apple, sweet and bright,",
-          "fa": "قرمز مثل یک سیب، شیرین و درخشان،",
-          "start": 5.42
+          "en": "Red, red, red — a red apple, oh so sweet!",
+          "fa": "قرمز، قرمز، قرمز — یه سیب قرمز، چه شیرین!",
+          "start": 0.42
         },
         {
-          "en": "Yellow like the sun that shines so light!",
-          "fa": "زرد مثل خورشید که قشنگ می‌درخشه!",
-          "start": 9.54
+          "en": "Blue, blue, blue — a blue balloon, what a treat!",
+          "fa": "آبی، آبی، آبی — یه بادکنک آبی، چه عالیه!",
+          "start": 5.15
         },
         {
-          "en": "Blue is the sky way up so high,",
-          "fa": "آبی رنگ آسمون اون بالا بالاها،",
-          "start": 14.05
+          "en": "Yellow, yellow, yellow — the sun is shining bright!",
+          "fa": "زرد، زرد، زرد — خورشید چه روشن می‌درخشه!",
+          "start": 10.15
         },
         {
-          "en": "Green is the grass where the bunnies hop by!",
-          "fa": "سبز رنگ چمنه که خرگوشا روش می‌پرن!",
-          "start": 18.54
+          "en": "Green, green, green — a green leaf, what a sight!",
+          "fa": "سبز، سبز، سبز — یه برگ سبز، چه قشنگه!",
+          "start": 16.25
         },
         {
-          "en": "Look around, what can you see?",
-          "fa": "دور و برت رو نگاه کن، چی می‌بینی؟",
-          "start": 22.62
+          "en": "Orange, orange — an orange carrot, munch, munch, munch!",
+          "fa": "نارنجی، نارنجی — یه هویج نارنجی، قرچ، قرچ، قرچ!",
+          "start": 22.4
         },
         {
-          "en": "Colors and shapes for you and me!",
-          "fa": "رنگ‌ها و شکل‌ها برای من و تو!",
-          "start": 26.69
+          "en": "Purple, purple — a purple flower, oh so fine!",
+          "fa": "بنفش، بنفش — یه گل بنفش، چه خوشگله!",
+          "start": 26.85
         },
         {
-          "en": "Circle and triangle, square so neat,",
-          "fa": "دایره و مثلث و مربع مرتب،",
-          "start": 30.75
+          "en": "Pink, pink, pink — a pink dress, twirl and spin!",
+          "fa": "صورتی، صورتی، صورتی — یه لباس صورتی، بچرخ و بچرخ!",
+          "start": 31.5
         },
         {
-          "en": "Learning English is fun and sweet!",
-          "fa": "یادگیری انگلیسی خیلی شیرین و باحاله!",
-          "start": 35.75
+          "en": "Black, black, black — a black cat, meow! Colors, colors, take a bow!",
+          "fa": "مشکی، مشکی، مشکی — یه گربهٔ مشکی، میو! رنگ‌ها، رنگ‌ها، دست بزنید!",
+          "start": 35.25
         }
       ]
     },
