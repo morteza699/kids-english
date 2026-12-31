@@ -1,5 +1,5 @@
 /* انگلیسینو — Service Worker آفلاین‌اول (بدون هیچ درخواست خارجی) */
-const CACHE_NAME = 'kids-english-v3.5';
+const CACHE_NAME = 'kids-english-v3.6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -39,13 +39,19 @@ const PRAISE_ASSETS = [
   './assets/praise/praise-7.mp3',
 ];
 
+/* v3.6: پک زبان انگلیسی (هستهٔ اپ جدا از محتوای زبانی) — پیش‌کش مجزا مثل آهنگ‌ها و تشویق‌ها. */
+const PACK_ASSETS = [
+  './assets/packs/en/pack.json',
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_SHELL)
         .catch(() => {})
         .then(() => Promise.all(SONG_ASSETS.map((url) => cache.add(url).catch(() => {}))))
-        .then(() => Promise.all(PRAISE_ASSETS.map((url) => cache.add(url).catch(() => {})))))
+        .then(() => Promise.all(PRAISE_ASSETS.map((url) => cache.add(url).catch(() => {}))))
+        .then(() => Promise.all(PACK_ASSETS.map((url) => cache.add(url).catch(() => {})))))
       .then(() => self.skipWaiting())
   );
 });

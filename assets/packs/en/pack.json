@@ -1,0 +1,1302 @@
+{
+  "id": "en",
+  "name": "English (US)",
+  "nativeName": "English",
+  "lang": "en",
+  "dir": "ltr",
+  "uiLang": "fa",
+  "uiDir": "rtl",
+  "version": "3.6",
+  "songBase": "assets/songs/",
+  "praiseBase": "assets/praise/",
+  "praises": [
+    {
+      "file": "praise-0.mp3",
+      "en": "Wooow! Great job!",
+      "fa": "وای! عالی انجام دادی!"
+    },
+    {
+      "file": "praise-1.mp3",
+      "en": "Awesome! You did it!",
+      "fa": "معرکه‌ای! تونستی!"
+    },
+    {
+      "file": "praise-2.mp3",
+      "en": "Superstar! Yay!",
+      "fa": "ستارهٔ درخشان! هورا!"
+    },
+    {
+      "file": "praise-3.mp3",
+      "en": "Yay! High five!",
+      "fa": "هورا! بزن قدش!"
+    },
+    {
+      "file": "praise-4.mp3",
+      "en": "Amazing work!",
+      "fa": "کارت فوق‌العاده بود!"
+    },
+    {
+      "file": "praise-5.mp3",
+      "en": "Bravo, champion!",
+      "fa": "آفرین قهرمان!"
+    },
+    {
+      "file": "praise-6.mp3",
+      "en": "Oh yeah! You rock!",
+      "fa": "ایول! محشری!"
+    },
+    {
+      "file": "praise-7.mp3",
+      "en": "Way to go!",
+      "fa": "آفرین، عالی پیش رفتی!"
+    }
+  ],
+  "songs": [
+    {
+      "id": "colors",
+      "file": "colors.mp3",
+      "titleEn": "Colors & Shapes",
+      "titleFa": "رنگ‌ها و شکل‌ها",
+      "duration": 40.296,
+      "bytes": 242300,
+      "lines": [
+        {
+          "en": "Red like an apple, sweet and bright,",
+          "fa": "قرمز مثل یک سیب، شیرین و درخشان،",
+          "start": 5.42
+        },
+        {
+          "en": "Yellow like the sun that shines so light!",
+          "fa": "زرد مثل خورشید که قشنگ می‌درخشه!",
+          "start": 9.54
+        },
+        {
+          "en": "Blue is the sky way up so high,",
+          "fa": "آبی رنگ آسمون اون بالا بالاها،",
+          "start": 14.05
+        },
+        {
+          "en": "Green is the grass where the bunnies hop by!",
+          "fa": "سبز رنگ چمنه که خرگوشا روش می‌پرن!",
+          "start": 18.54
+        },
+        {
+          "en": "Look around, what can you see?",
+          "fa": "دور و برت رو نگاه کن، چی می‌بینی؟",
+          "start": 22.62
+        },
+        {
+          "en": "Colors and shapes for you and me!",
+          "fa": "رنگ‌ها و شکل‌ها برای من و تو!",
+          "start": 26.69
+        },
+        {
+          "en": "Circle and triangle, square so neat,",
+          "fa": "دایره و مثلث و مربع مرتب،",
+          "start": 30.75
+        },
+        {
+          "en": "Learning English is fun and sweet!",
+          "fa": "یادگیری انگلیسی خیلی شیرین و باحاله!",
+          "start": 35.75
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "file": "animals.mp3",
+      "titleEn": "Happy Animals",
+      "titleFa": "حیوانات شاد",
+      "duration": 47.016,
+      "bytes": 282620,
+      "lines": [
+        {
+          "en": "Little cat is sleepy, curling up so small,",
+          "fa": "گربهٔ کوچولو خواب‌آلوده، یه گوشه لولو می‌خوره،",
+          "start": 0.64
+        },
+        {
+          "en": "Happy dog says woof woof, come and play with the ball!",
+          "fa": "سگ شاد می‌گه ووف ووف، بیا با توپ بازی کن!",
+          "start": 5.77
+        },
+        {
+          "en": "Duck can swim so softly, rabbit hops so high,",
+          "fa": "اردک آروم شنا می‌کنه، خرگوش خیلی بالا می‌پره،",
+          "start": 10.65
+        },
+        {
+          "en": "Little fish swims fast, bird can sing and fly!",
+          "fa": "ماهی کوچولو تند شنا می‌کنه، پرنده هم آواز می‌خونه هم پرواز می‌کنه!",
+          "start": 15.63
+        },
+        {
+          "en": "Big cow says moo moo, standing in the green,",
+          "fa": "گاو بزرگ می‌گه موو موو، وسط سبزه‌ها ایستاده،",
+          "start": 20.56
+        },
+        {
+          "en": "Brown bear smiles widely, kindest bear I've seen!",
+          "fa": "خرس قهوه‌ای خیلی خندونه، مهربون‌ترین خرسی که دیدم!",
+          "start": 25.53
+        },
+        {
+          "en": "Animals are singing, happy as can be,",
+          "fa": "حیوون‌ها دارن آواز می‌خونن، خیلی خوشحال و شادن،",
+          "start": 30.91
+        },
+        {
+          "en": "Come and sing together, sing along with me!",
+          "fa": "بیا با هم بخونیم، با من هم‌آواز شو!",
+          "start": 36
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "file": "food.mp3",
+      "titleEn": "Food & Drinks",
+      "titleFa": "خوراکی و نوشیدنی",
+      "duration": 38.568,
+      "bytes": 231932,
+      "lines": [
+        {
+          "en": "Yummy apple, crunchy, sweet,",
+          "fa": "سیب خوشمزه، ترد و شیرین،",
+          "start": 5.7
+        },
+        {
+          "en": "Cold milk makes my morning neat!",
+          "fa": "شیر سرد صبحم رو قشنگ و مرتب می‌کنه!",
+          "start": 9.25
+        },
+        {
+          "en": "Warm bread and egg to start the day,",
+          "fa": "نان گرم و تخم‌مرغ برای شروع روز،",
+          "start": 12.68
+        },
+        {
+          "en": "Cool water helps me run and play!",
+          "fa": "آب خنک کمکم می‌کنه بدوم و بازی کنم!",
+          "start": 16.27
+        },
+        {
+          "en": "Yellow banana, orange juice, too,",
+          "fa": "موز زرد، و آب‌پرتقال هم،",
+          "start": 20.39
+        },
+        {
+          "en": "These yummy foods are good for you!",
+          "fa": "این خوراکی‌های خوشمزه برای تو خوب‌اند!",
+          "start": 23.47
+        },
+        {
+          "en": "Birthday cake and yummy treats,",
+          "fa": "کیک تولد و خوراکی‌های خوشمزه،",
+          "start": 27.18
+        },
+        {
+          "en": "Happy tummy, happy feet!",
+          "fa": "شکم خوشحال، پاهای خوشحال!",
+          "start": 30.57
+        }
+      ]
+    },
+    {
+      "id": "park",
+      "file": "park.mp3",
+      "titleEn": "Park & Playground",
+      "titleFa": "پارک و شهربازی",
+      "duration": 48.576,
+      "bytes": 291980,
+      "lines": [
+        {
+          "en": "Slide goes whoosh and swing goes high,",
+          "fa": "سرسره وووش می‌ره و تاب می‌ره بالا،",
+          "start": 5.98
+        },
+        {
+          "en": "Seesaw up and down we fly!",
+          "fa": "الاکلنگ بالا و پایین، ما پرواز می‌کنیم!",
+          "start": 10.38
+        },
+        {
+          "en": "Round and round the carousel goes,",
+          "fa": "چرخ‌فلک دور و دور می‌چرخه،",
+          "start": 14.69
+        },
+        {
+          "en": "Balloon floats up above our toes!",
+          "fa": "بادکنک می‌ره بالا، بالای پنجه‌های پامون!",
+          "start": 18.94
+        },
+        {
+          "en": "Kite so high up in the blue,",
+          "fa": "بادبادک خیلی بالا توی آبی آسمون،",
+          "start": 23.31
+        },
+        {
+          "en": "Ice cream sweet for me and you!",
+          "fa": "بستنی شیرین برای من و تو!",
+          "start": 27.06
+        },
+        {
+          "en": "Sandbox fun all afternoon,",
+          "fa": "جعبه‌شنی و کلی بازی تا بعدازظهر،",
+          "start": 32.02
+        },
+        {
+          "en": "Park, we love you, come back soon!",
+          "fa": "پارک عزیز، دوستت داریم، زود دوباره برمی‌گردیم!",
+          "start": 36.67
+        }
+      ]
+    },
+    {
+      "id": "feelings",
+      "file": "feelings.mp3",
+      "titleEn": "Feelings & Actions",
+      "titleFa": "احساسات و حرکت",
+      "duration": 48.096,
+      "bytes": 289100,
+      "lines": [
+        {
+          "en": "Happy, happy, jump up high,",
+          "fa": "خوشحال، خوشحال، بلند بپر!",
+          "start": 6.36
+        },
+        {
+          "en": "Sleepy, sleepy, wave goodbye!",
+          "fa": "خواب‌آلود، خواب‌آلود، دست تکون بده، خداحافظ!",
+          "start": 10.87
+        },
+        {
+          "en": "Sad, sad, a little tear,",
+          "fa": "غمگین، غمگین، یه قطره اشک،",
+          "start": 14.83
+        },
+        {
+          "en": "Then we laugh and giggle here!",
+          "fa": "بعدش اینجا می‌خندیم و قهقهه می‌زنیم!",
+          "start": 19.26
+        },
+        {
+          "en": "Dance, dance, all around,",
+          "fa": "برقص، برقص، دور تا دور،",
+          "start": 23.17
+        },
+        {
+          "en": "Run, run, shake the ground!",
+          "fa": "بدو، بدو، زمین رو بلرزون!",
+          "start": 27.39
+        },
+        {
+          "en": "Open arms for a big hug,",
+          "fa": "بغل کن، یه بغل خیلی بزرگ!",
+          "start": 31.68
+        },
+        {
+          "en": "Snuggle close and feel the love!",
+          "fa": "خودتو بچسبون و عشق رو حس کن!",
+          "start": 35.89
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "file": "home.mp3",
+      "titleEn": "Home & Toys",
+      "titleFa": "خانه و اسباب‌بازی",
+      "duration": 38.664,
+      "bytes": 232508,
+      "lines": [
+        {
+          "en": "Welcome to my happy house,",
+          "fa": "به خونهٔ شاد من خوش اومدی،",
+          "start": 3.2
+        },
+        {
+          "en": "Open the door, quiet as a mouse!",
+          "fa": "در رو باز کن، مثل یه موش کوچولو آروم!",
+          "start": 6.22
+        },
+        {
+          "en": "Soft soft bed and little chair,",
+          "fa": "تخت نرم و ناز و یه صندلی کوچولو،",
+          "start": 12.13
+        },
+        {
+          "en": "Big round ball is rolling there!",
+          "fa": "یه توپ بزرگ و گرد داره اونجا قل می‌خوره!",
+          "start": 15.31
+        },
+        {
+          "en": "Teddy bear is soft and sweet,",
+          "fa": "عروسک خرس نرم و بامزه‌ست،",
+          "start": 21.21
+        },
+        {
+          "en": "Train goes choo-choo down the street!",
+          "fa": "قطار می‌گه چوچو، توی خیابون راه می‌افته!",
+          "start": 27.32
+        },
+        {
+          "en": "Blocks go up, one, two, three,",
+          "fa": "مکعب‌ها رو بذار رو هم، یک، دو، سه،",
+          "start": 30.32
+        },
+        {
+          "en": "Build a tower high for you and me!",
+          "fa": "یه برج بلند بساز برای من و تو!",
+          "start": 33.31
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "file": "numbers.mp3",
+      "titleEn": "Numbers & Counting",
+      "titleFa": "اعداد و شمارش",
+      "duration": 47.664,
+      "bytes": 286508,
+      "lines": [
+        {
+          "en": "One, two, three, let's count and see!",
+          "fa": "یک، دو، سه، بیا بشماریم و ببینیم!",
+          "start": 6.24
+        },
+        {
+          "en": "Four, five, six, count with me!",
+          "fa": "چهار، پنج، شش، با من بشمار!",
+          "start": 10.54
+        },
+        {
+          "en": "Seven, eight, nine, ten, hooray!",
+          "fa": "هفت، هشت، نه، ده، هورا!",
+          "start": 14.84
+        },
+        {
+          "en": "Numbers make my happy day!",
+          "fa": "اعداد روزم رو خوشحال می‌کنن!",
+          "start": 19.12
+        },
+        {
+          "en": "One little sun up in the sky,",
+          "fa": "یه خورشید کوچولو توی آسمون،",
+          "start": 23.49
+        },
+        {
+          "en": "Two little birds that fly so high!",
+          "fa": "دو تا پرندهٔ کوچولو که خیلی بالا پرواز می‌کنن!",
+          "start": 27.75
+        },
+        {
+          "en": "Three little ducks go quack, quack, quack,",
+          "fa": "سه تا اردک کوچولو می‌گن کواک، کواک، کواک،",
+          "start": 31.93
+        },
+        {
+          "en": "Now let's count them all right back!",
+          "fa": "حالا بیا برگردیم و همه رو بشماریم!",
+          "start": 36.41
+        }
+      ]
+    },
+    {
+      "id": "clothes",
+      "file": "clothes.mp3",
+      "titleEn": "Clothes & Body",
+      "titleFa": "لباس و بدن",
+      "duration": 48.264,
+      "bytes": 290108,
+      "lines": [
+        {
+          "en": "Put on my hat, it's time to go,",
+          "fa": "کلاهم رو می‌ذارم، وقت رفتنه،",
+          "start": 5.58
+        },
+        {
+          "en": "Shirt so blue, I'm ready, oh!",
+          "fa": "پیراهن آبی، آماده‌ام، اوه!",
+          "start": 9.85
+        },
+        {
+          "en": "Shoes on my feet, socks so warm,",
+          "fa": "کفش توی پام، جوراب‌های گرم،",
+          "start": 14.24
+        },
+        {
+          "en": "Pretty dress for sunny morn!",
+          "fa": "لباس قشنگ برای صبح آفتابی!",
+          "start": 18.73
+        },
+        {
+          "en": "Hand, hand, wave hello to you,",
+          "fa": "دست، دست، برات دست تکون می‌دم، سلام!",
+          "start": 23.03
+        },
+        {
+          "en": "Eyes, eyes, see the flowers too!",
+          "fa": "چشم، چشم، گل‌ها رو هم می‌بینه!",
+          "start": 27.31
+        },
+        {
+          "en": "Nose so little, touch it now,",
+          "fa": "بینی کوچولو، الان لمسش کن،",
+          "start": 31.73
+        },
+        {
+          "en": "All dressed up, take a bow!",
+          "fa": "همه‌چی پوشیده شد، یه تعظیم قشنگ بکن!",
+          "start": 36.19
+        }
+      ]
+    }
+  ],
+  "worlds": [
+    {
+      "id": "colors",
+      "emoji": "🎨",
+      "title": "رنگ‌ها و شکل‌ها",
+      "en": "Colors & Shapes",
+      "chant": [
+        "Twinkle, twinkle, little star,",
+        "How I wonder what you are!"
+      ],
+      "chantFa": "بدرخش، بدرخش، ستارهٔ کوچولو! / چقدر دلم می‌خواد بدونم تو چی هستی!",
+      "wa": "#FFE3E7",
+      "wb": "#FFD9C2",
+      "wd": "#F2B9A6",
+      "ink": "#CF4A5E",
+      "items": [
+        {
+          "id": "red",
+          "emoji": "🔴",
+          "word": "Red",
+          "chunk": "Red ball!",
+          "phrase": "It's a red ball!",
+          "fa1": "قرمز",
+          "fa2": "توپ قرمز!",
+          "fa3": "یه توپ قرمزه!",
+          "faPron": "رِد"
+        },
+        {
+          "id": "blue",
+          "emoji": "🔵",
+          "word": "Blue",
+          "chunk": "Blue star!",
+          "phrase": "I see a blue star!",
+          "fa1": "آبی",
+          "fa2": "ستارهٔ آبی!",
+          "fa3": "یه ستارهٔ آبی می‌بینم!",
+          "faPron": "بلو"
+        },
+        {
+          "id": "yellow",
+          "emoji": "🟡",
+          "word": "Yellow",
+          "chunk": "Yellow sun!",
+          "phrase": "The sun is yellow!",
+          "fa1": "زرد",
+          "fa2": "خورشید زرد!",
+          "fa3": "خورشید زرده!",
+          "faPron": "یِلُو"
+        },
+        {
+          "id": "green",
+          "emoji": "🟢",
+          "word": "Green",
+          "chunk": "Green apple!",
+          "phrase": "I like green apples!",
+          "fa1": "سبز",
+          "fa2": "سیب سبز!",
+          "fa3": "سیب‌های سبز رو دوست دارم!",
+          "faPron": "گرین"
+        },
+        {
+          "id": "star",
+          "emoji": "⭐",
+          "word": "Star",
+          "chunk": "Little star!",
+          "phrase": "It's a little star!",
+          "fa1": "ستاره",
+          "fa2": "ستارهٔ کوچولو!",
+          "fa3": "یه ستارهٔ کوچولوئه!",
+          "faPron": "اِستار"
+        },
+        {
+          "id": "heart",
+          "emoji": "❤️",
+          "word": "Heart",
+          "chunk": "Big heart!",
+          "phrase": "I love you with all my heart!",
+          "fa1": "قلب",
+          "fa2": "قلب بزرگ!",
+          "fa3": "با تمام قلبم دوستت دارم!",
+          "faPron": "هارت"
+        },
+        {
+          "id": "circle",
+          "emoji": "⭕",
+          "word": "Circle",
+          "chunk": "Big circle!",
+          "phrase": "Draw a big circle!",
+          "fa1": "دایره",
+          "fa2": "دایرهٔ بزرگ!",
+          "fa3": "یه دایرهٔ بزرگ بکش!",
+          "faPron": "سِرکِل"
+        },
+        {
+          "id": "triangle",
+          "emoji": "🔺",
+          "word": "Triangle",
+          "chunk": "Little triangle!",
+          "phrase": "This is a triangle!",
+          "fa1": "مثلث",
+          "fa2": "مثلث کوچولو!",
+          "fa3": "این یه مثلثه!",
+          "faPron": "ترای‌اَنگِل"
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "emoji": "🐾",
+      "title": "حیوانات شاد",
+      "en": "Happy Animals",
+      "chant": [
+        "Old MacDonald had a farm, E-I-E-I-O!",
+        "And on his farm he had a cow, E-I-E-I-O!"
+      ],
+      "chantFa": "پیرمرد مک‌دونالد یه مزرعه داشت، ای‌آی‌ای‌آی‌او! / و توی مزرعه‌اش یه گاو داشت، ای‌آی‌ای‌آی‌او!",
+      "wa": "#DFF8EC",
+      "wb": "#C9F2DA",
+      "wd": "#8FD9B4",
+      "ink": "#1E8A63",
+      "items": [
+        {
+          "id": "cat",
+          "emoji": "🐱",
+          "word": "Cat",
+          "chunk": "Sleepy cat!",
+          "phrase": "The cat is sleepy!",
+          "fa1": "گربه",
+          "fa2": "گربهٔ خواب‌آلود!",
+          "fa3": "گربه خوابش میاد!",
+          "faPron": "کَت"
+        },
+        {
+          "id": "dog",
+          "emoji": "🐶",
+          "word": "Dog",
+          "chunk": "Happy dog!",
+          "phrase": "The dog says woof!",
+          "fa1": "سگ",
+          "fa2": "سگ شاد!",
+          "fa3": "سگ می‌گه ووف!",
+          "faPron": "داگ"
+        },
+        {
+          "id": "duck",
+          "emoji": "🦆",
+          "word": "Duck",
+          "chunk": "Yellow duck!",
+          "phrase": "The duck can swim!",
+          "fa1": "اردک",
+          "fa2": "اردک زرد!",
+          "fa3": "اردک می‌تونه شنا کنه!",
+          "faPron": "داک"
+        },
+        {
+          "id": "rabbit",
+          "emoji": "🐰",
+          "word": "Rabbit",
+          "chunk": "Fast rabbit!",
+          "phrase": "Hop like a rabbit!",
+          "fa1": "خرگوش",
+          "fa2": "خرگوش تندرو!",
+          "fa3": "مثل خرگوش بپر!",
+          "faPron": "رَبیت"
+        },
+        {
+          "id": "fish",
+          "emoji": "🐟",
+          "word": "Fish",
+          "chunk": "Little fish!",
+          "phrase": "The fish can swim fast!",
+          "fa1": "ماهی",
+          "fa2": "ماهی کوچولو!",
+          "fa3": "ماهی خیلی سریع شنا می‌کنه!",
+          "faPron": "فیش"
+        },
+        {
+          "id": "bird",
+          "emoji": "🐦",
+          "word": "Bird",
+          "chunk": "Singing bird!",
+          "phrase": "The bird can sing!",
+          "fa1": "پرنده",
+          "fa2": "پرندهٔ آوازخوان!",
+          "fa3": "پرنده می‌تونه آواز بخونه!",
+          "faPron": "بِرد"
+        },
+        {
+          "id": "cow",
+          "emoji": "🐮",
+          "word": "Cow",
+          "chunk": "Big cow!",
+          "phrase": "The cow says moo!",
+          "fa1": "گاو",
+          "fa2": "گاو بزرگ!",
+          "fa3": "گاو می‌گه موو!",
+          "faPron": "کاو"
+        },
+        {
+          "id": "bear",
+          "emoji": "🐻",
+          "word": "Bear",
+          "chunk": "Brown bear!",
+          "phrase": "I like my brown bear!",
+          "fa1": "خرس",
+          "fa2": "خرس قهوه‌ای!",
+          "fa3": "خرس قهوه‌ای‌ام رو دوست دارم!",
+          "faPron": "بِر"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "emoji": "🍎",
+      "title": "خوراکی و نوشیدنی",
+      "en": "Food & Drinks",
+      "chant": [
+        "Pat-a-cake, pat-a-cake, baker's man!",
+        "Bake me a cake as fast as you can!"
+      ],
+      "chantFa": "کیک‌بزنی، کیک‌بزنی، مردِ نانوا! / یه کیک برام بپز، هر چه سریع‌تر که می‌تونی!",
+      "wa": "#E1F3FF",
+      "wb": "#FFEFC2",
+      "wd": "#EBCB8A",
+      "ink": "#2B78B8",
+      "items": [
+        {
+          "id": "apple",
+          "emoji": "🍎",
+          "word": "Apple",
+          "chunk": "Yummy apple!",
+          "phrase": "I like red apples!",
+          "fa1": "سیب",
+          "fa2": "سیب خوشمزه!",
+          "fa3": "سیب‌های قرمز رو دوست دارم!",
+          "faPron": "اَپِل"
+        },
+        {
+          "id": "milk",
+          "emoji": "🥛",
+          "word": "Milk",
+          "chunk": "Cold milk!",
+          "phrase": "I want milk, please!",
+          "fa1": "شیر",
+          "fa2": "شیر سرد!",
+          "fa3": "لطفاً شیر می‌خوام!",
+          "faPron": "میلک"
+        },
+        {
+          "id": "bread",
+          "emoji": "🍞",
+          "word": "Bread",
+          "chunk": "Warm bread!",
+          "phrase": "I eat bread for breakfast!",
+          "fa1": "نان",
+          "fa2": "نان گرم!",
+          "fa3": "صبحونه نان می‌خورم!",
+          "faPron": "بِرِد"
+        },
+        {
+          "id": "water",
+          "emoji": "💧",
+          "word": "Water",
+          "chunk": "Cool water!",
+          "phrase": "May I have water, please?",
+          "fa1": "آب",
+          "fa2": "آب خنک!",
+          "fa3": "می‌شه لطفاً آب بدی؟",
+          "faPron": "واتِر"
+        },
+        {
+          "id": "egg",
+          "emoji": "🥚",
+          "word": "Egg",
+          "chunk": "Boiled egg!",
+          "phrase": "I want a boiled egg!",
+          "fa1": "تخم‌مرغ",
+          "fa2": "تخم‌مرغ آب‌پز!",
+          "fa3": "یه تخم‌مرغ آب‌پز می‌خوام!",
+          "faPron": "اِگ"
+        },
+        {
+          "id": "banana",
+          "emoji": "🍌",
+          "word": "Banana",
+          "chunk": "Yummy banana!",
+          "phrase": "The banana is yellow!",
+          "fa1": "موز",
+          "fa2": "موز خوشمزه!",
+          "fa3": "موز زرده!",
+          "faPron": "بَنانا"
+        },
+        {
+          "id": "juice",
+          "emoji": "🧃",
+          "word": "Juice",
+          "chunk": "Orange juice!",
+          "phrase": "I like orange juice!",
+          "fa1": "آب‌میوه",
+          "fa2": "آب‌پرتقال!",
+          "fa3": "آب‌پرتقال رو دوست دارم!",
+          "faPron": "جوس"
+        },
+        {
+          "id": "cake",
+          "emoji": "🎂",
+          "word": "Cake",
+          "chunk": "Birthday cake!",
+          "phrase": "It's a birthday cake!",
+          "fa1": "کیک",
+          "fa2": "کیک تولد!",
+          "fa3": "این کیک تولده!",
+          "faPron": "کِیک"
+        }
+      ]
+    },
+    {
+      "id": "park",
+      "emoji": "🎢",
+      "title": "پارک و شهربازی",
+      "en": "Park & Playground",
+      "chant": [
+        "Row, row, row your boat,",
+        "Gently down the stream!"
+      ],
+      "chantFa": "پارو بزن، پارو بزن، پارو بزن قایقت رو! / آروم و نرم برو جلو توی رودخونه!",
+      "wa": "#FFF0B8",
+      "wb": "#BDEBFF",
+      "wd": "#E6C67C",
+      "ink": "#A86200",
+      "items": [
+        {
+          "id": "slide",
+          "art": "slide",
+          "emoji": "🛝",
+          "word": "Slide",
+          "chunk": "Fast slide!",
+          "phrase": "Let's go down the slide!",
+          "fa1": "سرسره",
+          "fa2": "سرسرهٔ تند!",
+          "fa3": "بیا از سرسره سُر بخوریم!",
+          "faPron": "اِسلاید"
+        },
+        {
+          "id": "swing",
+          "art": "swing",
+          "emoji": "🪀",
+          "word": "Swing",
+          "chunk": "High swing!",
+          "phrase": "I swing very high!",
+          "fa1": "تاب",
+          "fa2": "تاب بلند!",
+          "fa3": "من خیلی بالا تاب می‌خورم!",
+          "faPron": "اِسوینگ"
+        },
+        {
+          "id": "seesaw",
+          "art": "seesaw",
+          "emoji": "⚖️",
+          "word": "Seesaw",
+          "chunk": "Fun seesaw!",
+          "phrase": "Let's play on the seesaw!",
+          "fa1": "الاکلنگ",
+          "fa2": "الاکلنگ بامزه!",
+          "fa3": "بیا روی الاکلنگ بازی کنیم!",
+          "faPron": "سی‌سو"
+        },
+        {
+          "id": "balloon",
+          "emoji": "🎈",
+          "word": "Balloon",
+          "chunk": "Red balloon!",
+          "phrase": "I have a red balloon!",
+          "fa1": "بادکنک",
+          "fa2": "بادکنک قرمز!",
+          "fa3": "یه بادکنک قرمز دارم!",
+          "faPron": "بَلون"
+        },
+        {
+          "id": "carousel",
+          "emoji": "🎠",
+          "word": "Carousel",
+          "chunk": "Merry carousel!",
+          "phrase": "I ride the merry-go-round!",
+          "fa1": "چرخ‌فلک",
+          "fa2": "چرخ‌فلک شاد!",
+          "fa3": "سوار چرخ‌فلک می‌شم!",
+          "faPron": "کَرُوسِل"
+        },
+        {
+          "id": "kite",
+          "art": "kite",
+          "emoji": "🪁",
+          "word": "Kite",
+          "chunk": "High kite!",
+          "phrase": "My kite flies high!",
+          "fa1": "بادبادک",
+          "fa2": "بادبادک بلند!",
+          "fa3": "بادبادکم بالا می‌پره!",
+          "faPron": "کایت"
+        },
+        {
+          "id": "icecream",
+          "emoji": "🍦",
+          "word": "Ice cream",
+          "chunk": "Ice cream!",
+          "phrase": "I love ice cream!",
+          "fa1": "بستنی",
+          "fa2": "بستنی خوشمزه!",
+          "fa3": "بستنی رو دوست دارم!",
+          "faPron": "آیس‌کریم"
+        },
+        {
+          "id": "sandbox",
+          "emoji": "🏖️",
+          "word": "Sandbox",
+          "chunk": "Big sandbox!",
+          "phrase": "I play in the sandbox!",
+          "fa1": "جعبه‌شنی",
+          "fa2": "جعبه‌شنی بزرگ!",
+          "fa3": "توی جعبه‌شنی بازی می‌کنم!",
+          "faPron": "سَندباکس"
+        }
+      ]
+    },
+    {
+      "id": "feelings",
+      "emoji": "😊",
+      "title": "احساسات و حرکت",
+      "en": "Feelings & Actions",
+      "chant": [
+        "If you're happy and you know it, clap your hands!",
+        "If you're happy and you know it, clap your hands!"
+      ],
+      "chantFa": "اگه خوشحالی و می‌دونی، دست‌هات رو بزن! / اگه خوشحالی و می‌دونی، دست‌هات رو بزن!",
+      "wa": "#EFE8FF",
+      "wb": "#FFDFF0",
+      "wd": "#CDB5EE",
+      "ink": "#7452C8",
+      "items": [
+        {
+          "id": "happy",
+          "emoji": "😄",
+          "word": "Happy",
+          "chunk": "Happy face!",
+          "phrase": "I'm happy!",
+          "fa1": "خوشحال",
+          "fa2": "صورت خندان!",
+          "fa3": "من خوشحالم!",
+          "faPron": "هَپی"
+        },
+        {
+          "id": "sleepy",
+          "emoji": "😴",
+          "word": "Sleepy",
+          "chunk": "So sleepy!",
+          "phrase": "I'm sleepy now!",
+          "fa1": "خواب‌آلود",
+          "fa2": "خیلی خواب‌آلود!",
+          "fa3": "الان خوابم میاد!",
+          "faPron": "اِسلیپی"
+        },
+        {
+          "id": "sad",
+          "emoji": "😢",
+          "word": "Sad",
+          "chunk": "Sad face!",
+          "phrase": "Don't be sad!",
+          "fa1": "غمگین",
+          "fa2": "صورت غمگین!",
+          "fa3": "غمگین نباش!",
+          "faPron": "سَد"
+        },
+        {
+          "id": "laugh",
+          "emoji": "😂",
+          "word": "Laugh",
+          "chunk": "Funny laugh!",
+          "phrase": "We laugh out loud!",
+          "fa1": "خندیدن",
+          "fa2": "خندهٔ بامزه!",
+          "fa3": "ما بلند می‌خندیم!",
+          "faPron": "لاف"
+        },
+        {
+          "id": "jump",
+          "emoji": "🤸",
+          "word": "Jump",
+          "chunk": "Jump high!",
+          "phrase": "Let's jump high!",
+          "fa1": "پریدن",
+          "fa2": "بلند بپر!",
+          "fa3": "بیا بلند بپریم!",
+          "faPron": "جامپ"
+        },
+        {
+          "id": "dance",
+          "emoji": "💃",
+          "word": "Dance",
+          "chunk": "Dance party!",
+          "phrase": "Let's dance and sing!",
+          "fa1": "رقصیدن",
+          "fa2": "جشن رقص!",
+          "fa3": "بیا برقصیم و بخونیم!",
+          "faPron": "دَنس"
+        },
+        {
+          "id": "run",
+          "emoji": "🏃",
+          "word": "Run",
+          "chunk": "Run fast!",
+          "phrase": "I can run fast!",
+          "fa1": "دویدن",
+          "fa2": "تند بدو!",
+          "fa3": "من می‌تونم سریع بدوم!",
+          "faPron": "ران"
+        },
+        {
+          "id": "hug",
+          "emoji": "🤗",
+          "word": "Hug",
+          "chunk": "Big hug!",
+          "phrase": "I need a big hug!",
+          "fa1": "بغل کردن",
+          "fa2": "بغل بزرگ!",
+          "fa3": "یه بغل بزرگ لازم دارم!",
+          "faPron": "هاگ"
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "emoji": "🏠",
+      "title": "خانه و اسباب‌بازی",
+      "en": "Home & Toys",
+      "chant": [
+        "Hickory dickory dock,",
+        "The mouse ran up the clock!"
+      ],
+      "chantFa": "تیک‌تاک، تیک‌تاک، ساعتِ دیواری! / موشه دوید و رفت روی ساعت!",
+      "wa": "#FFEAD9",
+      "wb": "#FFF6D9",
+      "wd": "#EBCBAE",
+      "ink": "#B0602C",
+      "items": [
+        {
+          "id": "house",
+          "emoji": "🏠",
+          "word": "House",
+          "chunk": "Happy house!",
+          "phrase": "This is my happy house!",
+          "fa1": "خانه",
+          "fa2": "خانهٔ شاد!",
+          "fa3": "این خونهٔ شاد منه!",
+          "faPron": "هاوس"
+        },
+        {
+          "id": "bed",
+          "emoji": "🛏️",
+          "word": "Bed",
+          "chunk": "Soft bed!",
+          "phrase": "I jump into my bed!",
+          "fa1": "تخت‌خواب",
+          "fa2": "تخت نرم!",
+          "fa3": "می‌پرم روی تخت‌خوابم!",
+          "faPron": "بِد"
+        },
+        {
+          "id": "door",
+          "emoji": "🚪",
+          "word": "Door",
+          "chunk": "Open door!",
+          "phrase": "Please open the door!",
+          "fa1": "در",
+          "fa2": "درِ باز!",
+          "fa3": "لطفاً در رو باز کن!",
+          "faPron": "دور"
+        },
+        {
+          "id": "chair",
+          "emoji": "🪑",
+          "word": "Chair",
+          "chunk": "Little chair!",
+          "phrase": "Sit on the chair!",
+          "fa1": "صندلی",
+          "fa2": "صندلی کوچولو!",
+          "fa3": "روی صندلی بشین!",
+          "faPron": "چِر"
+        },
+        {
+          "id": "ball",
+          "emoji": "⚽",
+          "word": "Ball",
+          "chunk": "Big ball!",
+          "phrase": "Throw the ball to me!",
+          "fa1": "توپ",
+          "fa2": "توپ بزرگ!",
+          "fa3": "توپ رو به من بنداز!",
+          "faPron": "بال"
+        },
+        {
+          "id": "teddy",
+          "emoji": "🧸",
+          "word": "Teddy",
+          "chunk": "Soft teddy!",
+          "phrase": "I hug my teddy bear!",
+          "fa1": "عروسک خرس",
+          "fa2": "خرس نرم و ناز!",
+          "fa3": "عروسک خرسمو بغل می‌کنم!",
+          "faPron": "تِدی"
+        },
+        {
+          "id": "train",
+          "emoji": "🚂",
+          "word": "Train",
+          "chunk": "Choo train!",
+          "phrase": "The train goes choo-choo!",
+          "fa1": "قطار",
+          "fa2": "قطار چوچو!",
+          "fa3": "قطار می‌گه چوچو!",
+          "faPron": "تِرِین"
+        },
+        {
+          "id": "blocks",
+          "emoji": "🧱",
+          "word": "Blocks",
+          "chunk": "Build blocks!",
+          "phrase": "Let's build with blocks!",
+          "fa1": "مکعب‌ها",
+          "fa2": "مکعب‌چینی!",
+          "fa3": "بیا با مکعب‌ها بسازیم!",
+          "faPron": "بلاکس"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "emoji": "🔢",
+      "title": "اعداد و شمارش",
+      "en": "Numbers & Counting",
+      "chant": [
+        "One, two, buckle my shoe!",
+        "Three, four, knock at the door!"
+      ],
+      "chantFa": "یک، دو، بندِ کفشم رو ببند! / سه، چهار، در بزن به خونه!",
+      "wa": "#DFF3FF",
+      "wb": "#E4F8E8",
+      "wd": "#9FD4E8",
+      "ink": "#2670A8",
+      "items": [
+        {
+          "id": "one",
+          "emoji": "1️⃣",
+          "word": "One",
+          "chunk": "One sun!",
+          "phrase": "I see one sun!",
+          "fa1": "یک",
+          "fa2": "یک خورشید!",
+          "fa3": "یه خورشید می‌بینم!",
+          "faPron": "وان"
+        },
+        {
+          "id": "two",
+          "emoji": "2️⃣",
+          "word": "Two",
+          "chunk": "Two cats!",
+          "phrase": "I see two cats!",
+          "fa1": "دو",
+          "fa2": "دو گربه!",
+          "fa3": "دو گربه می‌بینم!",
+          "faPron": "تو"
+        },
+        {
+          "id": "three",
+          "emoji": "3️⃣",
+          "word": "Three",
+          "chunk": "Three ducks!",
+          "phrase": "I see three ducks!",
+          "fa1": "سه",
+          "fa2": "سه اردک!",
+          "fa3": "سه اردک می‌بینم!",
+          "faPron": "ثری"
+        },
+        {
+          "id": "four",
+          "emoji": "4️⃣",
+          "word": "Four",
+          "chunk": "Four stars!",
+          "phrase": "I see four stars!",
+          "fa1": "چهار",
+          "fa2": "چهار ستاره!",
+          "fa3": "چهار ستاره می‌بینم!",
+          "faPron": "فور"
+        },
+        {
+          "id": "five",
+          "emoji": "5️⃣",
+          "word": "Five",
+          "chunk": "Five fingers!",
+          "phrase": "I have five fingers!",
+          "fa1": "پنج",
+          "fa2": "پنج انگشت!",
+          "fa3": "پنج تا انگشت دارم!",
+          "faPron": "فایو"
+        },
+        {
+          "id": "six",
+          "emoji": "6️⃣",
+          "word": "Six",
+          "chunk": "Six balloons!",
+          "phrase": "I count six balloons!",
+          "fa1": "شش",
+          "fa2": "شش بادکنک!",
+          "fa3": "شش بادکنک می‌شمارم!",
+          "faPron": "سیکس"
+        },
+        {
+          "id": "seven",
+          "emoji": "7️⃣",
+          "word": "Seven",
+          "chunk": "Seven candies!",
+          "phrase": "I count seven candies!",
+          "fa1": "هفت",
+          "fa2": "هفت شکلات!",
+          "fa3": "هفت شکلات می‌شمارم!",
+          "faPron": "سِوِن"
+        },
+        {
+          "id": "eight",
+          "emoji": "8️⃣",
+          "word": "Eight",
+          "chunk": "Eight apples!",
+          "phrase": "I count eight apples!",
+          "fa1": "هشت",
+          "fa2": "هشت سیب!",
+          "fa3": "هشت سیب می‌شمارم!",
+          "faPron": "اِیت"
+        }
+      ]
+    },
+    {
+      "id": "clothes",
+      "emoji": "👕",
+      "title": "لباس و بدن",
+      "en": "Clothes & Body",
+      "chant": [
+        "Head, shoulders, knees and toes,",
+        "Knees and toes!"
+      ],
+      "chantFa": "سر، شونه‌ها، زانوها و انگشت‌های پا! / زانوها و انگشت‌های پا!",
+      "wa": "#FFE5EF",
+      "wb": "#E8E9FF",
+      "wd": "#D8B6D6",
+      "ink": "#9A4A86",
+      "items": [
+        {
+          "id": "hat",
+          "emoji": "🧢",
+          "word": "Hat",
+          "chunk": "Red hat!",
+          "phrase": "I wear a red hat!",
+          "fa1": "کلاه",
+          "fa2": "کلاه قرمز!",
+          "fa3": "من یه کلاه قرمز می‌ذارم!",
+          "faPron": "هَت"
+        },
+        {
+          "id": "shoes",
+          "emoji": "👟",
+          "word": "Shoes",
+          "chunk": "New shoes!",
+          "phrase": "I put on my shoes!",
+          "fa1": "کفش",
+          "fa2": "کفش نو!",
+          "fa3": "کفش‌هام رو می‌پوشم!",
+          "faPron": "شوز"
+        },
+        {
+          "id": "shirt",
+          "emoji": "👕",
+          "word": "Shirt",
+          "chunk": "Blue shirt!",
+          "phrase": "I wear a blue shirt!",
+          "fa1": "پیراهن",
+          "fa2": "پیراهن آبی!",
+          "fa3": "من یه پیراهن آبی می‌پوشم!",
+          "faPron": "شِرت"
+        },
+        {
+          "id": "socks",
+          "emoji": "🧦",
+          "word": "Socks",
+          "chunk": "Warm socks!",
+          "phrase": "These socks are warm!",
+          "fa1": "جوراب",
+          "fa2": "جوراب گرم!",
+          "fa3": "این جوراب‌ها گرم‌اند!",
+          "faPron": "ساکس"
+        },
+        {
+          "id": "dress",
+          "emoji": "👗",
+          "word": "Dress",
+          "chunk": "Pretty dress!",
+          "phrase": "She wears a pretty dress!",
+          "fa1": "لباس",
+          "fa2": "لباس قشنگ!",
+          "fa3": "او یه لباس قشنگ پوشیده!",
+          "faPron": "دِرِس"
+        },
+        {
+          "id": "hand",
+          "emoji": "✋",
+          "word": "Hand",
+          "chunk": "Two hands!",
+          "phrase": "Wash your hands!",
+          "fa1": "دست",
+          "fa2": "دو دست!",
+          "fa3": "دست‌هات رو بشور!",
+          "faPron": "هَند"
+        },
+        {
+          "id": "eyes",
+          "emoji": "👀",
+          "word": "Eyes",
+          "chunk": "Big eyes!",
+          "phrase": "I see with my eyes!",
+          "fa1": "چشم‌ها",
+          "fa2": "چشم‌های بزرگ!",
+          "fa3": "با چشم‌هام می‌بینم!",
+          "faPron": "آیز"
+        },
+        {
+          "id": "nose",
+          "emoji": "👃",
+          "word": "Nose",
+          "chunk": "Little nose!",
+          "phrase": "Touch your nose!",
+          "fa1": "بینی",
+          "fa2": "بینی کوچولو!",
+          "fa3": "بینیت رو لمس کن!",
+          "faPron": "نوز"
+        }
+      ]
+    }
+  ]
+}

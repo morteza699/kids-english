@@ -5158,6 +5158,330 @@ body.no-scroll {
   }
 }
 
+/* ================================================ v3.6: سفر دنیاها (پیشرفت ۳ حالته + مسیر نقطه‌چین + بخش‌ها) ================================================ */
+.worlds {
+  position: relative;
+}
+.world-path {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.world-card {
+  z-index: 1;
+}
+.wc-prog-row {
+  position: relative;
+  z-index: 1;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+}
+.wc-prog-row .wc-prog {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+}
+.world-card.state-in-progress {
+  box-shadow: 0 6px 0 var(--wd), 0 0 0 3px rgba(255, 201, 77, 0.6), 0 0 16px 2px rgba(255, 201, 77, 0.55);
+}
+.world-card.state-completed {
+  background: linear-gradient(135deg, #FFF1B8, #BDF0CC);
+  color: #1F7A4D;
+  box-shadow: 0 6px 0 #E2B94A, 0 10px 18px rgba(80, 50, 20, 0.14);
+  border: 2px solid #F4D46A;
+}
+.world-card.state-completed .wc-title,
+.world-card.state-completed .wc-en {
+  color: #1B6B45;
+}
+.world-card.state-completed .wc-prog i {
+  background: #2FA46B;
+  opacity: 1;
+}
+.world-card.next-suggested {
+  padding-bottom: 27px;
+}
+.wc-next-badge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: block;
+  text-align: center;
+  padding: 2px 4px 3px;
+  background: linear-gradient(90deg, #FFE08A, #FFB13D);
+  color: #6B3E00;
+  font-size: 9.5px;
+  font-weight: 900;
+  line-height: 1.35;
+  -webkit-animation: nextBlink 1.1s ease-in-out infinite;
+  animation: nextBlink 1.1s ease-in-out infinite;
+}
+.wc-next-badge .en-sub {
+  display: inline-block;
+  margin-right: 4px;
+  font-size: 8.5px;
+  font-weight: 800;
+  direction: ltr;
+}
+@-webkit-keyframes nextBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.42; }
+}
+@keyframes nextBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.42; }
+}
+.wc-status {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 7px 2px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--w-ink);
+  white-space: nowrap;
+}
+.wc-status b {
+  font-weight: 900;
+}
+.wc-status .en-sub {
+  display: inline-block;
+  margin-right: 3px;
+  font-size: 8px;
+  font-weight: 800;
+  opacity: 0.85;
+  direction: ltr;
+}
+.world-card.state-in-progress .wc-status {
+  background: #FFF3CE;
+  color: #8A5A00;
+}
+.world-card.state-completed .wc-status {
+  background: #2FA46B;
+  color: #FFFFFF;
+}
+.wc-stars {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 3px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.wc-star {
+  display: inline-block;
+  font-size: 14px;
+  font-style: normal;
+  color: #FFB400;
+  text-shadow: 0 1px 0 #C98A00;
+  margin-left: 2px;
+}
+.wc-ring {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  margin-right: 6px;
+  -webkit-flex: none;
+  flex: none;
+}
+.wc-ring svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  -webkit-transform: rotate(-90deg);
+  transform: rotate(-90deg);
+}
+.wc-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 4;
+}
+.wc-ring-fg {
+  fill: none;
+  stroke: var(--w-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.wc-ring b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  text-align: center;
+  font-size: 8.5px;
+  font-weight: 900;
+  direction: rtl;
+}
+
+/* زیربخش‌های دنیا */
+.world-sections {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 7px;
+  margin: 10px 0 10px;
+}
+.ws-step {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  padding: 7px 3px 6px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 2px solid #F0E2CC;
+  box-shadow: 0 3px 0 #EBD9C2;
+  text-align: center;
+}
+.ws-step .wss-ico {
+  display: block;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.ws-step .wss-name {
+  display: block;
+  font-size: 9px;
+  font-weight: 900;
+  color: #5B4837;
+  line-height: 1.35;
+}
+.ws-step .wss-en {
+  display: block;
+  font-size: 8px;
+  font-weight: 700;
+  color: #99846F;
+  line-height: 1.2;
+}
+.ws-step .wss-check {
+  display: none;
+  position: absolute;
+  top: -7px;
+  left: -4px;
+  font-size: 15px;
+  line-height: 1;
+}
+.ws-step.done {
+  background: #E9FBF1;
+  border-color: #7BD9A9;
+  box-shadow: 0 3px 0 #4FBF88;
+}
+.ws-step.done .wss-name {
+  color: #1B7A4B;
+}
+.ws-step.done .wss-check {
+  display: block;
+}
+.game-card .gc-check {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  font-size: 16px;
+  line-height: 1;
+}
+.game-card.done {
+  background: linear-gradient(160deg, #ECFBF2, #D9F5E4);
+  border: 2px solid #7BD9A9;
+  box-shadow: 0 5px 0 #4FBF88, 0 8px 15px rgba(40, 120, 80, 0.12);
+}
+.game-card.done .gc-title {
+  color: #1B7A4B;
+}
+.world-song .ws-check {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 17px;
+  line-height: 1;
+}
+.world-song .ws-check.hidden {
+  display: none;
+}
+.world-song.done {
+  border-color: #7BD9A9;
+  box-shadow: 0 0 0 3px rgba(123, 217, 169, 0.55), 0 8px 16px rgba(60, 140, 100, 0.14);
+}
+.world-song.pulse {
+  -webkit-animation: wsPulse 1.2s ease-in-out 1;
+  animation: wsPulse 1.2s ease-in-out 1;
+}
+@-webkit-keyframes wsPulse {
+  0%, 100% { box-shadow: 0 6px 0 #E6D2BB, 0 0 0 0 rgba(255, 201, 77, 0); }
+  50% { box-shadow: 0 6px 0 #E6D2BB, 0 0 0 8px rgba(255, 201, 77, 0.6); }
+}
+@keyframes wsPulse {
+  0%, 100% { box-shadow: 0 6px 0 #E6D2BB, 0 0 0 0 rgba(255, 201, 77, 0); }
+  50% { box-shadow: 0 6px 0 #E6D2BB, 0 0 0 8px rgba(255, 201, 77, 0.6); }
+}
+.section-check {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 15px;
+  vertical-align: middle;
+}
+.section-check.hidden {
+  display: none;
+}
+.word-chip .wc-done-mark {
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+}
+.word-chip.done {
+  background: #E9FBF1;
+  box-shadow: 0 4px 0 #7BD9A9;
+  border: 2px solid #7BD9A9;
+}
+.world-next-wrap {
+  margin: 14px 0 4px;
+  text-align: center;
+}
+.world-next-btn {
+  width: 100%;
+  min-height: 54px;
+}
+.world-next-btn .ns-arrow {
+  display: inline-block;
+  font-size: 22px;
+  line-height: 1;
+  vertical-align: -3px;
+  margin-right: 3px;
+  direction: ltr;
+}
+.world-next-btn.all-done {
+  background: linear-gradient(180deg, #FFE08A, #FFB13D);
+  box-shadow: 0 6px 0 #DB8F14;
+  color: #5B3A00;
+}
+.next-step-target {
+  display: block;
+  margin-top: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
 /* ------------------------------------------------ reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -5536,10 +5860,14 @@ body.no-scroll {
 
       <div class="world-banner" id="worldBanner"></div>
 
+      <!-- v3.6: ۴ زیربخش دنیا (یادگیری کلمات، بازی‌ها، رنگ‌آمیزی، آهنگ) با تیک سبز ✅ -->
+      <div class="world-sections" id="worldSections" role="group" aria-label="بخش‌های این دنیا"></div>
+
       <div class="world-song" id="worldSong" data-world="" data-playing="false">
         <div class="ws-head">
           <span class="ws-ico" aria-hidden="true">🎵</span>
           <span class="ws-title"><b id="wsTitle">آهنگ دنیا</b><span class="en-sub" id="wsTitleEn" dir="ltr" lang="en">World Song</span></span>
+          <span class="ws-check hidden" id="wsCheck" aria-hidden="true">✅</span>
         </div>
         <div class="ws-badge" id="wsBadge">🎵 آهنگ اختصاصی انگلیسینو · آفلاین</div>
         <ol class="ws-lyrics" id="wsLyrics" aria-label="متن آهنگ به انگلیسی و فارسی"></ol>
@@ -5555,7 +5883,7 @@ body.no-scroll {
       </div>
 
       <div class="section-head">
-        <h2><span>بازی‌ها</span><span class="en-sub" dir="ltr" lang="en">Games</span></h2>
+        <h2><span>بازی‌ها</span><span class="en-sub" dir="ltr" lang="en">Games</span><span class="section-check hidden" id="gamesHeadCheck" aria-hidden="true">✅</span></h2>
         <span class="section-note"><span>۷ بازی بامزه</span><span class="en-sub" dir="ltr" lang="en">7 Fun Games</span></span>
       </div>
       <div class="game-cards" id="gameCards">
@@ -5604,10 +5932,18 @@ body.no-scroll {
       </div>
 
       <div class="section-head">
-        <h2><span>کلمه‌های این دنیا</span><span class="en-sub" dir="ltr" lang="en">World Words</span></h2>
+        <h2><span>کلمه‌های این دنیا</span><span class="en-sub" dir="ltr" lang="en">World Words</span><span class="section-check hidden" id="wordsHeadCheck" aria-hidden="true">✅</span></h2>
         <span class="section-note"><span>بزن تا ببینی</span><span class="en-sub" dir="ltr" lang="en">Tap to Preview</span></span>
       </div>
       <div class="word-chips" id="worldChips"></div>
+
+      <!-- v3.6: دکمهٔ بزرگ بخش بعدی / Next Step در پایین صفحهٔ دنیا -->
+      <div class="world-next-wrap">
+        <button class="candy-btn btn-mint wide world-next-btn" id="nextStepBtn" type="button" data-next="words">
+          <span class="btn-copy"><span id="nextStepLabel">بریم بخش بعدی</span> <span class="ns-arrow" aria-hidden="true">›</span><span class="en-sub" id="nextStepEn" dir="ltr" lang="en">Next Step</span></span>
+        </button>
+        <span class="next-step-target" id="nextStepTarget">بخش پیشنهادی: یادگیری کلمات</span>
+      </div>
     </section>
 
     <!-- ======================= EXPLORE ======================= -->
@@ -6017,7 +6353,7 @@ body.no-scroll {
       <div class="color-stage">
         <svg class="color-svg" id="colorSvg" viewBox="0 0 320 300" role="img" aria-label="تصویر رنگ‌آمیزی"></svg>
       </div>
-      <div class="color-count" id="colorCount">۰ از ۶ بخش رنگ شد</div>
+      <div class="color-count" id="colorCount">۰ از ۰ بخش رنگ شد</div>
 
       <div class="color-actions">
         <button class="candy-btn btn-sky" id="colorClear" type="button"><span class="btn-copy">🔄 پاک کن<span class="en-sub" dir="ltr" lang="en">Clear</span></span></button>
@@ -6466,42 +6802,42 @@ body.no-scroll {
      {
       "en": "Red like an apple, sweet and bright,",
       "fa": "قرمز مثل یک سیب، شیرین و درخشان،",
-      "start": 1.06
+      "start": 5.42
      },
      {
       "en": "Yellow like the sun that shines so light!",
       "fa": "زرد مثل خورشید که قشنگ می‌درخشه!",
-      "start": 5.9
+      "start": 9.54
      },
      {
       "en": "Blue is the sky way up so high,",
       "fa": "آبی رنگ آسمون اون بالا بالاها،",
-      "start": 10.73
+      "start": 14.05
      },
      {
       "en": "Green is the grass where the bunnies hop by!",
       "fa": "سبز رنگ چمنه که خرگوشا روش می‌پرن!",
-      "start": 15.56
+      "start": 18.54
      },
      {
       "en": "Look around, what can you see?",
       "fa": "دور و برت رو نگاه کن، چی می‌بینی؟",
-      "start": 20.4
+      "start": 22.62
      },
      {
       "en": "Colors and shapes for you and me!",
       "fa": "رنگ‌ها و شکل‌ها برای من و تو!",
-      "start": 25.24
+      "start": 26.69
      },
      {
       "en": "Circle and triangle, square so neat,",
       "fa": "دایره و مثلث و مربع مرتب،",
-      "start": 30.07
+      "start": 30.75
      },
      {
       "en": "Learning English is fun and sweet!",
       "fa": "یادگیری انگلیسی خیلی شیرین و باحاله!",
-      "start": 34.9
+      "start": 35.75
      }
     ]
    },
@@ -6516,42 +6852,42 @@ body.no-scroll {
      {
       "en": "Little cat is sleepy, curling up so small,",
       "fa": "گربهٔ کوچولو خواب‌آلوده، یه گوشه لولو می‌خوره،",
-      "start": 0.02
+      "start": 0.64
      },
      {
       "en": "Happy dog says woof woof, come and play with the ball!",
       "fa": "سگ شاد می‌گه ووف ووف، بیا با توپ بازی کن!",
-      "start": 4.86
+      "start": 5.77
      },
      {
       "en": "Duck can swim so softly, rabbit hops so high,",
       "fa": "اردک آروم شنا می‌کنه، خرگوش خیلی بالا می‌پره،",
-      "start": 9.7
+      "start": 10.65
      },
      {
       "en": "Little fish swims fast, bird can sing and fly!",
       "fa": "ماهی کوچولو تند شنا می‌کنه، پرنده هم آواز می‌خونه هم پرواز می‌کنه!",
-      "start": 14.53
+      "start": 15.63
      },
      {
       "en": "Big cow says moo moo, standing in the green,",
       "fa": "گاو بزرگ می‌گه موو موو، وسط سبزه‌ها ایستاده،",
-      "start": 19.37
+      "start": 20.56
      },
      {
       "en": "Brown bear smiles widely, kindest bear I've seen!",
       "fa": "خرس قهوه‌ای خیلی خندونه، مهربون‌ترین خرسی که دیدم!",
-      "start": 24.21
+      "start": 25.53
      },
      {
       "en": "Animals are singing, happy as can be,",
       "fa": "حیوون‌ها دارن آواز می‌خونن، خیلی خوشحال و شادن،",
-      "start": 29.04
+      "start": 30.91
      },
      {
       "en": "Come and sing together, sing along with me!",
       "fa": "بیا با هم بخونیم، با من هم‌آواز شو!",
-      "start": 33.88
+      "start": 36
      }
     ]
    },
@@ -6566,42 +6902,42 @@ body.no-scroll {
      {
       "en": "Yummy apple, crunchy, sweet,",
       "fa": "سیب خوشمزه، ترد و شیرین،",
-      "start": 0.06
+      "start": 5.7
      },
      {
       "en": "Cold milk makes my morning neat!",
       "fa": "شیر سرد صبحم رو قشنگ و مرتب می‌کنه!",
-      "start": 4.85
+      "start": 9.25
      },
      {
       "en": "Warm bread and egg to start the day,",
       "fa": "نان گرم و تخم‌مرغ برای شروع روز،",
-      "start": 9.64
+      "start": 12.68
      },
      {
       "en": "Cool water helps me run and play!",
       "fa": "آب خنک کمکم می‌کنه بدوم و بازی کنم!",
-      "start": 14.43
+      "start": 16.27
      },
      {
       "en": "Yellow banana, orange juice, too,",
       "fa": "موز زرد، و آب‌پرتقال هم،",
-      "start": 19.22
+      "start": 20.39
      },
      {
       "en": "These yummy foods are good for you!",
       "fa": "این خوراکی‌های خوشمزه برای تو خوب‌اند!",
-      "start": 24.01
+      "start": 23.47
      },
      {
       "en": "Birthday cake and yummy treats,",
       "fa": "کیک تولد و خوراکی‌های خوشمزه،",
-      "start": 28.8
+      "start": 27.18
      },
      {
       "en": "Happy tummy, happy feet!",
       "fa": "شکم خوشحال، پاهای خوشحال!",
-      "start": 33.59
+      "start": 30.57
      }
     ]
    },
@@ -6616,42 +6952,42 @@ body.no-scroll {
      {
       "en": "Slide goes whoosh and swing goes high,",
       "fa": "سرسره وووش می‌ره و تاب می‌ره بالا،",
-      "start": 0.02
+      "start": 5.98
      },
      {
       "en": "Seesaw up and down we fly!",
       "fa": "الاکلنگ بالا و پایین، ما پرواز می‌کنیم!",
-      "start": 4.81
+      "start": 10.38
      },
      {
       "en": "Round and round the carousel goes,",
       "fa": "چرخ‌فلک دور و دور می‌چرخه،",
-      "start": 9.61
+      "start": 14.69
      },
      {
       "en": "Balloon floats up above our toes!",
       "fa": "بادکنک می‌ره بالا، بالای پنجه‌های پامون!",
-      "start": 14.4
+      "start": 18.94
      },
      {
       "en": "Kite so high up in the blue,",
       "fa": "بادبادک خیلی بالا توی آبی آسمون،",
-      "start": 19.2
+      "start": 23.31
      },
      {
       "en": "Ice cream sweet for me and you!",
       "fa": "بستنی شیرین برای من و تو!",
-      "start": 24.0
+      "start": 27.06
      },
      {
       "en": "Sandbox fun all afternoon,",
       "fa": "جعبه‌شنی و کلی بازی تا بعدازظهر،",
-      "start": 28.79
+      "start": 32.02
      },
      {
       "en": "Park, we love you, come back soon!",
       "fa": "پارک عزیز، دوستت داریم، زود دوباره برمی‌گردیم!",
-      "start": 33.58
+      "start": 36.67
      }
     ]
    },
@@ -6666,42 +7002,42 @@ body.no-scroll {
      {
       "en": "Happy, happy, jump up high,",
       "fa": "خوشحال، خوشحال، بلند بپر!",
-      "start": 0.2
+      "start": 6.36
      },
      {
       "en": "Sleepy, sleepy, wave goodbye!",
       "fa": "خواب‌آلود، خواب‌آلود، دست تکون بده، خداحافظ!",
-      "start": 4.97
+      "start": 10.87
      },
      {
       "en": "Sad, sad, a little tear,",
       "fa": "غمگین، غمگین، یه قطره اشک،",
-      "start": 9.74
+      "start": 14.83
      },
      {
       "en": "Then we laugh and giggle here!",
       "fa": "بعدش اینجا می‌خندیم و قهقهه می‌زنیم!",
-      "start": 14.52
+      "start": 19.26
      },
      {
       "en": "Dance, dance, all around,",
       "fa": "برقص، برقص، دور تا دور،",
-      "start": 19.29
+      "start": 23.17
      },
      {
       "en": "Run, run, shake the ground!",
       "fa": "بدو، بدو، زمین رو بلرزون!",
-      "start": 24.06
+      "start": 27.39
      },
      {
       "en": "Open arms for a big hug,",
       "fa": "بغل کن، یه بغل خیلی بزرگ!",
-      "start": 28.83
+      "start": 31.68
      },
      {
       "en": "Snuggle close and feel the love!",
       "fa": "خودتو بچسبون و عشق رو حس کن!",
-      "start": 33.61
+      "start": 35.89
      }
     ]
    },
@@ -6716,42 +7052,42 @@ body.no-scroll {
      {
       "en": "Welcome to my happy house,",
       "fa": "به خونهٔ شاد من خوش اومدی،",
-      "start": 0.1
+      "start": 3.2
      },
      {
       "en": "Open the door, quiet as a mouse!",
       "fa": "در رو باز کن، مثل یه موش کوچولو آروم!",
-      "start": 4.86
+      "start": 6.22
      },
      {
       "en": "Soft soft bed and little chair,",
       "fa": "تخت نرم و ناز و یه صندلی کوچولو،",
-      "start": 9.62
+      "start": 12.13
      },
      {
       "en": "Big round ball is rolling there!",
       "fa": "یه توپ بزرگ و گرد داره اونجا قل می‌خوره!",
-      "start": 14.38
+      "start": 15.31
      },
      {
       "en": "Teddy bear is soft and sweet,",
       "fa": "عروسک خرس نرم و بامزه‌ست،",
-      "start": 19.14
+      "start": 21.21
      },
      {
       "en": "Train goes choo-choo down the street!",
       "fa": "قطار می‌گه چوچو، توی خیابون راه می‌افته!",
-      "start": 23.9
+      "start": 27.32
      },
      {
       "en": "Blocks go up, one, two, three,",
       "fa": "مکعب‌ها رو بذار رو هم، یک، دو، سه،",
-      "start": 28.66
+      "start": 30.32
      },
      {
       "en": "Build a tower high for you and me!",
       "fa": "یه برج بلند بساز برای من و تو!",
-      "start": 33.42
+      "start": 33.31
      }
     ]
    },
@@ -6766,42 +7102,42 @@ body.no-scroll {
      {
       "en": "One, two, three, let's count and see!",
       "fa": "یک، دو، سه، بیا بشماریم و ببینیم!",
-      "start": 0.58
+      "start": 6.24
      },
      {
       "en": "Four, five, six, count with me!",
       "fa": "چهار، پنج، شش، با من بشمار!",
-      "start": 5.28
+      "start": 10.54
      },
      {
       "en": "Seven, eight, nine, ten, hooray!",
       "fa": "هفت، هشت، نه، ده، هورا!",
-      "start": 9.97
+      "start": 14.84
      },
      {
       "en": "Numbers make my happy day!",
       "fa": "اعداد روزم رو خوشحال می‌کنن!",
-      "start": 14.66
+      "start": 19.12
      },
      {
       "en": "One little sun up in the sky,",
       "fa": "یه خورشید کوچولو توی آسمون،",
-      "start": 19.36
+      "start": 23.49
      },
      {
       "en": "Two little birds that fly so high!",
       "fa": "دو تا پرندهٔ کوچولو که خیلی بالا پرواز می‌کنن!",
-      "start": 24.06
+      "start": 27.75
      },
      {
       "en": "Three little ducks go quack, quack, quack,",
       "fa": "سه تا اردک کوچولو می‌گن کواک، کواک، کواک،",
-      "start": 28.75
+      "start": 31.93
      },
      {
       "en": "Now let's count them all right back!",
       "fa": "حالا بیا برگردیم و همه رو بشماریم!",
-      "start": 33.44
+      "start": 36.41
      }
     ]
    },
@@ -6816,42 +7152,42 @@ body.no-scroll {
      {
       "en": "Put on my hat, it's time to go,",
       "fa": "کلاهم رو می‌ذارم، وقت رفتنه،",
-      "start": 0.0
+      "start": 5.58
      },
      {
       "en": "Shirt so blue, I'm ready, oh!",
       "fa": "پیراهن آبی، آماده‌ام، اوه!",
-      "start": 4.74
+      "start": 9.85
      },
      {
       "en": "Shoes on my feet, socks so warm,",
       "fa": "کفش توی پام، جوراب‌های گرم،",
-      "start": 9.47
+      "start": 14.24
      },
      {
       "en": "Pretty dress for sunny morn!",
       "fa": "لباس قشنگ برای صبح آفتابی!",
-      "start": 14.21
+      "start": 18.73
      },
      {
       "en": "Hand, hand, wave hello to you,",
       "fa": "دست، دست، برات دست تکون می‌دم، سلام!",
-      "start": 18.94
+      "start": 23.03
      },
      {
       "en": "Eyes, eyes, see the flowers too!",
       "fa": "چشم، چشم، گل‌ها رو هم می‌بینه!",
-      "start": 23.68
+      "start": 27.31
      },
      {
       "en": "Nose so little, touch it now,",
       "fa": "بینی کوچولو، الان لمسش کن،",
-      "start": 28.41
+      "start": 31.73
      },
      {
       "en": "All dressed up, take a bow!",
       "fa": "همه‌چی پوشیده شد، یه تعظیم قشنگ بکن!",
-      "start": 33.15
+      "start": 36.19
      }
     ]
    }
@@ -6864,6 +7200,73 @@ body.no-scroll {
   var TOTAL_WORDS = ALL_ITEMS.length; /* 64 */
 
   var LEVEL_NAMES = { 1: 'کلمه', 2: 'دوکلمه', 3: 'جمله' };
+
+  /* ---------------------------------------------------------------- v3.6: language pack (جدا شدن هستهٔ اپ از پک زبان) */
+  /* همهٔ محتوای زبانی انگلیسی (دنیاها، ۶۴ کلمه، ترجمه‌ها، faPron، تشویق‌ها، آهنگ‌ها) در
+     assets/packs/en/pack.json نگه داشته می‌شود و در sw.js پیش‌کش می‌شود.
+     هستهٔ index.html یک کپی همگام داخلی (fallback) دارد تا در file:// یا هر مرورگر عجیبی هم
+     ۱۰۰٪ بی‌شبکه کار کند؛ اگر fetch موفق شود pack.json خوانده و (در صورت تفاوت) جایگزین می‌شود.
+     برای نسخهٔ فرانسوی/آلمانی آینده فقط باید assets/packs/<lang>/pack.json عوض شود. */
+  function buildBuiltinPack() {
+    return {
+      id: 'en',
+      name: 'English (US)',
+      nativeName: 'English',
+      lang: 'en',
+      dir: 'ltr',
+      uiLang: 'fa',
+      uiDir: 'rtl',
+      version: '3.6',
+      songBase: 'assets/songs/',
+      praiseBase: 'assets/praise/',
+      praises: PRAISE,
+      songs: SONGS,
+      worlds: WORLDS
+    };
+  }
+
+  var BUILTIN_PACK_JSON = JSON.stringify(buildBuiltinPack());
+  var packState = { source: 'builtin', loaded: false, equal: true, pack: null };
+
+  function rebuildAllItems() {
+    ALL_ITEMS = [];
+    WORLDS.forEach(function (w) {
+      w.items.forEach(function (it) { ALL_ITEMS.push(it); });
+    });
+    TOTAL_WORDS = ALL_ITEMS.length;
+  }
+
+  function applyLangPack(p) {
+    if (!p || !p.worlds || !p.worlds.length) return false;
+    var ok = true;
+    p.worlds.forEach(function (w) { if (!w || !w.id || !w.items || w.items.length !== 8) ok = false; });
+    if (!ok) return false;
+    if (p.praises && p.praises.length) PRAISE = p.praises;
+    if (p.songs && p.songs.length) SONGS = p.songs;
+    WORLDS = p.worlds;
+    rebuildAllItems();
+    renderLevelPills();
+    renderWorlds();
+    if (currentWorld && document.getElementById('screen-world').classList.contains('active')) renderWorldScreen();
+    return true;
+  }
+
+  function loadLangPack() {
+    if (typeof fetch !== 'function' || !window.JSON) return;
+    try {
+      fetch('./assets/packs/en/pack.json').then(function (res) {
+        if (!res || !res.ok) return null;
+        return res.json();
+      }).then(function (p) {
+        if (!p || !p.worlds) return;
+        packState.pack = p;
+        packState.loaded = true;
+        packState.source = 'pack.json';
+        packState.equal = (JSON.stringify(p) === BUILTIN_PACK_JSON);
+        if (!packState.equal) applyLangPack(p);
+      }).catch(function () {});
+    } catch (e) {}
+  }
 
   /* ------------------------------------------------ garden stickers (12, unlocked by stars) */
   var STICKERS = [
@@ -6890,18 +7293,19 @@ body.no-scroll {
   /* ---------------------------------------------------------------- v3: Color & Hear (۱۰۰٪ اصلی و دست‌ساز) */
   /* پالت ۸ رنگ شاد کودکانه — نام انگلیسی + برچسب فارسی */
   var COLOR_ITEMS = [
-    { id: 'red', en: 'Red', fa: 'قرمز', hex: '#FF6B7A' },
+    { id: 'red', en: 'Red', fa: 'قرمز', hex: '#DC4444' },
     { id: 'blue', en: 'Blue', fa: 'آبی', hex: '#5BB8FF' },
     { id: 'yellow', en: 'Yellow', fa: 'زرد', hex: '#FFD24D' },
     { id: 'green', en: 'Green', fa: 'سبز', hex: '#5ED6A0' },
     { id: 'orange', en: 'Orange', fa: 'نارنجی', hex: '#FF9F68' },
     { id: 'purple', en: 'Purple', fa: 'بنفش', hex: '#A78BFA' },
-    { id: 'pink', en: 'Pink', fa: 'صورتی', hex: '#FF8FA3' },
+    { id: 'pink', en: 'Pink', fa: 'صورتی', hex: '#F7A1C4' },
     { id: 'brown', en: 'Brown', fa: 'قهوه‌ای', hex: '#B98A5E' }
   ];
 
-  /* ۴ تصویر رنگ‌آمیزی با هندسهٔ کاملاً دست‌ساز (SVG درون‌خطی، بدون هیچ فایل بیرونی):
-     هر تصویر ۶ بخش بزرگ و انگشت‌پسند دارد. */
+  /* v3.6: هر ۴ شکل به اجزای جداگانهٔ انگشت‌پسند شکسته شده — هر تکه data-part یکتا دارد،
+     پس کودک می‌تواند تک‌تک گلبرگ‌ها، پنجره‌ها، چرخ‌ها، بال‌ها و … را یک‌به‌یک رنگ کند.
+     شمارندهٔ «X از Y بخش رنگ شد» خودکار از تعداد واقعی همین data-partها حساب می‌شود. */
   var COLOR_DRAWINGS = [
     {
       id: 'butterfly', emoji: '🦋', fa: 'پروانه', en: 'butterfly',
@@ -6909,56 +7313,62 @@ body.no-scroll {
         + '<path class="clr-deco" d="M172 66 Q184 34 200 28" fill="none" stroke="#5B4A85" stroke-width="5" stroke-linecap="round"></path>'
         + '<circle class="clr-deco" cx="120" cy="28" r="7" fill="#5B4A85"></circle>'
         + '<circle class="clr-deco" cx="200" cy="28" r="7" fill="#5B4A85"></circle>'
-        + '<ellipse class="clr-region" data-region="wingUL" cx="104" cy="122" rx="54" ry="42" transform="rotate(-24 104 122)"></ellipse>'
-        + '<ellipse class="clr-region" data-region="wingUR" cx="216" cy="122" rx="54" ry="42" transform="rotate(24 216 122)"></ellipse>'
-        + '<ellipse class="clr-region" data-region="wingLL" cx="118" cy="200" rx="40" ry="32" transform="rotate(18 118 200)"></ellipse>'
-        + '<ellipse class="clr-region" data-region="wingLR" cx="202" cy="200" rx="40" ry="32" transform="rotate(-18 202 200)"></ellipse>'
-        + '<ellipse class="clr-region" data-region="body" cx="160" cy="158" rx="17" ry="60"></ellipse>'
-        + '<circle class="clr-region" data-region="head" cx="160" cy="84" r="21"></circle>'
-        + '<circle class="clr-deco" cx="96" cy="112" r="8" fill="#FFFFFF" opacity="0.55"></circle>'
-        + '<circle class="clr-deco" cx="224" cy="112" r="8" fill="#FFFFFF" opacity="0.55"></circle>'
-        + '<circle class="clr-deco" cx="160" cy="84" r="3.5" fill="#FFFFFF" opacity="0.75"></circle>'
+        + '<ellipse class="clr-region clr-part" data-part="wing-ul" cx="104" cy="122" rx="54" ry="42" transform="rotate(-24 104 122)"></ellipse>'
+        + '<ellipse class="clr-region clr-part" data-part="wing-ur" cx="216" cy="122" rx="54" ry="42" transform="rotate(24 216 122)"></ellipse>'
+        + '<ellipse class="clr-region clr-part" data-part="wing-ll" cx="118" cy="200" rx="40" ry="32" transform="rotate(18 118 200)"></ellipse>'
+        + '<ellipse class="clr-region clr-part" data-part="wing-lr" cx="202" cy="200" rx="40" ry="32" transform="rotate(-18 202 200)"></ellipse>'
+        + '<circle class="clr-region clr-part" data-part="spot-ul" cx="104" cy="122" r="13"></circle>'
+        + '<circle class="clr-region clr-part" data-part="spot-ur" cx="216" cy="122" r="13"></circle>'
+        + '<circle class="clr-region clr-part" data-part="spot-ll" cx="118" cy="200" r="10"></circle>'
+        + '<circle class="clr-region clr-part" data-part="spot-lr" cx="202" cy="200" r="10"></circle>'
+        + '<ellipse class="clr-region clr-part" data-part="body" cx="160" cy="158" rx="17" ry="60"></ellipse>'
+        + '<circle class="clr-region clr-part" data-part="head" cx="160" cy="84" r="21"></circle>'
+        + '<circle class="clr-deco" cx="153" cy="80" r="3.2" fill="#FFFFFF" opacity="0.85"></circle>'
+        + '<circle class="clr-deco" cx="167" cy="80" r="3.2" fill="#FFFFFF" opacity="0.85"></circle>'
+        + '<path class="clr-deco" d="M152 92 Q160 99 168 92" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85"></path>'
     },
     {
       id: 'car', emoji: '🚗', fa: 'ماشین', en: 'car',
       svg: '<ellipse class="clr-deco" cx="160" cy="268" rx="128" ry="12" fill="#3E2C1D" opacity="0.1"></ellipse>'
-        + '<path class="clr-region" data-region="cabin" d="M84 150 L112 94 Q118 84 130 84 H190 Q202 84 208 94 L236 150 Z"></path>'
-        + '<rect class="clr-region" data-region="window" x="124" y="102" width="72" height="38" rx="9"></rect>'
-        + '<rect class="clr-region" data-region="body" x="34" y="150" width="252" height="70" rx="26"></rect>'
-        + '<circle class="clr-region" data-region="wheelL" cx="102" cy="222" r="36"></circle>'
-        + '<circle class="clr-region" data-region="wheelR" cx="218" cy="222" r="36"></circle>'
-        + '<circle class="clr-region" data-region="light" cx="266" cy="184" r="14"></circle>'
-        + '<circle class="clr-deco" cx="102" cy="222" r="14" fill="#FFFFFF" opacity="0.6"></circle>'
-        + '<circle class="clr-deco" cx="218" cy="222" r="14" fill="#FFFFFF" opacity="0.6"></circle>'
-        + '<rect class="clr-deco" x="240" y="198" width="34" height="10" rx="5" fill="#3E2C1D" opacity="0.16"></rect>'
+        + '<path class="clr-region clr-part" data-part="cabin" d="M84 150 L112 94 Q118 84 130 84 H190 Q202 84 208 94 L236 150 Z"></path>'
+        + '<rect class="clr-region clr-part" data-part="window-rear" x="127" y="104" width="30" height="34" rx="6"></rect>'
+        + '<rect class="clr-region clr-part" data-part="window-front" x="163" y="104" width="44" height="34" rx="6"></rect>'
+        + '<rect class="clr-region clr-part" data-part="body" x="34" y="150" width="252" height="70" rx="26"></rect>'
+        + '<circle class="clr-region clr-part" data-part="wheel-rear" cx="102" cy="222" r="36"></circle>'
+        + '<circle class="clr-region clr-part" data-part="hub-rear" cx="102" cy="222" r="15"></circle>'
+        + '<circle class="clr-region clr-part" data-part="wheel-front" cx="218" cy="222" r="36"></circle>'
+        + '<circle class="clr-region clr-part" data-part="hub-front" cx="218" cy="222" r="15"></circle>'
+        + '<circle class="clr-region clr-part" data-part="headlight" cx="262" cy="180" r="12"></circle>'
+        + '<circle class="clr-region clr-part" data-part="taillight" cx="50" cy="180" r="9"></circle>'
+        + '<rect class="clr-deco" x="150" y="182" width="34" height="9" rx="4.5" fill="#3E2C1D" opacity="0.18"></rect>'
     },
     {
       id: 'house', emoji: '🏠', fa: 'خانه', en: 'house',
-      svg: '<circle class="clr-region" data-region="sun" cx="52" cy="58" r="24"></circle>'
-        + '<rect class="clr-region" data-region="chimney" x="228" y="52" width="30" height="60"></rect>'
-        + '<polygon class="clr-region" data-region="roof" points="26,146 160,42 294,146"></polygon>'
-        + '<rect class="clr-region" data-region="wall" x="58" y="146" width="204" height="128" rx="4"></rect>'
-        + '<rect class="clr-region" data-region="windowL" x="82" y="176" width="44" height="44" rx="8"></rect>'
-        + '<rect class="clr-region" data-region="windowR" x="194" y="176" width="44" height="44" rx="8"></rect>'
-        + '<rect class="clr-region" data-region="door" x="138" y="198" width="44" height="76" rx="8"></rect>'
-        + '<circle class="clr-deco" cx="172" cy="238" r="4" fill="#3E2C1D" opacity="0.3"></circle>'
+      svg: '<circle class="clr-region clr-part" data-part="sun" cx="52" cy="58" r="24"></circle>'
+        + '<rect class="clr-region clr-part" data-part="chimney" x="228" y="52" width="30" height="60"></rect>'
+        + '<polygon class="clr-region clr-part" data-part="roof" points="26,146 160,42 294,146"></polygon>'
+        + '<rect class="clr-region clr-part" data-part="wall" x="58" y="146" width="204" height="128" rx="4"></rect>'
+        + '<rect class="clr-region clr-part" data-part="window-left" x="82" y="176" width="44" height="44" rx="8"></rect>'
+        + '<rect class="clr-region clr-part" data-part="window-left-pane" x="88" y="182" width="32" height="32" rx="4"></rect>'
+        + '<rect class="clr-region clr-part" data-part="window-right" x="194" y="176" width="44" height="44" rx="8"></rect>'
+        + '<rect class="clr-region clr-part" data-part="window-right-pane" x="200" y="182" width="32" height="32" rx="4"></rect>'
+        + '<rect class="clr-region clr-part" data-part="door" x="138" y="198" width="44" height="76" rx="8"></rect>'
+        + '<circle class="clr-region clr-part" data-part="door-knob" cx="172" cy="238" r="5"></circle>'
         + '<circle class="clr-deco" cx="52" cy="58" r="3" fill="#FFFFFF" opacity="0.7"></circle>'
     },
     {
       id: 'flower', emoji: '🌸', fa: 'گل', en: 'flower',
-      svg: '<path class="clr-region" data-region="stem" d="M152 150 H168 V232 H152 Z"></path>'
-        + '<path class="clr-region" data-region="leafL" d="M152 186 Q112 176 100 206 Q132 222 152 204 Z"></path>'
-        + '<path class="clr-region" data-region="leafR" d="M168 196 Q208 186 220 216 Q188 232 168 214 Z"></path>'
-        + '<g class="clr-region" data-region="petals">'
-        + '<circle cx="160" cy="68" r="27"></circle>'
-        + '<circle cx="200" cy="92" r="27"></circle>'
-        + '<circle cx="200" cy="140" r="27"></circle>'
-        + '<circle cx="160" cy="164" r="27"></circle>'
-        + '<circle cx="120" cy="140" r="27"></circle>'
-        + '<circle cx="120" cy="92" r="27"></circle>'
-        + '</g>'
-        + '<circle class="clr-region" data-region="center" cx="160" cy="116" r="30"></circle>'
-        + '<path class="clr-region" data-region="pot" d="M106 226 H214 L198 282 H122 Z"></path>'
+      svg: '<path class="clr-region clr-part" data-part="stem" d="M150 150 H170 V234 H150 Z"></path>'
+        + '<path class="clr-region clr-part" data-part="leaf-left" d="M152 186 Q112 176 100 206 Q132 222 152 204 Z"></path>'
+        + '<path class="clr-region clr-part" data-part="leaf-right" d="M168 196 Q208 186 220 216 Q188 232 168 214 Z"></path>'
+        + '<circle class="clr-region clr-part" data-part="petal-1" cx="160" cy="68" r="27"></circle>'
+        + '<circle class="clr-region clr-part" data-part="petal-2" cx="200" cy="92" r="27"></circle>'
+        + '<circle class="clr-region clr-part" data-part="petal-3" cx="200" cy="140" r="27"></circle>'
+        + '<circle class="clr-region clr-part" data-part="petal-4" cx="160" cy="164" r="27"></circle>'
+        + '<circle class="clr-region clr-part" data-part="petal-5" cx="120" cy="140" r="27"></circle>'
+        + '<circle class="clr-region clr-part" data-part="petal-6" cx="120" cy="92" r="27"></circle>'
+        + '<circle class="clr-region clr-part" data-part="face" cx="160" cy="116" r="30"></circle>'
+        + '<path class="clr-region clr-part" data-part="pot" d="M106 226 H214 L198 282 H122 Z"></path>'
         + '<path class="clr-deco" d="M138 116 Q143 110 148 116" fill="none" stroke="#3E2C1D" stroke-width="4" stroke-linecap="round" opacity="0.32"></path>'
         + '<path class="clr-deco" d="M172 116 Q177 110 182 116" fill="none" stroke="#3E2C1D" stroke-width="4" stroke-linecap="round" opacity="0.32"></path>'
         + '<path class="clr-deco" d="M146 132 Q160 146 174 132" fill="none" stroke="#3E2C1D" stroke-width="4" stroke-linecap="round" opacity="0.32"></path>'
@@ -7011,7 +7421,12 @@ body.no-scroll {
       garden: [],
       colorDone: [],
       songsPlayed: [],
-      memMode: 'sound'
+      memMode: 'sound',
+      /* v3.6: پیشرفت مرحله‌به‌مرحلهٔ هر دنیا — با مهاجرت امن فقط اضافه می‌شود و چیزی پاک نمی‌شود */
+      worldGames: {},
+      worldColor: {},
+      worldDone: {},
+      nextWorld: ''
     };
   }
 
@@ -7087,6 +7502,29 @@ body.no-scroll {
             if (typeof id === 'string' && songById(id) && st.songsPlayed.indexOf(id) === -1) st.songsPlayed.push(id);
           });
         }
+        /* v3.6: مهاجرت امن بخش‌های انجام‌شدهٔ هر دنیا (بازی‌ها، رنگ‌آمیزی، تکمیل دنیا و نشان «بعدی») */
+        if (p && p.worldGames && typeof p.worldGames === 'object') {
+          for (var wg in p.worldGames) {
+            if (p.worldGames.hasOwnProperty(wg) && worldById(wg) && p.worldGames[wg] && typeof p.worldGames[wg] === 'object') {
+              var cleanGames = {};
+              for (var gk in p.worldGames[wg]) {
+                if (p.worldGames[wg].hasOwnProperty(gk) && p.worldGames[wg][gk] === true && WORLD_GAME_KEYS.indexOf(gk) !== -1) cleanGames[gk] = true;
+              }
+              st.worldGames[wg] = cleanGames;
+            }
+          }
+        }
+        if (p && p.worldColor && typeof p.worldColor === 'object') {
+          for (var wc in p.worldColor) {
+            if (p.worldColor.hasOwnProperty(wc) && worldById(wc) && p.worldColor[wc] === true) st.worldColor[wc] = true;
+          }
+        }
+        if (p && p.worldDone && typeof p.worldDone === 'object') {
+          for (var wdn in p.worldDone) {
+            if (p.worldDone.hasOwnProperty(wdn) && worldById(wdn) && p.worldDone[wdn] === true) st.worldDone[wdn] = true;
+          }
+        }
+        if (p && typeof p.nextWorld === 'string' && worldById(p.nextWorld)) st.nextWorld = p.nextWorld;
       }
     } catch (e) {}
     st.schemaVersion = STORAGE_VERSION;
@@ -7753,6 +8191,15 @@ body.no-scroll {
       s.classList.toggle('active', s.id === 'screen-' + name);
     });
     try { window.scrollTo(0, 0); } catch (e) {}
+    /* v3.6: بازگشت به خانه = تازه‌سازی وضعیت دنیاها + اگر دنیایی کامل شده، اسکرول نرم روی دنیای بعدی */
+    if (name === 'home') {
+      renderWorlds();
+      if (pendingNextScroll) {
+        var pid = pendingNextScroll;
+        pendingNextScroll = null;
+        window.setTimeout(function () { scrollToWorldCard(pid); }, 90);
+      }
+    }
   }
 
   function worldById(id) {
@@ -7789,25 +8236,160 @@ body.no-scroll {
     showToast(msg);
   }
 
+  /* ---------------------------------------------------------------- v3.6: سفر دنیاها (پیشرفت ۳ حالته + مسیر نقطه‌چین + بخش‌ها) */
+  var WORLD_GAME_KEYS = ['quiz', 'memory', 'balloon', 'feed', 'say'];
+  var SECTION_ORDER = ['words', 'games', 'color', 'song'];
+  var SECTION_NAMES = {
+    words: { fa: 'یادگیری کلمات', en: 'Words', ico: '📚' },
+    games: { fa: 'بازی‌ها', en: 'Games', ico: '🎲' },
+    color: { fa: 'رنگ‌آمیزی', en: 'Coloring', ico: '🎨' },
+    song: { fa: 'آهنگ', en: 'Song', ico: '🎵' }
+  };
+  var worldNextSection = 'words';
+  var pendingNextScroll = null;
+
+  function worldGamesDone(worldId) {
+    var g = state.worldGames[worldId];
+    var out = [];
+    if (!g) return out;
+    WORLD_GAME_KEYS.forEach(function (k) { if (g[k]) out.push(k); });
+    return out;
+  }
+
+  function worldSections(w) {
+    var p = worldProgress(w);
+    var total = w.items.length;
+    return {
+      words: total > 0 && p >= total,
+      games: worldGamesDone(w.id).length > 0,
+      color: state.worldColor[w.id] === true,
+      song: state.songsPlayed.indexOf(w.id) !== -1
+    };
+  }
+
+  function worldJourney(w) {
+    var p = worldProgress(w);
+    var total = w.items.length;
+    var sec = worldSections(w);
+    var units = p + (sec.games ? 1 : 0) + (sec.color ? 1 : 0) + (sec.song ? 1 : 0);
+    var maxUnits = total + 3;
+    var pct = maxUnits > 0 ? Math.round((units / maxUnits) * 100) : 0;
+    var completed = sec.words && sec.games && sec.color && sec.song;
+    var started = p > 0 || sec.games || sec.color || sec.song;
+    var doneCount = (sec.words ? 1 : 0) + (sec.games ? 1 : 0) + (sec.color ? 1 : 0) + (sec.song ? 1 : 0);
+    return {
+      p: p, total: total, pct: pct, completed: completed, started: started,
+      state: completed ? 'completed' : (started ? 'in-progress' : 'not-started'),
+      sections: sec, stars: [sec.words, sec.games && sec.color, sec.song], doneCount: doneCount
+    };
+  }
+
+  function nextWorldAfter(worldId) {
+    var wi = -1;
+    for (var i = 0; i < WORLDS.length; i++) { if (WORLDS[i].id === worldId) wi = i; }
+    for (var j = wi + 1; j < WORLDS.length; j++) { if (!state.worldDone[WORLDS[j].id]) return WORLDS[j]; }
+    for (var k = 0; k < WORLDS.length; k++) { if (WORLDS[k].id !== worldId && !state.worldDone[WORLDS[k].id]) return WORLDS[k]; }
+    return null;
+  }
+
+  function markWorldGame(world, gameKey) {
+    if (!world || !gameKey || WORLD_GAME_KEYS.indexOf(gameKey) === -1) return false;
+    if (!state.worldGames[world.id]) state.worldGames[world.id] = {};
+    if (state.worldGames[world.id][gameKey]) return false;
+    state.worldGames[world.id][gameKey] = true;
+    saveState();
+    return true;
+  }
+
+  function markWorldColor(world) {
+    if (!world) return false;
+    if (state.worldColor[world.id]) return false;
+    state.worldColor[world.id] = true;
+    saveState();
+    return true;
+  }
+
+  function scrollToWorldCard(id) {
+    var el = document.querySelector('.world-card[data-world="' + id + '"]');
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+    window.__lastNextScroll = id;
+  }
+
+  /* وقتی دنیایی کامل شد: جشن کوتاه + پیام شاد + نشان «بعدی!» روی دنیای بعدی */
+  function celebrateWorldComplete(w) {
+    if (!w) return false;
+    var j = worldJourney(w);
+    if (!j.completed || state.worldDone[w.id]) return false;
+    state.worldDone[w.id] = true;
+    var next = nextWorldAfter(w.id);
+    state.nextWorld = next ? next.id : '';
+    saveState();
+    Sfx.fanfare();
+    confettiFullBurst();
+    showToast('<span class="emoji">🎉</span> آفرین! دنیای «' + w.title + '» کامل شد!' + (next ? ' دنیای بعدی آماده است: ' + next.title : ''));
+    if (next) {
+      var onHome = document.getElementById('screen-home').classList.contains('active');
+      if (onHome) {
+        window.setTimeout(function () { scrollToWorldCard(next.id); }, 80);
+      } else {
+        pendingNextScroll = next.id;
+      }
+    }
+    return true;
+  }
+
+  /* بعد از هر پیشرفت در یک دنیا: ثبت بخش‌ها، جشن تکمیل و باز‌رسم خانه/دنیا */
+  function afterWorldProgress(w) {
+    var celebrated = celebrateWorldComplete(w);
+    renderWorlds();
+    if (currentWorld) renderWorldScreen();
+    return celebrated;
+  }
+
   /* ---------------------------------------------------------------- home */
   function renderWorlds() {
     var grid = document.getElementById('worldsGrid');
     if (!grid) return;
-    var html = '';
+    var html = '<svg class="world-path" id="worldPath" aria-hidden="true" focusable="false"></svg>';
     WORLDS.forEach(function (w, wi) {
-      var p = worldProgress(w);
-      var pct = Math.round((p / w.items.length) * 100);
+      var j = worldJourney(w);
+      var p = j.p;
+      var pct = j.pct;
       var tag;
       if (wi <= 1) tag = '<span class="wc-tag free">🎁 رایگان</span>';
       else if (state.unlockAll) tag = '<span class="wc-tag free">🔓 حالت تست</span>';
       else tag = '<span class="wc-tag locked">🔒 یک باز کردن</span>';
-      html += '<button class="world-card" type="button" data-world="' + w.id + '" '
+      var cls = 'world-card state-' + j.state;
+      var isNext = (state.nextWorld === w.id && !j.completed);
+      if (isNext) cls += ' next-suggested';
+      var statusHtml = '';
+      var ringHtml = '';
+      var starsHtml = '';
+      var nextHtml = '';
+      if (j.state === 'not-started') {
+        statusHtml = '<span class="wc-status"><b>شروع</b><span class="en-sub" dir="ltr" lang="en">Start</span></span>';
+      } else if (j.state === 'in-progress') {
+        var dash = (87.96 * (1 - pct / 100)).toFixed(1);
+        ringHtml = '<span class="wc-ring" aria-hidden="true"><svg viewBox="0 0 36 36">'
+          + '<circle class="wc-ring-bg" cx="18" cy="18" r="14"></circle>'
+          + '<circle class="wc-ring-fg" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="' + dash + '"></circle>'
+          + '</svg><b>' + faNum(pct) + '٪</b></span>';
+        statusHtml = '<span class="wc-status"><b>در حال انجام</b><span class="en-sub" dir="ltr" lang="en">In Progress</span></span>';
+      } else {
+        starsHtml = '<span class="wc-stars" aria-label="۳ ستاره: یادگیری کلمات، بازی و رنگ‌آمیزی، آهنگ"><span class="wc-star">★</span><span class="wc-star">★</span><span class="wc-star">★</span></span>';
+        statusHtml = '<span class="wc-status"><b>✅ تکمیل شد</b><span class="en-sub" dir="ltr" lang="en">Completed</span></span>';
+      }
+      if (isNext) nextHtml = '<span class="wc-next-badge">بعدی!<span class="en-sub" dir="ltr" lang="en">Next</span></span>';
+      html += '<button class="' + cls + '" type="button" data-world="' + w.id + '" data-state="' + j.state + '" '
         + 'style="--wa:' + w.wa + ';--wb:' + w.wb + ';--wd:' + w.wd + ';--w-ink:' + w.ink + ';">'
         + '<span class="wc-top"><span class="wc-orb" aria-hidden="true">' + w.emoji + '</span>' + tag + '</span>'
         + '<span class="wc-title">' + w.title + '</span>'
         + '<span class="wc-en" dir="ltr" lang="en">' + w.en + '</span>'
-        + '<span class="wc-prog"><i style="width:' + pct + '%"></i></span>'
+        + '<span class="wc-prog-row"><span class="wc-prog"><i style="width:' + pct + '%"></i></span>' + ringHtml + '</span>'
         + '<span class="wc-meta">' + faNum(p) + ' از ' + faNum(w.items.length) + ' کلمه</span>'
+        + starsHtml + statusHtml + nextHtml
         + '</button>';
     });
     grid.innerHTML = html;
@@ -7817,6 +8399,69 @@ body.no-scroll {
         openWorld(btn.getAttribute('data-world'));
       });
     });
+    drawWorldPath();
+  }
+
+  /* v3.6: مسیر نقطه‌چین رنگی پشت کارت‌های دنیا (مثل نقشهٔ مرحله‌به‌مرحله) — روی ۲/۳/۴ ستون خودکار ترسیم می‌شود */
+  function drawWorldPath() {
+    var grid = document.getElementById('worldsGrid');
+    if (!grid) return;
+    var svg = document.getElementById('worldPath');
+    if (!svg) return;
+    var cards = $$('.world-card', grid);
+    if (cards.length < 2) { svg.innerHTML = ''; return; }
+    var gb = grid.getBoundingClientRect();
+    if (gb.width < 10 || gb.height < 10) return;
+    var pts = cards.map(function (c) {
+      var r = c.getBoundingClientRect();
+      return { x: r.left + r.width / 2 - gb.left, y: r.top + r.height / 2 - gb.top };
+    });
+    var W = Math.round(gb.width), H = Math.round(gb.height);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', String(W));
+    svg.setAttribute('height', String(H));
+    var d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+    var len = 0;
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i];
+      var dx = b.x - a.x, dy = b.y - a.y;
+      var seg = Math.sqrt(dx * dx + dy * dy) || 1;
+      len += seg;
+      var nx = -dy / seg, ny = dx / seg;
+      var amp = (i % 2 === 0) ? 12 : -12;
+      var cx = (a.x + b.x) / 2 + nx * amp, cy = (a.y + b.y) / 2 + ny * amp;
+      d += ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+    }
+    var dots = Math.max(8, Math.round((len * 1.12) / 11));
+    svg.innerHTML = '';
+    var glow = document.createElementNS(svg.namespaceURI, 'path');
+    glow.setAttribute('class', 'world-path-glow');
+    glow.setAttribute('d', d);
+    glow.setAttribute('fill', 'none');
+    glow.setAttribute('stroke', '#FFE08A');
+    glow.setAttribute('stroke-width', '11');
+    glow.setAttribute('stroke-linecap', 'round');
+    glow.setAttribute('stroke-linejoin', 'round');
+    glow.setAttribute('stroke-dasharray', '0.1 11');
+    glow.setAttribute('opacity', '0.6');
+    svg.appendChild(glow);
+    var line = document.createElementNS(svg.namespaceURI, 'path');
+    line.setAttribute('class', 'world-path-line');
+    line.setAttribute('d', d);
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', '#FF9F43');
+    line.setAttribute('stroke-width', '6');
+    line.setAttribute('stroke-linecap', 'round');
+    line.setAttribute('stroke-linejoin', 'round');
+    line.setAttribute('stroke-dasharray', '0.1 11');
+    svg.appendChild(line);
+    svg.setAttribute('data-dots', String(dots));
+  }
+
+  var worldPathTimer = null;
+  function scheduleWorldPath() {
+    if (worldPathTimer) clearTimeout(worldPathTimer);
+    worldPathTimer = setTimeout(function () { worldPathTimer = null; drawWorldPath(); }, 120);
   }
 
   /* ---------------------------------------------------------------- world screen */
@@ -7860,6 +8505,7 @@ body.no-scroll {
         + '<span class="wc-emoji">' + artInner(it) + '</span>'
         + '<span class="wc-word" dir="ltr" lang="en">' + it.word + '</span>'
         + '<span class="wc-fa">' + it.fa1 + '</span>'
+        + (done ? '<span class="wc-done-mark" aria-hidden="true">✅</span>' : '')
         + (locked ? '<span class="wc-lock" aria-hidden="true">🔒</span>' : '')
         + '</button>';
     });
@@ -7881,6 +8527,109 @@ body.no-scroll {
     document.getElementById('worldEn').textContent = w.en;
     applyWorldVars(document.getElementById('screen-world'), w);
     renderWorldSong(w);
+    renderWorldSections(w);
+  }
+
+  /* ---------------------------------------------------------------- v3.6: زیربخش‌های هر دنیا (تیک سبز + دکمهٔ بخش بعدی) */
+  function renderWorldSections(w) {
+    var j = worldJourney(w);
+    var sec = j.sections;
+    var box = document.getElementById('worldSections');
+    if (box) {
+      var html = '';
+      SECTION_ORDER.forEach(function (key) {
+        var meta = SECTION_NAMES[key];
+        html += '<button class="ws-step' + (sec[key] ? ' done' : '') + '" type="button" data-section="' + key + '" data-done="' + (sec[key] ? 'true' : 'false') + '">'
+          + '<span class="wss-ico" aria-hidden="true">' + meta.ico + '</span>'
+          + '<span class="wss-name">' + meta.fa + '</span>'
+          + '<span class="wss-en en-sub" dir="ltr" lang="en">' + meta.en + '</span>'
+          + '<span class="wss-check" aria-hidden="true">✅</span>'
+          + '</button>';
+      });
+      box.innerHTML = html;
+      $$('.ws-step', box).forEach(function (b) {
+        b.addEventListener('click', function () {
+          Sfx.tap();
+          jumpToSection(b.getAttribute('data-section'));
+        });
+      });
+    }
+    var wchk = document.getElementById('wordsHeadCheck');
+    if (wchk) wchk.classList.toggle('hidden', !sec.words);
+    var gchk = document.getElementById('gamesHeadCheck');
+    if (gchk) gchk.classList.toggle('hidden', !sec.games);
+    var gm = state.worldGames[w.id] || {};
+    $$('#gameCards .game-card').forEach(function (card) {
+      var g = card.getAttribute('data-game');
+      var done = g === 'explore' ? sec.words : (g === 'color' ? sec.color : !!gm[g]);
+      card.classList.toggle('done', done);
+      var chk = card.querySelector('.gc-check');
+      if (done && !chk) {
+        chk = document.createElement('span');
+        chk.className = 'gc-check';
+        chk.setAttribute('aria-hidden', 'true');
+        chk.textContent = '✅';
+        card.appendChild(chk);
+      } else if (!done && chk) {
+        chk.parentNode.removeChild(chk);
+      }
+    });
+    var songBox = document.getElementById('worldSong');
+    if (songBox) songBox.classList.toggle('done', !!sec.song);
+    var wschk = document.getElementById('wsCheck');
+    if (wschk) wschk.classList.toggle('hidden', !sec.song);
+    var nextKey = '';
+    for (var i = 0; i < SECTION_ORDER.length; i++) { if (!sec[SECTION_ORDER[i]]) { nextKey = SECTION_ORDER[i]; break; } }
+    worldNextSection = nextKey || 'next-world';
+    var btn = document.getElementById('nextStepBtn');
+    var lbl = document.getElementById('nextStepLabel');
+    var enl = document.getElementById('nextStepEn');
+    var tgt = document.getElementById('nextStepTarget');
+    if (btn) {
+      btn.classList.toggle('all-done', !nextKey);
+      btn.setAttribute('data-next', worldNextSection);
+      if (lbl) lbl.textContent = nextKey ? 'بریم بخش بعدی' : 'بریم دنیای بعدی';
+      if (enl) enl.textContent = nextKey ? 'Next Step' : 'Next World';
+      if (tgt) tgt.textContent = nextKey ? ('بخش پیشنهادی: ' + SECTION_NAMES[nextKey].fa) : 'دنیای «' + w.title + '» کامل شد! 🎉';
+    }
+  }
+
+  function firstUndoneGame(w) {
+    var gm = state.worldGames[w.id] || {};
+    for (var i = 0; i < WORLD_GAME_KEYS.length; i++) { if (!gm[WORLD_GAME_KEYS[i]]) return WORLD_GAME_KEYS[i]; }
+    return 'quiz';
+  }
+
+  function startWorldGame(g) {
+    if (g === 'quiz') startQuiz();
+    else if (g === 'memory') startMemory();
+    else if (g === 'balloon') startBalloon();
+    else if (g === 'feed') startFeed();
+    else if (g === 'say') startSay();
+    else if (g === 'explore') openExplore(0);
+    else if (g === 'color') openColor(true);
+  }
+
+  function jumpToSection(key) {
+    var w = currentWorld;
+    if (!w) return;
+    if (key === 'words') {
+      var idx = 0;
+      for (var i = 0; i < w.items.length; i++) { if (state.practiced.indexOf(w.items[i].id) === -1) { idx = i; break; } }
+      openExplore(idx);
+      return;
+    }
+    if (key === 'color') { openColor(true); return; }
+    if (key === 'song') {
+      var sb = document.getElementById('worldSong');
+      if (sb) {
+        try { sb.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { sb.scrollIntoView(); } catch (e2) {} }
+        sb.classList.add('pulse');
+        setTimeout(function () { sb.classList.remove('pulse'); }, 1300);
+      }
+      return;
+    }
+    if (key === 'games') { startWorldGame(firstUndoneGame(w)); return; }
   }
 
   /* ---------------------------------------------------------------- v3.2: کارائوکهٔ آهنگ اختصاصی هر دنیا
@@ -8153,6 +8902,10 @@ body.no-scroll {
       saveState();
       addStar(1, '<span class="emoji">🎉</span> آهنگ کامل شد! ⭐ +۱ ستاره');
     }
+    if (song) {
+      var songWorld = worldById(song.id);
+      if (songWorld) afterWorldProgress(songWorld);
+    }
   }
 
   function onSongError() {
@@ -8285,8 +9038,7 @@ body.no-scroll {
     if (fresh) {
       addStar(1, '<span class="emoji">⭐</span> آفرین! یک کلمهٔ تازه یاد گرفتی');
       renderExploreDots();
-      renderWorlds();
-      if (currentWorld) renderWorldScreen();
+      afterWorldProgress(explore.world);
     }
   }
 
@@ -8460,6 +9212,7 @@ body.no-scroll {
   function finishQuiz() {
     quiz.finished = true;
     quiz.locked = true;
+    markWorldGame(quiz.world, 'quiz');
     document.getElementById('quizPlay').classList.add('hidden');
     document.getElementById('quizFinish').classList.remove('hidden');
     document.getElementById('quizFinishText').textContent = 'دنیای «' + quiz.world.title + '» را کامل جواب دادی!';
@@ -8467,8 +9220,7 @@ body.no-scroll {
     celebrateWin('quiz', 'quizFinish', 'screen-quiz');
     confettiFullBurst();
     addStar(1, '<span class="emoji">🎉</span> دور کامل شد! +۱ <span class="emoji">⭐</span>');
-    renderWorlds();
-    if (currentWorld) renderWorldScreen();
+    afterWorldProgress(quiz.world);
   }
 
   /* ---------------------------------------------------------------- memory match */
@@ -8591,6 +9343,7 @@ body.no-scroll {
   }
 
   function memoryComplete() {
+    markWorldGame(mem.world, 'memory');
     Sfx.fanfare();
     celebrateWin('memory', 'memoryDone', 'screen-memory');
     confettiFullBurst();
@@ -8600,8 +9353,7 @@ body.no-scroll {
     var done = document.getElementById('memoryDone');
     document.getElementById('memoryDoneMoves').textContent = 'با ' + faNum(mem.moves) + ' حرکت، همهٔ جفت‌ها را پیدا کردی!';
     done.classList.remove('hidden');
-    renderWorlds();
-    if (currentWorld) renderWorldScreen();
+    afterWorldProgress(mem.world);
   }
 
   /* ---------------------------------------------------------------- balloon pop */
@@ -8701,6 +9453,7 @@ body.no-scroll {
   function finishBalloon() {
     balloon.finished = true;
     balloon.locked = true;
+    markWorldGame(balloon.world, 'balloon');
     document.getElementById('balloonPlay').classList.add('hidden');
     document.getElementById('balloonDone').classList.remove('hidden');
     document.getElementById('balloonDoneText').textContent = 'هر ' + faNum(balloon.total) + ' بادکنک را ترکوندی!';
@@ -8708,8 +9461,7 @@ body.no-scroll {
     celebrateWin('balloon', 'balloonDone', 'screen-balloon');
     confettiFullBurst();
     addStar(1, '<span class="emoji">🎈</span> همه را ترکوندی! +۱ <span class="emoji">⭐</span>');
-    renderWorlds();
-    if (currentWorld) renderWorldScreen();
+    afterWorldProgress(balloon.world);
   }
 
   /* ---------------------------------------------------------------- feed the friend */
@@ -8828,6 +9580,7 @@ body.no-scroll {
   function finishFeed() {
     feed.finished = true;
     feed.locked = true;
+    markWorldGame(feed.world, 'feed');
     document.getElementById('feedPlay').classList.add('hidden');
     document.getElementById('feedDone').classList.remove('hidden');
     document.getElementById('feedDoneText').textContent = 'دوست کوچولو ' + faNum(feed.total) + ' لقمه خورد و سیر شد!';
@@ -8835,8 +9588,7 @@ body.no-scroll {
     celebrateWin('feed', 'feedDone', 'screen-feed');
     confettiFullBurst();
     addStar(1, '<span class="emoji">🍎</span> نوش جان! +۱ <span class="emoji">⭐</span>');
-    renderWorlds();
-    if (currentWorld) renderWorldScreen();
+    afterWorldProgress(feed.world);
   }
 
   /* ---------------------------------------------------------------- say & compare */
@@ -8899,6 +9651,8 @@ body.no-scroll {
     Sfx.sparkle();
     markPracticed(item.id);
     addStar(1, '<span class="emoji">🌟</span> ' + (toastMsg || 'آفرین! صدای قشنگت را شنیدم'));
+    markWorldGame(say.world, 'say');
+    afterWorldProgress(say.world);
     confettiAtEl(document.getElementById('sayMic'), 18);
   }
 
@@ -9108,18 +9862,23 @@ body.no-scroll {
     updateColorProgress();
   }
 
+  /* v3.6: هر تکهٔ مجزا با data-part یکتا شناسایی می‌شود (تک‌تک گلبرگ‌ها، پنجره‌ها، چرخ‌ها و …) */
   function closestRegion(node) {
     var svg = document.getElementById('colorSvg');
     var n = node;
     while (n && n !== svg) {
-      if (n.classList && n.classList.contains('clr-region')) return n;
+      if (n.getAttribute && n.getAttribute('data-part')) return n;
       n = n.parentNode;
     }
     return null;
   }
 
+  function colorParts() {
+    return $$('#colorSvg .clr-region[data-part]');
+  }
+
   function updateColorProgress() {
-    var regs = $$('#colorSvg .clr-region');
+    var regs = colorParts();
     var filled = 0;
     regs.forEach(function (r) { if (r.getAttribute('data-color')) filled++; });
     var cnt = document.getElementById('colorCount');
@@ -9151,13 +9910,18 @@ body.no-scroll {
     } else {
       showToast('<span class="emoji">🎨</span> تصویر ' + d.fa + ' دوباره رنگی شد!');
     }
+    /* v3.6: رنگ‌آمیزی کامل‌شده بخش «رنگ‌آمیزی» دنیای جاری را تیک می‌زند */
+    if (currentWorld) {
+      markWorldColor(currentWorld);
+      afterWorldProgress(currentWorld);
+    }
     Sfx.fanfare();
     var svg = document.getElementById('colorSvg');
     if (svg) confettiAtEl(svg, 34);
   }
 
   function clearColorDrawing() {
-    $$('#colorSvg .clr-region').forEach(function (r) {
+    colorParts().forEach(function (r) {
       r.style.fill = '';
       r.removeAttribute('data-color');
       r.classList.remove('filled');
@@ -9495,6 +10259,11 @@ body.no-scroll {
     state.garden = [];
     state.colorDone = [];
     state.songsPlayed = [];
+    state.worldGames = {};
+    state.worldColor = {};
+    state.worldDone = {};
+    state.nextWorld = '';
+    pendingNextScroll = null;
     saveState();
     updateStars();
     renderWorlds();
@@ -9661,6 +10430,22 @@ body.no-scroll {
       renderWorlds();
       updateStars();
     });
+    /* v3.6: دکمهٔ بزرگ «بریم بخش بعدی › / Next Step» داخل دنیا */
+    var nextStepBtn = document.getElementById('nextStepBtn');
+    if (nextStepBtn) {
+      nextStepBtn.addEventListener('click', function () {
+        Sfx.tap();
+        if (!currentWorld) return;
+        if (worldNextSection === 'next-world') {
+          var nw = nextWorldAfter(currentWorld.id);
+          if (nw) { openWorld(nw.id); return; }
+          showScreen('home');
+          renderWorlds();
+          return;
+        }
+        jumpToSection(worldNextSection);
+      });
+    }
     $$('.game-card').forEach(function (card) {
       card.addEventListener('click', function () {
         var game = card.getAttribute('data-game');
@@ -9975,6 +10760,7 @@ body.no-scroll {
     renderMuteButtons();
     initColorGame();
     showScreen('home');
+    loadLangPack();
 
     /* service worker (فقط روی https یا localhost برای تست آفلاین) */
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
@@ -9985,7 +10771,12 @@ body.no-scroll {
 
     window.addEventListener('resize', function () {
       if (Confetti.parts && Confetti.parts.length) Confetti.resize();
+      scheduleWorldPath();
     });
+    window.addEventListener('load', function () { scheduleWorldPath(); });
+    try {
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { scheduleWorldPath(); });
+    } catch (e) {}
 
     /* read-only test / debug hook */
     window.KidsEnglish = {
@@ -10031,21 +10822,32 @@ body.no-scroll {
         return w ? { lines: (w.chant || []).slice(), fa: w.chantFa || '' } : null;
       },
       getColor: function () {
-        var regs = $$('#colorSvg .clr-region');
+        var regs = colorParts();
         var filled = 0;
         regs.forEach(function (r) { if (r.getAttribute('data-color')) filled++; });
+        var partColors = regs.map(function (r) { return r.getAttribute('data-color') || ''; });
         return {
           drawing: colorGame.drawing,
           color: colorGame.color,
           filled: filled,
           total: regs.length,
-          regionColors: regs.map(function (r) { return r.getAttribute('data-color') || ''; }),
+          parts: regs.map(function (r) { return r.getAttribute('data-part'); }),
+          partColors: partColors,
+          regionColors: partColors,
           done: state.colorDone.slice(),
           palette: COLOR_ITEMS.map(function (c) { return c.id; }),
+          paletteHex: COLOR_ITEMS.map(function (c) { return { id: c.id, hex: c.hex }; }),
           drawings: COLOR_DRAWINGS.map(function (d) { return d.id; })
         };
       },
       SONGS: SONGS,
+      getPack: function () {
+        return {
+          source: packState.source, loaded: packState.loaded, equal: packState.equal,
+          pack: packState.pack, worldCount: WORLDS.length, praiseCount: PRAISE.length, songCount: SONGS.length
+        };
+      },
+      getBuiltinPack: function () { return JSON.parse(BUILTIN_PACK_JSON); },
       getSong: function () {
         var s = currentSong();
         if (!s) return null;
@@ -10111,6 +10913,27 @@ body.no-scroll {
       },
       bazaar: { app: BAZAAR_APP_URL, web: BAZAAR_WEB_URL },
       getSfxLog: function () { return Sfx.log.slice(); },
+      getWorldState: function (worldId) {
+        var w = worldId ? worldById(worldId) : currentWorld;
+        if (!w) return null;
+        var j = worldJourney(w);
+        return {
+          worldId: w.id, state: j.state, p: j.p, total: j.total, pct: j.pct, completed: j.completed,
+          sections: j.sections, stars: j.stars, doneCount: j.doneCount,
+          games: worldGamesDone(w.id), nextWorld: state.nextWorld, worldDone: state.worldDone, worldColor: state.worldColor,
+          nextSection: worldNextSection, pendingNextScroll: pendingNextScroll
+        };
+      },
+      getPath: function () {
+        var svg = document.getElementById('worldPath');
+        if (!svg) return null;
+        var line = svg.querySelector('path.world-path-line');
+        return {
+          exists: true, dots: parseInt(svg.getAttribute('data-dots') || '0', 10),
+          d: line ? line.getAttribute('d') : '', dash: line ? line.getAttribute('stroke-dasharray') : '',
+          viewBox: svg.getAttribute('viewBox'), paths: svg.querySelectorAll('path').length
+        };
+      },
       confettiActive: function () { return Confetti.parts.length > 0; }
     };
   }
