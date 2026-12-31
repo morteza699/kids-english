@@ -1,5 +1,5 @@
 /* انگلیسینو — Service Worker آفلاین‌اول (بدون هیچ درخواست خارجی) */
-const CACHE_NAME = 'kids-english-v4.2';
+const CACHE_NAME = 'kids-english-v4.3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -49,6 +49,9 @@ const SFX_ASSETS = [
   './assets/sfx/cat-eat.mp3',
   './assets/sfx/world-fanfare.mp3',
   './assets/sfx/match-chime.mp3',
+  /* v4.3: صدای واقعی تپ (بعد از پخش آهنگ روی iOS هم واضح) + صدای شاد خرید فروشگاه */
+  './assets/sfx/tap.mp3',
+  './assets/sfx/shop-buy.mp3',
 ];
 
 /* v3.6: پک زبان انگلیسی (هستهٔ اپ جدا از محتوای زبانی) — پیش‌کش مجزا مثل آهنگ‌ها و تشویق‌ها. */
@@ -98,6 +101,24 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+    );
+    return;
+  }
+
+  // v4.3: pack.json و songs.json (متن/تایم‌کد) همیشه اول از شبکه تازه می‌شوند تا نسخهٔ کهنهٔ کش‌شده
+  // باعث ناهماهنگی متن آهنگ یا تایم‌کدهای کارائوکه نشود؛ آفلاین از کش برمی‌گردند.
+  const path = url.pathname;
+  if (path.endsWith('/assets/packs/en/pack.json') || path.endsWith('/assets/songs/songs.json')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
     );
     return;
   }

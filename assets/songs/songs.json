@@ -43,9 +43,14 @@
         "start": 30.75
       },
       {
-        "en": "Black, black, black — a black cat, meow! Colors, colors, take a bow!",
-        "fa": "مشکی، مشکی، مشکی — یه گربهٔ مشکی، میو! رنگ‌ها، رنگ‌ها، دست بزنید!",
+        "en": "Black, black, black — a black cat, meow!",
+        "fa": "مشکی، مشکی، مشکی — یه گربهٔ مشکی، میو!",
         "start": 35.75
+      },
+      {
+        "en": "Colors, colors, take a bow!",
+        "fa": "رنگ‌ها، رنگ‌ها، دست بزنید!",
+        "start": 39.45
       }
     ]
   },
@@ -460,17 +465,17 @@
       {
         "en": "Mommy, Mommy, I love you,",
         "fa": "مامان، مامان، دوستت دارم،",
-        "start": 6.45
+        "start": 6.31
       },
       {
         "en": "Daddy, Daddy, hug me too!",
         "fa": "بابا، بابا، من رو هم بغل کن!",
-        "start": 10.86
+        "start": 10.74
       },
       {
         "en": "Sister sings a happy song,",
         "fa": "خواهر یه آهنگ شاد می‌خونه،",
-        "start": 15.05
+        "start": 14.85
       },
       {
         "en": "Brother runs and plays along!",
@@ -480,22 +485,22 @@
       {
         "en": "Grandma bakes a tasty treat,",
         "fa": "مادربزرگ یه خوراکی خوشمزه می‌پزه،",
-        "start": 23.25
+        "start": 23.15
       },
       {
         "en": "Grandpa smiles so kind and sweet!",
         "fa": "پدربزرگ خیلی مهربون لبخند می‌زنه!",
-        "start": 27.35
+        "start": 27.29
       },
       {
         "en": "Baby claps and friend says hi,",
         "fa": "نوزاد دست می‌زنه و دوست می‌گه سلام،",
-        "start": 31.48
+        "start": 31.27
       },
       {
         "en": "Family, friends, you and I!",
         "fa": "خانواده و دوستان، تو و من!",
-        "start": 35.83
+        "start": 35.77
       }
     ]
   },
