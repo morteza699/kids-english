@@ -6845,6 +6845,394 @@ body.no-scroll {
   }
 }
 
+
+/* =====================================================================
+   v4.2 — نقشهٔ مارپیچ گوگولی، مسیر ۱ تا ۷ درس، صفحهٔ خلوت آهنگ، باغچهٔ اسکرولی
+   ===================================================================== */
+/* ---------- winding map (home) ---------- */
+.winding-map {
+  position: relative;
+  padding: 4px 0 22px;
+}
+.wm-path {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.wm-route {
+  fill: none;
+  stroke: #FFE0AC;
+  stroke-width: 18;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wm-route-dots {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.5 15;
+  opacity: 0.95;
+}
+.wm-stations {
+  position: relative;
+  z-index: 1;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+.wm-station {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  min-height: 132px;
+  padding: 7px 0;
+}
+.wm-station.r {
+  -webkit-box-pack: start;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start;
+}
+.wm-station.l {
+  -webkit-box-pack: end;
+  -webkit-justify-content: flex-end;
+  justify-content: flex-end;
+}
+.wm-station .world-card {
+  width: 59%;
+  max-width: 280px;
+  min-height: 112px;
+  z-index: 2;
+}
+.wm-station .world-card.map-locked {
+  -webkit-filter: grayscale(0.35);
+  filter: grayscale(0.35);
+  opacity: 0.92;
+}
+.wm-biome {
+  position: absolute;
+  top: 50%;
+  width: 35%;
+  height: 118px;
+  margin-top: -59px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.96;
+}
+.wm-station.r .wm-biome { left: 2%; }
+.wm-station.l .wm-biome { right: 2%; }
+.wm-biome svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.wm-mascot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 58px;
+  height: 62px;
+  margin-left: -29px;
+  margin-top: -52px;
+  z-index: 4;
+  pointer-events: none;
+}
+.wm-mascot-bob {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-transform-origin: 50% 90%;
+  transform-origin: 50% 90%;
+}
+.wm-mascot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  -webkit-filter: drop-shadow(0 4px 4px rgba(120, 70, 20, 0.22));
+  filter: drop-shadow(0 4px 4px rgba(120, 70, 20, 0.22));
+}
+.wm-mascot.traveling .wm-mascot-bob {
+  -webkit-animation: wmHop 0.38s ease-in-out infinite;
+  animation: wmHop 0.38s ease-in-out infinite;
+}
+@-webkit-keyframes wmHop {
+  0%, 100% { -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+  50% { -webkit-transform: translateY(-8px) scale(1.05, 0.96); transform: translateY(-8px) scale(1.05, 0.96); }
+}
+@keyframes wmHop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.05, 0.96); }
+}
+.wm-trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.wm-star {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  font-size: 15px;
+  line-height: 16px;
+  text-align: center;
+  color: #FFC94D;
+  text-shadow: 0 0 6px rgba(255, 201, 77, 0.8);
+  -webkit-animation: wmStarFade 0.95s ease-out forwards;
+  animation: wmStarFade 0.95s ease-out forwards;
+}
+@-webkit-keyframes wmStarFade {
+  0% { opacity: 1; -webkit-transform: scale(0.5) rotate(0deg); transform: scale(0.5) rotate(0deg); }
+  100% { opacity: 0; -webkit-transform: scale(1.35) rotate(45deg); transform: scale(1.35) rotate(45deg); }
+}
+@keyframes wmStarFade {
+  0% { opacity: 1; transform: scale(0.5) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.35) rotate(45deg); }
+}
+.wc-meta-locked {
+  font-size: 9.5px;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+/* ---------- in-world 1..7 lesson path ---------- */
+.step-path {
+  position: relative;
+  margin-bottom: 10px;
+}
+.step-path .sp-rail {
+  position: absolute;
+  top: 34px;
+  bottom: 34px;
+  right: 24px;
+  width: 6px;
+  border-radius: 999px;
+  background: #FFE3B8;
+  z-index: 0;
+}
+.step-path .game-cards {
+  position: relative;
+  z-index: 1;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  grid-gap: 0;
+  margin-bottom: 0;
+}
+.step-card {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 58px 8px 40px;
+  border-radius: 22px;
+  background: #fff;
+  text-align: right;
+  margin-bottom: 10px;
+  box-shadow: 0 5px 0 var(--line), 0 8px 15px rgba(120, 85, 40, 0.08);
+}
+.step-card:active {
+  -webkit-transform: translateY(3px);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.step-card .step-num {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  margin-top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #FFD98A;
+  box-shadow: 0 2px 0 #F0D7B4;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 900;
+  color: #A86200;
+  z-index: 2;
+}
+.step-card.done .step-num {
+  background: #4FC98C;
+  border-color: #B9EFD2;
+  color: #fff;
+  box-shadow: 0 2px 0 #2F9E68;
+}
+.step-card .gc-ico {
+  margin-bottom: 0;
+  margin-left: 9px;
+  -webkit-flex: none;
+  flex: none;
+}
+.step-card .step-copy {
+  display: block;
+  min-width: 0;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+}
+.step-card .gc-title,
+.step-card .gc-en,
+.step-card .gc-desc {
+  display: block;
+}
+.step-card .gc-check {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  margin-top: -11px;
+  font-size: 20px;
+  line-height: 1;
+}
+.step-card.next-step {
+  box-shadow: 0 5px 0 #FFD877, 0 0 0 3px #FFE9A8 inset, 0 8px 18px rgba(219, 143, 20, 0.18);
+}
+.step-next-chip {
+  position: absolute;
+  left: 42px;
+  top: -8px;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FFC94D;
+  color: #6B3F00;
+  box-shadow: 0 2px 0 #E0A227;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.step-next-chip .en-sub {
+  display: inline;
+  margin-right: 4px;
+  font-size: 8px;
+  font-weight: 700;
+}
+.world-color-card {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  width: 100%;
+  min-height: 70px;
+  padding: 8px 14px 8px 40px;
+  border-radius: 22px;
+  margin-bottom: 12px;
+  text-align: right;
+}
+.world-color-card .gc-ico {
+  margin-bottom: 0;
+  margin-left: 9px;
+  -webkit-flex: none;
+  flex: none;
+}
+.world-color-card .step-copy {
+  display: block;
+  min-width: 0;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+}
+.world-color-card .gc-title,
+.world-color-card .gc-en,
+.world-color-card .gc-desc {
+  display: block;
+}
+
+/* ---------- dedicated quiet karaoke page ---------- */
+.song-page {
+  padding-bottom: 12px;
+}
+.song-page .world-song {
+  margin-top: 4px;
+}
+.song-done-note {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 18px;
+  background: #E9FBF1;
+  border: 2px solid #7BD9A9;
+  color: #1B7A4B;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+.song-done-note.hidden {
+  display: none;
+}
+.song-done-note .sdn-ico {
+  margin-left: 6px;
+  font-size: 16px;
+}
+
+/* ---------- wide scrollable garden ---------- */
+.garden-scroll {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 30px;
+  margin-bottom: 10px;
+  box-shadow: 0 8px 0 #EAD6BC, 0 14px 24px rgba(120, 85, 40, 0.14);
+  background: #CFF0FF;
+  scrollbar-width: thin;
+}
+.garden-scroll .garden-scene {
+  width: 250%;
+  min-width: 820px;
+  height: 320px;
+  border-radius: 0;
+  box-shadow: none;
+  margin-bottom: 0;
+}
+
 </style>
 </head>
 <body>
@@ -7369,11 +7757,22 @@ body.no-scroll {
         <h2><span>دنیاهای بازی</span><span class="en-sub" dir="ltr" lang="en">Game Worlds</span></h2>
         <span class="section-note"><span>۱۲ دنیا · ۹۶ کلمه</span><span class="en-sub" dir="ltr" lang="en">12 Worlds · 96 Words</span></span>
       </div>
-      <div class="worlds" id="worldsGrid"></div>
+      <!-- v4.2: نقشهٔ مارپیچ گوگولی دنیاها (۱ تا ۱۲ از بالا به پایین) + فضاسازی هر دنیا + مسکات متحرک -->
+      <div class="winding-map" id="windingMap">
+        <svg class="wm-path" id="wmPath" aria-hidden="true" focusable="false">
+          <path class="wm-route" d=""></path>
+          <path class="wm-route-dots" d=""></path>
+        </svg>
+        <div class="wm-stations" id="worldsGrid" role="list" aria-label="ایستگاه‌های دنیاها"></div>
+        <div class="wm-trail" id="wmTrail" aria-hidden="true"></div>
+        <div class="wm-mascot" id="mapMascot" aria-hidden="true">
+          <span class="wm-mascot-bob"><svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot"></g></svg></span>
+        </div>
+      </div>
 
       <footer class="home-footer">
         <button class="about-link" id="openAboutHomeBtn" type="button">دربارهٔ ما<span class="en-sub" dir="ltr" lang="en">About Us</span></button>
-        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.1.3</p>
+        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.2</p>
       </footer>
     </section>
 
@@ -7389,84 +7788,27 @@ body.no-scroll {
         <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
       </div>
 
-      <div class="levels compact" id="worldLevels" role="group" aria-label="سطح آموزشی">
-        <button class="lvl-pill" data-level="1" type="button"><b>سطح ۱</b><small>کلمه</small><span class="en-sub" dir="ltr" lang="en">Level 1 · Word</span></button>
-        <button class="lvl-pill" data-level="2" type="button"><b>سطح ۲</b><small>دوکلمه</small><span class="en-sub" dir="ltr" lang="en">Level 2 · Two words</span></button>
-        <button class="lvl-pill" data-level="3" type="button"><b>سطح ۳</b><small>جمله</small><span class="en-sub" dir="ltr" lang="en">Level 3 · Sentence</span></button>
-      </div>
-
       <div class="world-banner" id="worldBanner"></div>
 
-      <!-- v3.6: ۴ زیربخش دنیا (یادگیری کلمات، بازی‌ها، رنگ‌آمیزی، آهنگ) با تیک سبز ✅ -->
-      <div class="world-sections" id="worldSections" role="group" aria-label="بخش‌های این دنیا"></div>
-
-      <div class="world-song" id="worldSong" data-world="" data-playing="false">
-        <div class="ws-head">
-          <span class="ws-ico" aria-hidden="true">🎵</span>
-          <span class="ws-title"><b id="wsTitle">آهنگ دنیا</b><span class="en-sub" id="wsTitleEn" dir="ltr" lang="en">World Song</span></span>
-          <span class="ws-check hidden" id="wsCheck" aria-hidden="true">✅</span>
-        </div>
-        <div class="ws-badge" id="wsBadge">🎵 آهنگ اختصاصی انگلیسینو · آفلاین</div>
-        <ol class="ws-lyrics" id="wsLyrics" aria-label="متن آهنگ به انگلیسی و فارسی"></ol>
-        <div class="ws-controls">
-          <button class="candy-btn btn-coral ws-play" id="wsPlayBtn" type="button"><span class="btn-copy" id="wsPlayCopy">▶️ پخش آهنگ<span class="en-sub" dir="ltr" lang="en">Play Song</span></span></button>
-          <button class="candy-btn btn-lav ws-replay" id="wsReplayBtn" type="button"><span class="btn-copy">🔁 از اول<span class="en-sub" dir="ltr" lang="en">Replay</span></span></button>
-        </div>
-        <div class="ws-progress-row">
-          <input class="ws-progress" id="wsSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="پیشرفت آهنگ / Song progress">
-          <span class="ws-time" id="wsTime" dir="ltr">0:00 / 0:00</span>
-        </div>
-        <audio id="wsAudio" preload="none" playsinline></audio>
-      </div>
-
+      <!-- v4.2: مسیر قدم‌به‌قدم درس (۱ تا ۷) — کلید سطح فقط روی نقشهٔ خانه است -->
       <div class="section-head" id="gamesHead">
-        <h2 class="sh-checkable"><span class="sh-title-row"><span id="gamesTitleFa">بازی‌ها</span><span class="section-check hidden" id="gamesHeadCheck" aria-hidden="true">✅</span></span><span class="en-sub" dir="ltr" lang="en">Games</span></h2>
+        <h2 class="sh-checkable"><span class="sh-title-row"><span id="gamesTitleFa">مسیر درس</span><span class="section-check hidden" id="gamesHeadCheck" aria-hidden="true">✅</span></span><span class="en-sub" dir="ltr" lang="en">Lesson Path</span></h2>
         <span class="section-note"><span id="gamesCountNote">۰ از ۷ بازی</span><span class="en-sub" id="gamesCountNoteEn" dir="ltr" lang="en">0 of 7 Games</span></span>
       </div>
-      <div class="game-cards" id="gameCards">
-        <button class="game-card gc-explore" data-game="explore" type="button">
-          <span class="gc-ico" aria-hidden="true">🎴</span>
-          <span class="gc-title">کشف کن</span>
-          <span class="gc-en" dir="ltr" lang="en">Explore &amp; Learn</span>
-          <span class="gc-desc">کارت‌ها و تلفظ</span>
-        </button>
-        <button class="game-card gc-quiz" data-game="quiz" type="button">
-          <span class="gc-ico" aria-hidden="true">👂</span>
-          <span class="gc-title">بشنو و بزن</span>
-          <span class="gc-en" dir="ltr" lang="en">Listen &amp; Tap</span>
-          <span class="gc-desc">گوش کن، تصویر را بزن</span>
-        </button>
-        <button class="game-card gc-memory" data-game="memory" type="button">
-          <span class="gc-ico" aria-hidden="true">🧠</span>
-          <span class="gc-title">حافظهٔ جفتی</span>
-          <span class="gc-en" dir="ltr" lang="en">Memory Match</span>
-          <span class="gc-desc">جفت‌ها را پیدا کن</span>
-        </button>
-        <button class="game-card gc-balloon" data-game="balloon" type="button">
-          <span class="gc-ico" aria-hidden="true">🎈</span>
-          <span class="gc-title">بادکنک‌ترکوندن</span>
-          <span class="gc-en" dir="ltr" lang="en">Balloon Pop</span>
-          <span class="gc-desc">گوش کن و بترکون!</span>
-        </button>
-        <button class="game-card gc-feed" data-game="feed" type="button">
-          <span class="gc-ico" aria-hidden="true">🍎</span>
-          <span class="gc-title">غذا دادن به دوست</span>
-          <span class="gc-en" dir="ltr" lang="en">Feed the Friend</span>
-          <span class="gc-desc">دوست گرسنه‌ست!</span>
-        </button>
-        <button class="game-card gc-say" data-game="say" type="button">
-          <span class="gc-ico" aria-hidden="true">🎤</span>
-          <span class="gc-title">بگو و بشنو</span>
-          <span class="gc-en" dir="ltr" lang="en">Say &amp; Compare</span>
-          <span class="gc-desc">تکرار کن و ستاره بگیر</span>
-        </button>
-        <button class="game-card gc-color" data-game="color" type="button">
-          <span class="gc-ico" aria-hidden="true">🎨</span>
+      <div class="step-path" id="worldSteps" role="group" aria-label="مسیر قدم‌به‌قدم درس">
+        <div class="sp-rail" aria-hidden="true"></div>
+        <div class="game-cards" id="gameCards"></div>
+      </div>
+
+      <!-- رنگ‌آمیزی سخنگو آزاد و همیشه در دسترس است (بیرون از مسیر ۱ تا ۷) -->
+      <button class="game-card gc-color world-color-card" data-game="color" id="worldColorCard" type="button">
+        <span class="gc-ico" aria-hidden="true">🎨</span>
+        <span class="step-copy">
           <span class="gc-title">رنگ‌آمیزی سخنگو</span>
           <span class="gc-en" dir="ltr" lang="en">Color &amp; Hear</span>
-          <span class="gc-desc">رنگ کن و بشنو!</span>
-        </button>
-      </div>
+          <span class="gc-desc">آزاد و همیشه در دسترس — رنگ کن و انگلیسی بشنو!</span>
+        </span>
+      </button>
 
       <div class="section-head">
         <h2 class="sh-checkable"><span class="sh-title-row"><span id="wordsTitleFa">کلمه‌های این دنیا</span><span class="section-check hidden" id="wordsHeadCheck" aria-hidden="true">✅</span></span><span class="en-sub" dir="ltr" lang="en">World Words</span></h2>
@@ -7476,10 +7818,10 @@ body.no-scroll {
 
       <!-- v3.6: دکمهٔ بزرگ بخش بعدی / Next Step در پایین صفحهٔ دنیا -->
       <div class="world-next-wrap">
-        <button class="candy-btn btn-mint wide world-next-btn" id="nextStepBtn" type="button" data-next="words">
-          <span class="btn-copy"><span id="nextStepLabel">بریم بخش بعدی</span> <span class="ns-arrow" aria-hidden="true">›</span><span class="en-sub" id="nextStepEn" dir="ltr" lang="en">Next Step</span></span>
+        <button class="candy-btn btn-mint wide world-next-btn" id="nextStepBtn" type="button" data-next="explore">
+          <span class="btn-copy"><span id="nextStepLabel">بریم قدم بعدی</span> <span class="ns-arrow" aria-hidden="true">›</span><span class="en-sub" id="nextStepEn" dir="ltr" lang="en">Next Step</span></span>
         </button>
-        <span class="next-step-target" id="nextStepTarget">بخش پیشنهادی: یادگیری کلمات</span>
+        <span class="next-step-target" id="nextStepTarget">قدم پیشنهادی: کشف کن</span>
         <!-- v3.9: برگشت یک‌لمسی به نقشهٔ دنیاها — همیشه زیر دکمهٔ بالا (هم بخش بعدی هم دنیای بعدی) -->
         <button class="candy-btn btn-sky wide world-map-btn" id="worldMapBtn" type="button">
           <span class="btn-copy">🗺️ برگشت به نقشهٔ دنیاها<span class="en-sub" dir="ltr" lang="en">World Map</span></span>
@@ -7827,55 +8169,90 @@ body.no-scroll {
         <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
       </div>
 
-      <div class="garden-scene" id="gardenScene">
-        <svg class="garden-bg" viewBox="0 0 400 292" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#BFE9FF"/>
-              <stop offset="0.7" stop-color="#EAF8FF"/>
-              <stop offset="1" stop-color="#FFF4CC"/>
-            </linearGradient>
-            <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#9BE7BF"/>
-              <stop offset="1" stop-color="#63C994"/>
-            </linearGradient>
-            <linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#7BD9A9"/>
-              <stop offset="1" stop-color="#4FBE87"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="400" height="292" fill="url(#gSky)"/>
-          <g class="garden-bg-sun" transform="translate(342,46)">
-            <g class="sun-rays" stroke="#FFC94D" stroke-width="4" stroke-linecap="round">
-              <line x1="0" y1="-24" x2="0" y2="-31"/>
-              <line x1="17" y1="-17" x2="22" y2="-22"/>
-              <line x1="24" y1="0" x2="31" y2="0"/>
-              <line x1="17" y1="17" x2="22" y2="22"/>
-              <line x1="0" y1="24" x2="0" y2="31"/>
-              <line x1="-17" y1="17" x2="-22" y2="22"/>
-              <line x1="-24" y1="0" x2="-31" y2="0"/>
-              <line x1="-17" y1="-17" x2="-22" y2="-22"/>
+      <div class="garden-scroll" id="gardenScroll" aria-label="باغچهٔ بزرگ — افقی بکش">
+        <div class="garden-scene" id="gardenScene">
+          <svg class="garden-bg" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#BFE9FF"/>
+                <stop offset="0.7" stop-color="#EAF8FF"/>
+                <stop offset="1" stop-color="#FFF4CC"/>
+              </linearGradient>
+              <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9BE7BF"/>
+                <stop offset="1" stop-color="#63C994"/>
+              </linearGradient>
+              <linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7BD9A9"/>
+                <stop offset="1" stop-color="#4FBE87"/>
+              </linearGradient>
+              <linearGradient id="gPond" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#A9E3FF"/>
+                <stop offset="1" stop-color="#6FC4F2"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="1000" height="320" fill="url(#gSky)"/>
+            <g class="garden-bg-sun" transform="translate(912, 52)">
+              <g class="sun-rays" stroke="#FFC94D" stroke-width="4" stroke-linecap="round">
+                <line x1="0" y1="-24" x2="0" y2="-31"/><line x1="17" y1="-17" x2="22" y2="-22"/>
+                <line x1="24" y1="0" x2="31" y2="0"/><line x1="17" y1="17" x2="22" y2="22"/>
+                <line x1="0" y1="24" x2="0" y2="31"/><line x1="-17" y1="17" x2="-22" y2="22"/>
+                <line x1="-24" y1="0" x2="-31" y2="0"/><line x1="-17" y1="-17" x2="-22" y2="-22"/>
+              </g>
+              <circle cx="0" cy="0" r="20" fill="#FFD35C"/>
+              <circle cx="-6" cy="-3" r="2" fill="#B36A1C"/><circle cx="6" cy="-3" r="2" fill="#B36A1C"/>
+              <path d="M-5 4 Q0 9 5 4" fill="none" stroke="#B36A1C" stroke-width="2.2" stroke-linecap="round"/>
             </g>
-            <circle cx="0" cy="0" r="20" fill="#FFD35C"/>
-            <circle cx="-6" cy="-3" r="2" fill="#B36A1C"/>
-            <circle cx="6" cy="-3" r="2" fill="#B36A1C"/>
-            <path d="M-5 4 Q0 9 5 4" fill="none" stroke="#B36A1C" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-          <g class="cloud c1" opacity="0.9"><use href="#cloud" x="40" y="24" width="84" height="32"></use></g>
-          <g class="cloud c2" opacity="0.8"><use href="#cloud" x="190" y="48" width="60" height="23"></use></g>
-          <path d="M0 196 Q 90 148 200 186 T 400 172 L 400 292 L 0 292 Z" fill="url(#gHill)"/>
-          <path d="M0 236 Q 110 206 230 232 T 400 224 L 400 292 L 0 292 Z" fill="url(#gGrass)"/>
-          <g>
-            <line x1="30" y1="270" x2="30" y2="284" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="30" cy="267" r="4" fill="#FFF4B8"/>
-            <circle cx="30" cy="267" r="1.6" fill="#FFB34D"/>
-            <line x1="370" y1="264" x2="370" y2="278" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="370" cy="261" r="4" fill="#FFD3DC"/>
-            <circle cx="370" cy="261" r="1.6" fill="#FF7B8A"/>
-          </g>
-        </svg>
-        <div class="garden-theme-layer" id="gardenThemeLayer" aria-hidden="true"></div>
-        <div class="garden-layer" id="gardenLayer"></div>
+            <g class="cloud c1" opacity="0.9"><use href="#cloud" x="70" y="26" width="92" height="35"></use></g>
+            <g class="cloud c2" opacity="0.8"><use href="#cloud" x="330" y="50" width="68" height="26"></use></g>
+            <g class="cloud c3" opacity="0.85"><use href="#cloud" x="600" y="30" width="80" height="30"></use></g>
+            <g class="cloud c1" opacity="0.7"><use href="#cloud" x="810" y="70" width="56" height="21"></use></g>
+            <!-- rolling hills -->
+            <path d="M0 214 Q 120 158 250 200 T 500 186 T 760 200 T 1000 178 L 1000 320 L 0 320 Z" fill="url(#gHill)"/>
+            <path d="M0 250 Q 130 220 270 246 T 530 238 T 790 250 T 1000 236 L 1000 320 L 0 320 Z" fill="url(#gGrass)"/>
+            <!-- pond -->
+            <ellipse cx="660" cy="272" rx="96" ry="26" fill="url(#gPond)"/>
+            <ellipse cx="636" cy="264" rx="26" ry="5" fill="#FFFFFF" opacity="0.45"/>
+            <path d="M700 282 q10 -5 20 0 M724 290 q8 -4 16 0" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+            <!-- big tree -->
+            <path d="M150 262 V196" stroke="#B98654" stroke-width="13" stroke-linecap="round"/>
+            <path d="M150 226 Q126 212 112 190" stroke="#B98654" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <circle cx="150" cy="168" r="42" fill="#7BD29E"/>
+            <circle cx="114" cy="190" r="27" fill="#8FE0B1"/>
+            <circle cx="188" cy="188" r="29" fill="#8FE0B1"/>
+            <circle cx="132" cy="144" r="9" fill="#FF9FB0"/><circle cx="170" cy="180" r="7" fill="#FFD35C"/><circle cx="162" cy="140" r="6" fill="#FFB3C0"/>
+            <!-- stone path -->
+            <g fill="#F3E3C8">
+              <ellipse cx="372" cy="292" rx="20" ry="7"/><ellipse cx="420" cy="282" rx="18" ry="6"/>
+              <ellipse cx="468" cy="296" rx="21" ry="7"/><ellipse cx="516" cy="284" rx="17" ry="6"/>
+              <ellipse cx="560" cy="298" rx="19" ry="7"/>
+            </g>
+            <!-- flowers & grass tufts -->
+            <g>
+              <line x1="42" y1="286" x2="42" y2="300" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="42" cy="282" r="4.6" fill="#FFF4B8"/><circle cx="42" cy="282" r="1.8" fill="#FFB34D"/>
+              <line x1="86" y1="270" x2="86" y2="284" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="86" cy="266" r="4.6" fill="#FFD3DC"/><circle cx="86" cy="266" r="1.8" fill="#FF7B8A"/>
+              <line x1="252" y1="288" x2="252" y2="302" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="252" cy="284" r="4.4" fill="#E5D8FF"/><circle cx="252" cy="284" r="1.7" fill="#9B7BF0"/>
+              <line x1="320" y1="272" x2="320" y2="286" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="320" cy="268" r="4.2" fill="#FFFFFF"/><circle cx="320" cy="268" r="1.6" fill="#FFC94D"/>
+              <line x1="560" y1="262" x2="560" y2="276" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="560" cy="258" r="4.4" fill="#FFD3DC"/><circle cx="560" cy="258" r="1.7" fill="#FF7B8A"/>
+              <line x1="790" y1="286" x2="790" y2="300" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="790" cy="282" r="4.6" fill="#FFF4B8"/><circle cx="790" cy="282" r="1.8" fill="#FFB34D"/>
+              <line x1="868" y1="264" x2="868" y2="278" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="868" cy="260" r="4.4" fill="#E5D8FF"/><circle cx="868" cy="260" r="1.7" fill="#9B7BF0"/>
+              <line x1="958" y1="288" x2="958" y2="302" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="958" cy="284" r="4.4" fill="#FFFFFF"/><circle cx="958" cy="284" r="1.7" fill="#FFC94D"/>
+            </g>
+            <g stroke="#3FA97A" stroke-width="2.6" stroke-linecap="round" opacity="0.8">
+              <path d="M200 300 q3 -9 6 0 M208 300 q3 -9 6 0 M470 262 q3 -9 6 0 M478 262 q3 -9 6 0 M720 306 q3 -9 6 0 M728 306 q3 -9 6 0 M920 306 q3 -9 6 0 M928 306 q3 -9 6 0"/>
+            </g>
+          </svg>
+          <div class="garden-theme-layer" id="gardenThemeLayer" aria-hidden="true"></div>
+          <div class="garden-layer" id="gardenLayer"></div>
+        </div>
       </div>
       <div class="garden-count" id="gardenCount">۰ از ۱۲ برچسب باز شد</div>
       <div class="garden-tools">
@@ -7937,6 +8314,44 @@ body.no-scroll {
       </div>
 
       <div class="color-palette" id="colorPalette" role="group" aria-label="رنگ‌ها"></div>
+    </section>
+
+    <!-- ======================= v4.2: SONG (صفحهٔ اختصاصی و خلوت کارائوکه) ======================= -->
+    <section class="screen" id="screen-song" data-screen="song">
+      <div class="game-top">
+        <button class="round-btn" id="songBack" type="button" aria-label="بازگشت به دنیا">›</button>
+        <div class="game-head">
+          <h2><span class="emoji">🎵</span> آهنگ و کارائوکه<span class="en-sub" dir="ltr" lang="en">Song &amp; Karaoke</span></h2>
+          <small id="songWorldName">دنیا</small>
+        </div>
+        <button class="tip-btn" id="songTip" type="button" data-tip="song" aria-label="راهنمای والدین">❓</button>
+        <button class="mute-btn js-mute" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
+        <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
+      </div>
+      <div class="song-page" id="songPage">
+      <div class="world-song" id="worldSong" data-world="" data-playing="false">
+        <div class="ws-head">
+          <span class="ws-ico" aria-hidden="true">🎵</span>
+          <span class="ws-title"><b id="wsTitle">آهنگ دنیا</b><span class="en-sub" id="wsTitleEn" dir="ltr" lang="en">World Song</span></span>
+          <span class="ws-check hidden" id="wsCheck" aria-hidden="true">✅</span>
+        </div>
+        <div class="ws-badge" id="wsBadge">🎵 آهنگ اختصاصی انگلیسینو · آفلاین</div>
+        <ol class="ws-lyrics" id="wsLyrics" aria-label="متن آهنگ به انگلیسی و فارسی"></ol>
+        <div class="ws-controls">
+          <button class="candy-btn btn-coral ws-play" id="wsPlayBtn" type="button"><span class="btn-copy" id="wsPlayCopy">▶️ پخش آهنگ<span class="en-sub" dir="ltr" lang="en">Play Song</span></span></button>
+          <button class="candy-btn btn-lav ws-replay" id="wsReplayBtn" type="button"><span class="btn-copy">🔁 از اول<span class="en-sub" dir="ltr" lang="en">Replay</span></span></button>
+        </div>
+        <div class="ws-progress-row">
+          <input class="ws-progress" id="wsSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="پیشرفت آهنگ / Song progress">
+          <span class="ws-time" id="wsTime" dir="ltr">0:00 / 0:00</span>
+        </div>
+        <audio id="wsAudio" preload="none" playsinline></audio>
+      </div>
+        <div class="song-done-note hidden" id="songDoneNote">
+          <span class="sdn-ico" aria-hidden="true">✅</span>
+          <span>آفرین! این آهنگ را گوش دادی — ستاره‌اش را گرفتی!</span>
+        </div>
+      </div>
     </section>
 
   </div>
@@ -8191,7 +8606,7 @@ body.no-scroll {
     <div class="about-brand">
       <div class="brand-badge about-logo" aria-hidden="true"><svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg></div>
       <div class="about-brand-txt">
-        <b>انگلیسینو</b><span class="about-ver" dir="ltr">v4.1.3</span>
+        <b>انگلیسینو</b><span class="about-ver" dir="ltr">v4.2</span>
         <span class="en-sub" dir="ltr" lang="en">Englisino · English for Kids</span>
       </div>
     </div>
@@ -8271,10 +8686,11 @@ body.no-scroll {
   'use strict';
 
   /* ---------------------------------------------------------------- release switch (v2.2/v2.3) */
-  /* RELEASE_FREEMIUM = false → حالت تستِ کاملاً باز: همهٔ ۱۲ دنیا و ۹۶ کلمه از همان اول باز است.
+  /* RELEASE_FREEMIUM = false → حالت تستِ کاملاً باز: همهٔ ۱۲ دنیا از همان اول باز است.
+     (در پیش‌نمایش تست با خاموش کردن کلید والدین، نقشه ۴تا۴تا باز می‌شود: ۱–۴ باز، ۵–۸ و ۹–۱۲ با تکمیل ۴ تای قبل.)
      برای انتشار در کافه‌بازار این مقدار را true کنید؛ با true شدن:
-       • دنیای ۱ و دنیای ۲ (رنگ‌ها و شکل‌ها — ۲ دنیا) ۱۰۰٪ رایگان و باز می‌مانند؛
-       • دنیاهای ۳ تا ۱۲ فقط با «یک باز کردن یک‌بارهٔ شفاف» باز می‌شوند —
+       • دنیاهای ۱ تا ۳ (رنگ‌ها، شکل‌ها، حیوانات شاد) ۱۰۰٪ رایگان و باز می‌مانند؛
+       • دنیاهای ۴ تا ۱۲ فقط با «یک باز کردن یک‌بارهٔ شفاف» باز می‌شوند —
          هرگز سکه، هرگز پرداخت مرحله‌به‌مرحله، و پس از باز شدن بدون نیاز به اینترنت همیشه باز می‌مانند
          (بازیابی آفلاین؛ هیچ وابستگی به نت برای فعال‌سازی نیست).
      کلید «باز کردن همه (حالت تست)» در داشبورد والدین همچنان برای پیش‌نمایش قفل یا باز کردن موقت کار می‌کند. */
@@ -9220,7 +9636,7 @@ body.no-scroll {
       dir: 'ltr',
       uiLang: 'fa',
       uiDir: 'rtl',
-      version: '4.1.3',
+      version: '4.2',
       songBase: 'assets/songs/',
       praiseBase: 'assets/praise/',
       praises: PRAISE,
@@ -9349,10 +9765,11 @@ body.no-scroll {
   ];
 
   /* v3.9: جاهای پیش‌فرض باغچه — مرکز برچسب به درصد (x از چپ، y از بالا) تا روی هر اندازهٔ صفحه دقیق بماند */
+  /* v4.2: باغچهٔ اسکرولی ۲.۵ برابر پهن شد — جای‌های پیش‌فرض از سمت راست (بخش دیدنی اولیه در RTL) شروع می‌شوند */
   var GARDEN_SLOTS = [
-    { x: 14, y: 66 }, { x: 32, y: 58 }, { x: 50, y: 66 }, { x: 68, y: 58 }, { x: 86, y: 66 },
-    { x: 18, y: 80 }, { x: 36, y: 86 }, { x: 54, y: 80 }, { x: 72, y: 86 }, { x: 88, y: 80 },
-    { x: 24, y: 72 }, { x: 44, y: 90 }, { x: 62, y: 72 }, { x: 80, y: 90 }, { x: 8, y: 90 },
+    { x: 86, y: 66 }, { x: 68, y: 58 }, { x: 52, y: 66 }, { x: 34, y: 58 }, { x: 16, y: 66 },
+    { x: 88, y: 80 }, { x: 72, y: 86 }, { x: 56, y: 80 }, { x: 38, y: 86 }, { x: 20, y: 80 },
+    { x: 62, y: 72 }, { x: 80, y: 90 }, { x: 44, y: 90 }, { x: 26, y: 72 }, { x: 8, y: 90 },
     { x: 94, y: 90 }
   ];
 
@@ -9549,7 +9966,8 @@ body.no-scroll {
     feed: 'دوست کوچولو اسم خوراکی یا شیء را می‌خواهد؛ کودک گزینهٔ درست را لمس می‌کند تا به سمت او پرواز کند و جایزه بگیرد.',
     say: 'کودک بعد از شنیدن، حدود ۲ ثانیه تکرار می‌کند و صدای خودش را می‌شنود؛ اگر میکروفون در دسترس نباشد، فقط گوش می‌دهد و ستاره می‌گیرد.',
     garden: 'با هر ستاره، برچسب‌های باغچه یکی‌یکی باز می‌شوند؛ کودک برچسب را لمس می‌کند تا در باغچه بپرد و بچیند.',
-    color: 'کودک یک رنگ از پالت برمی‌دارد، روی بخشی از تصویر می‌زند تا رنگ شود و نام رنگ و تصویر را به انگلیسی می‌شنود؛ کامل‌کردن هر تصویر یک ستاره هدیه می‌دهد.'
+    color: 'کودک یک رنگ از پالت برمی‌دارد، روی بخشی از تصویر می‌زند تا رنگ شود و نام رنگ و تصویر را به انگلیسی می‌شنود؛ کامل‌کردن هر تصویر یک ستاره هدیه می‌دهد.',
+    song: 'آهنگ اختصاصی هر دنیا در صفحه‌ای خلوت و آرام پخش می‌شود؛ کودک با دکمهٔ ▶️ پخش می‌کند، خط‌های انگلیسی و فارسی هم‌زمان هایلایت می‌شوند و پس از گوش‌دادن کامل، ستاره می‌گیرد.'
   };
 
   /* ---------------------------------------------------------------- state */
@@ -9755,6 +10173,10 @@ body.no-scroll {
       worldColor: {},
       worldDone: {},
       nextWorld: '',
+      /* v4.2: جای مسکات ستاره روی نقشه (دنیای فعلی + دنیای مبدأ سفر) */
+      mascotAt: '',
+      mascotFrom: '',
+      mascotAnimPending: false,
       /* v3.7: نام و شکلک اختیاری کودک (فقط localStorage همین گوشی) */
       profilePrompted: false,
       childName: '',
@@ -9902,6 +10324,10 @@ body.no-scroll {
     } else {
       st.unlockAll = !RELEASE_FREEMIUM;
     }
+    /* v4.2: مسکات ستاره روی نقشه — دنیای فعلی و دنیای مبدأ انیمیشن سفر */
+    if (typeof p.mascotAt === 'string' && worldById(p.mascotAt)) st.mascotAt = p.mascotAt;
+    if (typeof p.mascotFrom === 'string' && worldById(p.mascotFrom)) st.mascotFrom = p.mascotFrom;
+    if (p.mascotAnimPending === true) st.mascotAnimPending = true;
     if (typeof p.reviewDismissed === 'boolean') st.reviewDismissed = p.reviewDismissed;
     if (typeof p.reviewClicked === 'boolean') st.reviewClicked = p.reviewClicked;
     if (p.hints && typeof p.hints === 'object') {
@@ -10006,12 +10432,48 @@ body.no-scroll {
     return item.id + '-l' + state.level;
   }
 
+  /* v4.2: کلید پیشرفت هر (دنیا، درس) — درس ۱ همان کلید قدیمی دنیا را دارد تا مهاجرت صفر خطا باشد.
+     در این فاز هر دنیا یک درس دارد؛ در فاز بعد درس ۲ و ۳ کلیدهای «colors@2» و «colors@3» می‌گیرند. */
+  function worldKey(w) { return w ? w.id : ''; }
+  function worldIdFromKey(k) {
+    var t = String(k || '');
+    var i = t.indexOf('@');
+    return i === -1 ? t : t.slice(0, i);
+  }
+
+  /* v4.2: قفل ۴تا۴تای نقشه + نسخهٔ فری‌میوم (۱ تا ۳ رایگان، ۴ تا ۱۲ با یک خرید یک‌باره) */
+  function mapGroupUnlocked(wi) {
+    if (wi < 4) return true;
+    var g = Math.floor(wi / 4);
+    for (var k = (g - 1) * 4; k < g * 4; k++) {
+      if (k >= 0 && k < WORLDS.length && !worldJourney(WORLDS[k]).completed) return false;
+    }
+    return true;
+  }
+
+  function worldOpenInfo(wi) {
+    if (wi < 0 || wi >= WORLDS.length) return { open: false, tagCls: 'locked', tag: '🔒 قفل', note: '' };
+    if (RELEASE_FREEMIUM) {
+      if (wi < 3) return { open: true, tagCls: 'free', tag: '🎁 رایگان', note: '' };
+      if (state.unlockAll) return { open: true, tagCls: 'free', tag: '✅ باز شد', note: '' };
+      return { open: false, tagCls: 'locked', tag: '🔒 یک باز کردن', note: 'با یک باز کردن یک‌باره باز می‌شود' };
+    }
+    if (state.unlockAll) {
+      if (wi < 3) return { open: true, tagCls: 'free', tag: '🎁 رایگان', note: '' };
+      return { open: true, tagCls: 'free', tag: '🔓 حالت تست', note: '' };
+    }
+    if (wi < 4) return { open: true, tagCls: 'free', tag: '🎁 رایگان', note: '' };
+    if (mapGroupUnlocked(wi)) return { open: true, tagCls: 'free', tag: '🎁 باز شد', note: '' };
+    var g = Math.floor(wi / 4);
+    return { open: false, tagCls: 'locked', tag: '🔒 قفل', note: 'با تکمیل ' + faNum(g * 4) + ' دنیای اول باز می‌شود' };
+  }
+
   function isLocked(worldIndex, itemIndex) {
     if (state.unlockAll) return false;
-    /* v3: در انتشار واقعی (RELEASE_FREEMIUM = true) دنیای ۱ و ۲ (رنگ‌ها و شکل‌ها) ۱۰۰٪ رایگان‌اند و
-       دنیاهای ۳ تا ۱۲ با یک «باز کردن یک‌بارهٔ شفاف» باز می‌شوند — بدون سکه و بدون پرداخت مرحله‌به‌مرحله. */
-    if (worldIndex <= 1) return false;
-    return true;
+    /* v4.2: در انتشار واقعی (RELEASE_FREEMIUM = true) دنیاهای ۱ تا ۳ رایگان‌اند و ۴ تا ۱۲
+       با یک «باز کردن یک‌بارهٔ شفاف» باز می‌شوند؛ در پیش‌نمایش تست، دنیاها ۴تا۴تا باز می‌شوند. */
+    if (RELEASE_FREEMIUM) return worldIndex >= 3;
+    return !mapGroupUnlocked(worldIndex);
   }
 
   function unlockedItems(world) {
@@ -11589,7 +12051,7 @@ body.no-scroll {
   /* ---------------------------------------------------------------- hand hint */
   var handHintEl = null;
   var hintScreenKey = null;
-  var GAME_HINT_KEYS = { explore: 'explore', quiz: 'quiz', memory: 'memory', balloon: 'balloon', feed: 'feed', say: 'say', garden: 'garden', color: 'color' };
+  var GAME_HINT_KEYS = { explore: 'explore', quiz: 'quiz', memory: 'memory', balloon: 'balloon', feed: 'feed', say: 'say', song: 'song', garden: 'garden', color: 'color' };
 
   function showHint(key) {
     if (!handHintEl) handHintEl = document.getElementById('handHint');
@@ -11679,7 +12141,18 @@ body.no-scroll {
   /* ---------------------------------------------------------------- v3.6: سفر دنیاها (پیشرفت ۳ حالته + مسیر نقطه‌چین + بخش‌ها) */
   var WORLD_GAME_KEYS = ['quiz', 'memory', 'balloon', 'feed', 'say'];
   /* v3.7: هر ۷ بازی کارتی دنیا — «بازی‌ها X از ۷» فقط وقتی ۷/۷ شود تیک سبز می‌خورد */
-  var ALL_GAME_KEYS = ['explore', 'quiz', 'memory', 'balloon', 'feed', 'say', 'color'];
+  /* v4.2: مسیر ۷ قدمی هر درس (۱ کشف کن … ۷ آهنگ و کارائوکه) — رنگ‌آمیزی جدا و آزاد است */
+  var LESSON_STEPS = [
+    { key: 'explore', num: 1, ico: '🔍', fa: 'کشف کن', en: 'Explore & Learn', desc: 'کارت‌ها و تلفظ', cls: 'gc-explore' },
+    { key: 'quiz', num: 2, ico: '🎧', fa: 'بشنو و بزن', en: 'Listen & Tap', desc: 'گوش کن، تصویر را بزن', cls: 'gc-quiz' },
+    { key: 'memory', num: 3, ico: '🃏', fa: 'حافظهٔ جفتی', en: 'Memory Match', desc: 'جفت‌ها را پیدا کن', cls: 'gc-memory' },
+    { key: 'balloon', num: 4, ico: '🎈', fa: 'بادکنک‌ترکوندن', en: 'Balloon Pop', desc: 'گوش کن و بترکون!', cls: 'gc-balloon' },
+    { key: 'feed', num: 5, ico: '🐱', fa: 'غذا دادن به دوست', en: 'Feed the Friend', desc: 'دوست گرسنه‌ست!', cls: 'gc-feed' },
+    { key: 'say', num: 6, ico: '🎤', fa: 'بگو و بشنو', en: 'Say & Compare', desc: 'تکرار کن و ستاره بگیر', cls: 'gc-say' },
+    { key: 'song', num: 7, ico: '🎵', fa: 'آهنگ و کارائوکه', en: 'Song & Karaoke', desc: 'بشنو، بخون و ستاره بگیر', cls: 'gc-song' }
+  ];
+  var STEP_KEYS = ['explore', 'quiz', 'memory', 'balloon', 'feed', 'say', 'song'];
+  var ALL_GAME_KEYS = STEP_KEYS;
   var SECTION_ORDER = ['words', 'games', 'color', 'song'];
   var SECTION_NAMES = {
     words: { fa: 'یادگیری کلمات', en: 'Words', ico: '📚' },
@@ -11690,36 +12163,40 @@ body.no-scroll {
   var worldNextSection = 'words';
   var pendingNextScroll = null;
 
-  function worldGamesDone(worldId) {
-    var g = state.worldGames[worldId];
+  function worldGamesDone(worldOrId) {
+    var k = typeof worldOrId === 'string' ? worldOrId : worldKey(worldOrId);
+    var g = state.worldGames[k];
     var out = [];
     if (!g) return out;
-    WORLD_GAME_KEYS.forEach(function (k) { if (g[k]) out.push(k); });
+    WORLD_GAME_KEYS.forEach(function (k2) { if (g[k2]) out.push(k2); });
     return out;
   }
 
   /* v3.7: وضعیت هر یک از ۷ بازی کارتی دنیا برای سطح فعال */
   function worldGameComplete(w, key) {
     if (!w) return false;
+    var wk = worldKey(w);
     if (key === 'explore') {
       /* «کشف کن» فقط وقتی کامل است که هر ۸ کارتِ همین دنیا در همین سطح در صفحهٔ کشف کن دیده شده باشند */
-      var seen = (state.exploreSeen && state.exploreSeen[w.id]) || [];
+      var seen = (state.exploreSeen && state.exploreSeen[wk]) || [];
       if (!w.items.length) return false;
       for (var i = 0; i < w.items.length; i++) { if (seen.indexOf(w.items[i].id) === -1) return false; }
       return true;
     }
-    if (key === 'color') return state.worldColor[w.id] === true;
-    var gm = state.worldGames[w.id] || {};
+    if (key === 'color') return state.worldColor[wk] === true;
+    if (key === 'song') return worldHasSong(w) && state.songsPlayed.indexOf(wk) !== -1;
+    var gm = state.worldGames[wk] || {};
     return gm[key] === true;
   }
 
   function markExploreSeen(world, itemId) {
     if (!world || !itemId) return false;
     if (!state.exploreSeen) state.exploreSeen = {};
-    var arr = state.exploreSeen[world.id] || [];
+    var wk = worldKey(world);
+    var arr = state.exploreSeen[wk] || [];
     if (arr.indexOf(itemId) === -1) {
       arr.push(itemId);
-      state.exploreSeen[world.id] = arr;
+      state.exploreSeen[wk] = arr;
       return true;
     }
     return false;
@@ -11746,16 +12223,25 @@ body.no-scroll {
   function worldSections(w) {
     var p = worldProgress(w);
     var total = w.items.length;
-    var gDone = worldGamesDoneCount(w);
+    var wk = worldKey(w);
     var hasSong = worldHasSong(w);
+    var steps = 0;
+    STEP_KEYS.forEach(function (sk) { if (worldGameComplete(w, sk)) steps++; });
+    var exploreDone = worldGameComplete(w, 'explore');
     return {
-      words: total > 0 && p >= total,
-      games: gDone === ALL_GAME_KEYS.length,
-      color: state.worldColor[w.id] === true,
-      song: hasSong ? state.songsPlayed.indexOf(w.id) !== -1 : true,
+      words: exploreDone && total > 0 && p >= total,
+      explore: exploreDone,
+      quiz: worldGameComplete(w, 'quiz'),
+      memory: worldGameComplete(w, 'memory'),
+      balloon: worldGameComplete(w, 'balloon'),
+      feed: worldGameComplete(w, 'feed'),
+      say: worldGameComplete(w, 'say'),
+      games: steps === STEP_KEYS.length,
+      color: state.worldColor[wk] === true,
+      song: hasSong ? state.songsPlayed.indexOf(wk) !== -1 : true,
       hasSong: hasSong,
-      gamesCount: gDone,
-      gamesTotal: ALL_GAME_KEYS.length
+      gamesCount: steps,
+      gamesTotal: STEP_KEYS.length
     };
   }
 
@@ -11764,13 +12250,13 @@ body.no-scroll {
     var total = w.items.length;
     var sec = worldSections(w);
     var hasSong = sec.hasSong;
-    var five = worldGamesDone(w.id).length;
+    var five = worldGamesDone(w).length;
     var songDone = hasSong && sec.song;
     var units = p + five + (sec.color ? 1 : 0) + (songDone ? 1 : 0);
     var maxUnits = total + 5 + 1 + (hasSong ? 1 : 0);
     var pct = maxUnits > 0 ? Math.round((units / maxUnits) * 100) : 0;
     var completed = sec.words && sec.games && sec.color && sec.song;
-    var started = p > 0 || five > 0 || sec.color || songDone;
+    var started = p > 0 || five > 0 || sec.color || songDone || sec.explore;
     var doneCount = (sec.words ? 1 : 0) + (sec.games ? 1 : 0) + (sec.color ? 1 : 0) + (songDone ? 1 : 0);
     return {
       p: p, total: total, pct: pct, completed: completed, started: started,
@@ -11790,17 +12276,19 @@ body.no-scroll {
 
   function markWorldGame(world, gameKey) {
     if (!world || !gameKey || WORLD_GAME_KEYS.indexOf(gameKey) === -1) return false;
-    if (!state.worldGames[world.id]) state.worldGames[world.id] = {};
-    if (state.worldGames[world.id][gameKey]) return false;
-    state.worldGames[world.id][gameKey] = true;
+    var wk = worldKey(world);
+    if (!state.worldGames[wk]) state.worldGames[wk] = {};
+    if (state.worldGames[wk][gameKey]) return false;
+    state.worldGames[wk][gameKey] = true;
     saveState();
     return true;
   }
 
   function markWorldColor(world) {
     if (!world) return false;
-    if (state.worldColor[world.id]) return false;
-    state.worldColor[world.id] = true;
+    var wk = worldKey(world);
+    if (state.worldColor[wk]) return false;
+    state.worldColor[wk] = true;
     saveState();
     return true;
   }
@@ -11821,6 +12309,10 @@ body.no-scroll {
     state.worldDone[w.id] = true;
     var next = nextWorldAfter(w.id);
     state.nextWorld = next ? next.id : '';
+    /* v4.2: مسکات ستاره روی نقشه از این ایستگاه به ایستگاه بعدی سفر می‌کند */
+    state.mascotFrom = w.id;
+    state.mascotAt = next ? next.id : w.id;
+    state.mascotAnimPending = true;
     saveState();
     Sfx.fanfare();
     confettiFullBurst();
@@ -11871,20 +12363,176 @@ body.no-scroll {
   }
 
   /* ---------------------------------------------------------------- home */
+  /* v4.2: فضاسازی (Biome) اختصاصی هر دنیا دور ایستگاهش — SVGهای دست‌ساز و آفلاین */
+  var WORLD_BIOMES = {
+    colors: '<svg viewBox="0 0 200 130" aria-hidden="true"><path d="M14 96 A52 52 0 0 1 118 96" fill="none" stroke="#FFB3C0" stroke-width="7" stroke-linecap="round" opacity=".7"/><path d="M24 96 A42 42 0 0 1 108 96" fill="none" stroke="#FFE08A" stroke-width="7" stroke-linecap="round" opacity=".78"/><path d="M34 96 A32 32 0 0 1 98 96" fill="none" stroke="#A9E7C7" stroke-width="7" stroke-linecap="round" opacity=".82"/><path d="M44 96 A22 22 0 0 1 88 96" fill="none" stroke="#9BD8FF" stroke-width="7" stroke-linecap="round" opacity=".82"/><circle cx="150" cy="34" r="12" fill="#FF8FA3" opacity=".8"/><circle cx="176" cy="62" r="8" fill="#FFD35C" opacity=".85"/><circle cx="132" cy="70" r="6" fill="#A78BFA" opacity=".8"/><circle cx="168" cy="98" r="10" fill="#6FD3A0" opacity=".75"/><circle cx="120" cy="112" r="5" fill="#5BB8FF" opacity=".8"/><path d="M42 114 L72 106" stroke="#B9824F" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="103" r="5" fill="#FF7B8A"/></svg>',
+    shapes: '<svg viewBox="0 0 200 130" aria-hidden="true"><circle cx="34" cy="40" r="18" fill="#9BD8FF" opacity=".8"/><rect x="112" y="18" width="34" height="34" rx="7" fill="#FFD35C" opacity=".85" transform="rotate(12 129 35)"/><path d="M62 86 L84 54 L106 86 Z" fill="#FF9FB0" opacity=".85"/><path d="M158 74 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#C9B4FF" opacity=".9"/><ellipse cx="136" cy="112" rx="20" ry="11" fill="#8FE5B9" opacity=".85"/><path d="M24 96 l14 14 -14 14 -14 -14z" fill="#FFB98A" opacity=".85"/></svg>',
+    animals: '<svg viewBox="0 0 200 130" aria-hidden="true"><ellipse cx="40" cy="112" rx="30" ry="8" fill="#8FE5B9" opacity=".8"/><path d="M44 112 V74" stroke="#B9824F" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="58" r="20" fill="#7BD9A9"/><circle cx="28" cy="70" r="12" fill="#8FE5B9"/><circle cx="60" cy="70" r="12" fill="#8FE5B9"/><g fill="#E8B98A"><ellipse cx="118" cy="54" rx="7" ry="9"/><circle cx="106" cy="42" r="4"/><circle cx="116" cy="36" r="4"/><circle cx="127" cy="38" r="4"/><circle cx="134" cy="48" r="3.6"/></g><g fill="#E8B98A" opacity=".8"><ellipse cx="158" cy="88" rx="7" ry="9"/><circle cx="146" cy="76" r="4"/><circle cx="156" cy="70" r="4"/><circle cx="167" cy="72" r="4"/><circle cx="174" cy="82" r="3.6"/></g><path d="M90 116 q4 -12 8 0 M104 116 q4 -12 8 0" stroke="#5EC291" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+    food: '<svg viewBox="0 0 200 130" aria-hidden="true"><circle cx="44" cy="64" r="22" fill="#FF8FA3"/><circle cx="37" cy="57" r="6" fill="#FFFFFF" opacity=".45"/><path d="M44 42 q2 -10 10 -12" stroke="#8B7561" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M52 40 q12 -6 16 4 q-10 6 -16 -4z" fill="#6FD3A0"/><path d="M112 72 h44 l-6 26 h-32z" fill="#FFD9A8"/><path d="M118 72 q0 -22 16 -22 q16 0 16 22z" fill="#FFB3C0"/><circle cx="134" cy="46" r="5" fill="#FF7B8A"/><path d="M132 34 q0 -8 -6 -10" stroke="#6FD3A0" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M176 100 q10 -14 18 -4 q-8 12 -18 4z" fill="#8FE5B9"/><circle cx="92" cy="108" r="6" fill="#FFD35C"/><circle cx="64" cy="104" r="4" fill="#FF9F68"/></svg>',
+    park: '<svg viewBox="0 0 200 130" aria-hidden="true"><ellipse cx="40" cy="44" rx="14" ry="17" fill="#FF8FA3"/><path d="M40 61 l-3 5 h6z" fill="#D95063"/><path d="M40 66 q4 10 -2 16" stroke="#8B7561" stroke-width="2" fill="none"/><ellipse cx="76" cy="34" rx="11" ry="13" fill="#8AD3FF"/><path d="M76 47 l-3 4 h6z" fill="#2F8BD4"/><path d="M76 51 q4 8 -2 13" stroke="#8B7561" stroke-width="1.8" fill="none"/><path d="M110 108 L150 108 L150 68 L170 68" fill="none" stroke="#FFB98A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 68 V52" stroke="#B9824F" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="46" r="8" fill="#FFD35C"/><path d="M22 100 q10 -8 20 0 q10 8 20 0" fill="none" stroke="#7BD9A9" stroke-width="4" stroke-linecap="round"/></svg>',
+    feelings: '<svg viewBox="0 0 200 130" aria-hidden="true"><path d="M44 78 C18 58 22 30 40 30 C48 30 44 38 44 44 C44 38 40 30 48 30 C66 30 70 58 44 78 Z" fill="#FF8FA3"/><path d="M110 42 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1z" fill="#FFD35C"/><path d="M156 66 C138 52 140 34 154 34 C160 34 156 40 156 44 C156 40 152 34 158 34 C172 34 174 52 156 66 Z" fill="#C9B4FF"/><circle cx="86" cy="96" r="14" fill="#FFE08A"/><circle cx="81" cy="93" r="2" fill="#8B5A1C"/><circle cx="91" cy="93" r="2" fill="#8B5A1C"/><path d="M80 100 Q86 106 92 100" fill="none" stroke="#8B5A1C" stroke-width="2.4" stroke-linecap="round"/><path d="M148 104 l3 6 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z" fill="#8FE5B9"/></svg>',
+    home: '<svg viewBox="0 0 200 130" aria-hidden="true"><path d="M28 96 L62 62 L96 96" fill="none" stroke="#FF9F68" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="94" width="44" height="24" rx="4" fill="#FFF3D0" stroke="#EBCBAE" stroke-width="3"/><rect x="56" y="100" width="12" height="18" rx="3" fill="#FFB98A"/><rect x="110" y="60" width="26" height="20" rx="4" fill="#9BD8FF"/><rect x="124" y="80" width="30" height="24" rx="4" fill="#FFB3C0"/><rect x="128" y="104" width="36" height="14" rx="4" fill="#A9E7C7"/><circle cx="158" cy="42" r="12" fill="#FFD35C"/><path d="M96 30 q10 -10 22 0 q10 -6 16 4 q-8 8 -20 6 q-12 2 -18 -10z" fill="#E8F4FF"/></svg>',
+    numbers: '<svg viewBox="0 0 200 130" aria-hidden="true"><circle cx="36" cy="52" r="19" fill="#E1F2FF"/><text x="36" y="61" text-anchor="middle" font-size="24" font-weight="900" fill="#2F8BD4" font-family="Vazirmatn, Tahoma, sans-serif">1</text><circle cx="92" cy="34" r="16" fill="#FFF3C4"/><text x="92" y="42" text-anchor="middle" font-size="21" font-weight="900" fill="#DB8F14" font-family="Vazirmatn, Tahoma, sans-serif">2</text><circle cx="140" cy="66" r="20" fill="#E7F8EE"/><text x="140" y="75" text-anchor="middle" font-size="25" font-weight="900" fill="#1E8A63" font-family="Vazirmatn, Tahoma, sans-serif">3</text><circle cx="58" cy="98" r="14" fill="#EFE8FF"/><text x="58" y="105" text-anchor="middle" font-size="18" font-weight="900" fill="#7159D4" font-family="Vazirmatn, Tahoma, sans-serif">4</text><path d="M166 100 l4 8 9 1 -6 6 1 9 -8 -5 -8 5 1 -9 -6 -6 9 -1z" fill="#FFB3C0"/></svg>',
+    clothes: '<svg viewBox="0 0 200 130" aria-hidden="true"><path d="M30 74 q20 -34 44 -30 q24 4 22 30z" fill="#FF8FA3"/><path d="M18 74 h72 q6 0 6 6 q0 6 -6 6 h-72 q-6 0 -6 -6 q0 -6 6 -6z" fill="#FF7B8A"/><path d="M120 40 l14 -10 l10 14 l14 -8 l10 22 l-12 6 l-8 -12 l-2 46 h-24 l-2 -46 l-8 12 l-12 -6z" fill="#9BD8FF"/><circle cx="162" cy="108" r="10" fill="#FFD35C"/><circle cx="159" cy="106" r="2" fill="#8B5A1C"/><circle cx="165" cy="106" r="2" fill="#8B5A1C"/><circle cx="78" cy="96" r="8" fill="#C9B4FF"/><circle cx="76" cy="94" r="1.6" fill="#5B3A8C"/><circle cx="80" cy="94" r="1.6" fill="#5B3A8C"/></svg>',
+    family: '<svg viewBox="0 0 200 130" aria-hidden="true"><path d="M26 70 L60 42 L94 70" fill="none" stroke="#A8572B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="70" width="44" height="38" rx="6" fill="#FFE3C2" stroke="#E8BD93" stroke-width="3"/><rect x="52" y="84" width="16" height="24" rx="3" fill="#FF9F68"/><circle cx="124" cy="62" r="11" fill="#FFD9B8"/><path d="M108 102 q0 -22 16 -22 q16 0 16 22z" fill="#FF8FA3"/><circle cx="156" cy="74" r="8" fill="#FFD9B8"/><path d="M144 102 q0 -16 12 -16 q12 0 12 16z" fill="#7BC8F2"/><path d="M178 46 C168 38 170 26 178 26 C182 26 179 31 178 34 C177 31 174 26 178 26 C186 26 188 38 178 46 Z" fill="#FF7B8A"/></svg>',
+    transport: '<svg viewBox="0 0 200 130" aria-hidden="true"><path d="M10 108 H190" stroke="#C7B8A6" stroke-width="20" stroke-linecap="round"/><path d="M28 108 H44 M64 108 H80 M100 108 H116 M136 108 H152 M172 108 H188" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><rect x="146" y="30" width="24" height="52" rx="9" fill="#5B4837"/><circle cx="158" cy="44" r="7" fill="#FF7B8A"/><circle cx="158" cy="58" r="7" fill="#FFD35C"/><circle cx="158" cy="70" r="6" fill="#7BD9A9"/><path d="M26 40 q10 -12 24 -2 q10 -8 18 4 q-8 10 -22 8 q-14 2 -20 -10z" fill="#E8F4FF"/><ellipse cx="92" cy="46" rx="20" ry="12" fill="#9BD8FF"/><circle cx="80" cy="54" r="6" fill="#5B4837"/><circle cx="104" cy="54" r="6" fill="#5B4837"/></svg>',
+    nature: '<svg viewBox="0 0 200 130" aria-hidden="true"><circle cx="42" cy="40" r="16" fill="#FFD35C"/><g stroke="#FFD35C" stroke-width="3.4" stroke-linecap="round"><path d="M42 14 V6 M42 66 V74 M16 40 H8 M76 40 H68 M24 22 l-6 -6 M60 58 l6 6 M60 22 l6 -6 M24 58 l-6 6"/></g><path d="M112 52 q0 -16 16 -16 q4 -12 18 -8 q12 2 12 14 q12 0 12 10z" fill="#E8F4FF"/><g stroke="#9BD8FF" stroke-width="4" stroke-linecap="round"><path d="M118 62 l-4 12 M132 62 l-4 12 M146 62 l-4 12 M160 62 l-4 12"/></g><path d="M62 112 V88" stroke="#5EC291" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="82" r="6" fill="#FFB3C0"/><circle cx="62" cy="82" r="2.6" fill="#FFD35C"/><circle cx="170" cy="104" r="6" fill="#FFD3DC"/><circle cx="170" cy="104" r="2.4" fill="#FF7B8A"/></svg>'
+  };
+
+  function worldBiomeHtml(wid) { return WORLD_BIOMES[wid] || ''; }
+
+  function mapStationPoints() {
+    var grid = document.getElementById('worldsGrid');
+    var pts = [];
+    if (!grid) return pts;
+    var gr = grid.getBoundingClientRect();
+    $$('.wm-station .world-card', grid).forEach(function (card) {
+      var cr = card.getBoundingClientRect();
+      pts.push({ x: cr.left + cr.width / 2 - gr.left, y: cr.top + cr.height / 2 - gr.top });
+    });
+    return pts;
+  }
+
+  function drawMapPath() {
+    var svg = document.getElementById('wmPath');
+    var grid = document.getElementById('worldsGrid');
+    if (!svg || !grid) return;
+    var pts = mapStationPoints();
+    window.__mapPts = pts;
+    if (!pts.length) return;
+    var W = grid.clientWidth || 340;
+    var H = grid.clientHeight || 1;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.style.height = H + 'px';
+    var d = '';
+    pts.forEach(function (pt, i) {
+      if (i === 0) { d += 'M ' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1); return; }
+      var prev = pts[i - 1];
+      var my = ((prev.y + pt.y) / 2).toFixed(1);
+      d += ' C ' + prev.x.toFixed(1) + ' ' + my + ' ' + pt.x.toFixed(1) + ' ' + my + ' ' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1);
+    });
+    var r1 = svg.querySelector('.wm-route');
+    var r2 = svg.querySelector('.wm-route-dots');
+    if (r1) r1.setAttribute('d', d);
+    if (r2) r2.setAttribute('d', d);
+  }
+
+  var mapTravel = { raf: null };
+
+  function mapMascotIndex() {
+    for (var i = 0; i < WORLDS.length; i++) { if (WORLDS[i].id === state.mascotAt) return i; }
+    for (var k = 0; k < WORLDS.length; k++) { if (!worldJourney(WORLDS[k]).completed) return k; }
+    return WORLDS.length - 1;
+  }
+
+  function placeMapMascot(pt) {
+    var m = document.getElementById('mapMascot');
+    if (!m || !pt) return;
+    m.style.left = pt.x.toFixed(1) + 'px';
+    m.style.top = pt.y.toFixed(1) + 'px';
+  }
+
+  function dropMapStar(x, y) {
+    var trail = document.getElementById('wmTrail');
+    if (!trail) return;
+    var st = document.createElement('span');
+    st.className = 'wm-star';
+    st.textContent = '✦';
+    st.style.left = x.toFixed(1) + 'px';
+    st.style.top = y.toFixed(1) + 'px';
+    trail.appendChild(st);
+    setTimeout(function () { if (st.parentNode) st.parentNode.removeChild(st); }, 1050);
+  }
+
+  function stopMapTravel() {
+    if (mapTravel.raf) { try { window.cancelAnimationFrame(mapTravel.raf); } catch (e) {} mapTravel.raf = null; }
+    var m = document.getElementById('mapMascot');
+    if (m) m.classList.remove('traveling');
+    window.__mascotMoving = false;
+  }
+
+  function positionMapMascot(animate) {
+    if (window.__mascotMoving) return;
+    stopMapTravel();
+    var pts = window.__mapPts || mapStationPoints();
+    if (!pts || !pts.length) return;
+    var to = mapMascotIndex();
+    var from = -1;
+    if (animate && state.mascotFrom) {
+      for (var i = 0; i < WORLDS.length; i++) { if (WORLDS[i].id === state.mascotFrom) from = i; }
+    }
+    if (from < 0 || from === to) {
+      placeMapMascot(pts[to]);
+      state.mascotAnimPending = false;
+      window.__mapMascot = { at: WORLDS[to].id, index: to, moving: false };
+      return;
+    }
+    placeMapMascot(pts[from]);
+    travelMapMascot(pts, from, to);
+  }
+
+  function travelMapMascot(pts, from, to) {
+    var m = document.getElementById('mapMascot');
+    if (!m) return;
+    var seq = [];
+    var step = from < to ? 1 : -1;
+    for (var i = from; i !== to; i += step) {
+      var a = pts[i], b = pts[i + step];
+      if (!a || !b) break;
+      for (var t = 0; t < 8; t++) {
+        var u = t / 8;
+        seq.push({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
+      }
+    }
+    seq.push(pts[to]);
+    m.classList.add('traveling');
+    window.__mascotMoving = true;
+    window.__mapMascot = { at: WORLDS[to].id, index: to, moving: true };
+    var dur = Math.max(700, 260 * Math.abs(to - from));
+    var nowFn = function () { return (window.performance && window.performance.now) ? window.performance.now() : Date.now(); };
+    var startedAt = nowFn();
+    var lastStar = 0;
+    var total = seq.length - 1;
+    var tick = function () {
+      var now = nowFn();
+      var u = Math.min(1, (now - startedAt) / dur);
+      var ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      var pos = ease * total;
+      var i0 = Math.floor(pos), i1 = Math.min(total, i0 + 1), f = pos - i0;
+      var x = seq[i0].x + (seq[i1].x - seq[i0].x) * f;
+      var y = seq[i0].y + (seq[i1].y - seq[i0].y) * f;
+      placeMapMascot({ x: x, y: y });
+      if (now - lastStar > 110) { lastStar = now; dropMapStar(x, y); }
+      if (u < 1) {
+        mapTravel.raf = null;
+        try { mapTravel.raf = window.requestAnimationFrame(tick); } catch (e) { tick(); }
+      } else {
+        mapTravel.raf = null;
+        m.classList.remove('traveling');
+        window.__mascotMoving = false;
+        state.mascotAnimPending = false;
+        state.mascotFrom = '';
+        saveState();
+        window.__mapMascot = { at: WORLDS[to].id, index: to, moving: false };
+        showToast('<span class="emoji">🌟</span> ستاره رسید به دنیای «' + WORLDS[to].title + '»!');
+      }
+    };
+    mapTravel.raf = null;
+    try { mapTravel.raf = window.requestAnimationFrame(tick); } catch (e) { tick(); }
+  }
+
   function renderWorlds() {
     var grid = document.getElementById('worldsGrid');
     if (!grid) return;
-    /* v3.8: خط‌چین پشت کارت‌ها به‌طور کامل حذف شد — فقط کارت‌های تمیز و متمایز */
     var html = '';
     WORLDS.forEach(function (w, wi) {
       var j = worldJourney(w);
       var p = j.p;
       var pct = j.pct;
-      var tag;
-      if (wi <= 1) tag = '<span class="wc-tag free">🎁 رایگان</span>';
-      else if (state.unlockAll) tag = '<span class="wc-tag free">🔓 حالت تست</span>';
-      else tag = '<span class="wc-tag locked">🔒 یک باز کردن</span>';
-      var cls = 'world-card state-' + j.state;
+      var oi = worldOpenInfo(wi);
+      var tag = '<span class="wc-tag ' + oi.tagCls + '">' + oi.tag + '</span>';
+      var side = wi % 2 === 0 ? 'r' : 'l';
+      var cls = 'world-card map-card state-' + j.state + ' side-' + side + (oi.open ? '' : ' map-locked');
       var isNext = (state.nextWorld === w.id && !j.completed);
       if (isNext) cls += ' next-suggested';
       var statusHtml = '';
@@ -11902,38 +12550,64 @@ body.no-scroll {
           + '</svg><b>' + faNum(pct) + '٪</b></span>';
         statusHtml = '<span class="wc-status"><b>در حال انجام</b><span class="en-sub" dir="ltr" lang="en">In Progress</span></span>';
       } else {
-        starsHtml = '<span class="wc-stars" aria-label="۳ ستاره: یادگیری کلمات، بازی و رنگ‌آمیزی، آهنگ"><span class="wc-star">★</span><span class="wc-star">★</span><span class="wc-star">★</span></span>';
-        /* v3.8: نشان برجستهٔ «🏆 کامل شد!» روی کارت تکمیل‌شده */
+        starsHtml = '<span class="wc-stars" aria-label="۳ ستاره: یادگیری کلمه‌ها، بازی‌ها و رنگ‌آمیزی، آهنگ"><span class="wc-star">★</span><span class="wc-star">★</span><span class="wc-star">★</span></span>';
         medalHtml = '<span class="wc-medal">🏆 کامل شد!</span>';
         statusHtml = '<span class="wc-status"><b>✅ تکمیل شد</b><span class="en-sub" dir="ltr" lang="en">Completed</span></span>';
       }
       if (isNext) nextHtml = '<span class="wc-next-badge">بعدی!<span class="en-sub" dir="ltr" lang="en">Next</span></span>';
-      /* v4.1: نشان شمارهٔ گرد دنیا (۱ تا ۱۲) در گوشهٔ بالای کارت */
       var numFa = faNum(wi + 1);
       var numBadge = '<span class="wc-num" aria-label="دنیای شمارهٔ ' + numFa + '" title="دنیای شمارهٔ ' + numFa + '">' + numFa + '</span>';
-      html += '<button class="' + cls + '" type="button" data-world="' + w.id + '" data-state="' + j.state + '" data-num="' + (wi + 1) + '" '
+      var metaHtml = oi.open
+        ? '<span class="wc-meta">' + faNum(p) + ' از ' + faNum(j.total) + ' کلمه</span>'
+        : '<span class="wc-meta wc-meta-locked">' + oi.note + '</span>';
+      html += '<div class="wm-station ' + side + '" data-idx="' + wi + '" data-world="' + w.id + '" role="listitem">'
+        + '<span class="wm-biome" aria-hidden="true">' + worldBiomeHtml(w.id) + '</span>'
+        + '<button class="' + cls + '" type="button" data-world="' + w.id + '" data-state="' + j.state + '" data-num="' + (wi + 1) + '" data-open="' + (oi.open ? 'true' : 'false') + '" '
         + 'style="--wa:' + w.wa + ';--wb:' + w.wb + ';--wd:' + w.wd + ';--w-ink:' + w.ink + ';">'
-        + '<span class="wc-top"><span class="wc-orb" aria-hidden="true">' + w.emoji + '</span><span class="wc-side">' + numBadge + tag + '</span></span>'
+        + '<span class="wc-top"><span class="wc-orb" aria-hidden="true">' + (oi.open ? w.emoji : '🔒') + '</span><span class="wc-side">' + numBadge + tag + '</span></span>'
         + '<span class="wc-title">' + w.title + '</span>'
         + '<span class="wc-en" dir="ltr" lang="en">' + w.en + '</span>'
         + '<span class="wc-prog-row"><span class="wc-prog"><i style="width:' + pct + '%"></i></span>' + ringHtml + '</span>'
-        + '<span class="wc-meta">' + faNum(p) + ' از ' + faNum(w.items.length) + ' کلمه</span>'
+        + metaHtml
         + starsHtml + medalHtml + statusHtml + nextHtml
-        + '</button>';
+        + '</button>'
+        + '</div>';
     });
     grid.innerHTML = html;
     $$('.world-card', grid).forEach(function (btn) {
       btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-world');
+        var w = worldById(id);
+        var wi = WORLDS.indexOf(w);
+        var oi = worldOpenInfo(wi);
+        if (!oi.open) {
+          Sfx.tap();
+          if (oi.note) showToast('<span class="emoji">🔒</span> ' + oi.note);
+          openPreview();
+          return;
+        }
         Sfx.tap();
-        openWorld(btn.getAttribute('data-world'));
+        openWorld(id);
       });
     });
+    /* خط مسیر و مسکات فقط وقتی نقشه روی صفحه است رسم می‌شوند (صفحهٔ پنهان اندازه ندارد) */
+    if (grid.offsetParent !== null) {
+      drawMapPath();
+      positionMapMascot(state.mascotAnimPending === true);
+    }
   }
 
   /* ---------------------------------------------------------------- world screen */
   function openWorld(id) {
     var w = worldById(id);
     if (!w) return;
+    var wi = WORLDS.indexOf(w);
+    if (!worldOpenInfo(wi).open) {
+      var oi = worldOpenInfo(wi);
+      if (oi.note) showToast('<span class="emoji">🔒</span> ' + oi.note);
+      openPreview();
+      return;
+    }
     currentWorld = w;
     var scr = document.getElementById('screen-world');
     applyWorldVars(scr, w);
@@ -11960,6 +12634,7 @@ body.no-scroll {
       + '<span class="wb-info">'
       + '<span class="wb-title">' + w.title + '</span>'
       + '<span class="wb-en" dir="ltr" lang="en">' + w.en + '</span>'
+      + '<span class="wb-level" id="wbLevel">سطح ' + faNum(state.level) + ' · ' + LEVEL_NAMES[state.level] + '</span>'
       + '<span class="wb-meta">' + faNum(w.items.length) + ' کلمه · ' + faNum(p) + ' تمرین‌شده · ' + lockNote + '</span>'
       + '<span class="wb-bar"><i style="width:' + pct + '%"></i></span>'
       + '</span>';
@@ -11994,71 +12669,82 @@ body.no-scroll {
     applyWorldVars(document.getElementById('screen-world'), w);
     renderWorldSong(w);
     renderWorldSections(w);
+    updateSongDoneNote();
   }
 
-  /* ---------------------------------------------------------------- v3.6: زیربخش‌های هر دنیا (تیک سبز + دکمهٔ بخش بعدی) */
+  /* ---------------------------------------------------------------- v4.2: مسیر قدم‌به‌قدم درس (۱ تا ۷) + دکمهٔ قدم بعدی */
+  function nextUndoneStepKey(w) {
+    for (var i = 0; i < STEP_KEYS.length; i++) {
+      if (!worldGameComplete(w, STEP_KEYS[i])) return STEP_KEYS[i];
+    }
+    if (!worldGameComplete(w, 'color')) return 'color';
+    return '';
+  }
+
+  function onStepClick(game) {
+    if (!currentWorld) return;
+    if (game !== 'color' && unlockedItems(currentWorld).length === 0) { openPreview(); return; }
+    Sfx.tap();
+    if (game === 'explore') openExplore(0);
+    else if (game === 'quiz') startQuiz();
+    else if (game === 'memory') startMemory();
+    else if (game === 'balloon') startBalloon();
+    else if (game === 'feed') startFeed();
+    else if (game === 'say') startSay();
+    else if (game === 'song') openSongScreen();
+    else if (game === 'color') openColor(true);
+  }
+
   function renderWorldSections(w) {
-    var j = worldJourney(w);
-    var sec = j.sections;
-    var box = document.getElementById('worldSections');
+    var sec = worldSections(w);
+    var nextKey = nextUndoneStepKey(w);
+    var box = document.getElementById('gameCards');
     if (box) {
       var html = '';
-      SECTION_ORDER.forEach(function (key) {
-        if (key === 'song' && !sec.hasSong) return;
-        var meta = SECTION_NAMES[key];
-        var extra = key === 'games'
-          ? '<span class="wss-count" id="wssGamesCount">' + faNum(sec.gamesCount) + ' از ' + faNum(sec.gamesTotal) + ' بازی</span>'
-          : '';
-        html += '<button class="ws-step' + (sec[key] ? ' done' : '') + '" type="button" data-section="' + key + '" data-done="' + (sec[key] ? 'true' : 'false') + '">'
-          + '<span class="wss-ico" aria-hidden="true">' + meta.ico + '</span>'
-          + '<span class="wss-name">' + meta.fa + '</span>'
-          + '<span class="wss-en en-sub" dir="ltr" lang="en">' + meta.en + '</span>'
-          + extra
-          + '<span class="wss-check" aria-hidden="true">✅</span>'
+      LESSON_STEPS.forEach(function (st) {
+        var done = worldGameComplete(w, st.key);
+        var isNext = st.key === nextKey;
+        html += '<button class="step-card game-card ' + st.cls + (done ? ' done' : '') + (isNext ? ' next-step' : '') + '" type="button" data-game="' + st.key + '" data-step="' + st.num + '" data-done="' + (done ? 'true' : 'false') + '" aria-label="قدم ' + faNum(st.num) + ': ' + st.fa + '">'
+          + '<span class="step-num" aria-hidden="true">' + faNum(st.num) + '</span>'
+          + '<span class="gc-ico" aria-hidden="true">' + st.ico + '</span>'
+          + '<span class="step-copy">'
+          + '<span class="gc-title">' + st.fa + '</span>'
+          + '<span class="gc-en" dir="ltr" lang="en">' + st.en + '</span>'
+          + '<span class="gc-desc">' + st.desc + '</span>'
+          + '</span>'
+          + (done ? '<span class="gc-check" aria-hidden="true">✅</span>' : '')
+          + (isNext ? '<span class="step-next-chip">بعدی!<span class="en-sub" dir="ltr" lang="en">Next</span></span>' : '')
           + '</button>';
       });
       box.innerHTML = html;
-      $$('.ws-step', box).forEach(function (b) {
-        b.addEventListener('click', function () {
-          Sfx.tap();
-          jumpToSection(b.getAttribute('data-section'));
-        });
+      $$('.step-card', box).forEach(function (b) {
+        b.addEventListener('click', function () { onStepClick(b.getAttribute('data-game')); });
       });
+    }
+    var cc = document.getElementById('worldColorCard');
+    if (cc) {
+      var cdone = worldGameComplete(w, 'color');
+      cc.classList.toggle('done', cdone);
+      var cchk = cc.querySelector('.gc-check');
+      if (cdone && !cchk) {
+        cchk = document.createElement('span');
+        cchk.className = 'gc-check';
+        cchk.setAttribute('aria-hidden', 'true');
+        cchk.textContent = '✅';
+        cc.appendChild(cchk);
+      } else if (!cdone && cchk) {
+        cchk.parentNode.removeChild(cchk);
+      }
     }
     var wchk = document.getElementById('wordsHeadCheck');
     if (wchk) wchk.classList.toggle('hidden', !sec.words);
     var gchk = document.getElementById('gamesHeadCheck');
     if (gchk) gchk.classList.toggle('hidden', !sec.games);
-    /* v3.7: شمارندهٔ شفاف «X از ۷ بازی» کنار تیتر بازی‌ها */
+    /* شمارندهٔ شفاف «X از ۷ قدم» (بازی) کنار تیتر مسیر */
     var gnote = document.getElementById('gamesCountNote');
     if (gnote) gnote.textContent = faNum(sec.gamesCount) + ' از ' + faNum(sec.gamesTotal) + ' بازی';
     var gnoteEn = document.getElementById('gamesCountNoteEn');
     if (gnoteEn) gnoteEn.textContent = sec.gamesCount + ' of ' + sec.gamesTotal + ' Games';
-    $$('#gameCards .game-card').forEach(function (card) {
-      var g = card.getAttribute('data-game');
-      var done = worldGameComplete(w, g);
-      card.classList.toggle('done', done);
-      var chk = card.querySelector('.gc-check');
-      if (done && !chk) {
-        chk = document.createElement('span');
-        chk.className = 'gc-check';
-        chk.setAttribute('aria-hidden', 'true');
-        chk.textContent = '✅';
-        card.appendChild(chk);
-      } else if (!done && chk) {
-        chk.parentNode.removeChild(chk);
-      }
-    });
-    var songBox = document.getElementById('worldSong');
-    if (songBox) songBox.classList.toggle('done', !!sec.song);
-    var wschk = document.getElementById('wsCheck');
-    if (wschk) wschk.classList.toggle('hidden', !sec.song);
-    var nextKey = '';
-    for (var i = 0; i < SECTION_ORDER.length; i++) {
-      var sk = SECTION_ORDER[i];
-      if (sk === 'song' && !sec.hasSong) continue;
-      if (!sec[sk]) { nextKey = sk; break; }
-    }
     worldNextSection = nextKey || 'next-world';
     var btn = document.getElementById('nextStepBtn');
     var lbl = document.getElementById('nextStepLabel');
@@ -12067,11 +12753,15 @@ body.no-scroll {
     if (btn) {
       btn.classList.toggle('all-done', !nextKey);
       btn.setAttribute('data-next', worldNextSection);
-      if (lbl) lbl.textContent = nextKey ? 'بریم بخش بعدی' : 'بریم دنیای بعدی';
+      if (lbl) lbl.textContent = nextKey ? 'بریم قدم بعدی' : 'بریم دنیای بعدی';
       if (enl) enl.textContent = nextKey ? 'Next Step' : 'Next World';
-      if (tgt) tgt.textContent = nextKey ? ('بخش پیشنهادی: ' + SECTION_NAMES[nextKey].fa) : 'دنیای «' + w.title + '» کامل شد! 🎉';
+      var tgtName = nextKey === 'color' ? 'رنگ‌آمیزی سخنگو' : '';
+      if (nextKey && nextKey !== 'color') {
+        LESSON_STEPS.forEach(function (st) { if (st.key === nextKey) tgtName = st.fa; });
+      }
+      if (tgt) tgt.textContent = nextKey ? ('قدم پیشنهادی: ' + tgtName) : 'دنیای «' + w.title + '» کامل شد! 🎉';
     }
-    /* v3.9: دکمهٔ «برگشت به نقشهٔ دنیاها» همیشه زیر دکمهٔ «بریم بخش بعدی / بریم دنیای بعدی» نمایان است */
+    /* v3.9: دکمهٔ «برگشت به نقشهٔ دنیاها» همیشه زیر دکمهٔ «بریم قدم بعدی / بریم دنیای بعدی» نمایان است */
     var mapBtn = document.getElementById('worldMapBtn');
     if (mapBtn) mapBtn.classList.remove('hidden');
   }
@@ -12089,28 +12779,45 @@ body.no-scroll {
     else if (g === 'feed') startFeed();
     else if (g === 'say') startSay();
     else if (g === 'explore') openExplore(0);
+    else if (g === 'song') openSongScreen();
     else if (g === 'color') openColor(true);
+  }
+
+  /* v4.2: صفحهٔ اختصاصی و خلوت کارائوکه */
+  function openSongScreen() {
+    if (!currentWorld) return;
+    var w = currentWorld;
+    renderWorldSong(w);
+    var nm = document.getElementById('songWorldName');
+    if (nm) nm.textContent = w.emoji + ' ' + w.title + ' · ' + w.en;
+    showScreen('song');
+    showHint('song');
+    updateSongDoneNote();
+  }
+
+  function updateSongDoneNote() {
+    if (!currentWorld) return;
+    var done = worldGameComplete(currentWorld, 'song');
+    var note = document.getElementById('songDoneNote');
+    if (note) note.classList.toggle('hidden', !done);
+    var box = document.getElementById('worldSong');
+    if (box) box.classList.toggle('done', done);
+    var chk = document.getElementById('wsCheck');
+    if (chk) chk.classList.toggle('hidden', !done);
   }
 
   function jumpToSection(key) {
     var w = currentWorld;
     if (!w) return;
-    if (key === 'words') {
+    if (key === 'explore' || key === 'words') {
       var idx = 0;
       for (var i = 0; i < w.items.length; i++) { if (state.practiced.indexOf(w.items[i].id) === -1) { idx = i; break; } }
       openExplore(idx);
       return;
     }
+    if (key === 'quiz' || key === 'memory' || key === 'balloon' || key === 'feed' || key === 'say') { startWorldGame(key); return; }
+    if (key === 'song') { openSongScreen(); return; }
     if (key === 'color') { openColor(true); return; }
-    if (key === 'song') {
-      var sb = document.getElementById('worldSong');
-      if (sb) {
-        try { sb.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { sb.scrollIntoView(); } catch (e2) {} }
-        sb.classList.add('pulse');
-        setTimeout(function () { sb.classList.remove('pulse'); }, 1300);
-      }
-      return;
-    }
     if (key === 'games') { startWorldGame(firstUndoneGame(w)); return; }
   }
 
@@ -12270,6 +12977,7 @@ body.no-scroll {
     setSongActive(0, false);
     updateSongPlayButton();
     syncSongUI(0, true);
+    updateSongDoneNote();
   }
 
   /* stopSong(true): توقف پاک + برگشت به اول آهنگ (هنگام ترک دنیا/پنجره یا ورود تلفظ) */
@@ -12380,21 +13088,21 @@ body.no-scroll {
     updateSongPlayButton();
     /* v4.0: آهنگ هر دنیا در هر سطح فقط بار اول ستاره دارد؛ تکرارها پیام تشویقی + جشن کوچک */
     if (song) {
-      var freshSong = state.songsPlayed.indexOf(song.id) === -1;
+      var songWorld = worldById(song.id);
+      var sKey = songWorld ? worldKey(songWorld) : song.id;
+      var freshSong = state.songsPlayed.indexOf(sKey) === -1;
       if (freshSong) {
-        state.songsPlayed.push(song.id);
+        state.songsPlayed.push(sKey);
         saveState();
       }
-      if (takeStarAward('song:' + song.id)) {
+      if (takeStarAward('song:' + sKey)) {
         addStar(1, '<span class="emoji">🎉</span> آهنگ کامل شد! ⭐ +۱ ستاره');
       } else if (!freshSong) {
         Sfx.sparkle();
         showToast('<span class="emoji">🎉</span> آفرین! آهنگ را دوباره کامل شنیدی!');
       }
-    }
-    if (song) {
-      var songWorld = worldById(song.id);
       if (songWorld) afterWorldProgress(songWorld);
+      updateSongDoneNote();
     }
   }
 
@@ -12441,7 +13149,7 @@ body.no-scroll {
   function exploreSeenForLevel(w) {
     if (!w || !state.exploreByLevel) return [];
     var lk = String(state.level);
-    var seen = state.exploreByLevel[lk] && state.exploreByLevel[lk][w.id];
+    var seen = state.exploreByLevel[lk] && state.exploreByLevel[lk][worldKey(w)];
     return Array.isArray(seen) ? seen : [];
   }
 
@@ -12713,7 +13421,7 @@ body.no-scroll {
       Sfx.match();
       confettiAtEl(btn, 26);
       markPracticed(quiz.target.id);
-      awardStarOnce('quiz:' + quiz.world.id + ':' + quiz.target.id, 1, '<span class="emoji">⭐</span> آفرین! درست بود!');
+      awardStarOnce('quiz:' + worldKey(quiz.world) + ':' + quiz.target.id, 1, '<span class="emoji">⭐</span> آفرین! درست بود!');
       renderWorlds();
       if (currentWorld) renderWorldScreen();
       fb.className = 'quiz-feedback ok';
@@ -12746,7 +13454,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('quiz', 'quizFinish', 'screen-quiz');
     confettiFullBurst();
-    awardStarOnce('quizfinish:' + quiz.world.id, 1, '<span class="emoji">🎉</span> دور کامل شد! +۱ <span class="emoji">⭐</span>');
+    awardStarOnce('quizfinish:' + worldKey(quiz.world), 1, '<span class="emoji">🎉</span> دور کامل شد! +۱ <span class="emoji">⭐</span>');
     afterWorldProgress(quiz.world);
   }
 
@@ -12880,7 +13588,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('memory', 'memoryDone', 'screen-memory');
     confettiFullBurst();
-    awardStarOnce('memory:' + mem.world.id, 1, '<span class="emoji">🧠</span> آفرین! حافظه‌ات عالی است! +۱ <span class="emoji">⭐</span>');
+    awardStarOnce('memory:' + worldKey(mem.world), 1, '<span class="emoji">🧠</span> آفرین! حافظه‌ات عالی است! +۱ <span class="emoji">⭐</span>');
     document.getElementById('memoryGrid').classList.add('hidden');
     document.getElementById('memHint').classList.add('hidden');
     var done = document.getElementById('memoryDone');
@@ -12967,7 +13675,7 @@ body.no-scroll {
       Sfx.balloonPop();
       confettiAtEl(btn, 28);
       markPracticed(balloon.target.id);
-      awardStarOnce('balloon:' + balloon.world.id + ':' + balloon.target.id, 1, '<span class="emoji">🎈</span> آفرین! بادکنک درست را ترکوندی!');
+      awardStarOnce('balloon:' + worldKey(balloon.world) + ':' + balloon.target.id, 1, '<span class="emoji">🎈</span> آفرین! بادکنک درست را ترکوندی!');
       balloon.rounds++;
       setTimeout(function () {
         if (balloon.rounds >= balloon.total) finishBalloon();
@@ -12995,7 +13703,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('balloon', 'balloonDone', 'screen-balloon');
     confettiFullBurst();
-    awardStarOnce('balloonfinish:' + balloon.world.id, 1, '<span class="emoji">🎈</span> همه را ترکوندی! +۱ <span class="emoji">⭐</span>');
+    awardStarOnce('balloonfinish:' + worldKey(balloon.world), 1, '<span class="emoji">🎈</span> همه را ترکوندی! +۱ <span class="emoji">⭐</span>');
     afterWorldProgress(balloon.world);
   }
 
@@ -13098,7 +13806,7 @@ body.no-scroll {
         kitty.classList.add('happy');
         confettiAtEl(kitty, 24);
         markPracticed(item.id);
-        awardStarOnce('feed:' + feed.world.id + ':' + item.id, 1, '<span class="emoji">🍎</span> آفرین! نوش جان!');
+        awardStarOnce('feed:' + worldKey(feed.world) + ':' + item.id, 1, '<span class="emoji">🍎</span> آفرین! نوش جان!');
         feed.rounds++;
         setTimeout(function () {
           kitty.classList.remove('munching');
@@ -13129,7 +13837,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('feed', 'feedDone', 'screen-feed');
     confettiFullBurst();
-    awardStarOnce('feedfinish:' + feed.world.id, 1, '<span class="emoji">🍎</span> نوش جان! +۱ <span class="emoji">⭐</span>');
+    awardStarOnce('feedfinish:' + worldKey(feed.world), 1, '<span class="emoji">🍎</span> نوش جان! +۱ <span class="emoji">⭐</span>');
     afterWorldProgress(feed.world);
   }
 
@@ -13276,7 +13984,7 @@ body.no-scroll {
     say.awarded[item.id] = true;
     Sfx.sparkle();
     markPracticed(item.id);
-    awardStarOnce('say:' + say.world.id + ':' + item.id, 1, '<span class="emoji">🌟</span> ' + (toastMsg || 'آفرین! صدای قشنگت را شنیدم'));
+    awardStarOnce('say:' + worldKey(say.world) + ':' + item.id, 1, '<span class="emoji">🌟</span> ' + (toastMsg || 'آفرین! صدای قشنگت را شنیدم'));
     markWorldGame(say.world, 'say');
     afterWorldProgress(say.world);
     confettiAtEl(document.getElementById('sayMic'), 18);
@@ -13727,7 +14435,7 @@ body.no-scroll {
       if (far) return { x: s.x, y: s.y };
     }
     var n = used.length;
-    return { x: 10 + (n * 11) % 80, y: 60 + (n * 7) % 26 };
+    return { x: 88 - (n * 13) % 76, y: 62 + (n * 7) % 28 };
   }
 
   function renderGarden() {
@@ -14152,8 +14860,8 @@ body.no-scroll {
   function openTip(key) {
     var text = TIPS[key] || '';
     document.getElementById('tipText').textContent = text;
-    var titles = { explore: 'راهنمای کشف کن', quiz: 'راهنمای بشنو و بزن', memory: 'راهنمای حافظهٔ جفتی', balloon: 'راهنمای بادکنک‌ترکوندن', feed: 'راهنمای غذا دادن به دوست', say: 'راهنمای بگو و بشنو', garden: 'راهنمای باغچهٔ من' };
-    var titlesEn = { explore: 'Explore Guide', quiz: 'Listen & Tap Guide', memory: 'Memory Match Guide', balloon: 'Balloon Pop Guide', feed: 'Feed the Friend Guide', say: 'Say & Compare Guide', garden: 'My Garden Guide' };
+    var titles = { explore: 'راهنمای کشف کن', quiz: 'راهنمای بشنو و بزن', memory: 'راهنمای حافظهٔ جفتی', balloon: 'راهنمای بادکنک‌ترکوندن', feed: 'راهنمای غذا دادن به دوست', say: 'راهنمای بگو و بشنو', song: 'راهنمای آهنگ و کارائوکه', garden: 'راهنمای باغچهٔ من' };
+    var titlesEn = { explore: 'Explore Guide', quiz: 'Listen & Tap Guide', memory: 'Memory Match Guide', balloon: 'Balloon Pop Guide', feed: 'Feed the Friend Guide', say: 'Say & Compare Guide', song: 'Song & Karaoke Guide', garden: 'My Garden Guide' };
     document.getElementById('tipTitle').textContent = titles[key] || 'راهنمای والدین';
     var tipEn = document.getElementById('tipEn');
     if (tipEn) tipEn.textContent = titlesEn[key] || 'Parent Tip';
@@ -14265,7 +14973,9 @@ body.no-scroll {
     sw.setAttribute('aria-checked', state.unlockAll ? 'true' : 'false');
     document.getElementById('pdUnlockState').textContent = state.unlockAll
       ? 'روشن — همهٔ ۱۲ دنیا و ۹۶ کلمه برای تست باز است' + (RELEASE_FREEMIUM ? '.' : ' (پیش‌فرض حالت تست).')
-      : 'خاموش — پیش‌نمایش فری‌میوم: دنیاهای ۱ و ۲ رایگان‌اند و دنیاهای ۳ تا ۱۲ با یک باز کردن یک‌باره باز می‌شوند.';
+      : (RELEASE_FREEMIUM
+        ? 'خاموش — نسخهٔ کافه‌بازار: دنیاهای ۱ تا ۳ رایگان‌اند و دنیاهای ۴ تا ۱۲ با یک باز کردن یک‌باره باز می‌شوند.'
+        : 'خاموش — پیش‌نمایش تست: دنیاهای ۱ تا ۴ رایگان‌اند؛ ۵ تا ۸ با تکمیل ۴ دنیای اول و ۹ تا ۱۲ با تکمیل ۸ دنیای اول باز می‌شوند.');
   }
 
   function renderReviewCard() {
@@ -14373,6 +15083,9 @@ body.no-scroll {
     state.worldColor = {};
     state.worldDone = {};
     state.nextWorld = '';
+    state.mascotAt = '';
+    state.mascotFrom = '';
+    state.mascotAnimPending = false;
     /* v4.0: فروشگاه و اکسسوری/تم/برچسب/نقاشی‌های ستاره‌ای هم با ریست پیشرفت پاک می‌شوند */
     state.shop = emptyShop();
     /* v3.7: نقشه‌های هر ۳ سطح هم پاک می‌شوند (نام و شکلک کودک دست‌نخورده می‌ماند) */
@@ -14561,7 +15274,7 @@ body.no-scroll {
     return {
       app: 'englisino',
       kind: 'progress-backup',
-      version: '4.1.3',
+      version: '4.2',
       exportedAt: new Date().toISOString(),
       state: JSON.parse(JSON.stringify(state))
     };
@@ -14977,9 +15690,20 @@ body.no-scroll {
         else if (game === 'balloon') startBalloon();
         else if (game === 'feed') startFeed();
         else if (game === 'say') startSay();
+        else if (game === 'song') openSongScreen();
         else if (game === 'color') openColor(true);
       });
     });
+    /* v4.2: صفحهٔ اختصاصی آهنگ — برگشت به دنیا */
+    var songBackBtn = document.getElementById('songBack');
+    if (songBackBtn) {
+      songBackBtn.addEventListener('click', function () {
+        Sfx.tap();
+        stopSong(true);
+        showScreen('world');
+        if (currentWorld) renderWorldScreen();
+      });
+    }
 
     /* explore */
     document.getElementById('exploreBack').addEventListener('click', function () {
@@ -15578,6 +16302,62 @@ body.no-scroll {
       },
       bazaar: { app: BAZAAR_APP_URL, web: BAZAAR_WEB_URL },
       getSfxLog: function () { return Sfx.log.slice(); },
+      /* v4.2: قلاب‌های تست نقشهٔ مارپیچ، مسیر ۱ تا ۷ و صفحهٔ آهنگ */
+      getMap: function () {
+        var grid = document.getElementById('worldsGrid');
+        var m = document.getElementById('mapMascot');
+        var mr = m ? m.getBoundingClientRect() : null;
+        var out = { stations: [], mascot: null, pathPoints: (window.__mapPts || []).length, trail: $$('.wm-star').length };
+        WORLDS.forEach(function (w, wi) {
+          var card = grid ? grid.querySelector('.world-card[data-world="' + w.id + '"]') : null;
+          var cr = card ? card.getBoundingClientRect() : null;
+          var oi = worldOpenInfo(wi);
+          out.stations.push({
+            id: w.id, num: wi + 1, open: oi.open, tag: oi.tag, note: oi.note,
+            state: card ? card.getAttribute('data-state') : '', side: wi % 2 === 0 ? 'r' : 'l',
+            biome: !!(grid && grid.querySelector('.wm-station[data-world="' + w.id + '"] .wm-biome svg')),
+            x: cr ? cr.left + cr.width / 2 : 0, y: cr ? cr.top + cr.height / 2 : 0, w: cr ? cr.width : 0
+          });
+        });
+        var mi = -1;
+        for (var i = 0; i < WORLDS.length; i++) { if (WORLDS[i].id === state.mascotAt) mi = i; }
+        if (mi < 0) mi = mapMascotIndex();
+        out.mascot = {
+          at: WORLDS[mi] ? WORLDS[mi].id : '', index: mi,
+          x: mr ? mr.left + mr.width / 2 : 0, y: mr ? mr.top + mr.height / 2 : 0,
+          moving: !!window.__mascotMoving, pending: state.mascotAnimPending === true
+        };
+        return out;
+      },
+      getSteps: function () {
+        return $$('#gameCards .step-card').map(function (b) {
+          return { key: b.getAttribute('data-game'), step: parseInt(b.getAttribute('data-step'), 10), done: b.classList.contains('done'), next: b.classList.contains('next-step'),
+            num: b.querySelector('.step-num') ? b.querySelector('.step-num').textContent : '' };
+        });
+      },
+      getSongPage: function () {
+        var scr = document.getElementById('screen-song');
+        return {
+          active: !!(scr && scr.classList.contains('active')),
+          world: songState.worldId || '', playing: songState.playing,
+          doneNote: !!(document.getElementById('songDoneNote') && !document.getElementById('songDoneNote').classList.contains('hidden')),
+          title: document.getElementById('wsTitle') ? document.getElementById('wsTitle').textContent : ''
+        };
+      },
+      getBiomes: function () {
+        var out = {};
+        $$('#worldsGrid .wm-station').forEach(function (st) {
+          out[st.getAttribute('data-world')] = !!st.querySelector('.wm-biome svg');
+        });
+        return out;
+      },
+      getGardenScroll: function () {
+        var sc = document.getElementById('gardenScroll');
+        var gs = document.getElementById('gardenScene');
+        if (!sc || !gs) return null;
+        return { scrollW: sc.scrollWidth, clientW: sc.clientWidth, sceneW: gs.getBoundingClientRect().width,
+                 ratio: gs.getBoundingClientRect().width / Math.max(1, sc.clientWidth) };
+      },
       getWorldState: function (worldId) {
         var w = worldId ? worldById(worldId) : currentWorld;
         if (!w) return null;
@@ -15586,7 +16366,7 @@ body.no-scroll {
           worldId: w.id, state: j.state, p: j.p, total: j.total, pct: j.pct, completed: j.completed,
           sections: j.sections, stars: j.stars, doneCount: j.doneCount,
           games: worldGamesDone(w.id), gamesCount: j.gamesCount, gamesTotal: j.gamesTotal, gameCardsDone: worldGameCardsDone(w), level: state.level,
-          exploreSeen: (state.exploreSeen && state.exploreSeen[w.id]) || [],
+          exploreSeen: (state.exploreSeen && state.exploreSeen[worldKey(w)]) || [],
           nextWorld: state.nextWorld, worldDone: state.worldDone, worldColor: state.worldColor,
           nextSection: worldNextSection, pendingNextScroll: pendingNextScroll
         };
@@ -15617,10 +16397,12 @@ body.no-scroll {
         };
       },
       getGarden: function () {
+        var sc = document.getElementById('gardenScroll');
         return {
           layout: JSON.parse(JSON.stringify(state.gardenLayout || [])),
           selected: gardenUi.selected,
-          anim: $$('.garden-slot').map(function (b) { return { id: b.getAttribute('data-sticker'), cls: b.className }; })
+          anim: $$('.garden-slot').map(function (b) { return { id: b.getAttribute('data-sticker'), cls: b.className }; }),
+          scrollLeft: sc ? sc.scrollLeft : 0, scrollW: sc ? sc.scrollWidth : 0, clientW: sc ? sc.clientWidth : 0
         };
       },
       getSfxClip: function (name) {
