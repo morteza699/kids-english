@@ -1,5 +1,5 @@
 /* انگلیسینو — Service Worker آفلاین‌اول (بدون هیچ درخواست خارجی) */
-const CACHE_NAME = 'kids-english-v3.8';
+const CACHE_NAME = 'kids-english-v3.9';
 const APP_SHELL = [
   './',
   './index.html',
@@ -39,6 +39,14 @@ const PRAISE_ASSETS = [
   './assets/praise/praise-7.mp3',
 ];
 
+/* v3.9: ۴ افکت صوتی واقعی MP3 (سنتز اورجینال آفلاین، ۲۳ کیلوبایت) — پیش‌کش مجزا مثل آهنگ‌ها و تشویق‌ها. */
+const SFX_ASSETS = [
+  './assets/sfx/balloon-pop.mp3',
+  './assets/sfx/cat-eat.mp3',
+  './assets/sfx/world-fanfare.mp3',
+  './assets/sfx/match-chime.mp3',
+];
+
 /* v3.6: پک زبان انگلیسی (هستهٔ اپ جدا از محتوای زبانی) — پیش‌کش مجزا مثل آهنگ‌ها و تشویق‌ها. */
 const PACK_ASSETS = [
   './assets/packs/en/pack.json',
@@ -51,6 +59,7 @@ self.addEventListener('install', (event) => {
         .catch(() => {})
         .then(() => Promise.all(SONG_ASSETS.map((url) => cache.add(url).catch(() => {}))))
         .then(() => Promise.all(PRAISE_ASSETS.map((url) => cache.add(url).catch(() => {}))))
+        .then(() => Promise.all(SFX_ASSETS.map((url) => cache.add(url).catch(() => {}))))
         .then(() => Promise.all(PACK_ASSETS.map((url) => cache.add(url).catch(() => {})))))
       .then(() => self.skipWaiting())
   );

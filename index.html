@@ -3133,8 +3133,11 @@ input, select, textarea {
   position: absolute;
   width: 58px;
   height: 58px;
-  margin-right: -29px;
+  margin-left: -29px;
   margin-top: -29px;
+  touch-action: none;
+  cursor: -webkit-grab;
+  cursor: grab;
   border-radius: 50%;
   display: -webkit-box;
   display: -webkit-flex;
@@ -4414,7 +4417,8 @@ body.no-scroll {
   color: #99846F;
 }
 
-.flip-card.no-guide .ex-aa,
+/* v3.9: حرف واقعی اول کلمه (درشت+کوچک) حالا در هر ۳ سطح کنار کلمه/جمله می‌ماند؛
+   فقط تلفظ فارسی مخصوص نمای کلمهٔ سطح ۱ است */
 .flip-card.no-guide .ex-pron {
   display: none;
 }
@@ -4842,7 +4846,7 @@ body.no-scroll {
   height: 32px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 2px 0 rgba(120, 85, 40, 0.16);
+  box-shadow: 0 0 0 1px rgba(90, 70, 45, 0.2), 0 2px 0 rgba(120, 85, 40, 0.16);
   -webkit-transition: -webkit-transform 0.12s ease, box-shadow 0.12s ease;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
@@ -4874,7 +4878,7 @@ body.no-scroll {
 .swatch.active .sw-dot {
   -webkit-transform: scale(1.12);
   transform: scale(1.12);
-  box-shadow: 0 0 0 3px #FFE08A;
+  box-shadow: 0 0 0 3px #FFE08A, 0 0 0 4px rgba(90, 70, 45, 0.18);
 }
 
 .color-actions {
@@ -5122,6 +5126,7 @@ body.no-scroll {
     max-width: 620px;
     margin-left: auto;
     margin-right: auto;
+    grid-template-columns: repeat(6, 1fr);
     grid-gap: 10px;
   }
   .swatch {
@@ -6337,6 +6342,164 @@ body.no-scroll {
   50% { -webkit-transform: scale(1.16) rotate(4deg); transform: scale(1.16) rotate(4deg); }
 }
 
+/* ------------------------------------------------ v3.9: live coloring caption + interactive garden */
+.color-live {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  max-width: 620px;
+  min-height: 40px;
+  margin: 0 auto 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #FFF7DD;
+  border: 2px solid #F3D27A;
+  box-shadow: 0 2px 0 #E7C66D;
+  text-align: center;
+}
+.color-live.empty {
+  visibility: hidden;
+}
+.color-live .clc-en {
+  display: inline-block;
+  direction: ltr;
+  font-size: 15px;
+  font-weight: 900;
+  color: #7A5312;
+  margin: 0 4px;
+}
+.color-live .clc-fa {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #6B5540;
+  margin: 0 4px;
+}
+.garden-slot.selected {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 0 3px #FFC94D, 0 4px 10px rgba(120, 85, 40, 0.22);
+  z-index: 4;
+}
+.garden-slot.dragging {
+  z-index: 6;
+  -webkit-animation: none;
+  animation: none;
+  cursor: -webkit-grabbing;
+  cursor: grabbing;
+  -webkit-transform: scale(1.12);
+  transform: scale(1.12);
+}
+.garden-slot .garden-remove {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  background: #FF6B7A;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  display: none;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 2px 0 #C9434F;
+}
+.garden-slot.selected .garden-remove {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+}
+.garden-tools {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.garden-tools .garden-reset {
+  font-size: 11.5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+/* v3.9: پویایی لطیف برچسب‌های کاشته‌شده روی خود تصویر (فقط transform/opacity) —
+   عمداً روی <svg> داخل برچسب تا دکمهٔ برچسب ثابت بماند و لمس/کشیدن دقیق باشد. */
+.garden-slot.g-anim-float svg {
+  -webkit-animation: gFloat 3.4s ease-in-out 0.5s infinite;
+  animation: gFloat 3.4s ease-in-out 0.5s infinite;
+}
+.garden-slot.g-anim-sway svg {
+  -webkit-animation: gSway 3.8s ease-in-out 0.5s infinite;
+  animation: gSway 3.8s ease-in-out 0.5s infinite;
+}
+.garden-slot.g-anim-twinkle svg {
+  -webkit-animation: gTwinkle 2.8s ease-in-out 0.5s infinite;
+  animation: gTwinkle 2.8s ease-in-out 0.5s infinite;
+}
+.garden-slot.g-anim-hop svg {
+  -webkit-animation: gHop 3.1s ease-in-out 0.5s infinite;
+  animation: gHop 3.1s ease-in-out 0.5s infinite;
+}
+.garden-slot.dragging svg {
+  -webkit-animation: none;
+  animation: none;
+}
+.garden-slot.bounce {
+  -webkit-animation: stkBounce 0.6s ease;
+  animation: stkBounce 0.6s ease;
+}
+@-webkit-keyframes gFloat {
+  0%, 100% { -webkit-transform: translateY(0); transform: translateY(0); }
+  50% { -webkit-transform: translateY(-7px); transform: translateY(-7px); }
+}
+@keyframes gFloat {
+  0%, 100% { -webkit-transform: translateY(0); transform: translateY(0); }
+  50% { -webkit-transform: translateY(-7px); transform: translateY(-7px); }
+}
+@-webkit-keyframes gSway {
+  0%, 100% { -webkit-transform: rotate(-5deg); transform: rotate(-5deg); }
+  50% { -webkit-transform: rotate(5deg); transform: rotate(5deg); }
+}
+@keyframes gSway {
+  0%, 100% { -webkit-transform: rotate(-5deg); transform: rotate(-5deg); }
+  50% { -webkit-transform: rotate(5deg); transform: rotate(5deg); }
+}
+@-webkit-keyframes gTwinkle {
+  0%, 100% { -webkit-transform: scale(1); transform: scale(1); opacity: 1; }
+  50% { -webkit-transform: scale(1.09); transform: scale(1.09); opacity: 0.86; }
+}
+@keyframes gTwinkle {
+  0%, 100% { -webkit-transform: scale(1); transform: scale(1); opacity: 1; }
+  50% { -webkit-transform: scale(1.09); transform: scale(1.09); opacity: 0.86; }
+}
+@-webkit-keyframes gHop {
+  0%, 100% { -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+  45% { -webkit-transform: translateY(-9px) scale(1.04); transform: translateY(-9px) scale(1.04); }
+  60% { -webkit-transform: translateY(0) scale(0.98, 1.03); transform: translateY(0) scale(0.98, 1.03); }
+}
+@keyframes gHop {
+  0%, 100% { -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+  45% { -webkit-transform: translateY(-9px) scale(1.04); transform: translateY(-9px) scale(1.04); }
+  60% { -webkit-transform: translateY(0) scale(0.98, 1.03); transform: translateY(0) scale(0.98, 1.03); }
+}
+
 /* ------------------------------------------------ reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -6347,7 +6510,7 @@ body.no-scroll {
     -webkit-transition-duration: 0.001s !important;
     transition-duration: 0.001s !important;
   }
-  .anim38, .wc-ball, .wc-spark, .wc-medal, .wc-banner-emoji {
+  .anim38, .wc-ball, .wc-spark, .wc-medal, .wc-banner-emoji, .garden-slot, .garden-slot svg {
     -webkit-animation: none !important;
     animation: none !important;
   }
@@ -6659,12 +6822,6 @@ body.no-scroll {
         <div class="hero-bubble">سلام! امروز چی یاد بگیریم؟ <span class="emoji">🎈</span></div>
       </div>
 
-      <div class="trust-strip" id="trustStrip" role="list" aria-label="ویژگی‌های انگلیسینو">
-        <span class="trust-pill tp-mint" role="listitem"><span class="tp-ico" aria-hidden="true">📴</span>آفلاین</span>
-        <span class="trust-pill tp-sky" role="listitem"><span class="tp-ico" aria-hidden="true">🚫</span>بدون تبلیغ</span>
-        <span class="trust-pill tp-lav" role="listitem"><span class="tp-ico" aria-hidden="true">🔒</span>بدون ثبت‌نام</span>
-      </div>
-
       <div class="quick-row">
         <button class="mini-card garden-mini" id="openGardenBtn" type="button">
           <span class="mini-ico" aria-hidden="true">🌷</span>
@@ -6701,7 +6858,7 @@ body.no-scroll {
 
       <footer class="home-footer">
         <button class="about-link" id="openAboutHomeBtn" type="button">دربارهٔ ما<span class="en-sub" dir="ltr" lang="en">About Us</span></button>
-        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v3.8</p>
+        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v3.9</p>
       </footer>
     </section>
 
@@ -6808,8 +6965,8 @@ body.no-scroll {
           <span class="btn-copy"><span id="nextStepLabel">بریم بخش بعدی</span> <span class="ns-arrow" aria-hidden="true">›</span><span class="en-sub" id="nextStepEn" dir="ltr" lang="en">Next Step</span></span>
         </button>
         <span class="next-step-target" id="nextStepTarget">بخش پیشنهادی: یادگیری کلمات</span>
-        <!-- v3.8: برگشت یک‌لمسی به نقشهٔ دنیاها (وقتی دکمهٔ بالا «بریم دنیای بعدی» است) -->
-        <button class="candy-btn btn-sky wide world-map-btn hidden" id="worldMapBtn" type="button">
+        <!-- v3.9: برگشت یک‌لمسی به نقشهٔ دنیاها — همیشه زیر دکمهٔ بالا (هم بخش بعدی هم دنیای بعدی) -->
+        <button class="candy-btn btn-sky wide world-map-btn" id="worldMapBtn" type="button">
           <span class="btn-copy">🗺️ برگشت به نقشهٔ دنیاها<span class="en-sub" dir="ltr" lang="en">World Map</span></span>
         </button>
       </div>
@@ -7205,6 +7362,9 @@ body.no-scroll {
         <div class="garden-layer" id="gardenLayer"></div>
       </div>
       <div class="garden-count" id="gardenCount">۰ از ۱۲ برچسب باز شد</div>
+      <div class="garden-tools">
+        <button class="soft-btn garden-reset" id="gardenReset" type="button"><span class="btn-copy">🔄 چیدمان دوباره / پاک کردن باغچه<span class="en-sub" dir="ltr" lang="en">Reset Garden</span></span></button>
+      </div>
       <div class="sticker-tray" id="stickerTray"></div>
     </section>
 
@@ -7225,6 +7385,11 @@ body.no-scroll {
 
       <div class="color-stage">
         <svg class="color-svg" id="colorSvg" viewBox="0 0 320 300" role="img" aria-label="تصویر رنگ‌آمیزی"></svg>
+      </div>
+      <!-- v3.9: کپسول زندهٔ جمله + ترجمهٔ فارسی در لحظهٔ رنگ‌زدن -->
+      <div class="color-live empty" id="colorLiveCaption" role="status" aria-live="polite">
+        <span class="clc-en" id="colorLiveEn" dir="ltr" lang="en"></span>
+        <span class="clc-fa" id="colorLiveFa"></span>
       </div>
       <div class="color-count" id="colorCount">۰ از ۰ بخش رنگ شد</div>
 
@@ -7477,7 +7642,7 @@ body.no-scroll {
     <div class="about-brand">
       <div class="brand-badge about-logo" aria-hidden="true"><svg viewBox="0 0 140 150"><use href="#mascot"></use></svg></div>
       <div class="about-brand-txt">
-        <b>انگلیسینو</b><span class="about-ver" dir="ltr">v3.8</span>
+        <b>انگلیسینو</b><span class="about-ver" dir="ltr">v3.9</span>
         <span class="en-sub" dir="ltr" lang="en">Englisino · English for Kids</span>
       </div>
     </div>
@@ -7517,6 +7682,11 @@ body.no-scroll {
 <div class="hand-hint" id="handHint" aria-hidden="true"><span>👆</span></div>
 <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 <audio id="praiseAudio" preload="none" playsinline></audio>
+<!-- v3.9: ۴ افکت صوتی واقعی MP3 (سنتز اورجینال آفلاین) — روی آیفون حتی با سوییچ سایلنت هم شنیده می‌شوند -->
+<audio id="sfxBalloonPop" preload="auto" playsinline src="assets/sfx/balloon-pop.mp3"></audio>
+<audio id="sfxCatEat" preload="auto" playsinline src="assets/sfx/cat-eat.mp3"></audio>
+<audio id="sfxFanfare" preload="auto" playsinline src="assets/sfx/world-fanfare.mp3"></audio>
+<audio id="sfxMatch" preload="auto" playsinline src="assets/sfx/match-chime.mp3"></audio>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* قفل کامل زوم و پرش دبل‌تپ در iOS Safari — فقط دبل‌تپ هم‌نقطه (≤۳۴۰ms و ≤۳۲px) را می‌گیرد؛
@@ -8224,7 +8394,7 @@ body.no-scroll {
       dir: 'ltr',
       uiLang: 'fa',
       uiDir: 'rtl',
-      version: '3.8',
+      version: '3.9',
       songBase: 'assets/songs/',
       praiseBase: 'assets/praise/',
       praises: PRAISE,
@@ -8292,14 +8462,16 @@ body.no-scroll {
     { id: 'swing', sym: 'st-swing', name: 'تاب', en: 'Swing', need: 30 }
   ];
 
+  /* v3.9: جاهای پیش‌فرض باغچه — مرکز برچسب به درصد (x از چپ، y از بالا) تا روی هر اندازهٔ صفحه دقیق بماند */
   var GARDEN_SLOTS = [
-    { x: 8, y: 60 }, { x: 26, y: 56 }, { x: 44, y: 62 }, { x: 62, y: 56 }, { x: 80, y: 62 },
-    { x: 10, y: 74 }, { x: 28, y: 80 }, { x: 46, y: 74 }, { x: 64, y: 80 }, { x: 82, y: 74 },
-    { x: 36, y: 88 }, { x: 56, y: 88 }
+    { x: 14, y: 66 }, { x: 32, y: 58 }, { x: 50, y: 66 }, { x: 68, y: 58 }, { x: 86, y: 66 },
+    { x: 18, y: 80 }, { x: 36, y: 86 }, { x: 54, y: 80 }, { x: 72, y: 86 }, { x: 88, y: 80 },
+    { x: 24, y: 72 }, { x: 44, y: 90 }, { x: 62, y: 72 }, { x: 80, y: 90 }, { x: 8, y: 90 },
+    { x: 94, y: 90 }
   ];
 
   /* ---------------------------------------------------------------- v3: Color & Hear (۱۰۰٪ اصلی و دست‌ساز) */
-  /* پالت ۸ رنگ شاد کودکانه — نام انگلیسی + برچسب فارسی */
+  /* پالت ۱۲ رنگ شاد کودکانه (v3.9: + سفید، مشکی، فیروزه‌ای، طلایی) — نام انگلیسی + برچسب فارسی */
   var COLOR_ITEMS = [
     { id: 'red', en: 'Red', fa: 'قرمز', hex: '#DC4444' },
     { id: 'blue', en: 'Blue', fa: 'آبی', hex: '#5BB8FF' },
@@ -8308,7 +8480,11 @@ body.no-scroll {
     { id: 'orange', en: 'Orange', fa: 'نارنجی', hex: '#FF9F68' },
     { id: 'purple', en: 'Purple', fa: 'بنفش', hex: '#A78BFA' },
     { id: 'pink', en: 'Pink', fa: 'صورتی', hex: '#F7A1C4' },
-    { id: 'brown', en: 'Brown', fa: 'قهوه‌ای', hex: '#B98A5E' }
+    { id: 'brown', en: 'Brown', fa: 'قهوه‌ای', hex: '#B98A5E' },
+    { id: 'white', en: 'White', fa: 'سفید', hex: '#FFFFFF' },
+    { id: 'black', en: 'Black', fa: 'مشکی', hex: '#2D3436' },
+    { id: 'teal', en: 'Teal', fa: 'فیروزه‌ای', hex: '#00B894' },
+    { id: 'gold', en: 'Gold', fa: 'طلایی', hex: '#F5C518' }
   ];
 
   /* v3.6: هر ۴ شکل به اجزای جداگانهٔ انگشت‌پسند شکسته شده — هر تکه data-part یکتا دارد،
@@ -8343,9 +8519,9 @@ body.no-scroll {
         + '<rect class="clr-region clr-part" data-part="window-front" x="163" y="104" width="44" height="34" rx="6"></rect>'
         + '<rect class="clr-region clr-part" data-part="body" x="34" y="150" width="252" height="70" rx="26"></rect>'
         + '<circle class="clr-region clr-part" data-part="wheel-rear" cx="102" cy="222" r="36"></circle>'
-        + '<circle class="clr-region clr-part" data-part="hub-rear" cx="102" cy="222" r="15"></circle>'
+        + '<circle class="clr-deco" cx="102" cy="222" r="12" fill="#FFFFFF" opacity="0.8"></circle>'
         + '<circle class="clr-region clr-part" data-part="wheel-front" cx="218" cy="222" r="36"></circle>'
-        + '<circle class="clr-region clr-part" data-part="hub-front" cx="218" cy="222" r="15"></circle>'
+        + '<circle class="clr-deco" cx="218" cy="222" r="12" fill="#FFFFFF" opacity="0.8"></circle>'
         + '<circle class="clr-region clr-part" data-part="headlight" cx="262" cy="180" r="12"></circle>'
         + '<circle class="clr-region clr-part" data-part="taillight" cx="50" cy="180" r="9"></circle>'
         + '<rect class="clr-deco" x="150" y="182" width="34" height="9" rx="4.5" fill="#3E2C1D" opacity="0.18"></rect>'
@@ -8357,11 +8533,11 @@ body.no-scroll {
         + '<polygon class="clr-region clr-part" data-part="roof" points="26,146 160,42 294,146"></polygon>'
         + '<rect class="clr-region clr-part" data-part="wall" x="58" y="146" width="204" height="128" rx="4"></rect>'
         + '<rect class="clr-region clr-part" data-part="window-left" x="82" y="176" width="44" height="44" rx="8"></rect>'
-        + '<rect class="clr-region clr-part" data-part="window-left-pane" x="88" y="182" width="32" height="32" rx="4"></rect>'
+        + '<rect class="clr-deco" x="91" y="185" width="12" height="12" rx="3" fill="#FFFFFF" opacity="0.55"></rect>'
         + '<rect class="clr-region clr-part" data-part="window-right" x="194" y="176" width="44" height="44" rx="8"></rect>'
-        + '<rect class="clr-region clr-part" data-part="window-right-pane" x="200" y="182" width="32" height="32" rx="4"></rect>'
+        + '<rect class="clr-deco" x="203" y="185" width="12" height="12" rx="3" fill="#FFFFFF" opacity="0.55"></rect>'
         + '<rect class="clr-region clr-part" data-part="door" x="138" y="198" width="44" height="76" rx="8"></rect>'
-        + '<circle class="clr-region clr-part" data-part="door-knob" cx="172" cy="238" r="5"></circle>'
+        + '<circle class="clr-deco" cx="172" cy="238" r="4.5" fill="#FFE08A"></circle>'
         + '<circle class="clr-deco" cx="52" cy="58" r="3" fill="#FFFFFF" opacity="0.7"></circle>'
     },
     {
@@ -8386,6 +8562,48 @@ body.no-scroll {
   function colorById(id) {
     for (var i = 0; i < COLOR_ITEMS.length; i++) { if (COLOR_ITEMS[i].id === id) return COLOR_ITEMS[i]; }
     return null;
+  }
+
+  /* v3.9: نام واقعی هر جزء نقاشی برای جملهٔ زندهٔ رنگ‌آمیزی (انگلیسی + ترجمهٔ فارسی) */
+  var COLOR_PART_INFO = {
+    house: {
+      sun: { en: 'sun', fa: 'خورشید' }, chimney: { en: 'chimney', fa: 'دودکش' },
+      roof: { en: 'roof', fa: 'سقف' }, wall: { en: 'wall', fa: 'دیوار' },
+      'window-left': { en: 'window', fa: 'پنجره' }, 'window-right': { en: 'window', fa: 'پنجره' },
+      door: { en: 'door', fa: 'در' }
+    },
+    flower: {
+      stem: { en: 'stem', fa: 'ساقه' }, 'leaf-left': { en: 'leaf', fa: 'برگ' }, 'leaf-right': { en: 'leaf', fa: 'برگ' },
+      'petal-1': { en: 'petal', fa: 'گلبرگ' }, 'petal-2': { en: 'petal', fa: 'گلبرگ' }, 'petal-3': { en: 'petal', fa: 'گلبرگ' },
+      'petal-4': { en: 'petal', fa: 'گلبرگ' }, 'petal-5': { en: 'petal', fa: 'گلبرگ' }, 'petal-6': { en: 'petal', fa: 'گلبرگ' },
+      face: { en: 'flower face', fa: 'صورت گل' }, pot: { en: 'pot', fa: 'گلدان' }
+    },
+    car: {
+      cabin: { en: 'car', fa: 'بدنه' }, 'window-rear': { en: 'window', fa: 'شیشه' }, 'window-front': { en: 'window', fa: 'شیشه' },
+      body: { en: 'car', fa: 'بدنه' }, 'wheel-rear': { en: 'wheel', fa: 'چرخ' }, 'wheel-front': { en: 'wheel', fa: 'چرخ' },
+      headlight: { en: 'light', fa: 'چراغ' }, taillight: { en: 'light', fa: 'چراغ' }
+    },
+    butterfly: {
+      'wing-ul': { en: 'wing', fa: 'بال' }, 'wing-ur': { en: 'wing', fa: 'بال' }, 'wing-ll': { en: 'wing', fa: 'بال' }, 'wing-lr': { en: 'wing', fa: 'بال' },
+      'spot-ul': { en: 'spot', fa: 'خال' }, 'spot-ur': { en: 'spot', fa: 'خال' }, 'spot-ll': { en: 'spot', fa: 'خال' }, 'spot-lr': { en: 'spot', fa: 'خال' },
+      body: { en: 'body', fa: 'بدن' }, head: { en: 'head', fa: 'سر' }
+    }
+  };
+
+  function colorPartInfo(drawingId, part) {
+    var map = COLOR_PART_INFO[drawingId];
+    if (map && map[part]) return map[part];
+    var dr = drawingById(drawingId);
+    return { en: dr ? dr.en : 'picture', fa: dr ? dr.fa : 'تصویر' };
+  }
+
+  function showColorLive(enText, faText) {
+    var box = document.getElementById('colorLiveCaption');
+    var enEl = document.getElementById('colorLiveEn');
+    var faEl = document.getElementById('colorLiveFa');
+    if (enEl) enEl.textContent = enText || '';
+    if (faEl) faEl.textContent = faText || '';
+    if (box) box.classList.toggle('empty', !enText && !faText);
   }
   function drawingById(id) {
     for (var i = 0; i < COLOR_DRAWINGS.length; i++) { if (COLOR_DRAWINGS[i].id === id) return COLOR_DRAWINGS[i]; }
@@ -8438,6 +8656,8 @@ body.no-scroll {
       reviewClicked: false,
       hints: {},
       garden: [],
+      /* v3.9: چیدمان آزاد باغچه [{ id, x, y }] — x و y درصدی از صحنهٔ باغچه */
+      gardenLayout: [],
       colorDone: [],
       songsPlayed: [],
       memMode: 'sound',
@@ -8595,13 +8815,37 @@ body.no-scroll {
         if (p.hints.hasOwnProperty(k) && p.hints[k] === true) st.hints[k] = true;
       }
     }
-    if (Array.isArray(p.garden)) {
-      p.garden.forEach(function (id) {
-        var ok = false;
-        for (var i = 0; i < STICKERS.length; i++) { if (STICKERS[i].id === id) ok = true; }
-        if (ok && st.garden.indexOf(id) === -1) st.garden.push(id);
+    /* v3.9: چیدمان باغچه — مختصات درصدی هر برچسب حفظ می‌شود؛ از حالت قدیمی فقط garden (بدون مکان)
+       هم با جای پیش‌فرض مهاجرت امن می‌کند */
+    var validSticker = function (id) {
+      for (var i = 0; i < STICKERS.length; i++) { if (STICKERS[i].id === id) return true; }
+      return false;
+    };
+    var layoutArr = [];
+    var seenGarden = {};
+    if (Array.isArray(p.gardenLayout)) {
+      p.gardenLayout.forEach(function (e) {
+        if (!e || typeof e !== 'object') return;
+        var gid = e.id;
+        if (typeof gid !== 'string' || !validSticker(gid) || seenGarden[gid]) return;
+        var gx = Number(e.x), gy = Number(e.y);
+        if (!isFinite(gx) || !isFinite(gy)) return;
+        gx = Math.max(2, Math.min(98, Math.round(gx * 10) / 10));
+        gy = Math.max(4, Math.min(98, Math.round(gy * 10) / 10));
+        seenGarden[gid] = true;
+        layoutArr.push({ id: gid, x: gx, y: gy });
       });
     }
+    if (Array.isArray(p.garden)) {
+      p.garden.forEach(function (id) {
+        if (typeof id !== 'string' || !validSticker(id) || seenGarden[id]) return;
+        seenGarden[id] = true;
+        var slot = GARDEN_SLOTS[layoutArr.length % GARDEN_SLOTS.length];
+        layoutArr.push({ id: id, x: slot.x, y: slot.y });
+      });
+    }
+    st.gardenLayout = layoutArr;
+    st.garden = layoutArr.map(function (e) { return e.id; });
     if (p.memMode === 'sound' || p.memMode === 'word') st.memMode = p.memMode;
     if (Array.isArray(p.colorDone)) {
       p.colorDone.forEach(function (id) {
@@ -9148,9 +9392,37 @@ body.no-scroll {
       this.noteAt(880, 0.06, 0.16, 0.06);
       this.noteAt(1318.5, 0.14, 0.24, 0.06);
     },
-    /* v3.8: صدای واقعی و پرانرژی «پُپ!» ترکیدن بادکنک — WebAudio noise-burst + افت سریع گام (کاملاً آفلاین) */
+    /* v3.9: چهار افکت صوتی واقعی MP3 (۱۰۰٪ سنتز اورجینال آفلاین در assets/sfx/) با <audio> —
+       روی آیفون حتی با سوییچ سایلنت هم شنیده می‌شوند؛ اگر پخش MP3 ممکن نشد، همان WebAudio قبلی fallback است. */
+    clipState: { plays: {}, fallbacks: {} },
+    _playClip: function (elId, name, fallback) {
+      if (!state.soundOn || !state.sfxOn) return;
+      var el = document.getElementById(elId);
+      if (!el) return;
+      if (!this.clipState) this.clipState = { plays: {}, fallbacks: {} };
+      this.clipState.plays[name] = (this.clipState.plays[name] || 0) + 1;
+      var self = this;
+      var fell = false;
+      var doFallback = function () {
+        if (fell) return;
+        fell = true;
+        self.clipState.fallbacks[name] = (self.clipState.fallbacks[name] || 0) + 1;
+        if (fallback) { try { fallback.call(self); } catch (e) {} }
+      };
+      try {
+        el.pause();
+        try { el.currentTime = 0; } catch (e2) {}
+        el.onerror = doFallback;
+        var pr = el.play();
+        if (pr && pr.catch) pr.catch(doFallback);
+      } catch (e3) { doFallback(); }
+    },
+    /* v3.9: «پُپ!» واقعی ترکیدن بادکنک — MP3 واقعی + fallback WebAudio (v3.8) */
     balloonPop: function () {
       this.log.push('balloonPop');
+      this._playClip('sfxBalloonPop', 'balloonPop', this._balloonPopWa);
+    },
+    _balloonPopWa: function () {
       var ctx = this.ensure();
       if (!ctx) return;
       try {
@@ -9202,9 +9474,12 @@ body.no-scroll {
       this.noteAt(164.81, 0.1, 0.08, 0.08, 'square');
       this.noteAt(220, 0.22, 0.1, 0.08, 'square');
     },
-    /* v3.8: صدای کارتونی ناز «میاو شاد + نوم‌نوم/کرانچ» وقتی گربه خوراکی درست را می‌خورد (کاملاً آفلاین) */
+    /* v3.9: صدای شاد و ناز گربه موقع غذا خوردن — MP3 واقعی cat-eat + fallback WebAudio (v3.8) */
     catEat: function () {
       this.log.push('catEat');
+      this._playClip('sfxCatEat', 'catEat', this._catEatWa);
+    },
+    _catEatWa: function () {
       var ctx = this.ensure();
       if (!ctx) return;
       try {
@@ -9277,8 +9552,21 @@ body.no-scroll {
       this.noteAt(880, 0.1, 0.18, 0.07);
       this.noteAt(1046.5, 0.15, 0.26, 0.07);
     },
+    /* v3.9: زنگ کوتاه شاد «دینگ-دینگ!» پیدا کردن جفت درست و پاسخ درست بازی‌ها — MP3 + fallback */
+    match: function () {
+      this.log.push('match');
+      this._playClip('sfxMatch', 'match', this._matchWa);
+    },
+    _matchWa: function () {
+      this.noteAt(1318.51, 0, 0.18, 0.09);
+      this.noteAt(1760, 0.1, 0.26, 0.09);
+    },
+    /* v3.9: فانفر شاد تکمیل دنیا — MP3 واقعی world-fanfare + fallback WebAudio (v3.8) */
     fanfare: function () {
       this.log.push('fanfare');
+      this._playClip('sfxFanfare', 'fanfare', this._fanfareWa);
+    },
+    _fanfareWa: function () {
       this.noteAt(523.25, 0, 0.22, 0.1);
       this.noteAt(659.25, 0.1, 0.22, 0.1);
       this.noteAt(783.99, 0.2, 0.24, 0.1);
@@ -10183,9 +10471,9 @@ body.no-scroll {
       if (enl) enl.textContent = nextKey ? 'Next Step' : 'Next World';
       if (tgt) tgt.textContent = nextKey ? ('بخش پیشنهادی: ' + SECTION_NAMES[nextKey].fa) : 'دنیای «' + w.title + '» کامل شد! 🎉';
     }
-    /* v3.8: دکمهٔ «برگشت به نقشهٔ دنیاها» فقط وقتی دکمهٔ بالا در حالت «بریم دنیای بعدی» است نشان داده می‌شود */
+    /* v3.9: دکمهٔ «برگشت به نقشهٔ دنیاها» همیشه زیر دکمهٔ «بریم بخش بعدی / بریم دنیای بعدی» نمایان است */
     var mapBtn = document.getElementById('worldMapBtn');
-    if (mapBtn) mapBtn.classList.toggle('hidden', !!nextKey);
+    if (mapBtn) mapBtn.classList.remove('hidden');
   }
 
   function firstUndoneGame(w) {
@@ -10539,15 +10827,26 @@ body.no-scroll {
     showHint('explore');
   }
 
+  /* v3.9: دایره‌های پیشرفت «کشف کن» فقط و فقط از کارت‌های دیده‌شدهٔ همان سطح فعال می‌خوانند
+     (exploreByLevel[state.level]) — هرگز از state.practiced (که با بازی‌های دیگر همان سطح هم پر می‌شود)
+     یا آرایهٔ سطح دیگر. پس در سطح ۲ یا ۳ که تازه باز شده، همهٔ دایره‌ها خاموش‌اند و فقط با دیدن همان کارت‌ها سبز می‌شوند. */
+  function exploreSeenForLevel(w) {
+    if (!w || !state.exploreByLevel) return [];
+    var lk = String(state.level);
+    var seen = state.exploreByLevel[lk] && state.exploreByLevel[lk][w.id];
+    return Array.isArray(seen) ? seen : [];
+  }
+
   function renderExploreDots() {
     var w = explore.world;
     if (!w) return;
     var wi = WORLDS.indexOf(w);
+    var seen = exploreSeenForLevel(w);
     var dots = '';
     w.items.forEach(function (it, i) {
       var cls = 'dot';
       if (i === explore.index) cls += ' active';
-      if (state.practiced.indexOf(it.id) !== -1) cls += ' done';
+      if (seen.indexOf(it.id) !== -1) cls += ' done';
       if (isLocked(wi, i)) cls += ' locked';
       dots += '<span class="' + cls + '" data-dot="' + i + '"></span>';
     });
@@ -10609,11 +10908,14 @@ body.no-scroll {
     exFa.classList.toggle('long', faTxt.length > 18);
     exFaB.classList.toggle('long', faTxt.length > 12);
     exTextB.textContent = txt;
-    /* v3: نشان Aa (حرف بزرگ و کوچک) + تلفظ فارسی کلمه — تمرکز روی سطح ۱ (نمای کلمه) */
+    /* v3.9: به‌جای نشان ثابت «Aa»، حرف واقعی شروع همان کلمه بزرگ + کوچک نمایش داده می‌شود
+       (Heart → Hh، Star → Ss، Red → Rr) — فقط در نمای کلمه (سطح ۱) */
     var wordView = state.level === 1;
     card.classList.toggle('no-guide', !wordView);
-    exAa.textContent = 'Aa';
-    exAa.setAttribute('title', item.word + ' / ' + item.word.toLowerCase());
+    var firstCh = String(item.word || '').charAt(0);
+    var letterPair = /[A-Za-z]/.test(firstCh) ? (firstCh.toUpperCase() + firstCh.toLowerCase()) : 'Aa';
+    exAa.textContent = letterPair;
+    exAa.setAttribute('title', letterPair + ' · ' + item.word);
     exPron.textContent = '🗣️ تلفظ فارسی: ' + item.faPron;
     exPronB.textContent = '🗣️ تلفظ فارسی: ' + item.faPron;
     card.setAttribute('aria-label', 'کارت ' + item.word + ' — بزن تا معنی را ببینی');
@@ -10799,7 +11101,8 @@ body.no-scroll {
         if (b !== btn) b.classList.add('dim');
         b.disabled = true;
       });
-      Sfx.chime();
+      /* v3.9: زنگ کوتاه شاد «دینگ-دینگ!» برای پاسخ درست */
+      Sfx.match();
       confettiAtEl(btn, 26);
       markPracticed(quiz.target.id);
       addStar(1);
@@ -10939,7 +11242,8 @@ body.no-scroll {
         btn.classList.add('matched');
         addMemoryWordBadge(first.btn, first.card);
         addMemoryWordBadge(btn, card);
-        Sfx.sparkle();
+        /* v3.9: زنگ کوتاه شاد «دینگ-دینگ!» برای پیدا کردن جفت درست */
+        Sfx.match();
         markPracticed(card.itemId);
         mem.matched++;
         document.getElementById('memoryMoves').textContent = faNum(mem.matched) + ' از ۳ جفت پیدا شد';
@@ -11212,7 +11516,9 @@ body.no-scroll {
   }
 
   /* ---------------------------------------------------------------- say & compare */
-  var say = { world: null, pool: [], index: 0, recording: false, recorder: null, stream: null, chunks: [], timer: null, lastUrl: null, audio: null, awarded: {}, recMime: '' };
+  /* v3.9: سنسور حجم صدای میکروفون (AnalyserNode، آفلاین) — اگر صدای واقعی شنیده نشد، ستاره/تشویق نده */
+  var SAY_VOLUME_MIN = 0.012;
+  var say = { world: null, pool: [], index: 0, recording: false, recorder: null, stream: null, chunks: [], timer: null, lastUrl: null, audio: null, awarded: {}, recMime: '', meter: null, volume: { peak: 0, frames: 0, metered: false } };
 
   function setSayStatus(msg, cls) {
     var el = document.getElementById('sayStatus');
@@ -11261,6 +11567,8 @@ body.no-scroll {
     say.audio = null;
     say.recording = false;
     say.chunks = [];
+    stopSayMeter();
+    say.volume = { peak: 0, frames: 0, metered: false };
     setSaySelfButton(false);
     /* v3.8: تصویر کوچک خود کلمه کنار گربه */
     var artBox = document.getElementById('sayWordArt');
@@ -11284,6 +11592,66 @@ body.no-scroll {
     say.stream = null;
   }
 
+  /* v3.9: اندازه‌گیری اوج RMS حجم صدا در طول ضبط با یک AnalyserNode خیلی سبک (کاملاً آفلاین).
+     در محیط‌های بدون WebAudio/استریم واقعی بی‌صدا رد می‌شود (metered=false) و رفتار قبلی ادامه پیدا می‌کند. */
+  function stopSayMeter() {
+    var m = say.meter;
+    if (!m) return;
+    say.meter = null;
+    try { if (m.timer) clearInterval(m.timer); } catch (e) {}
+    try { if (m.src && m.src.disconnect) m.src.disconnect(); } catch (e2) {}
+    try { if (m.ctx && m.ctx.close) { var cp = m.ctx.close(); if (cp && cp.catch) cp.catch(function () {}); } } catch (e3) {}
+  }
+
+  function startSayMeter(stream) {
+    stopSayMeter();
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC || !stream || typeof stream.getTracks !== 'function') return;
+      var ctx = new AC();
+      say.meter = { ctx: ctx, src: null, an: null, timer: null, buf: null };
+      if (!ctx || typeof ctx.createMediaStreamSource !== 'function' || typeof ctx.createAnalyser !== 'function') { stopSayMeter(); return; }
+      var src = ctx.createMediaStreamSource(stream);
+      var an = ctx.createAnalyser();
+      an.fftSize = 1024;
+      src.connect(an);
+      say.meter.src = src;
+      say.meter.an = an;
+      var buf = null;
+      if (an.getByteTimeDomainData && window.Uint8Array) buf = new Uint8Array(an.fftSize);
+      say.meter.buf = buf;
+      var sample = function () {
+        try {
+          var rms = 0;
+          if (buf && an.getByteTimeDomainData) {
+            an.getByteTimeDomainData(buf);
+            var sum = 0;
+            for (var i = 0; i < buf.length; i++) {
+              var v = (buf[i] - 128) / 128;
+              sum += v * v;
+            }
+            rms = Math.sqrt(sum / buf.length);
+          } else if (an.getFloatTimeDomainData && window.Float32Array) {
+            var fb = new window.Float32Array(an.fftSize);
+            an.getFloatTimeDomainData(fb);
+            var s2 = 0;
+            for (var j = 0; j < fb.length; j++) s2 += fb[j] * fb[j];
+            rms = Math.sqrt(s2 / fb.length);
+          } else {
+            return;
+          }
+          if (rms > say.volume.peak) say.volume.peak = rms;
+          say.volume.frames++;
+        } catch (e) {}
+      };
+      say.meter.timer = setInterval(sample, 60);
+      sample();
+      say.volume.metered = true;
+    } catch (e) {
+      stopSayMeter();
+    }
+  }
+
   function finishSayAttempt(item, award, toastMsg) {
     if (!award || !item) return;
     if (say.awarded[item.id]) return;
@@ -11299,6 +11667,7 @@ body.no-scroll {
   function sayMicFallback(reason, item) {
     say.recording = false;
     document.getElementById('sayMic').classList.remove('recording');
+    stopSayMeter();
     stopSayStream();
     var msg = 'میکروفون در دسترس نیست؛ اشکالی نداره! 🔊 گوش کن و با مربی تکرار کن!';
     if (reason === 'empty') msg = 'صدا ضبط نشد؛ اشکالی نداره! دوباره امتحان کن یا فقط گوش کن!';
@@ -11346,8 +11715,17 @@ body.no-scroll {
     document.getElementById('sayMic').classList.remove('recording');
     /* v3.8: نوع واقعی ضبط را از خود MediaRecorder/قطعه‌ها می‌خوانیم — روی iOS Safari ضبط audio/mp4 است، هرگز audio/webm هاردکد نمی‌شود */
     var recType = (say.recorder && say.recorder.mimeType) || (say.chunks && say.chunks[0] && say.chunks[0].type) || say.recMime || 'audio/mp4';
+    /* v3.9: اول سنسور حجم صدا را ببند و تصمیم بگیر — اگر صدای واقعی شنیده نشد، نه پخشی، نه ستاره‌ای! */
+    stopSayMeter();
     stopSayStream();
     say.recorder = null;
+    var vol = say.volume || { peak: 0, frames: 0, metered: false };
+    if (vol.metered && vol.peak < SAY_VOLUME_MIN) {
+      say.chunks = [];
+      Sfx.boing();
+      setSayStatus('صدات نیومد کوچولو! یکم بلندتر بگو 🎤', 'info');
+      return;
+    }
     var blob = null;
     try {
       if (say.chunks && say.chunks.length) blob = new window.Blob(say.chunks, { type: recType });
@@ -11407,6 +11785,7 @@ body.no-scroll {
     say.chunks = [];
     say.recorder = null;
     say.recMime = '';
+    say.volume = { peak: 0, frames: 0, metered: false };
     try { document.getElementById('sayMic').classList.add('recording'); } catch (e) {}
     Sfx.tap();
     setSayStatus('🎤 آماده‌ام… حالا بگو: ' + levelText(item), 'info');
@@ -11421,6 +11800,8 @@ body.no-scroll {
         return;
       }
       say.stream = stream;
+      /* v3.9: سنسور حجم صدا را همین لحظه روی استریم میکروفون وصل کن */
+      startSayMeter(stream);
       try {
         /* v3.8: انتخاب فرمت پشتیبانی‌شده به ترتیب audio/mp4 ← webm-opus ← webm ← پیش‌فرض مرورگر (رفع باگ iOS Safari) */
         var recMime = pickRecorderMime();
@@ -11544,6 +11925,7 @@ body.no-scroll {
     var svg = document.getElementById('colorSvg');
     svg.innerHTML = d.svg;
     svg.setAttribute('aria-label', d.fa);
+    showColorLive('', '');
     updateColorProgress();
   }
 
@@ -11581,7 +11963,13 @@ body.no-scroll {
     region.setAttribute('data-color', c.id);
     region.classList.add('filled');
     Sfx.chime();
-    Speech.speak('color-' + c.id + '-' + d.id, c.en + ' ' + d.en + '!', false, { rate: 0.88, pitch: 1.1 });
+    /* v3.9: نام واقعی همان جزء + جملهٔ انگلیسی + ترجمهٔ فارسی (کپسول زندهٔ لحظه‌ای) */
+    var part = region.getAttribute('data-part') || '';
+    var info = colorPartInfo(d.id, part);
+    var enSentence = c.en + ' ' + info.en + '!';
+    var faSentence = info.fa + ' ' + c.fa + '!';
+    showColorLive(enSentence, faSentence);
+    Speech.speak('color-' + c.id + '-' + d.id + '-' + info.en, enSentence, false, { rate: 0.88, pitch: 1.1 });
     var prog = updateColorProgress();
     if (prog.total > 0 && prog.filled >= prog.total) completeColorDrawing(d);
   }
@@ -11611,6 +11999,7 @@ body.no-scroll {
       r.removeAttribute('data-color');
       r.classList.remove('filled');
     });
+    showColorLive('', '');
     updateColorProgress();
   }
 
@@ -11652,38 +12041,76 @@ body.no-scroll {
     }
   }
 
-  /* ---------------------------------------------------------------- sticker garden */
+  /* ---------------------------------------------------------------- sticker garden (v3.9: تعاملی و زنده) */
+  /* v3.9: باغچهٔ من حالا واقعاً قابل چیدن است — بچه هر برچسب بازشده را از سینی برمی‌دارد،
+     داخل باغچه می‌گذارد، با انگشت جابه‌جا می‌کند (مختصات درصدی x%, y%)، با دوبار لمس یا × به سینی برمی‌گرداند
+     و چیدمانش خودکار در state.gardenLayout (و پشتیبان .engl) ذخیره می‌شود. */
+  var gardenUi = { selected: null, lastTapId: null, lastTapAt: 0, drag: null };
+  var GARDEN_ANIM_BY_ID = {
+    flower: 'sway', kitty: 'sway', cake: 'sway', icecream: 'sway',
+    rainbow: 'float', butterfly: 'float', balloon: 'float',
+    sun: 'twinkle', star: 'twinkle',
+    slide: 'hop', rocket: 'hop', swing: 'hop'
+  };
+
+  function gardenAnimClass(id) {
+    return 'g-anim-' + (GARDEN_ANIM_BY_ID[id] || 'float');
+  }
+
+  function stickerById(id) {
+    for (var k = 0; k < STICKERS.length; k++) { if (STICKERS[k].id === id) return STICKERS[k]; }
+    return null;
+  }
+
+  function gardenLayoutOf(id) {
+    var arr = state.gardenLayout || [];
+    for (var i = 0; i < arr.length; i++) { if (arr[i].id === id) return arr[i]; }
+    return null;
+  }
+
+  function syncGardenIds() {
+    state.garden = (state.gardenLayout || []).map(function (e) { return e.id; });
+  }
+
+  function freeGardenSpot() {
+    var used = state.gardenLayout || [];
+    for (var i = 0; i < GARDEN_SLOTS.length; i++) {
+      var s = GARDEN_SLOTS[i];
+      var far = true;
+      for (var j = 0; j < used.length; j++) {
+        if (Math.abs(used[j].x - s.x) < 8 && Math.abs(used[j].y - s.y) < 8) { far = false; break; }
+      }
+      if (far) return { x: s.x, y: s.y };
+    }
+    var n = used.length;
+    return { x: 10 + (n * 11) % 80, y: 60 + (n * 7) % 26 };
+  }
+
   function renderGarden() {
     var layer = document.getElementById('gardenLayer');
     if (!layer) return;
     var unlocked = unlockedStickers(state.stars);
+    var layout = state.gardenLayout || [];
     var html = '';
-    state.garden.forEach(function (id, i) {
-      var st = null;
-      for (var k = 0; k < STICKERS.length; k++) { if (STICKERS[k].id === id) st = STICKERS[k]; }
+    layout.forEach(function (gl) {
+      var st = stickerById(gl.id);
       if (!st) return;
-      var slot = GARDEN_SLOTS[i % GARDEN_SLOTS.length];
-      html += '<button class="garden-slot" type="button" data-sticker="' + st.id + '" '
-        + 'style="right:' + slot.x + '%;top:' + slot.y + '%;" aria-label="' + st.name + '">'
+      var selected = gardenUi.selected === gl.id;
+      html += '<button class="garden-slot ' + gardenAnimClass(st.id) + (selected ? ' selected' : '') + '" type="button" data-sticker="' + st.id + '" '
+        + 'style="left:' + gl.x + '%;top:' + gl.y + '%;" aria-label="' + st.name + '">'
         + '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#' + st.sym + '"></use></svg>'
+        + '<span class="garden-remove" aria-hidden="true">×</span>'
         + '</button>';
     });
     layer.innerHTML = html;
     $$('.garden-slot', layer).forEach(function (b) {
-      b.addEventListener('click', function () {
-        bounceSlot(b);
-        Sfx.pop();
-        var st = null;
-        var id = b.getAttribute('data-sticker');
-        for (var k = 0; k < STICKERS.length; k++) { if (STICKERS[k].id === id) st = STICKERS[k]; }
-        if (st) Speech.speak('garden-' + st.id, st.en, false);
-      });
+      bindGardenSlot(b, b.getAttribute('data-sticker'), layer);
     });
 
     var tray = '';
     STICKERS.forEach(function (s) {
       var on = state.stars >= s.need;
-      var placed = state.garden.indexOf(s.id) !== -1;
+      var placed = !!gardenLayoutOf(s.id);
       tray += '<button class="tray-sticker' + (on ? '' : ' locked') + (placed ? ' placed' : '') + '" type="button" data-sticker="' + s.id + '">'
         + '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#' + s.sym + '"></use></svg>'
         + (on ? '' : '<span class="ts-lock" aria-hidden="true">🔒</span><span class="ts-need">⭐ ' + faNum(s.need) + '</span>')
@@ -11702,6 +12129,79 @@ body.no-scroll {
     if (sub) sub.textContent = faNum(unlocked.length) + ' از ' + faNum(STICKERS.length) + ' برچسب';
   }
 
+  /* v3.9: کشیدن/جابه‌جایی برچسب در باغچه با Pointer Events (ماوس و لمس یکی)؛
+     touch-action: none در CSS فقط روی برچسب‌های باغچه است تا اسکرول صفحه نشکند. */
+  function bindGardenSlot(el, id, layer) {
+    el.addEventListener('pointerdown', function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest('.garden-remove')) {
+        ev.stopPropagation();
+        gardenRemove(id);
+        return;
+      }
+      try { if (el.setPointerCapture && ev.pointerId !== undefined) el.setPointerCapture(ev.pointerId); } catch (e) {}
+      var sr = document.getElementById('gardenScene').getBoundingClientRect();
+      gardenUi.drag = { id: id, el: el, pointerId: ev.pointerId, startX: ev.clientX, startY: ev.clientY, moved: false, sr: sr };
+      gardenUi.selected = id;
+      $$('.garden-slot', layer).forEach(function (b) { b.classList.toggle('selected', b === el); });
+    });
+    el.addEventListener('pointermove', function (ev) {
+      var d = gardenUi.drag;
+      if (!d || d.id !== id) return;
+      if (d.pointerId !== undefined && ev.pointerId !== undefined && d.pointerId !== ev.pointerId) return;
+      var dx = ev.clientX - d.startX, dy = ev.clientY - d.startY;
+      if (!d.moved && Math.sqrt(dx * dx + dy * dy) > 5) {
+        d.moved = true;
+        el.classList.add('dragging');
+        el.classList.remove('selected');
+        el.classList.remove('bounce');
+      }
+      if (!d.moved) return;
+      var nx = ((ev.clientX - d.sr.left) / d.sr.width) * 100;
+      var ny = ((ev.clientY - d.sr.top) / d.sr.height) * 100;
+      nx = Math.round(Math.max(4, Math.min(96, nx)) * 10) / 10;
+      ny = Math.round(Math.max(6, Math.min(95, ny)) * 10) / 10;
+      var gl = gardenLayoutOf(id);
+      if (gl) { gl.x = nx; gl.y = ny; }
+      el.style.left = nx + '%';
+      el.style.top = ny + '%';
+    });
+    var endDrag = function (ev) {
+      var d = gardenUi.drag;
+      if (!d || d.id !== id) return;
+      gardenUi.drag = null;
+      try { if (el.releasePointerCapture && d.pointerId !== undefined) el.releasePointerCapture(d.pointerId); } catch (e) {}
+      el.classList.remove('dragging');
+      if (d.moved) {
+        syncGardenIds();
+        saveState();
+        Sfx.pop();
+        return;
+      }
+      /* لمس بدون کشیدن: انتخاب برچسب (و نمایش ×)؛ دوبار لمس سریع = برگشت به سینی */
+      if (gardenUi.lastTapId === id && Date.now() - gardenUi.lastTapAt <= 500) {
+        gardenUi.lastTapId = null;
+        gardenRemove(id);
+        return;
+      }
+      gardenUi.lastTapId = id;
+      gardenUi.lastTapAt = Date.now();
+      gardenUi.selected = id;
+      el.classList.add('selected');
+      bounceSlot(el);
+      Sfx.pop();
+      var st = stickerById(id);
+      if (st) Speech.speak('garden-' + st.id, st.en, false);
+    };
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', function () {
+      var d = gardenUi.drag;
+      if (!d || d.id !== id) return;
+      gardenUi.drag = null;
+      el.classList.remove('dragging');
+    });
+  }
+
   function bounceSlot(el) {
     el.classList.remove('bounce');
     void el.offsetWidth;
@@ -11709,10 +12209,38 @@ body.no-scroll {
     setTimeout(function () { el.classList.remove('bounce'); }, 620);
   }
 
+  function gardenRemove(id) {
+    var before = (state.gardenLayout || []).length;
+    state.gardenLayout = (state.gardenLayout || []).filter(function (e) { return e.id !== id; });
+    if (state.gardenLayout.length === before) return;
+    syncGardenIds();
+    if (gardenUi.selected === id) gardenUi.selected = null;
+    if (gardenUi.lastTapId === id) gardenUi.lastTapId = null;
+    saveState();
+    var st = stickerById(id);
+    Sfx.pop();
+    if (st) showToast('<span class="emoji">🧺</span> ' + st.name + ' برگشت به سینی!');
+    renderGarden();
+  }
+
+  function resetGarden() {
+    if (!(state.gardenLayout || []).length) {
+      showToast('باغچه خالی است! یک برچسب از پایین انتخاب کن 🌷');
+      return;
+    }
+    state.gardenLayout = [];
+    state.garden = [];
+    gardenUi.selected = null;
+    gardenUi.lastTapId = null;
+    saveState();
+    Sfx.pop();
+    showToast('<span class="emoji">🔄</span> باغچه دوباره چیده شد — برچسب‌ها به سینی برگشتند');
+    renderGarden();
+  }
+
   function trayStickerTap(btn) {
     var id = btn.getAttribute('data-sticker');
-    var st = null;
-    for (var k = 0; k < STICKERS.length; k++) { if (STICKERS[k].id === id) st = STICKERS[k]; }
+    var st = stickerById(id);
     if (!st) return;
     if (state.stars < st.need) {
       btn.classList.remove('wiggle');
@@ -11723,14 +12251,22 @@ body.no-scroll {
       setTimeout(function () { btn.classList.remove('wiggle'); }, 560);
       return;
     }
-    if (state.garden.indexOf(id) === -1) {
-      state.garden.push(id);
+    if (!gardenLayoutOf(id)) {
+      var spot = freeGardenSpot();
+      if (!state.gardenLayout) state.gardenLayout = [];
+      state.gardenLayout.push({ id: id, x: spot.x, y: spot.y });
+      syncGardenIds();
+      gardenUi.selected = null;
+      gardenUi.lastTapId = null;
       saveState();
       Sfx.pop();
       Speech.speak('garden-' + st.id, st.en, false);
-      showToast('<span class="emoji">🌷</span> ' + st.name + ' توی باغچه نشست!');
+      showToast('<span class="emoji">🌷</span> ' + st.name + ' توی باغچه نشست! با انگشت جابه‌جایش کن');
       renderGarden();
     } else {
+      gardenUi.selected = id;
+      gardenUi.lastTapId = null;
+      renderGarden();
       var slotEl = document.querySelector('.garden-slot[data-sticker="' + id + '"]');
       if (slotEl) bounceSlot(slotEl);
       Sfx.pop();
@@ -12150,7 +12686,7 @@ body.no-scroll {
     return {
       app: 'englisino',
       kind: 'progress-backup',
-      version: '3.8',
+      version: '3.9',
       exportedAt: new Date().toISOString(),
       state: JSON.parse(JSON.stringify(state))
     };
@@ -12350,6 +12886,7 @@ body.no-scroll {
     /* home */
     document.getElementById('homeStarsBtn').addEventListener('click', openGarden);
     document.getElementById('openGardenBtn').addEventListener('click', openGarden);
+    document.getElementById('gardenReset').addEventListener('click', function () { resetGarden(); });
     document.getElementById('openParentBtn').addEventListener('click', function () {
       Sfx.tap();
       openGate();
@@ -12953,7 +13490,9 @@ body.no-scroll {
         if (!explore.world) return null;
         var it = explore.world.items[explore.index];
         var card = document.getElementById('flipCard');
-        return { worldId: explore.world.id, index: explore.index, itemId: it.id, text: levelText(it), fa: levelFa(it), pron: it.faPron, aa: 'Aa', guide: !card.classList.contains('no-guide'), showB: explore.showB, locked: isLocked(WORLDS.indexOf(explore.world), explore.index), done: state.practiced.indexOf(it.id) !== -1 };
+        var firstCh = String(it.word || '').charAt(0);
+        var letterPair = /[A-Za-z]/.test(firstCh) ? (firstCh.toUpperCase() + firstCh.toLowerCase()) : 'Aa';
+        return { worldId: explore.world.id, index: explore.index, itemId: it.id, text: levelText(it), fa: levelFa(it), pron: it.faPron, aa: letterPair, guide: !card.classList.contains('no-guide'), showB: explore.showB, locked: isLocked(WORLDS.indexOf(explore.world), explore.index), done: exploreSeenForLevel(explore.world).indexOf(it.id) !== -1, seen: exploreSeenForLevel(explore.world).slice() };
       },
       getChild: function () {
         return { name: state.childName || '', emoji: state.childEmoji || '', label: childLabel(), prompted: state.profilePrompted === true };
@@ -13001,7 +13540,10 @@ body.no-scroll {
           done: state.colorDone.slice(),
           palette: COLOR_ITEMS.map(function (c) { return c.id; }),
           paletteHex: COLOR_ITEMS.map(function (c) { return { id: c.id, hex: c.hex }; }),
-          drawings: COLOR_DRAWINGS.map(function (d) { return d.id; })
+          drawings: COLOR_DRAWINGS.map(function (d) { return d.id; }),
+          liveEn: (document.getElementById('colorLiveEn') || {}).textContent || '',
+          liveFa: (document.getElementById('colorLiveFa') || {}).textContent || '',
+          partInfo: COLOR_PART_INFO
         };
       },
       SONGS: SONGS,
@@ -13030,7 +13572,22 @@ body.no-scroll {
           songsPlayed: state.songsPlayed.slice()
         };
       },
-      getSfx: function () { return { sfxOn: state.sfxOn, soundOn: state.soundOn, log: Sfx.log.slice(), hasCtx: !!Sfx.ctx }; },
+      getSfx: function () {
+        var ids = { balloonPop: 'sfxBalloonPop', catEat: 'sfxCatEat', fanfare: 'sfxFanfare', match: 'sfxMatch' };
+        var clips = {};
+        for (var k in ids) {
+          if (!ids.hasOwnProperty(k)) continue;
+          var el = document.getElementById(ids[k]);
+          clips[k] = {
+            element: ids[k],
+            src: el ? (el.getAttribute('src') || '') : '',
+            paused: el ? el.paused : true,
+            plays: (Sfx.clipState && Sfx.clipState.plays && Sfx.clipState.plays[k]) || 0,
+            fallbacks: (Sfx.clipState && Sfx.clipState.fallbacks && Sfx.clipState.fallbacks[k]) || 0
+          };
+        }
+        return { sfxOn: state.sfxOn, soundOn: state.soundOn, log: Sfx.log.slice(), hasCtx: !!Sfx.ctx, clips: clips };
+      },
       storageVersion: STORAGE_VERSION,
       COLOR_ITEMS: COLOR_ITEMS,
       COLOR_DRAWINGS: COLOR_DRAWINGS,
@@ -13065,7 +13622,8 @@ body.no-scroll {
       },
       getSay: function () {
         if (!say.world || !say.pool.length) return null;
-        return { itemId: say.pool[say.index % say.pool.length].id, text: levelText(say.pool[say.index % say.pool.length]), recording: say.recording, hasLastUrl: !!say.lastUrl };
+        var vol = say.volume || { peak: 0, frames: 0, metered: false };
+        return { itemId: say.pool[say.index % say.pool.length].id, text: levelText(say.pool[say.index % say.pool.length]), recording: say.recording, hasLastUrl: !!say.lastUrl, peak: vol.peak, frames: vol.frames, metered: !!vol.metered, volumeMin: SAY_VOLUME_MIN };
       },
       speechKeyForId: function (id) {
         var it = itemById(id);
@@ -13114,6 +13672,18 @@ body.no-scroll {
           title: title ? title.textContent : '',
           count: window.__celebrateCount || 0
         };
+      },
+      getGarden: function () {
+        return {
+          layout: JSON.parse(JSON.stringify(state.gardenLayout || [])),
+          selected: gardenUi.selected,
+          anim: $$('.garden-slot').map(function (b) { return { id: b.getAttribute('data-sticker'), cls: b.className }; })
+        };
+      },
+      getSfxClip: function (name) {
+        var ids = { balloonPop: 'sfxBalloonPop', catEat: 'sfxCatEat', fanfare: 'sfxFanfare', match: 'sfxMatch' };
+        var el = document.getElementById(ids[name] || '');
+        return el ? { src: el.getAttribute('src') || '', paused: el.paused, currentTime: el.currentTime, readyState: el.readyState } : null;
       },
       confettiActive: function () { return Confetti.parts.length > 0; }
     };
