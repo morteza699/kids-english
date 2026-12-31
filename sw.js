@@ -1,5 +1,5 @@
 /* انگلیسینو — Service Worker آفلاین‌اول (بدون هیچ درخواست خارجی) */
-const CACHE_NAME = 'kids-english-v4.1';
+const CACHE_NAME = 'kids-english-v4.1.1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ const APP_SHELL = [
 const SONG_ASSETS = [
   './assets/songs/songs.json',
   './assets/songs/colors.mp3',
+  './assets/songs/shapes.mp3',
   './assets/songs/animals.mp3',
   './assets/songs/food.mp3',
   './assets/songs/park.mp3',
@@ -24,6 +25,9 @@ const SONG_ASSETS = [
   './assets/songs/home.mp3',
   './assets/songs/numbers.mp3',
   './assets/songs/clothes.mp3',
+  './assets/songs/family.mp3',
+  './assets/songs/transport.mp3',
+  './assets/songs/nature.mp3',
 ];
 
 /* v3.3: ۸ کلیپ واقعی صدای تشویقی (۹۶.۳ کیلوبایت) + متادیتای JSON — پیش‌کش مجزا مثل آهنگ‌ها. */
