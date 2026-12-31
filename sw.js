@@ -1,5 +1,5 @@
 /* انگلیسینو — Service Worker آفلاین‌اول (بدون هیچ درخواست خارجی) */
-const CACHE_NAME = 'kids-english-v4.3';
+const CACHE_NAME = 'kids-english-v4.4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -59,6 +59,13 @@ const PACK_ASSETS = [
   './assets/packs/en/pack.json',
 ];
 
+/* v4.4: متادیتای کلیپ‌های صدای Sulafat (نگاشت متن ← MP3). خود MP3ها (صدها کلیپ) عمداً
+   پیش‌کش نمی‌شوند تا نصب اولیهٔ PWA سنگین نشود؛ هنگام پخش، اول بار از شبکه گرفته و
+   در کش ذخیره می‌شوند و بعد از آن ۱۰۰٪ آفلاین‌اند (APK هم همه را داخل خود دارد). */
+const TTS_ASSETS = [
+  './assets/tts/manifest.json',
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -67,7 +74,8 @@ self.addEventListener('install', (event) => {
         .then(() => Promise.all(SONG_ASSETS.map((url) => cache.add(url).catch(() => {}))))
         .then(() => Promise.all(PRAISE_ASSETS.map((url) => cache.add(url).catch(() => {}))))
         .then(() => Promise.all(SFX_ASSETS.map((url) => cache.add(url).catch(() => {}))))
-        .then(() => Promise.all(PACK_ASSETS.map((url) => cache.add(url).catch(() => {})))))
+        .then(() => Promise.all(PACK_ASSETS.map((url) => cache.add(url).catch(() => {}))))
+        .then(() => Promise.all(TTS_ASSETS.map((url) => cache.add(url).catch(() => {})))))
       .then(() => self.skipWaiting())
   );
 });
@@ -108,7 +116,7 @@ self.addEventListener('fetch', (event) => {
   // v4.3: pack.json و songs.json (متن/تایم‌کد) همیشه اول از شبکه تازه می‌شوند تا نسخهٔ کهنهٔ کش‌شده
   // باعث ناهماهنگی متن آهنگ یا تایم‌کدهای کارائوکه نشود؛ آفلاین از کش برمی‌گردند.
   const path = url.pathname;
-  if (path.endsWith('/assets/packs/en/pack.json') || path.endsWith('/assets/songs/songs.json')) {
+  if (path.endsWith('/assets/packs/en/pack.json') || path.endsWith('/assets/songs/songs.json') || path.endsWith('/assets/tts/manifest.json')) {
     event.respondWith(
       fetch(req, { cache: 'no-store' })
         .then((res) => {
@@ -119,6 +127,23 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // v4.4: کلیپ‌های صدای Sulafat (assets/tts/*.mp3) — کش‌اول با ذخیرهٔ تدریجی هنگام اولین پخش
+  if (path.indexOf('/assets/tts/') !== -1 && path.endsWith('.mp3')) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        }).catch(() => cached);
+      })
     );
     return;
   }

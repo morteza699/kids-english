@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#FFF3DF">
-<meta name="description" content="انگلیسینو — بازی‌محور، شاد و کاربردی — آموزش زبان کودکان؛ کاملاً آفلاین و بدون تبلیغ برای کودکان ۳ تا ۷ سال؛ ۱۲ دنیا، هر دنیا ۳ درس و ۲۸۸ کلمه، ۴ سطح آموزشی (کلمه / دوکلمه / جمله / مکالمه) و ۷ بازی کودکانه.">
-<title>انگلیسینو — بازی‌محور، شاد و کاربردی — آموزش زبان کودکان</title>
-<meta property="og:title" content="انگلیسینو — بازی‌محور، شاد و کاربردی — آموزش زبان کودکان">
+<meta name="description" content="زبونک آموز | آموزش انگلیسی کودکان — بازی‌محور، شاد و کاربردی — آموزش زبان کودکان؛ کاملاً آفلاین و بدون تبلیغ برای کودکان ۳ تا ۷ سال؛ ۱۲ دنیا، هر دنیا ۳ درس و ۲۸۸ کلمه، ۴ سطح آموزشی (کلمه / دوکلمه / جمله / مکالمه) و ۷ بازی کودکانه.">
+<title>زبونک آموز | آموزش انگلیسی کودکان</title>
+<meta property="og:title" content="زبونک آموز | آموزش انگلیسی کودکان">
 <meta property="og:description" content="بازی‌محور، شاد و کاربردی — آموزش زبان کودکان؛ کاملاً آفلاین، بدون تبلیغ و بدون ثبت‌نام.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="انگلیسینو">
+<meta name="apple-mobile-web-app-title" content="زبونک آموز">
 <style>
 /* قفل کامل زوم و پرش دبل‌تپ در iOS Safari — touch-action سراسری (دکمه‌ها و بادکنک‌ها در JS برای لمس تند مستثنا شده‌اند) */
 /* v3.2: حذف کامل انتخاب متن و منوی لمس طولانی iOS (کادر آبی و دستگیره‌های انتخاب روی ایموجی‌ها مثل 🔊 کارت حافظه) */
@@ -7516,6 +7516,152 @@ body.no-scroll {
   color: #7A5312;
 }
 
+
+/* ================================================================ v4.4: منوی ۴ دکمه‌ای والدین */
+.pd-hub {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-gap: 10px;
+  margin-bottom: 8px;
+}
+.pd-hub-btn {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 0 var(--line);
+  text-align: right;
+  color: inherit;
+}
+.pd-hub-btn:active {
+  -webkit-transform: translateY(2px);
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--line);
+}
+.pd-hub-btn .ph-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+  background: #FFF3D6;
+  -webkit-flex: none;
+  flex: none;
+  margin-left: 11px;
+}
+.pd-hub-btn.pd-hub-progress .ph-ico { background: #E3F4FF; }
+.pd-hub-btn.pd-hub-backup .ph-ico { background: #E8F8EE; }
+.pd-hub-btn.pd-hub-buy .ph-ico { background: #F0E9FF; }
+.pd-hub-btn.pd-hub-about .ph-ico { background: #FFF0DC; }
+.pd-hub-btn .ph-txt {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+}
+.pd-hub-btn .ph-txt b {
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+.pd-hub-btn .ph-txt .en-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #8B7561;
+  line-height: 1.35;
+}
+.pd-hub-btn .ph-arrow {
+  font-size: 24px;
+  font-weight: 900;
+  color: #C9B49A;
+  -webkit-flex: none;
+  flex: none;
+  margin-right: 6px;
+  line-height: 1;
+}
+#restorePurchaseMsg { margin: 0 4px; }
+#restorePurchaseMsg:empty { display: none; }
+.pd-view { margin-top: 2px; }
+.pd-back-btn {
+  display: -webkit-inline-box;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 9px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--line);
+  font-size: 12px;
+  font-weight: 900;
+  color: #7A4A16;
+  margin-bottom: 10px;
+}
+.pd-back-btn .pd-back-arrow {
+  font-size: 20px;
+  line-height: 1;
+  margin-left: 6px;
+  font-weight: 900;
+  color: #C9A06A;
+}
+.pd-back-btn .en-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #8B7561;
+  margin-right: 6px;
+}
+.pd-about-now {
+  background: #FFF8EC;
+  border-radius: 16px;
+  padding: 10px 11px;
+  margin-bottom: 8px;
+}
+.pd-about-now > b { display: block; font-size: 12.5px; font-weight: 900; }
+.pd-about-ver { display: block; font-size: 10.5px; font-weight: 700; color: #8B7561; margin-top: 2px; }
+.pd-about-trust { font-size: 10.5px; font-weight: 700; color: #6B5640; margin-top: 5px; }
+.pd-sisters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 7px;
+  margin-top: 8px;
+}
+.pd-sister {
+  background: #fff;
+  border-radius: 13px;
+  padding: 7px 8px;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 2px 0 var(--line);
+}
+.pd-sister b {
+  display: inline-block;
+  font-size: 9.5px;
+  background: #F0E9FF;
+  color: #6C4FD1;
+  border-radius: 7px;
+  padding: 1px 5px;
+  margin-left: 4px;
+}
+.pd-sister small { display: block; font-size: 8.5px; font-weight: 700; color: #8B7561; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -7877,7 +8023,7 @@ body.no-scroll {
             <svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg>
           </div>
           <div>
-            <h1>انگلیسینو</h1>
+            <h1>زبونک آموز</h1>
             <p class="brand-sub">بازی‌محور، شاد و کاربردی — آموزش زبان کودکان</p>
           </div>
         </div>
@@ -8047,7 +8193,7 @@ body.no-scroll {
 
       <footer class="home-footer">
         <button class="about-link" id="openAboutHomeBtn" type="button">دربارهٔ ما<span class="en-sub" dir="ltr" lang="en">About Us</span></button>
-        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.3</p>
+        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.4</p>
       </footer>
     </section>
 
@@ -8630,7 +8776,7 @@ body.no-scroll {
           <span class="ws-title"><b id="wsTitle">آهنگ دنیا</b><span class="en-sub" id="wsTitleEn" dir="ltr" lang="en">World Song</span></span>
           <span class="ws-check hidden" id="wsCheck" aria-hidden="true">✅</span>
         </div>
-        <div class="ws-badge" id="wsBadge">🎵 آهنگ اختصاصی انگلیسینو · آفلاین</div>
+        <div class="ws-badge" id="wsBadge">🎵 آهنگ اختصاصی زبونک آموز · آفلاین</div>
         <ol class="ws-lyrics" id="wsLyrics" aria-label="متن آهنگ به انگلیسی و فارسی"></ol>
         <div class="ws-controls">
           <button class="candy-btn btn-coral ws-play" id="wsPlayBtn" type="button"><span class="btn-copy" id="wsPlayCopy">▶️ پخش آهنگ<span class="en-sub" dir="ltr" lang="en">Play Song</span></span></button>
@@ -8708,178 +8854,222 @@ body.no-scroll {
       <h2><span>🔐 داشبورد والدین</span><span class="en-sub" dir="ltr" lang="en">Parent Dashboard</span></h2>
       <button class="sheet-close" id="parentClose" type="button" aria-label="بستن / Close">×</button>
     </div>
-    <p class="sheet-sub">پیشرفت یارِ کوچولوی شما در «انگلیسینو»</p>
+    <p class="sheet-sub" id="pdSheetSub">پیشرفت یارِ کوچولوی شما در «زبونک آموز»</p>
 
-    <div class="pd-stats">
-      <div class="pd-stat">
-        <div class="ps-ico" aria-hidden="true">⭐</div>
-        <b id="pdStars">۰</b>
-        <span>ستاره<span class="en-sub" dir="ltr" lang="en">Stars</span></span>
-      </div>
-      <div class="pd-stat">
-        <div class="ps-ico" aria-hidden="true">📚</div>
-        <b id="pdWords">۰ از ۹۶</b>
-        <span>کلمهٔ تمرین‌شده<span class="en-sub" dir="ltr" lang="en">Words Practiced</span></span>
-      </div>
-      <div class="pd-stat">
-        <div class="ps-ico" aria-hidden="true">🌷</div>
-        <b id="pdStickers">۰ از ۱۲</b>
-        <span>برچسب باغچه<span class="en-sub" dir="ltr" lang="en">Garden Stickers</span></span>
-      </div>
+    <!-- v4.4: منوی اصلی ۴ دکمه‌ای والدین (تمیز و بدون شلوغی) -->
+    <div class="pd-hub" id="pdHub">
+      <button class="pd-hub-btn pd-hub-progress" id="pdHubProgress" type="button">
+        <span class="ph-ico" aria-hidden="true">📊</span>
+        <span class="ph-txt"><b>گزارش پیشرفت</b><span class="en-sub" dir="ltr" lang="en">Progress Report</span></span>
+        <span class="ph-arrow" aria-hidden="true">‹</span>
+      </button>
+      <button class="pd-hub-btn pd-hub-backup" id="pdHubBackup" type="button">
+        <span class="ph-ico" aria-hidden="true">💾</span>
+        <span class="ph-txt"><b>ذخیره و بازیابی پیشرفت</b><span class="en-sub" dir="ltr" lang="en">Save &amp; Restore Progress</span></span>
+        <span class="ph-arrow" aria-hidden="true">‹</span>
+      </button>
+      <button class="pd-hub-btn pd-hub-buy" id="pdRestorePurchaseBtn" type="button">
+        <span class="ph-ico" aria-hidden="true">🔄</span>
+        <span class="ph-txt"><b>بازیابی خرید</b><span class="en-sub" dir="ltr" lang="en">Restore Purchase</span></span>
+        <span class="ph-arrow" aria-hidden="true">‹</span>
+      </button>
+      <p class="backup-msg" id="restorePurchaseMsg" role="status" aria-live="polite"></p>
+      <button class="pd-hub-btn pd-hub-about" id="pdHubAbout" type="button">
+        <span class="ph-ico" aria-hidden="true">ℹ️</span>
+        <span class="ph-txt"><b>دربارهٔ ما و تنظیمات</b><span class="en-sub" dir="ltr" lang="en">About Us &amp; Settings</span></span>
+        <span class="ph-arrow" aria-hidden="true">‹</span>
+      </button>
     </div>
 
-    <div class="pd-card" id="pdChildCard">
-      <h3><span>🧒 کودک من</span><span class="en-sub" dir="ltr" lang="en">My Child</span></h3>
-      <p class="pd-child-now" id="pdChildNow">هنوز نامی ثبت نشده است — می‌توانید نام و شکلک کوچولوی خود را اینجا وارد کنید.</p>
-      <input class="ob-name pd-name-input" id="pdChildName" type="text" maxlength="16" autocomplete="off" placeholder="نام کوچولو (مثلاً یارا)" aria-label="نام کودک">
-      <div class="ob-pick pd-pick" id="pdChildPick" role="group" aria-label="شکلک کودک">
-        <button class="ob-avatar pd-avatar" data-avatar="👧" type="button" aria-label="دختر">👧<b>دختر</b><span class="en-sub" dir="ltr" lang="en">Girl</span></button>
-        <button class="ob-avatar pd-avatar" data-avatar="👦" type="button" aria-label="پسر">👦<b>پسر</b><span class="en-sub" dir="ltr" lang="en">Boy</span></button>
-      </div>
-      <div class="pd-child-btns">
-        <button class="candy-btn btn-mint pd-child-btn" id="pdChildSave" type="button"><span class="btn-copy">💾 ذخیره<span class="en-sub" dir="ltr" lang="en">Save</span></span></button>
-        <button class="btn-soft-danger pd-child-btn" id="pdChildClear" type="button">🗑️ پاک کردن نام و شکلک<span class="en-sub" dir="ltr" lang="en">Clear Name</span></button>
-      </div>
-    </div>
+    <!-- v4.4: زیرصفحهٔ ۱ — گزارش پیشرفت (۴ سطح × ۱۲ دنیا × ۳ درس) -->
+    <div class="pd-view hidden" id="pdViewProgress" data-pd-view="progress">
+      <button class="pd-back-btn" id="pdProgressBack" type="button"><span class="pd-back-arrow" aria-hidden="true">›</span> بازگشت به منوی والدین<span class="en-sub" dir="ltr" lang="en">Back to Parents Menu</span></button>
 
-    <div class="pd-card pd-report" id="pdReportCard">
-      <h3><span>🏅 کارنامهٔ پیشرفت</span><span class="en-sub" dir="ltr" lang="en">Progress Report Card</span></h3>
-      <div class="pr-grid">
-        <div class="pr-item"><span class="pr-ico" aria-hidden="true">⭐</span><b id="prStars">۰</b><span>ستاره<span class="en-sub" dir="ltr" lang="en">Stars</span></span></div>
-        <div class="pr-item"><span class="pr-ico" aria-hidden="true">🗺️</span><b id="prWorlds">۰ از ۱۲</b><span>دنیای کشف‌شده<span class="en-sub" dir="ltr" lang="en">Worlds Explored</span></span></div>
-        <div class="pr-item"><span class="pr-ico" aria-hidden="true">🌷</span><b id="prStickers">۰ از ۱۲</b><span>برچسب<span class="en-sub" dir="ltr" lang="en">Stickers</span></span></div>
-        <div class="pr-item"><span class="pr-ico" aria-hidden="true">📚</span><b id="prWords">۰ از ۹۶</b><span>کلمهٔ تمرین‌شده<span class="en-sub" dir="ltr" lang="en">Words Practiced</span></span></div>
-        <div class="pr-item"><span class="pr-ico" aria-hidden="true">🎨</span><b id="prColoring">۰ از ۴</b><span>تصویر رنگ‌شده<span class="en-sub" dir="ltr" lang="en">Coloring Done</span></span></div>
-        <div class="pr-item"><span class="pr-ico" aria-hidden="true">🎓</span><b id="prLevel">سطح ۱</b><span>سطح فعلی<span class="en-sub" dir="ltr" lang="en">Level Reached</span></span></div>
-      </div>
-      <p class="pr-note" id="prNote"></p>
-    </div>
-
-    <div class="pd-card">
-      <h3><span>🎛️ تنظیمات</span><span class="en-sub" dir="ltr" lang="en">Settings</span></h3>
-      <div class="pd-toggle-row">
-        <div class="pt-text">
-          <b>باز کردن همه (حالت تست)<span class="en-sub" dir="ltr" lang="en">Unlock All (Test Mode)</span></b>
-          <span id="pdUnlockState">روشن — همهٔ ۱۲ دنیا و ۲۸۸ کلمه برای تست باز است (پیش‌فرض حالت تست).</span>
+      <div class="pd-stats">
+        <div class="pd-stat">
+          <div class="ps-ico" aria-hidden="true">⭐</div>
+          <b id="pdStars">۰</b>
+          <span>ستاره<span class="en-sub" dir="ltr" lang="en">Stars</span></span>
         </div>
-        <button class="switch" id="pdUnlockAll" type="button" role="switch" aria-checked="true" aria-label="باز کردن همه (حالت تست)"></button>
-      </div>
-      <div class="pd-toggle-row">
-        <div class="pt-text">
-          <b>صدا و گفتار انگلیسی<span class="en-sub" dir="ltr" lang="en">Sound &amp; English Speech</span></b>
-          <span id="pdSoundState">روشن — با خاموش کردن، همهٔ صداها و تلفظ قطع می‌شود.</span>
+        <div class="pd-stat">
+          <div class="ps-ico" aria-hidden="true">📚</div>
+          <b id="pdWords">۰ از ۹۶</b>
+          <span>کلمهٔ تمرین‌شده<span class="en-sub" dir="ltr" lang="en">Words Practiced</span></span>
         </div>
-        <button class="switch" id="pdSoundToggle" type="button" role="switch" aria-checked="true" aria-label="صدا و گفتار انگلیسی"></button>
-      </div>
-    </div>
-
-    <!-- v4.2: تب‌بندی ۴ سطحی پیشرفت (دنیاهای کامل‌شده، درس‌ها، کلمه‌ها، بازی‌های همان سطح) -->
-    <div class="pd-card" id="pdLevelsCard">
-      <h3><span>📊 پیشرفت هر سطح</span><span class="en-sub" dir="ltr" lang="en">Progress by Level</span></h3>
-      <div class="pd-level-tabs" id="pdLevelTabs" role="tablist" aria-label="سطوح آموزشی">
-        <button class="pd-lt" data-lvl="1" type="button" role="tab">سطح ۱<span class="en-sub" dir="ltr" lang="en">Level 1</span></button>
-        <button class="pd-lt" data-lvl="2" type="button" role="tab">سطح ۲<span class="en-sub" dir="ltr" lang="en">Level 2</span></button>
-        <button class="pd-lt" data-lvl="3" type="button" role="tab">سطح ۳<span class="en-sub" dir="ltr" lang="en">Level 3</span></button>
-        <button class="pd-lt" data-lvl="4" type="button" role="tab">سطح ۴<span class="en-sub" dir="ltr" lang="en">Level 4</span></button>
-      </div>
-      <div class="pd-level-panel" id="pdLevelPanel"></div>
-    </div>
-
-    <div class="pd-card">
-      <h3><span>🗺️ پیشرفت دنیاها</span><span class="en-sub" dir="ltr" lang="en">World Progress</span></h3>
-      <div id="pdWorlds"></div>
-    </div>
-
-    <div class="pd-card">
-      <h3><span>📖 همهٔ کلمه‌ها (۲۸۸ کلمه)</span><span class="en-sub" dir="ltr" lang="en">All 288 Words</span></h3>
-      <div id="pdWordsList"></div>
-    </div>
-
-    <div class="pd-card">
-      <h3><span>🎓 ساختار آموزشی</span><span class="en-sub" dir="ltr" lang="en">Curriculum</span></h3>
-      <p class="sheet-sub" style="margin-bottom:0;">بر اساس استاندارد جهانی آموزش انگلیسی کودکان (سطح Pre-A1) با ۴ سطح: سطح ۱ (۳–۴ سال) کلمهٔ تنها، سطح ۲ (۴–۵ سال) قطعه‌های دوکلمه‌ای، سطح ۳ (۵–۷ سال) جمله‌های کوتاه کامل و سطح ۴ (۷+ سال و مبتدی) گفتگوی کوتاه پرسش‌وپاسخ. پیشرفت: رنگ‌ها ← شکل‌ها ← حیوانات ← خوراکی ← پارک و شهربازی ← احساسات و حرکت ← خانه و اسباب‌بازی ← اعداد و شمارش ← لباس و بدن ← خانواده و دوستان ← وسایل نقلیه ← طبیعت و آب‌وهوا.</p>
-    </div>
-
-    <div class="pd-card pd-support" id="pdSupport">
-      <h3><span>🛟 پشتیبانی و گزارش مشکل</span><span class="en-sub" dir="ltr" lang="en">Support &amp; Feedback</span></h3>
-      <p class="pd-support-text">این اپ ۱۰۰٪ آفلاین است و هیچ اطلاعاتی از کودک جمع‌آوری نمی‌کند. برای گزارش مشکل یا پیشنهاد، کافی است در صفحهٔ کافه‌بازار برای «انگلیسینو» نظر بنویسید یا از دکمهٔ «⭐ ثبت نظر» همین صفحه استفاده کنید.</p>
-    </div>
-
-    <!-- v3.7: ذخیره و بازیابی سادهٔ پیشرفت با کد ENGL1:... یا فایل .engl -->
-    <div class="pd-card" id="pdBackupCard">
-      <h3><span>💾 پشتیبان‌گیری و بازیابی پیشرفت</span><span class="en-sub" dir="ltr" lang="en">Backup &amp; Restore</span></h3>
-      <p class="pd-backup-note">پیشرفت کامل کودک (نام، شکلک، ستاره‌ها، سطح ۱/۲/۳، رنگ‌آمیزی، باغچه و فروشگاه) را با یک کد کوتاه <b dir="ltr">ENGL1:…</b> یا فایل <b dir="ltr">englisino-backup.engl</b> ذخیره کنید و روی گوشی دیگر بازیابی کنید. همه‌چیز کاملاً آفلاین و روی همین گوشی می‌ماند.</p>
-      <!-- v4.0: کارت تصویری/شماره‌دار ۳ قدمی ذخیره، بازیابی پیشرفت و بازیابی خرید -->
-      <ol class="backup-steps" id="backupSteps">
-        <li><b class="step-num">۱</b><b>ذخیره:</b> روی «📋 ذخیرهٔ پیشرفت» بزنید و فایل <b dir="ltr">.engl</b> را در <b dir="ltr">Download/Englisino</b> یا بله / ایتا / روبیکا / واتساپ / تلگرام نگه دارید.</li>
-        <li><b class="step-num">۲</b><b>بازیابی پیشرفت:</b> روی همان فایل <b dir="ltr">.engl</b> بزنید ← «انگلیسینو» را انتخاب کنید ← کل پیشرفت، ستاره‌ها، باغچه و فروشگاه برمی‌گردد!</li>
-        <li><b class="step-num">۳</b><b>بازیابی خرید:</b> با همان اکانت کافه‌بازار دکمهٔ «🔄 بازیابی خرید» را بزنید.</li>
-      </ol>
-      <div class="pd-backup-actions">
-        <button class="candy-btn btn-sky" id="pdBackupBtn" type="button"><span class="btn-copy">📋 ذخیرهٔ پیشرفت<span class="en-sub" dir="ltr" lang="en">Save Progress</span></span></button>
-        <button class="candy-btn btn-mint" id="pdRestoreBtn" type="button"><span class="btn-copy">📥 بازیابی پیشرفت<span class="en-sub" dir="ltr" lang="en">Restore Progress</span></span></button>
-      </div>
-      <div class="backup-box hidden" id="backupBox">
-        <label class="backup-label" for="backupCode">کد پشتیبان (خودکار در کلیپ‌بورد کپی می‌شود):</label>
-        <textarea class="backup-code" id="backupCode" readonly rows="3" aria-label="کد پشتیبان"></textarea>
-        <div class="backup-btns">
-          <button class="soft-btn" id="backupCopyBtn" type="button"><span class="btn-copy">📋 کپی دوباره<span class="en-sub" dir="ltr" lang="en">Copy</span></span></button>
-          <button class="soft-btn" id="backupShareBtn" type="button"><span class="btn-copy">📤 اشتراک‌گذاری<span class="en-sub" dir="ltr" lang="en">Share</span></span></button>
-          <button class="soft-btn" id="backupDownloadBtn" type="button"><span class="btn-copy">⬇️ دانلود englisino-backup.engl<span class="en-sub" dir="ltr" lang="en">Download File</span></span></button>
-        </div>
-        <p class="backup-msg" id="backupMsg" role="status" aria-live="polite"></p>
-      </div>
-      <div class="restore-box hidden" id="restoreBox">
-        <label class="backup-label" for="restoreInput">کد <b dir="ltr">ENGL1:…</b> را اینجا بچسبانید یا فایل <b dir="ltr">.engl</b> را انتخاب کنید:</label>
-        <textarea class="backup-code" id="restoreInput" rows="3" placeholder="ENGL1:..." aria-label="کد یا محتوای فایل پشتیبان"></textarea>
-        <input class="restore-file" id="restoreFile" type="file" accept=".engl,.json,.txt,application/json,text/plain" aria-label="انتخاب فایل پشتیبان">
-        <div class="backup-btns">
-          <button class="candy-btn btn-butter" id="restoreCheckBtn" type="button"><span class="btn-copy">✅ بررسی و بازیابی<span class="en-sub" dir="ltr" lang="en">Check &amp; Restore</span></span></button>
-          <button class="btn-no" id="restoreCloseBtn" type="button">بستن<span class="en-sub" dir="ltr" lang="en">Close</span></button>
-        </div>
-        <p class="backup-msg" id="restoreMsg" role="status" aria-live="polite"></p>
-        <div class="restore-confirm hidden" id="restoreConfirm">
-          <p class="restore-summary" id="restoreSummary"></p>
-          <button class="btn-yes-danger" id="restoreConfirmYes" type="button">بله، بازیابی کن<span class="en-sub" dir="ltr" lang="en">Yes, Restore</span></button>
-          <button class="btn-no" id="restoreConfirmNo" type="button">نه، بی‌خیال<span class="en-sub" dir="ltr" lang="en">Cancel</span></button>
+        <div class="pd-stat">
+          <div class="ps-ico" aria-hidden="true">🌷</div>
+          <b id="pdStickers">۰ از ۱۲</b>
+          <span>برچسب باغچه<span class="en-sub" dir="ltr" lang="en">Garden Stickers</span></span>
         </div>
       </div>
-      <!-- v4.0: بازیابی خرید کافه‌بازار (Poolakey bridge در APK) -->
-      <div class="pd-restore-purchase">
-        <button class="candy-btn btn-lav" id="pdRestorePurchaseBtn" type="button"><span class="btn-copy">🔄 بازیابی خرید<span class="en-sub" dir="ltr" lang="en">Restore Purchase</span></span></button>
-        <p class="backup-msg" id="restorePurchaseMsg" role="status" aria-live="polite"></p>
+
+      <div class="pd-card" id="pdChildCard">
+        <h3><span>🧒 کودک من</span><span class="en-sub" dir="ltr" lang="en">My Child</span></h3>
+        <p class="pd-child-now" id="pdChildNow">هنوز نامی ثبت نشده است — می‌توانید نام و شکلک کوچولوی خود را اینجا وارد کنید.</p>
+        <input class="ob-name pd-name-input" id="pdChildName" type="text" maxlength="16" autocomplete="off" placeholder="نام کوچولو (مثلاً یارا)" aria-label="نام کودک">
+        <div class="ob-pick pd-pick" id="pdChildPick" role="group" aria-label="شکلک کودک">
+          <button class="ob-avatar pd-avatar" data-avatar="👧" type="button" aria-label="دختر">👧<b>دختر</b><span class="en-sub" dir="ltr" lang="en">Girl</span></button>
+          <button class="ob-avatar pd-avatar" data-avatar="👦" type="button" aria-label="پسر">👦<b>پسر</b><span class="en-sub" dir="ltr" lang="en">Boy</span></button>
+        </div>
+        <div class="pd-child-btns">
+          <button class="candy-btn btn-mint pd-child-btn" id="pdChildSave" type="button"><span class="btn-copy">💾 ذخیره<span class="en-sub" dir="ltr" lang="en">Save</span></span></button>
+          <button class="btn-soft-danger pd-child-btn" id="pdChildClear" type="button">🗑️ پاک کردن نام و شکلک<span class="en-sub" dir="ltr" lang="en">Clear Name</span></button>
+        </div>
+      </div>
+
+      <div class="pd-card pd-report" id="pdReportCard">
+        <h3><span>🏅 کارنامهٔ پیشرفت</span><span class="en-sub" dir="ltr" lang="en">Progress Report Card</span></h3>
+        <div class="pr-grid">
+          <div class="pr-item"><span class="pr-ico" aria-hidden="true">⭐</span><b id="prStars">۰</b><span>ستاره<span class="en-sub" dir="ltr" lang="en">Stars</span></span></div>
+          <div class="pr-item"><span class="pr-ico" aria-hidden="true">🗺️</span><b id="prWorlds">۰ از ۱۲</b><span>دنیای کشف‌شده<span class="en-sub" dir="ltr" lang="en">Worlds Explored</span></span></div>
+          <div class="pr-item"><span class="pr-ico" aria-hidden="true">🌷</span><b id="prStickers">۰ از ۱۲</b><span>برچسب<span class="en-sub" dir="ltr" lang="en">Stickers</span></span></div>
+          <div class="pr-item"><span class="pr-ico" aria-hidden="true">📚</span><b id="prWords">۰ از ۹۶</b><span>کلمهٔ تمرین‌شده<span class="en-sub" dir="ltr" lang="en">Words Practiced</span></span></div>
+          <div class="pr-item"><span class="pr-ico" aria-hidden="true">🎨</span><b id="prColoring">۰ از ۴</b><span>تصویر رنگ‌شده<span class="en-sub" dir="ltr" lang="en">Coloring Done</span></span></div>
+          <div class="pr-item"><span class="pr-ico" aria-hidden="true">🎓</span><b id="prLevel">سطح ۱</b><span>سطح فعلی<span class="en-sub" dir="ltr" lang="en">Level Reached</span></span></div>
+        </div>
+        <p class="pr-note" id="prNote"></p>
+      </div>
+
+      <!-- v4.2: تب‌بندی ۴ سطحی پیشرفت (دنیاهای کامل‌شده، درس‌ها، کلمه‌ها، بازی‌های همان سطح) -->
+      <div class="pd-card" id="pdLevelsCard">
+        <h3><span>📊 پیشرفت هر سطح</span><span class="en-sub" dir="ltr" lang="en">Progress by Level</span></h3>
+        <div class="pd-level-tabs" id="pdLevelTabs" role="tablist" aria-label="سطوح آموزشی">
+          <button class="pd-lt" data-lvl="1" type="button" role="tab">سطح ۱<span class="en-sub" dir="ltr" lang="en">Level 1</span></button>
+          <button class="pd-lt" data-lvl="2" type="button" role="tab">سطح ۲<span class="en-sub" dir="ltr" lang="en">Level 2</span></button>
+          <button class="pd-lt" data-lvl="3" type="button" role="tab">سطح ۳<span class="en-sub" dir="ltr" lang="en">Level 3</span></button>
+          <button class="pd-lt" data-lvl="4" type="button" role="tab">سطح ۴<span class="en-sub" dir="ltr" lang="en">Level 4</span></button>
+        </div>
+        <div class="pd-level-panel" id="pdLevelPanel"></div>
+      </div>
+
+      <div class="pd-card">
+        <h3><span>🗺️ پیشرفت دنیاها</span><span class="en-sub" dir="ltr" lang="en">World Progress</span></h3>
+        <div id="pdWorlds"></div>
+      </div>
+
+      <div class="pd-card">
+        <h3><span>📖 همهٔ کلمه‌ها (۲۸۸ کلمه)</span><span class="en-sub" dir="ltr" lang="en">All 288 Words</span></h3>
+        <div id="pdWordsList"></div>
+      </div>
+
+      <div class="pd-card">
+        <h3><span>🎓 ساختار آموزشی</span><span class="en-sub" dir="ltr" lang="en">Curriculum</span></h3>
+        <p class="sheet-sub" style="margin-bottom:0;">بر اساس استاندارد جهانی آموزش انگلیسی کودکان (سطح Pre-A1) با ۴ سطح: سطح ۱ (۳–۴ سال) کلمهٔ تنها، سطح ۲ (۴–۵ سال) قطعه‌های دوکلمه‌ای، سطح ۳ (۵–۷ سال) جمله‌های کوتاه کامل و سطح ۴ (۷+ سال و مبتدی) گفتگوی کوتاه پرسش‌وپاسخ. پیشرفت: رنگ‌ها ← شکل‌ها ← حیوانات ← خوراکی ← پارک و شهربازی ← احساسات و حرکت ← خانه و اسباب‌بازی ← اعداد و شمارش ← لباس و بدن ← خانواده و دوستان ← وسایل نقلیه ← طبیعت و آب‌وهوا.</p>
       </div>
     </div>
 
-    <!-- v3.7: دربارهٔ ما / سایر برنامه‌ها (پشت قفل سادهٔ ریاضی والدین) -->
-    <div class="pd-card" id="pdAboutCard">
-      <h3><span>ℹ️ دربارهٔ ما و محصولات دیگر</span><span class="en-sub" dir="ltr" lang="en">About Us &amp; More Apps</span></h3>
-      <p class="pd-about-note">معرفی طراح و برنامه‌نویس anglisyسینو و نگاهی به محصولات بعدی ما.</p>
-      <button class="candy-btn btn-lav wide" id="pdAboutBtn" type="button"><span class="btn-copy">ℹ️ دربارهٔ ما و محصولات دیگر<span class="en-sub" dir="ltr" lang="en">About Us &amp; More Apps</span></span></button>
-    </div>
+    <!-- v4.4: زیرصفحهٔ ۲ — ذخیره و بازیابی پیشرفت -->
+    <div class="pd-view hidden" id="pdViewBackup" data-pd-view="backup">
+      <button class="pd-back-btn" id="pdBackupBack" type="button"><span class="pd-back-arrow" aria-hidden="true">›</span> بازگشت به منوی والدین<span class="en-sub" dir="ltr" lang="en">Back to Parents Menu</span></button>
 
-    <div class="pd-credit">
-      <div class="pd-credit-ico" aria-hidden="true">⭐</div>
-      <div>
-        <b>طراح و برنامه‌نویس: مرتضی زیار</b>
-        <small>بدون تبلیغ، بدون اینترنت، بدون جمع‌آوری اطلاعات کودک</small>
+      <!-- v3.7: ذخیره و بازیابی سادهٔ پیشرفت با کد ENGL1:... یا فایل .engl -->
+      <div class="pd-card" id="pdBackupCard">
+        <h3><span>💾 پشتیبان‌گیری و بازیابی پیشرفت</span><span class="en-sub" dir="ltr" lang="en">Backup &amp; Restore</span></h3>
+        <p class="pd-backup-note">پیشرفت کامل کودک (نام، شکلک، ستاره‌ها، سطح‌های ۱ تا ۴، رنگ‌آمیزی، باغچه و فروشگاه) را با یک کد کوتاه <b dir="ltr">ENGL1:…</b> یا فایل <b dir="ltr">englisino-backup.engl</b> ذخیره کنید و روی گوشی دیگر بازیابی کنید. همه‌چیز کاملاً آفلاین و روی همین گوشی می‌ماند.</p>
+        <!-- v4.0: کارت تصویری/شماره‌دار ۳ قدمی ذخیره، بازیابی پیشرفت و بازیابی خرید -->
+        <ol class="backup-steps" id="backupSteps">
+          <li><b class="step-num">۱</b><b>ذخیره:</b> روی «📋 ذخیرهٔ پیشرفت» بزنید و فایل <b dir="ltr">.engl</b> را در <b dir="ltr">Download/Englisino</b> یا بله / ایتا / روبیکا / واتساپ / تلگرام نگه دارید.</li>
+          <li><b class="step-num">۲</b><b>بازیابی پیشرفت:</b> روی همان فایل <b dir="ltr">.engl</b> بزنید ← «زبونک آموز» را انتخاب کنید ← کل پیشرفت، ستاره‌ها، باغچه و فروشگاه برمی‌گردد!</li>
+          <li><b class="step-num">۳</b><b>بازیابی خرید:</b> با همان اکانت کافه‌بازار از منوی والدین دکمهٔ «🔄 بازیابی خرید» را بزنید.</li>
+        </ol>
+        <div class="pd-backup-actions">
+          <button class="candy-btn btn-sky" id="pdBackupBtn" type="button"><span class="btn-copy">📋 ذخیرهٔ پیشرفت<span class="en-sub" dir="ltr" lang="en">Save Progress</span></span></button>
+          <button class="candy-btn btn-mint" id="pdRestoreBtn" type="button"><span class="btn-copy">📥 بازیابی پیشرفت<span class="en-sub" dir="ltr" lang="en">Restore Progress</span></span></button>
+        </div>
+        <div class="backup-box hidden" id="backupBox">
+          <label class="backup-label" for="backupCode">کد پشتیبان (خودکار در کلیپ‌بورد کپی می‌شود):</label>
+          <textarea class="backup-code" id="backupCode" readonly rows="3" aria-label="کد پشتیبان"></textarea>
+          <div class="backup-btns">
+            <button class="soft-btn" id="backupCopyBtn" type="button"><span class="btn-copy">📋 کپی دوباره<span class="en-sub" dir="ltr" lang="en">Copy</span></span></button>
+            <button class="soft-btn" id="backupShareBtn" type="button"><span class="btn-copy">📤 اشتراک‌گذاری<span class="en-sub" dir="ltr" lang="en">Share</span></span></button>
+            <button class="soft-btn" id="backupDownloadBtn" type="button"><span class="btn-copy">⬇️ دانلود englisino-backup.engl<span class="en-sub" dir="ltr" lang="en">Download File</span></span></button>
+          </div>
+          <p class="backup-msg" id="backupMsg" role="status" aria-live="polite"></p>
+        </div>
+        <div class="restore-box hidden" id="restoreBox">
+          <label class="backup-label" for="restoreInput">کد <b dir="ltr">ENGL1:…</b> را اینجا بچسبانید یا فایل <b dir="ltr">.engl</b> را انتخاب کنید:</label>
+          <textarea class="backup-code" id="restoreInput" rows="3" placeholder="ENGL1:..." aria-label="کد یا محتوای فایل پشتیبان"></textarea>
+          <input class="restore-file" id="restoreFile" type="file" accept=".engl,.json,.txt,application/json,text/plain" aria-label="انتخاب فایل پشتیبان">
+          <div class="backup-btns">
+            <button class="candy-btn btn-butter" id="restoreCheckBtn" type="button"><span class="btn-copy">✅ بررسی و بازیابی<span class="en-sub" dir="ltr" lang="en">Check &amp; Restore</span></span></button>
+            <button class="btn-no" id="restoreCloseBtn" type="button">بستن<span class="en-sub" dir="ltr" lang="en">Close</span></button>
+          </div>
+          <p class="backup-msg" id="restoreMsg" role="status" aria-live="polite"></p>
+          <div class="restore-confirm hidden" id="restoreConfirm">
+            <p class="restore-summary" id="restoreSummary"></p>
+            <button class="btn-yes-danger" id="restoreConfirmYes" type="button">بله، بازیابی کن<span class="en-sub" dir="ltr" lang="en">Yes, Restore</span></button>
+            <button class="btn-no" id="restoreConfirmNo" type="button">نه، بی‌خیال<span class="en-sub" dir="ltr" lang="en">Cancel</span></button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="pd-review hidden" id="pdReviewCard">
-      <div class="rv-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
-      <p class="rv-text">مامان یا بابای عزیز! اگه کوچولوتون با «انگلیسینو» ذوق کرد، یه ۵ ستارهٔ خوشگل توی کافه‌بازار مهمونمون نمی‌کنید؟ ⭐⭐⭐⭐⭐</p>
-      <div class="rv-actions">
-        <button class="candy-btn btn-mint wide" id="pdReviewBtn" type="button" data-bazaar-app="bazaar://details?id=ir.ziyar.kidsenglish" data-bazaar-web="https://cafebazaar.ir"><span class="btn-copy">⭐ حتماً! ثبت نظر<span class="en-sub" dir="ltr" lang="en">Rate Us</span></span></button>
-        <button class="rv-later" id="pdReviewLater" type="button">الان نه، بعداً<span class="en-sub" dir="ltr" lang="en">Not Now</span></button>
-      </div>
-    </div>
+    <!-- v4.4: زیرصفحهٔ ۳ — دربارهٔ ما و تنظیمات -->
+    <div class="pd-view hidden" id="pdViewAbout" data-pd-view="about">
+      <button class="pd-back-btn" id="pdAboutBack" type="button"><span class="pd-back-arrow" aria-hidden="true">›</span> بازگشت به منوی والدین<span class="en-sub" dir="ltr" lang="en">Back to Parents Menu</span></button>
 
-    <button class="btn-soft-danger" id="pdResetBtn" type="button" style="margin-top:8px;">🗑️ پاک کردن همهٔ پیشرفت<span class="en-sub" dir="ltr" lang="en">Reset Progress</span></button>
-    <div class="confirm-box hidden" id="pdResetConfirm">
-      <p>مطمئنید؟ همهٔ ستاره‌ها، کلمه‌های تمرین‌شده و برچسب‌های باغچه پاک می‌شوند و برنمی‌گردند.</p>
-      <button class="btn-yes-danger" id="pdResetConfirmBtn" type="button">بله، پاک کن<span class="en-sub" dir="ltr" lang="en">Yes, Reset</span></button>
-      <button class="btn-no" id="pdResetCancel" type="button">نه، بی‌خیال<span class="en-sub" dir="ltr" lang="en">Cancel</span></button>
+      <div class="pd-card" id="pdSettingsCard">
+        <h3><span>🎛️ تنظیمات</span><span class="en-sub" dir="ltr" lang="en">Settings</span></h3>
+        <div class="pd-toggle-row">
+          <div class="pt-text">
+            <b>باز کردن همه (حالت تست)<span class="en-sub" dir="ltr" lang="en">Unlock All (Test Mode)</span></b>
+            <span id="pdUnlockState">روشن — همهٔ ۱۲ دنیا و ۲۸۸ کلمه برای تست باز است (پیش‌فرض حالت تست).</span>
+          </div>
+          <button class="switch" id="pdUnlockAll" type="button" role="switch" aria-checked="true" aria-label="باز کردن همه (حالت تست)"></button>
+        </div>
+        <div class="pd-toggle-row">
+          <div class="pt-text">
+            <b>صدا و گفتار انگلیسی<span class="en-sub" dir="ltr" lang="en">Sound &amp; English Speech</span></b>
+            <span id="pdSoundState">روشن — با خاموش کردن، همهٔ صداها و تلفظ قطع می‌شود.</span>
+          </div>
+          <button class="switch" id="pdSoundToggle" type="button" role="switch" aria-checked="true" aria-label="صدا و گفتار انگلیسی"></button>
+        </div>
+      </div>
+
+      <!-- v3.7: دربارهٔ ما / سایر برنامه‌ها (پشت قفل سادهٔ ریاضی والدین) -->
+      <div class="pd-card" id="pdAboutCard">
+        <h3><span>ℹ️ دربارهٔ ما و محصولات دیگر</span><span class="en-sub" dir="ltr" lang="en">About Us &amp; More Apps</span></h3>
+        <div class="pd-about-now">
+          <b>طراح و برنامه‌نویس: مرتضی زیار</b>
+          <span class="pd-about-ver" dir="ltr">زبونک آموز · v4.4</span>
+          <p class="pd-about-trust">📴 ۱۰۰٪ آفلاین · 🚫 بدون تبلیغ · 🔒 بدون ثبت‌نام</p>
+          <div class="pd-sisters">
+            <span class="pd-sister" id="pdSisterFrancino"><b dir="ltr">FR</b> فرانسینو <small>به‌زودی · French for Kids</small></span>
+            <span class="pd-sister" id="pdSisterAlemanino"><b dir="ltr">DE</b> آلمانینو <small>به‌زودی · German for Kids</small></span>
+          </div>
+        </div>
+        <p class="pd-about-note">معرفی طراح و برنامه‌نویس زبونک آموز و نگاهی به محصولات بعدی ما.</p>
+        <button class="candy-btn btn-lav wide" id="pdAboutBtn" type="button"><span class="btn-copy">ℹ️ دربارهٔ ما و محصولات دیگر<span class="en-sub" dir="ltr" lang="en">About Us &amp; More Apps</span></span></button>
+      </div>
+
+      <div class="pd-card pd-support" id="pdSupport">
+        <h3><span>🛟 پشتیبانی و گزارش مشکل</span><span class="en-sub" dir="ltr" lang="en">Support &amp; Feedback</span></h3>
+        <p class="pd-support-text">این اپ ۱۰۰٪ آفلاین است و هیچ اطلاعاتی از کودک جمع‌آوری نمی‌کند. برای گزارش مشکل یا پیشنهاد، کافی است در صفحهٔ کافه‌بازار برای «زبونک آموز» نظر بنویسید یا از دکمهٔ «⭐ ثبت نظر» همین صفحه استفاده کنید.</p>
+      </div>
+
+      <div class="pd-credit">
+        <div class="pd-credit-ico" aria-hidden="true">⭐</div>
+        <div>
+          <b>طراح و برنامه‌نویس: مرتضی زیار</b>
+          <small>بدون تبلیغ، بدون اینترنت، بدون جمع‌آوری اطلاعات کودک</small>
+        </div>
+      </div>
+
+      <div class="pd-review hidden" id="pdReviewCard">
+        <div class="rv-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
+        <p class="rv-text">مامان یا بابای عزیز! اگه کوچولوتون با «زبونک آموز» ذوق کرد، یه ۵ ستارهٔ خوشگل توی کافه‌بازار مهمونمون نمی‌کنید؟ ⭐⭐⭐⭐⭐</p>
+        <div class="rv-actions">
+          <button class="candy-btn btn-mint wide" id="pdReviewBtn" type="button" data-bazaar-app="bazaar://details?id=ir.ziyar.kidsenglish" data-bazaar-web="https://cafebazaar.ir"><span class="btn-copy">⭐ حتماً! ثبت نظر<span class="en-sub" dir="ltr" lang="en">Rate Us</span></span></button>
+          <button class="rv-later" id="pdReviewLater" type="button">الان نه، بعداً<span class="en-sub" dir="ltr" lang="en">Not Now</span></button>
+        </div>
+      </div>
+
+      <button class="btn-soft-danger" id="pdResetBtn" type="button" style="margin-top:8px;">🗑️ پاک کردن همهٔ پیشرفت<span class="en-sub" dir="ltr" lang="en">Reset Progress</span></button>
+      <div class="confirm-box hidden" id="pdResetConfirm">
+        <p>مطمئنید؟ همهٔ ستاره‌ها، کلمه‌های تمرین‌شده و برچسب‌های باغچه پاک می‌شوند و برنمی‌گردند.</p>
+        <button class="btn-yes-danger" id="pdResetConfirmBtn" type="button">بله، پاک کن<span class="en-sub" dir="ltr" lang="en">Yes, Reset</span></button>
+        <button class="btn-no" id="pdResetCancel" type="button">نه، بی‌خیال<span class="en-sub" dir="ltr" lang="en">Cancel</span></button>
+      </div>
     </div>
   </div>
 </div>
@@ -8913,7 +9103,7 @@ body.no-scroll {
     <div class="about-brand">
       <div class="brand-badge about-logo" aria-hidden="true"><svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg></div>
       <div class="about-brand-txt">
-        <b>انگلیسینو</b><span class="about-ver" dir="ltr">v4.3</span>
+        <b>زبونک آموز</b><span class="about-ver" dir="ltr">v4.4</span>
         <span class="en-sub" dir="ltr" lang="en">Englisino · English for Kids</span>
       </div>
     </div>
@@ -8930,7 +9120,7 @@ body.no-scroll {
         <span class="ap-txt"><b>آلمانینو</b><span class="ap-soon">به‌زودی</span><span class="ap-desc">بازی‌محور، شاد و کاربردی — آموزش زبان آلمانی کودکان</span><span class="ap-en en-sub" dir="ltr" lang="en">Alemanino · German for Kids · Coming Soon</span></span>
       </div>
     </div>
-    <p class="about-note">هر دو محصول بعدی هم مثل انگلیسینو ۱۰۰٪ آفلاین، بدون تبلیغ و بدون ثبت‌نام خواهند بود — بدون هیچ لینک یا ثبت‌نام فعلی.</p>
+    <p class="about-note">هر دو محصول بعدی هم مثل زبونک آموز ۱۰۰٪ آفلاین، بدون تبلیغ و بدون ثبت‌نام خواهند بود — بدون هیچ لینک یا ثبت‌نام فعلی.</p>
     <button class="candy-btn btn-sky wide" id="aboutCloseBtn" type="button"><span class="btn-copy">فهمیدم<span class="en-sub" dir="ltr" lang="en">Got It</span></span></button>
   </div>
 </div>
@@ -8953,6 +9143,8 @@ body.no-scroll {
 <div class="hand-hint" id="handHint" aria-hidden="true"><span>👆</span></div>
 <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 <audio id="praiseAudio" preload="none" playsinline></audio>
+<!-- v4.4: پخش‌کنندهٔ کلیپ‌های صدای Sulafat (assets/tts/*.mp3) -->
+<audio id="ttsAudio" preload="auto" playsinline></audio>
 <!-- v3.9: ۴ افکت صوتی واقعی MP3 (سنتز اورجینال آفلاین) — روی آیفون حتی با سوییچ سایلنت هم شنیده می‌شوند -->
 <audio id="sfxBalloonPop" preload="auto" playsinline src="assets/sfx/balloon-pop.mp3"></audio>
 <audio id="sfxCatEat" preload="auto" playsinline src="assets/sfx/cat-eat.mp3"></audio>
@@ -10239,7 +10431,7 @@ body.no-scroll {
       dir: 'ltr',
       uiLang: 'fa',
       uiDir: 'rtl',
-      version: '4.3',
+      version: '4.4',
       songBase: 'assets/songs/',
       praiseBase: 'assets/praise/',
       praises: PRAISE,
@@ -10284,7 +10476,7 @@ body.no-scroll {
   function loadLangPack() {
     if (typeof fetch !== 'function' || !window.JSON) return;
     try {
-      fetch('./assets/packs/en/pack.json?v=4.3', { cache: 'no-store' }).then(function (res) {
+      fetch('./assets/packs/en/pack.json?v=4.4', { cache: 'no-store' }).then(function (res) {
         if (!res || !res.ok) return null;
         return res.json();
       }).then(function (p) {
@@ -12635,6 +12827,118 @@ body.no-scroll {
   /* ---------------------------------------------------------------- speech synthesis + studio audio hook */
   /* v3 hook: هر وقت فایل‌های assets/audio/<key>.mp3 اضافه شدند، فقط کلیدش را اینجا true کنید
      (یا از window.KidsEnglish.setStudioAudio(map) استفاده کنید). اگر فایل نبود، خودکار به speechSynthesis برمی‌گردد. */
+
+  /* ---------------------------------------------------------------- v4.4: Sulafat pre-generated clips
+     assets/tts/manifest.json = نگاشت «متن نرمال‌شده» ← فایل MP3 (assets/tts/<id>.mp3).
+     هر متنی که کلپ دارد از <audio id="ttsAudio"> پخش می‌شود (آهسته: playbackRate=0.72)؛
+     هر متنی که هنوز کلپ ندارد با احترام به Web Speech API برمی‌گردد. */
+  var TTS_CLIPS = { files: {}, loaded: false, promise: null };
+  var TtsClip = {
+    _token: 0,
+    unlocked: false,
+    lastError: '',
+    normalize: function (text) {
+      return String(text === null || typeof text === 'undefined' ? '' : text).replace(/\s+/g, ' ').trim();
+    },
+    load: function () {
+      if (TTS_CLIPS.promise) return TTS_CLIPS.promise;
+      if (typeof fetch !== 'function') return null;
+      try {
+        TTS_CLIPS.promise = fetch('assets/tts/manifest.json?v=4.4', { cache: 'no-store' })
+          .then(function (res) { return res && res.ok ? res.json() : null; })
+          .then(function (j) {
+            if (j && j.files && typeof j.files === 'object') {
+              TTS_CLIPS.files = j.files;
+              TTS_CLIPS.loaded = true;
+            }
+            return TTS_CLIPS.files;
+          })
+          .catch(function () { return TTS_CLIPS.files; });
+      } catch (e) { TTS_CLIPS.promise = null; }
+      return TTS_CLIPS.promise;
+    },
+    fileFor: function (text) {
+      if (!TTS_CLIPS.loaded) return '';
+      var key = this.normalize(text);
+      var f = TTS_CLIPS.files ? TTS_CLIPS.files[key] : '';
+      return (typeof f === 'string' && f) ? f : '';
+    },
+    el: function () { return document.getElementById('ttsAudio'); },
+    stop: function () {
+      this._token = (this._token || 0) + 1;
+      var a = this.el();
+      if (!a) return;
+      try { a.pause(); } catch (e) {}
+      try { a.currentTime = 0; } catch (e) {}
+    },
+    /* v4.4: باز کردن قفل <audio> روی iOS Safari با اولین لمس/کلیک کاربر (کلیپ کوتاه ساکت) */
+    unlock: function () {
+      if (this.unlocked) return;
+      var a = this.el();
+      if (!a) return;
+      this.unlocked = true;
+      try {
+        a.setAttribute('src', 'data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==');
+        var pr = a.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      } catch (e) {}
+    },
+    play: function (text, slow, opts) {
+      var file = this.fileFor(text);
+      if (!file) return false;
+      var a = this.el();
+      if (!a) return false;
+      var self = this;
+      var token = (this._token || 0) + 1;
+      this._token = token;
+      var onEnded = (opts && typeof opts.onEnded === 'function') ? opts.onEnded : null;
+      if (this._cleanup) { try { this._cleanup(); } catch (e0) {} this._cleanup = null; }
+      try { a.pause(); } catch (e) {}
+      try { a.setAttribute('src', file); } catch (e) {}
+      try { a.currentTime = 0; } catch (e) {}
+      try { a.playbackRate = slow ? 0.72 : 1; } catch (e) {}
+      var failed = false;
+      var finished = false;
+      var cleanup = function () {
+        self._cleanup = null;
+        try { a.removeEventListener('error', onErr); } catch (e) {}
+        try { a.removeEventListener('ended', onOk); } catch (e) {}
+      };
+      self._cleanup = cleanup;
+      var onErr = function () {
+        if (failed || finished || token !== self._token) return;
+        failed = true;
+        cleanup();
+        self.lastError = 'error';
+        if (!state.soundOn) return;
+        /* v4.4: اگر کلپ پخش نشد، همان یک بار به Web Speech API برمی‌گردد */
+        Speech.tts(text, slow, opts);
+      };
+      var onOk = function () {
+        if (finished || failed || token !== self._token) return;
+        finished = true;
+        cleanup();
+        if (onEnded) { try { onEnded(); } catch (e) {} }
+      };
+      try { a.addEventListener('error', onErr); } catch (e) {}
+      try { a.addEventListener('ended', onOk); } catch (e) {}
+      var pr;
+      try {
+        pr = a.play();
+      } catch (err0) {
+        cleanup();
+        return false;
+      }
+      if (pr && pr.catch) {
+        pr.catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          onErr();
+        });
+      }
+      return true;
+    }
+  };
+
   var STUDIO_AUDIO = {};
 
   var Speech = {
@@ -12712,6 +13016,12 @@ body.no-scroll {
       /* v3.2: شروع هر تلفظ/گفتار، آهنگ در حال پخش را پاک متوقف می‌کند */
       if (songState.playing) stopSong(true);
       if (typeof text === 'undefined' || text === null || text === '') { text = key; key = null; }
+      /* v4.4: اول کلپ ضبط‌شدهٔ Sulafat از assets/tts/manifest.json (اگر برای همین متن موجود باشد) */
+      if (TtsClip.fileFor(text)) {
+        this.cancelSafe();
+        this.cancelSlow();
+        if (TtsClip.play(text, !!slow, opts)) return true;
+      }
       if (typeof key === 'string' && this.studio && this.studio[key] === true) {
         var base = 'assets/audio/' + key;
         var src = (slow && this.studio[key + '-slow'] === true) ? (base + '-slow.mp3') : (base + '.mp3');
@@ -12760,8 +13070,14 @@ body.no-scroll {
     },
     tts: function (text, slow, opts) {
       if (!state.soundOn) return false;
+      /* v4.4: اگر کلپ صوتی جای خود را به Web Speech داد، پخش قبلی <audio> متوقف بماند */
+      TtsClip.stop();
+      var onDone = (opts && typeof opts.onEnded === 'function') ? opts.onEnded : null;
       var synth = window.speechSynthesis;
-      if (!synth || typeof window.SpeechSynthesisUtterance === 'undefined') return false;
+      if (!synth || typeof window.SpeechSynthesisUtterance === 'undefined') {
+        if (onDone) { try { setTimeout(onDone, 200); } catch (e) {} }
+        return false;
+      }
       var self = this;
       this.cancelSlow();
       var token = this._slowToken;
@@ -12772,7 +13088,9 @@ body.no-scroll {
         if (!slow) {
           var rate = (opts && typeof opts.rate === 'number') ? opts.rate : 0.94;
           var pitch = (opts && typeof opts.pitch === 'number') ? opts.pitch : 1.05;
-          this.speakSafe(synth, this.makeUtterance(str, rate, pitch));
+          var uFast = this.makeUtterance(str, rate, pitch);
+          if (onDone) { try { uFast.onend = function () { try { onDone(); } catch (e) {} }; } catch (e) {} }
+          this.speakSafe(synth, uFast);
           this.lastSpoken = str;
           return true;
         }
@@ -12780,7 +13098,9 @@ body.no-scroll {
         if (words.length > 1) {
           /* عبارت/جمله: مکث واضح بین کلمه‌ها */
           var slowText = words.join(' ... ');
-          this.speakSafe(synth, this.makeUtterance(slowText, 0.42, 0.96));
+          var uSlow = this.makeUtterance(slowText, 0.42, 0.96);
+          if (onDone) { try { uSlow.onend = function () { try { onDone(); } catch (e) {} }; } catch (e) {} }
+          this.speakSafe(synth, uSlow);
           this.lastSpoken = slowText;
           return true;
         }
@@ -12810,14 +13130,23 @@ body.no-scroll {
     if (!item) return false;
     /* v4.2: سطح ۴ — اول سؤال، کمی بعد جواب؛ گفتگوی دوخطی طبیعی */
     if (state.level === 4 && item.q4 && item.a4) {
-      Speech.speak(speechKey(item) + '-q', item.q4, !!slow);
       var keyId = item.id;
-      setTimeout(function () {
+      var playAnswer = function () {
         var again = itemById(keyId);
         if (again && again === item && state.level === 4 && !say.recording) {
           Speech.speak(speechKey(item) + '-a', item.a4, !!slow);
         }
-      }, slow ? 2500 : 1750);
+      };
+      /* v4.4: اگر کلپ Sulafat برای سؤال هست، جواب درست بعد از پایان خودِ سؤال پخش می‌شود
+         (نه با قطع نیمه‌کارهٔ سؤال)؛ در حالت TTS قبلی همان زمان‌بندی ۱٫۷۵ ثانیه حفظ شده است. */
+      if (TtsClip.fileFor(item.q4)) {
+        Speech.speak(speechKey(item) + '-q', item.q4, !!slow, {
+          onEnded: function () { setTimeout(playAnswer, slow ? 500 : 250); }
+        });
+        return true;
+      }
+      Speech.speak(speechKey(item) + '-q', item.q4, !!slow);
+      setTimeout(playAnswer, slow ? 2500 : 1750);
       return true;
     }
     return Speech.speak(speechKey(item), levelText(item), !!slow);
@@ -16386,6 +16715,23 @@ body.no-scroll {
   /* ---------------------------------------------------------------- parent dashboard */
   /* v4.2: آمار دقیق هر سطح (زنده از نقشه‌های همان سطح: practicedByLevel / gamesByLevel / exploreByLevel + مشترک‌ها) */
   var pdLevelUi = { tab: 0 };
+  /* v4.4: مسیریابی زیرصفحه‌های منوی ۴ دکمه‌ای والدین (hub / progress / backup / about) */
+  var pdViewUi = { view: 'hub' };
+  function showPdView(view) {
+    var v = (view === 'progress' || view === 'backup' || view === 'about') ? view : 'hub';
+    pdViewUi.view = v;
+    var hub = document.getElementById('pdHub');
+    if (hub) hub.classList.toggle('hidden', v !== 'hub');
+    var map = { progress: 'pdViewProgress', backup: 'pdViewBackup', about: 'pdViewAbout' };
+    Object.keys(map).forEach(function (k) {
+      var el = document.getElementById(map[k]);
+      if (el) el.classList.toggle('hidden', v !== k);
+    });
+    var sheet = document.getElementById('parentSheet');
+    if (sheet) { try { sheet.scrollTop = 0; } catch (e) {} }
+    if (v === 'progress') renderParent();
+    if (v === 'about') { renderSoundToggle(); renderUnlockToggle(); renderReviewCard(); renderChildCard(false); }
+  }
 
   /* v4.3: شمار نقاشی‌های کامل‌شدهٔ یکتا در سطح فعال (هم دنیاهای همان سطح) */
   function coloringDoneCount(lk) {
@@ -16589,6 +16935,9 @@ body.no-scroll {
     if (bb) bb.classList.add('hidden');
     var rb = document.getElementById('restoreBox');
     if (rb) rb.classList.add('hidden');
+    var rpm = document.getElementById('restorePurchaseMsg');
+    if (rpm) { rpm.className = 'backup-msg'; rpm.textContent = ''; }
+    showPdView('hub');
     openOverlay('parentOverlay');
   }
 
@@ -16798,7 +17147,7 @@ body.no-scroll {
     return {
       app: 'englisino',
       kind: 'progress-backup',
-      version: '4.3',
+      version: '4.4',
       exportedAt: new Date().toISOString(),
       state: JSON.parse(JSON.stringify(state))
     };
@@ -16829,10 +17178,10 @@ body.no-scroll {
     var obj;
     try { obj = JSON.parse(jsonStr); } catch (e2) { return { ok: false, error: 'محتوای پشتیبان JSON معتبر نیست؛ فایل یا کد خراب است.' }; }
     if (!obj || typeof obj !== 'object') return { ok: false, error: 'ساختار فایل پشتیبان معتبر نیست.' };
-    if (obj.app && obj.app !== 'englisino') return { ok: false, error: 'این فایل مربوط به انگلیسینو نیست.' };
+    if (obj.app && obj.app !== 'englisino') return { ok: false, error: 'این فایل مربوط به زبونک آموز نیست.' };
     var src = (obj.state && typeof obj.state === 'object') ? obj.state : obj;
     if (!src || typeof src !== 'object' || typeof src.stars !== 'number' || !isFinite(src.stars) || src.stars < 0) {
-      return { ok: false, error: 'این فایل، پیشرفت انگلیسینو نیست یا اطلاعات لازم (ستاره‌ها) را ندارد.' };
+      return { ok: false, error: 'این فایل، پیشرفت زبونک آموز نیست یا اطلاعات لازم (ستاره‌ها) را ندارد.' };
     }
     var st = defaultState();
     applyStateFields(st, src);
@@ -17453,6 +17802,13 @@ body.no-scroll {
       Sfx.tap();
       closeOverlay('parentOverlay');
     });
+    /* v4.4: منوی ۴ دکمه‌ای والدین + دکمه‌های بازگشت به منو */
+    document.getElementById('pdHubProgress').addEventListener('click', function () { Sfx.tap(); showPdView('progress'); });
+    document.getElementById('pdHubBackup').addEventListener('click', function () { Sfx.tap(); showPdView('backup'); });
+    document.getElementById('pdHubAbout').addEventListener('click', function () { Sfx.tap(); showPdView('about'); });
+    document.getElementById('pdProgressBack').addEventListener('click', function () { Sfx.tap(); showPdView('hub'); });
+    document.getElementById('pdBackupBack').addEventListener('click', function () { Sfx.tap(); showPdView('hub'); });
+    document.getElementById('pdAboutBack').addEventListener('click', function () { Sfx.tap(); showPdView('hub'); });
     document.getElementById('pdUnlockAll').addEventListener('click', function () {
       state.unlockAll = !state.unlockAll;
       state.unlockManual = true; /* v2.2: انتخاب دستی والدین ماندگار است و مهاجرت خودکار آن را بازنویسی نمی‌کند */
@@ -17475,7 +17831,7 @@ body.no-scroll {
       state.soundOn = !state.soundOn;
       saveState();
       renderSoundToggle();
-      if (state.soundOn) Sfx.pop(); else { stopSong(true); stopPraiseAudio(); }
+      if (state.soundOn) Sfx.pop(); else { stopSong(true); stopPraiseAudio(); TtsClip.stop(); }
     });
     document.getElementById('pdReviewBtn').addEventListener('click', openBazaarReview);
     document.getElementById('pdReviewLater').addEventListener('click', dismissBazaarReview);
@@ -17522,7 +17878,7 @@ body.no-scroll {
         try { bridge.shareBackup(code, 'englisino-backup.engl'); return; } catch (e0) {}
       }
       if (navigator.share) {
-        try { navigator.share({ title: 'پشتیبان پیشرفت انگلیسینو', text: code }).catch(function () {}); } catch (e) {}
+        try { navigator.share({ title: 'پشتیبان پیشرفت زبونک آموز', text: code }).catch(function () {}); } catch (e) {}
       }
     });
     document.getElementById('backupDownloadBtn').addEventListener('click', function () { Sfx.tap(); downloadBackupFile(); });
@@ -17574,15 +17930,15 @@ body.no-scroll {
     /* v3.1: این‌ها فقط AudioContext را بی‌صدا resume می‌کنند (Sfx.resume) — نه زنگ ۳ نُتی Sfx.unlock */
     ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (evt) {
       try {
-        document.addEventListener(evt, function () { Sfx.resume(); }, { passive: true, capture: true });
+        document.addEventListener(evt, function () { Sfx.resume(); TtsClip.unlock(); }, { passive: true, capture: true });
       } catch (e) {
-        document.addEventListener(evt, function () { Sfx.resume(); }, true);
+        document.addEventListener(evt, function () { Sfx.resume(); TtsClip.unlock(); }, true);
       }
     });
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) Sfx.resume();
     });
-    window.addEventListener('pagehide', function () { stopSong(false); stopPraiseAudio(); });
+    window.addEventListener('pagehide', function () { stopSong(false); stopPraiseAudio(); TtsClip.stop(); });
 
     /* v3.3: پایان طبیعی کلیپ تشویق */
     var praiseAudioNode = praiseEl();
@@ -17597,6 +17953,7 @@ body.no-scroll {
   function init() {
     state = loadState();
     Speech.init();
+    TtsClip.load();
     Confetti.init();
     bindEvents();
     renderLevelPills();
@@ -17987,7 +18344,34 @@ body.no-scroll {
         return STICKERS.map(function (s) { return { id: s.id, layer: s.layer, price: s.price || 0, need: s.need || 0 }; });
       },
       getColorCount: function () { return coloringDoneCount(); },
-      confettiActive: function () { return Confetti.parts.length > 0; }
+      confettiActive: function () { return Confetti.parts.length > 0; },
+      /* v4.4: قلاب‌های تست صدای Sulafat و منوی والدین */
+      getTts: function () {
+        var a = document.getElementById('ttsAudio');
+        return {
+          loaded: TTS_CLIPS.loaded, manifestCount: TTS_CLIPS.files ? Object.keys(TTS_CLIPS.files).length : 0,
+          files: TTS_CLIPS.files, lastError: TtsClip.lastError || '', unlocked: !!TtsClip.unlocked,
+          element: {
+            src: a ? (a.getAttribute('src') || '') : '', paused: a ? a.paused : true,
+            currentTime: a ? a.currentTime : 0, playbackRate: a ? a.playbackRate : 1,
+            error: a && a.error ? a.error.code : null
+          }
+        };
+      },
+      ttsFileFor: function (text) { return TtsClip.fileFor(text); },
+      getPdView: function () {
+        var hub = document.getElementById('pdHub');
+        var pg = document.getElementById('pdViewProgress');
+        var bk = document.getElementById('pdViewBackup');
+        var ab = document.getElementById('pdViewAbout');
+        return {
+          view: pdViewUi.view, hub: !!(hub && !hub.classList.contains('hidden')),
+          progress: !!(pg && !pg.classList.contains('hidden')),
+          backup: !!(bk && !bk.classList.contains('hidden')),
+          about: !!(ab && !ab.classList.contains('hidden')),
+          scrollTop: document.getElementById('parentSheet') ? document.getElementById('parentSheet').scrollTop : 0
+        };
+      }
     };
   }
 
