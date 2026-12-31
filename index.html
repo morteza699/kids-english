@@ -6500,6 +6500,286 @@ body.no-scroll {
   60% { -webkit-transform: translateY(0) scale(0.98, 1.03); transform: translateY(0) scale(0.98, 1.03); }
 }
 
+
+/* ------------------------------------------------ v4.0: Star Shop + mascot dress-up + garden themes */
+.quick-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 7px;
+  margin: 0 0 11px;
+}
+.quick-row > * {
+  margin: 0;
+  min-width: 0;
+}
+.quick-row .mini-card {
+  padding: 7px 7px;
+  min-height: 68px;
+}
+.quick-row .mini-card .mini-ico {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  margin-left: 5px;
+  border-radius: 11px;
+}
+.quick-row .mini-card b {
+  font-size: 12.5px;
+  white-space: normal;
+}
+.quick-row .mini-card .mini-en {
+  font-size: 11.5px;
+  white-space: normal;
+}
+.quick-row .mini-card .mini-sub {
+  font-size: 9.5px;
+  white-space: normal;
+}
+.shop-mini .mini-ico { background: #FFF0CC; }
+.mascot-acc-slot { pointer-events: none; }
+.mode-pill .opt-age {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #FFF3D6;
+  border: 1px solid #F0C36A;
+  color: #8A5A16;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.6;
+}
+.color-tabs { grid-template-columns: repeat(3, 1fr); }
+.color-tab { position: relative; }
+.color-tab.locked { opacity: 0.74; }
+.color-tab .ct-lock {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 8px;
+  font-weight: 900;
+  color: #8A5A16;
+  background: #FFF0CC;
+  border: 1px solid #F0C36A;
+  border-radius: 999px;
+  padding: 0 5px;
+  line-height: 1.7;
+}
+.shop-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 7px;
+  margin-bottom: 10px;
+}
+.shop-tab {
+  min-height: 48px;
+  padding: 5px 4px;
+  border-radius: 16px;
+  background: #fff;
+  border: 2px solid #F0E2CC;
+  box-shadow: 0 3px 0 #EBD9C2;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #7D6853;
+  text-align: center;
+  line-height: 1.3;
+}
+.shop-tab .en-sub {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 700;
+  margin-top: 1px;
+  color: inherit;
+  opacity: 0.86;
+}
+.shop-tab.active {
+  background: linear-gradient(180deg, #FFE99A, #FFC94D);
+  border-color: #FFC94D;
+  box-shadow: 0 3px 0 #DB8F14;
+  color: #6B3E08;
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 9px;
+  max-width: 640px;
+  margin: 0 auto 10px;
+}
+.shop-item {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  text-align: center;
+  background: #fff;
+  border-radius: 20px;
+  padding: 9px 7px 10px;
+  box-shadow: 0 4px 0 var(--line), 0 8px 16px rgba(120, 85, 40, 0.07);
+  border: 2px solid #FFF3DF;
+}
+.shop-item.owned { border-color: #BFE8D0; background: #F7FFFB; }
+.shop-item.active-item { border-color: #FFC94D; background: #FFFBEA; }
+.shop-item .si-art {
+  width: 74px;
+  height: 74px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #FFF6E3;
+  margin-bottom: 5px;
+  overflow: hidden;
+}
+.shop-item .si-art svg { width: 68px; height: 68px; display: block; }
+.shop-item .si-art.sticker-art svg { width: 58px; height: 58px; }
+.shop-item .si-art.drawing-art svg { width: 68px; height: 66px; }
+.shop-item .si-art .theme-swatch { width: 66px; height: 58px; }
+.shop-item b.si-name { font-size: 11.5px; font-weight: 900; color: #5B4837; line-height: 1.4; }
+.shop-item .si-en { display: block; font-size: 9px; font-weight: 700; color: #8B7561; margin-bottom: 5px; }
+.shop-badge {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 900;
+  background: #E8F8EF;
+  color: #1B7A4B;
+  border: 1px solid #BFE8D0;
+}
+.shop-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 5px 6px;
+  border-radius: 14px;
+  border: none;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(180deg, #FFB24D, #F09519);
+  box-shadow: 0 3px 0 #C77A0E;
+  line-height: 1.25;
+}
+.shop-btn:active { -webkit-transform: translateY(3px); transform: translateY(3px); box-shadow: 0 0 0 #C77A0E; }
+.shop-btn .en-sub { display: block; font-size: 8.5px; font-weight: 700; color: #fff; opacity: 0.92; }
+.shop-btn.equipped { background: linear-gradient(180deg, #7FE3AB, #3DBB78); box-shadow: 0 3px 0 #27915A; }
+.shop-btn.unequip { background: linear-gradient(180deg, #D9D2FF, #A78BFA); box-shadow: 0 3px 0 #7C63D4; }
+.shop-btn.go { background: linear-gradient(180deg, #8AD3FF, #3AA7EE); box-shadow: 0 3px 0 #2287C8; }
+.shop-note {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.8;
+  color: var(--muted);
+  text-align: center;
+  max-width: 520px;
+  margin: 4px auto 0;
+}
+.theme-swatch {
+  width: 74px;
+  height: 66px;
+  border-radius: 16px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(60, 40, 10, 0.18);
+  overflow: hidden;
+  position: relative;
+}
+.theme-swatch.theme-sunny { background: linear-gradient(#BFE9FF 0%, #EAF8FF 55%, #7BD9A9 56%, #4FBE87 100%); }
+.theme-swatch.theme-night { background: linear-gradient(#0B1D4A 0%, #233E7A 55%, #1F5B4E 56%, #164A3C 100%); }
+.theme-swatch.theme-beach { background: linear-gradient(#7FD4FF 0%, #FFF0BE 52%, #3FB7E8 53%, #1C8FC7 100%); }
+.theme-swatch.theme-snow { background: linear-gradient(#D9ECFF 0%, #FFFFFF 55%, #EAF4FF 56%, #C9E0F5 100%); }
+.theme-swatch.theme-spring { background: linear-gradient(#CDEEFF 0%, #FFE9F1 55%, #8BE0AE 56%, #5ACB8B 100%); }
+.garden-theme-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.garden-theme-layer svg { width: 100%; height: 100%; display: block; }
+.garden-layer { z-index: 2; }
+#gardenScene.theme-night { background: #0B1D4A; }
+#gardenScene.theme-beach { background: #7FD4FF; }
+#gardenScene.theme-snow { background: #E6F2FF; }
+#gardenScene.theme-spring { background: #D8F3FF; }
+#gardenScene.theme-night .garden-bg-sun { opacity: 0.1; }
+.backup-steps {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+}
+.backup-steps li {
+  position: relative;
+  margin: 0 0 7px;
+  padding: 8px 42px 8px 10px;
+  border-radius: 16px;
+  background: #FFF9EC;
+  border: 2px solid #F3DFC0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.85;
+  color: #6B5540;
+}
+.backup-steps li b.step-num {
+  position: absolute;
+  right: 9px;
+  top: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFC94D;
+  color: #6B3E08;
+  font-size: 12px;
+  font-weight: 900;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  box-shadow: 0 2px 0 #DB8F14;
+}
+.backup-steps li b { color: #7A4A16; }
+.pd-restore-purchase { margin-top: 6px; }
+.pd-restore-purchase .candy-btn { width: 100%; }
+@media (min-width: 760px) {
+  .quick-row { grid-template-columns: repeat(3, 1fr); max-width: 760px; margin-left: auto; margin-right: auto; grid-gap: 12px; }
+  .quick-row .mini-card { padding: 10px 14px; min-height: 84px; }
+  .quick-row .mini-card .mini-ico { width: 46px; height: 46px; font-size: 24px; margin-left: 8px; border-radius: 14px; }
+  .quick-row .mini-card b { font-size: 15px; }
+  .quick-row .mini-card .mini-en { font-size: 13px; }
+  .quick-row .mini-card .mini-sub { font-size: 11px; }
+  .color-tabs { grid-template-columns: repeat(6, 1fr); }
+  .shop-tabs { grid-template-columns: repeat(4, 1fr); max-width: 760px; margin-left: auto; margin-right: auto; grid-gap: 10px; }
+  .shop-tab { min-height: 56px; font-size: 13px; }
+  .shop-tab .en-sub { font-size: 9.5px; }
+  .shop-grid { grid-template-columns: repeat(3, 1fr); grid-gap: 12px; }
+  .shop-item { padding: 12px 10px 12px; }
+  .shop-item .si-art { width: 86px; height: 86px; }
+  .shop-item .si-art svg { width: 78px; height: 78px; }
+  .shop-item b.si-name { font-size: 13px; }
+  .shop-item .si-en { font-size: 10px; }
+}
+@media (min-width: 1000px) {
+  .shop-grid { grid-template-columns: repeat(4, 1fr); max-width: 920px; }
+}
+
 /* ------------------------------------------------ reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -6688,6 +6968,181 @@ body.no-scroll {
     <symbol id="st-swing" viewBox="0 0 100 100">
       <use href="#art-swing"></use>
     </symbol>
+    <!-- v4.0: 6 mascot accessories + 12 shop garden stickers (100% handmade, offline) -->
+    <symbol id="acc-crown" viewBox="0 0 140 150">
+      <path d="M42 28 L46 6 L58 20 L70 2 L82 20 L94 6 L98 28 Z" fill="#FFD24D" stroke="#E0A11B" stroke-width="3" stroke-linejoin="round"></path>
+      <rect x="42" y="26" width="56" height="10" rx="5" fill="#FFB93E" stroke="#E0A11B" stroke-width="2.5"></rect>
+      <circle cx="70" cy="31" r="3.6" fill="#FF6B7A"></circle>
+      <circle cx="52" cy="31" r="2.8" fill="#5BB8FF"></circle>
+      <circle cx="88" cy="31" r="2.8" fill="#5ED6A0"></circle>
+      <circle cx="70" cy="4" r="3.6" fill="#FF6B7A"></circle>
+      <circle cx="46" cy="8" r="2.8" fill="#5BB8FF"></circle>
+      <circle cx="94" cy="8" r="2.8" fill="#5ED6A0"></circle>
+    </symbol>
+    <symbol id="acc-sunglasses" viewBox="0 0 140 150">
+      <rect x="40" y="53" width="26" height="19" rx="8" fill="#2D3436"></rect>
+      <rect x="74" y="53" width="26" height="19" rx="8" fill="#2D3436"></rect>
+      <path d="M66 60 Q70 57 74 60" fill="none" stroke="#2D3436" stroke-width="4" stroke-linecap="round"></path>
+      <path d="M40 58 L32 54 M100 58 L108 54" fill="none" stroke="#2D3436" stroke-width="4" stroke-linecap="round"></path>
+      <path d="M45 57 Q48 55 51 57" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.6"></path>
+      <path d="M79 57 Q82 55 85 57" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.6"></path>
+    </symbol>
+    <symbol id="acc-partyhat" viewBox="0 0 140 150">
+      <path d="M70 0 L48 30 H92 Z" fill="#FF7B8A"></path>
+      <path d="M70 0 L58 15 H82 Z" fill="#FFD24D"></path>
+      <path d="M52 22 H88" fill="none" stroke="#5BB8FF" stroke-width="5" stroke-linecap="round"></path>
+      <ellipse cx="70" cy="31" rx="24" ry="4" fill="#E45A6C"></ellipse>
+      <circle cx="70" cy="3" r="4.6" fill="#FFF3B0" stroke="#FFC94D" stroke-width="2"></circle>
+    </symbol>
+    <symbol id="acc-bow" viewBox="0 0 140 150">
+      <ellipse cx="100" cy="26" rx="14" ry="10" fill="#FF7B8A" transform="rotate(-18 100 26)"></ellipse>
+      <ellipse cx="124" cy="22" rx="14" ry="10" fill="#FF7B8A" transform="rotate(18 124 22)"></ellipse>
+      <circle cx="112" cy="24" r="6" fill="#E45A6C"></circle>
+      <circle cx="112" cy="24" r="2.4" fill="#FFD24D"></circle>
+    </symbol>
+    <symbol id="acc-headphones" viewBox="0 0 140 150">
+      <path d="M30 66 Q30 6 70 6 Q110 6 110 66" fill="none" stroke="#5BB8FF" stroke-width="8" stroke-linecap="round"></path>
+      <rect x="20" y="54" width="18" height="30" rx="9" fill="#3AA7EE"></rect>
+      <rect x="102" y="54" width="18" height="30" rx="9" fill="#3AA7EE"></rect>
+      <rect x="23" y="58" width="12" height="22" rx="6" fill="#8AD3FF"></rect>
+      <rect x="105" y="58" width="12" height="22" rx="6" fill="#8AD3FF"></rect>
+    </symbol>
+    <symbol id="acc-cape" viewBox="0 0 140 150">
+      <path d="M40 94 Q70 106 100 94 L116 132 Q70 124 24 132 Z" fill="#E5484D" stroke="#B4282D" stroke-width="3" stroke-linejoin="round"></path>
+      <path d="M70 102 L73 110 L81 110 L75 115 L77 123 L70 118 L63 123 L65 115 L59 110 L67 110 Z" fill="#FFD24D"></path>
+    </symbol>
+    <symbol id="st-unicorn" viewBox="0 0 100 100">
+      <path d="M31 38 Q18 50 25 68 Q14 78 26 88 Q38 80 35 62 Z" fill="#C9B4FF"></path>
+      <polygon points="50,34 56,8 63,34" fill="#FFD24D"></polygon>
+      <polygon points="32,42 36,22 47,36" fill="#FFF7F0" stroke="#E8D9EC" stroke-width="2"></polygon>
+      <ellipse cx="48" cy="58" rx="25" ry="23" fill="#FFF7F0" stroke="#E8D9EC" stroke-width="2"></ellipse>
+      <ellipse cx="66" cy="67" rx="14" ry="12" fill="#FFE3EE"></ellipse>
+      <circle cx="54" cy="55" r="3.4" fill="#4A3B66"></circle>
+      <circle cx="55.2" cy="53.8" r="1.2" fill="#FFFFFF"></circle>
+      <circle cx="72" cy="68" r="1.8" fill="#E09AB4"></circle>
+      <ellipse cx="43" cy="67" rx="5" ry="3" fill="#FFB7D0" opacity="0.7"></ellipse>
+      <path d="M78 26 l2 4.5 4.8 0.5 -3.5 3.3 0.9 4.7 -4.2 -2.4 -4.2 2.4 0.9 -4.7 -3.5 -3.3 4.8 -0.5z" fill="#FFD24D"></path>
+      <circle cx="22" cy="24" r="2.5" fill="#FFD24D"></circle>
+      <circle cx="86" cy="44" r="2" fill="#FFD24D"></circle>
+    </symbol>
+    <symbol id="st-castle" viewBox="0 0 100 100">
+      <rect x="22" y="50" width="56" height="38" rx="4" fill="#C9B4FF"></rect>
+      <rect x="18" y="32" width="20" height="56" rx="3" fill="#A78BFA"></rect>
+      <rect x="62" y="32" width="20" height="56" rx="3" fill="#A78BFA"></rect>
+      <rect x="20" y="26" width="6" height="10" fill="#A78BFA"></rect>
+      <rect x="30" y="26" width="6" height="10" fill="#A78BFA"></rect>
+      <rect x="64" y="26" width="6" height="10" fill="#A78BFA"></rect>
+      <rect x="74" y="26" width="6" height="10" fill="#A78BFA"></rect>
+      <rect x="38" y="44" width="24" height="44" rx="3" fill="#C9B4FF"></rect>
+      <path d="M44 88 V72 Q50 64 56 72 V88 Z" fill="#6B4EAA"></path>
+      <circle cx="28" cy="48" r="4" fill="#FFE074"></circle>
+      <circle cx="72" cy="48" r="4" fill="#FFE074"></circle>
+      <path d="M28 26 V12" fill="none" stroke="#8B7561" stroke-width="2.5" stroke-linecap="round"></path>
+      <polygon points="28,12 44,17 28,22" fill="#FF7B8A"></polygon>
+    </symbol>
+    <symbol id="st-hotair" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="38" rx="26" ry="30" fill="#FF8FA3"></ellipse>
+      <path d="M50 8 Q62 38 50 68 Q38 38 50 8 Z" fill="#FFD24D" opacity="0.9"></path>
+      <path d="M25 44 Q50 54 75 44" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.8"></path>
+      <path d="M42 65 L40 78 M58 65 L60 78" fill="none" stroke="#8B7561" stroke-width="2.5" stroke-linecap="round"></path>
+      <rect x="40" y="76" width="20" height="14" rx="4" fill="#C98A4B"></rect>
+      <path d="M40 80 H60" fill="none" stroke="#A7723B" stroke-width="2"></path>
+      <ellipse cx="40" cy="28" rx="5" ry="8" fill="#FFFFFF" opacity="0.45" transform="rotate(22 40 28)"></ellipse>
+    </symbol>
+    <symbol id="st-penguin" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="54" rx="24" ry="30" fill="#3E4A66"></ellipse>
+      <ellipse cx="26" cy="58" rx="7" ry="16" fill="#3E4A66" transform="rotate(18 26 58)"></ellipse>
+      <ellipse cx="74" cy="58" rx="7" ry="16" fill="#3E4A66" transform="rotate(-18 74 58)"></ellipse>
+      <ellipse cx="50" cy="62" rx="15" ry="21" fill="#FFFFFF"></ellipse>
+      <circle cx="42" cy="40" r="6" fill="#FFFFFF"></circle>
+      <circle cx="58" cy="40" r="6" fill="#FFFFFF"></circle>
+      <circle cx="43" cy="41" r="2.6" fill="#2D3436"></circle>
+      <circle cx="57" cy="41" r="2.6" fill="#2D3436"></circle>
+      <polygon points="46,47 54,47 50,54" fill="#FFB84D"></polygon>
+      <ellipse cx="38" cy="84" rx="9" ry="5" fill="#FFB84D"></ellipse>
+      <ellipse cx="62" cy="84" rx="9" ry="5" fill="#FFB84D"></ellipse>
+      <ellipse cx="34" cy="48" rx="4" ry="2.5" fill="#FF8FA3" opacity="0.6"></ellipse>
+      <ellipse cx="66" cy="48" rx="4" ry="2.5" fill="#FF8FA3" opacity="0.6"></ellipse>
+    </symbol>
+    <symbol id="st-firetruck" viewBox="0 0 100 100">
+      <rect x="10" y="48" width="56" height="28" rx="6" fill="#E5484D"></rect>
+      <path d="M62 52 H72 L84 64 V76 H62 Z" fill="#E5484D"></path>
+      <path d="M67 56 H73 L80 64 H67 Z" fill="#BFE9FF"></path>
+      <rect x="18" y="36" width="42" height="5" rx="2.5" fill="#E7ECF5"></rect>
+      <rect x="18" y="43" width="36" height="4" rx="2" fill="#C9D3E2"></rect>
+      <circle cx="26" cy="78" r="11" fill="#3E2C1D"></circle>
+      <circle cx="26" cy="78" r="4.5" fill="#C9CFD8"></circle>
+      <circle cx="72" cy="78" r="11" fill="#3E2C1D"></circle>
+      <circle cx="72" cy="78" r="4.5" fill="#C9CFD8"></circle>
+      <circle cx="68" cy="40" r="5" fill="#5BB8FF"></circle>
+      <rect x="14" y="54" width="6" height="14" rx="3" fill="#FFD24D"></rect>
+    </symbol>
+    <symbol id="st-fruittree" viewBox="0 0 100 100">
+      <rect x="45" y="60" width="10" height="28" rx="4" fill="#B98A5E"></rect>
+      <circle cx="50" cy="38" r="24" fill="#5ED6A0"></circle>
+      <circle cx="29" cy="50" r="16" fill="#5ED6A0"></circle>
+      <circle cx="71" cy="50" r="16" fill="#5ED6A0"></circle>
+      <circle cx="36" cy="40" r="5" fill="#FF6B7A"></circle>
+      <circle cx="61" cy="34" r="5" fill="#FF6B7A"></circle>
+      <circle cx="54" cy="54" r="5" fill="#FFD24D"></circle>
+      <circle cx="74" cy="52" r="4.5" fill="#FF6B7A"></circle>
+      <circle cx="27" cy="56" r="4.5" fill="#FFD24D"></circle>
+    </symbol>
+    <symbol id="st-boat" viewBox="0 0 100 100">
+      <path d="M14 62 H86 L74 84 H26 Z" fill="#E5484D"></path>
+      <path d="M18 62 H82 L78 70 H22 Z" fill="#FFFFFF" opacity="0.9"></path>
+      <path d="M50 16 V62" fill="none" stroke="#B98A5E" stroke-width="3" stroke-linecap="round"></path>
+      <polygon points="50,18 50,58 24,58" fill="#FFFFFF"></polygon>
+      <polygon points="53,24 53,58 78,58" fill="#FFD24D"></polygon>
+      <polygon points="50,18 62,22 50,26" fill="#FF7B8A"></polygon>
+      <path d="M8 90 Q18 84 28 90 T48 90 T68 90 T88 90 T98 90" fill="none" stroke="#5BB8FF" stroke-width="3.5" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="st-dino" viewBox="0 0 100 100">
+      <path d="M26 66 Q8 66 10 82 Q22 80 30 74 Z" fill="#5ED6A0"></path>
+      <ellipse cx="46" cy="64" rx="24" ry="16" fill="#5ED6A0"></ellipse>
+      <circle cx="66" cy="40" r="15" fill="#5ED6A0"></circle>
+      <path d="M34 50 l5 -10 5 10 Z M44 48 l5 -9 5 9 Z M54 50 l4 -8 4 8 Z" fill="#2FA46B"></path>
+      <rect x="36" y="74" width="9" height="14" rx="4" fill="#4CC48E"></rect>
+      <rect x="52" y="74" width="9" height="14" rx="4" fill="#4CC48E"></rect>
+      <circle cx="72" cy="37" r="3.4" fill="#2D3436"></circle>
+      <circle cx="73" cy="36" r="1.2" fill="#FFFFFF"></circle>
+      <path d="M74 46 Q78 49 82 45" fill="none" stroke="#2FA46B" stroke-width="2.2" stroke-linecap="round"></path>
+      <circle cx="54" cy="62" r="2.5" fill="#4CC48E"></circle>
+      <circle cx="40" cy="66" r="2.5" fill="#4CC48E"></circle>
+    </symbol>
+    <symbol id="st-tent" viewBox="0 0 100 100">
+      <polygon points="50,20 14,80 86,80" fill="#FFB84D"></polygon>
+      <polygon points="50,42 36,80 64,80" fill="#C77A0E"></polygon>
+      <path d="M50 20 L50 8" fill="none" stroke="#8B7561" stroke-width="2.5" stroke-linecap="round"></path>
+      <polygon points="50,8 64,12 50,16" fill="#FF6B7A"></polygon>
+      <path d="M26 66 L38 54 M74 66 L62 54" fill="none" stroke="#FFE7B8" stroke-width="2.5" stroke-linecap="round"></path>
+      <rect x="10" y="80" width="80" height="5" rx="2.5" fill="#5ED6A0"></rect>
+    </symbol>
+    <symbol id="st-nightrainbow" viewBox="0 0 100 100">
+      <path d="M12 74 A 38 38 0 0 1 88 74" fill="none" stroke="#FF8FA3" stroke-width="7" stroke-linecap="round"></path>
+      <path d="M23 74 A 27 27 0 0 1 77 74" fill="none" stroke="#FFD24D" stroke-width="7" stroke-linecap="round"></path>
+      <path d="M34 74 A 16 16 0 0 1 66 74" fill="none" stroke="#5BB8FF" stroke-width="7" stroke-linecap="round"></path>
+      <path d="M45 74 A 5 5 0 0 1 55 74" fill="none" stroke="#C9B4FF" stroke-width="7" stroke-linecap="round"></path>
+      <circle cx="20" cy="24" r="2.4" fill="#FFE074"></circle>
+      <circle cx="78" cy="18" r="2" fill="#FFE074"></circle>
+      <circle cx="52" cy="10" r="2.2" fill="#FFE074"></circle>
+      <path d="M70 30 A 9 9 0 1 0 80 42 A 7 7 0 0 1 70 30 Z" fill="#FFF3B0"></path>
+    </symbol>
+    <symbol id="st-magichat" viewBox="0 0 100 100">
+      <polygon points="50,6 22,70 78,70" fill="#5B4A85"></polygon>
+      <ellipse cx="50" cy="72" rx="34" ry="10" fill="#4A3B66"></ellipse>
+      <path d="M30 58 Q50 68 70 58 L74 68 Q50 78 26 68 Z" fill="#FFC94D"></path>
+      <path d="M50 12 l2.4 5.4 5.8 0.6 -4.3 4 1.1 5.7 -5 -2.8 -5 2.8 1.1 -5.7 -4.3 -4 5.8 -0.6z" fill="#FFE074"></path>
+      <circle cx="34" cy="44" r="2.2" fill="#FFE074"></circle>
+      <circle cx="66" cy="40" r="2.2" fill="#FFE074"></circle>
+      <circle cx="50" cy="34" r="2" fill="#FFFFFF"></circle>
+    </symbol>
+    <symbol id="st-heartballoon" viewBox="0 0 100 100">
+      <path d="M50 78 C20 58 22 30 40 30 C48 30 50 38 50 42 C50 38 52 30 60 30 C78 30 80 58 50 78 Z" fill="#FF6B7A"></path>
+      <ellipse cx="38" cy="40" rx="7" ry="4" fill="#FFFFFF" opacity="0.5" transform="rotate(-25 38 40)"></ellipse>
+      <path d="M50 78 L45 86 L55 86 Z" fill="#D95063"></path>
+      <path d="M50 86 Q44 92 52 97" fill="none" stroke="#8B7561" stroke-width="2.4" stroke-linecap="round"></path>
+    </symbol>
   </defs>
 </svg>
 
@@ -6699,7 +7154,7 @@ body.no-scroll {
       <header class="home-top">
         <div class="brand">
           <div class="brand-badge" aria-hidden="true">
-            <svg viewBox="0 0 140 150"><use href="#mascot"></use></svg>
+            <svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg>
           </div>
           <div>
             <h1>انگلیسینو</h1>
@@ -6816,7 +7271,10 @@ body.no-scroll {
           </g>
           <!-- mascot -->
           <g class="mascot-bob">
-            <use href="#mascot" x="138" y="60" width="124" height="133"></use>
+            <g transform="translate(138 60) scale(0.8857)">
+              <use href="#mascot" width="140" height="150"></use>
+              <g class="mascot-acc-slot" id="heroAccessory" aria-hidden="true"></g>
+            </g>
           </g>
         </svg>
         <div class="hero-bubble">سلام! امروز چی یاد بگیریم؟ <span class="emoji">🎈</span></div>
@@ -6839,6 +7297,14 @@ body.no-scroll {
             <span class="mini-sub">پیشرفت و تنظیمات</span>
           </span>
         </button>
+        <button class="mini-card shop-mini" id="openShopBtn" type="button">
+          <span class="mini-ico" aria-hidden="true">🛍️</span>
+          <span>
+            <b>فروشگاه</b>
+            <span class="mini-en" dir="ltr" lang="en">Star Shop</span>
+            <span class="mini-sub">با ستاره بخر</span>
+          </span>
+        </button>
       </div>
 
       <button class="color-home-card" id="openColorHomeBtn" type="button">
@@ -6858,7 +7324,7 @@ body.no-scroll {
 
       <footer class="home-footer">
         <button class="about-link" id="openAboutHomeBtn" type="button">دربارهٔ ما<span class="en-sub" dir="ltr" lang="en">About Us</span></button>
-        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v3.9</p>
+        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.0</p>
       </footer>
     </section>
 
@@ -7090,7 +7556,7 @@ body.no-scroll {
 
       <div class="mode-pills" id="memModes" role="group" aria-label="حالت بازی حافظه">
         <button class="mode-pill active" id="memModeSound" data-mode="sound" type="button">🔊 تصویر ↔ صدا<span class="en-sub" dir="ltr" lang="en">Picture ↔ Sound</span></button>
-        <button class="mode-pill" id="memModeWord" data-mode="word" type="button">🔤 تصویر ↔ کلمه<span class="en-sub" dir="ltr" lang="en">Picture ↔ Word</span></button>
+        <button class="mode-pill" id="memModeWord" data-mode="word" type="button">🔤 تصویر ↔ کلمه<span class="en-sub" dir="ltr" lang="en">Picture ↔ Word</span><span class="opt-age">اختیاری (۶–۷ سال)</span></button>
       </div>
 
       <div class="memory-meta">
@@ -7098,7 +7564,7 @@ body.no-scroll {
       </div>
 
       <div class="memory-grid" id="memoryGrid"></div>
-      <p class="mem-hint" id="memHint">یکی‌یکی کارت‌ها را بزن؛ کارت صدا با لمس، صدا پخش می‌کند!</p>
+      <p class="mem-hint" id="memHint">یکی‌یکی کارت‌ها را بزن؛ کارت صدا با لمس، صدا پخش می‌کند! در حالت کلمه هم با لمس هر کلمه، انگلیسی‌اش خوانده می‌شود.</p>
 
       <div class="finish-card hidden" id="memoryDone">
         <div class="finish-emoji">🌟</div>
@@ -7330,7 +7796,7 @@ body.no-scroll {
             </linearGradient>
           </defs>
           <rect x="0" y="0" width="400" height="292" fill="url(#gSky)"/>
-          <g transform="translate(342,46)">
+          <g class="garden-bg-sun" transform="translate(342,46)">
             <g class="sun-rays" stroke="#FFC94D" stroke-width="4" stroke-linecap="round">
               <line x1="0" y1="-24" x2="0" y2="-31"/>
               <line x1="17" y1="-17" x2="22" y2="-22"/>
@@ -7359,6 +7825,7 @@ body.no-scroll {
             <circle cx="370" cy="261" r="1.6" fill="#FF7B8A"/>
           </g>
         </svg>
+        <div class="garden-theme-layer" id="gardenThemeLayer" aria-hidden="true"></div>
         <div class="garden-layer" id="gardenLayer"></div>
       </div>
       <div class="garden-count" id="gardenCount">۰ از ۱۲ برچسب باز شد</div>
@@ -7366,6 +7833,28 @@ body.no-scroll {
         <button class="soft-btn garden-reset" id="gardenReset" type="button"><span class="btn-copy">🔄 چیدمان دوباره / پاک کردن باغچه<span class="en-sub" dir="ltr" lang="en">Reset Garden</span></span></button>
       </div>
       <div class="sticker-tray" id="stickerTray"></div>
+    </section>
+
+
+    <!-- ======================= v4.0 STAR SHOP ======================= -->
+    <section class="screen" id="screen-shop" data-screen="shop">
+      <div class="game-top">
+        <button class="round-btn" id="shopBack" type="button" aria-label="بازگشت به خانه">›</button>
+        <div class="game-head">
+          <h2><span class="emoji">🛍️</span> فروشگاه ستاره‌ای<span class="en-sub" dir="ltr" lang="en">Star Shop</span></h2>
+          <small>با ستاره‌هایت خوشگلی بخر — بدون پول واقعی!</small>
+        </div>
+        <button class="mute-btn js-mute" type="button" role="switch" aria-checked="true" aria-label="صدای زنگ و افکت‌ها / Sound Effects">🔊</button>
+        <span class="star-pill"><span class="star-ico">⭐</span><span class="js-stars">۰</span></span>
+      </div>
+      <div class="shop-tabs" id="shopTabs" role="tablist" aria-label="بخش‌های فروشگاه">
+        <button class="shop-tab active" data-tab="accessories" type="button">👑 اکسسوری<span class="en-sub" dir="ltr" lang="en">Dress Up</span></button>
+        <button class="shop-tab" data-tab="stickers" type="button">🌷 برچسب‌ها<span class="en-sub" dir="ltr" lang="en">Stickers</span></button>
+        <button class="shop-tab" data-tab="themes" type="button">🌄 پس‌زمینه‌ها<span class="en-sub" dir="ltr" lang="en">Themes</span></button>
+        <button class="shop-tab" data-tab="coloring" type="button">🎨 رنگ‌آمیزی<span class="en-sub" dir="ltr" lang="en">Coloring</span></button>
+      </div>
+      <div class="shop-panel" id="shopPanel"></div>
+      <p class="shop-note">⭐ ستاره‌ها فقط با بازی کردن به دست می‌آیند — هر بازی، کلمه، رنگ‌آمیزی و آهنگ در هر سطح فقط بار اول ستاره دارد. هیچ پرداخت واقعی در کار نیست!</p>
     </section>
 
     <!-- ======================= COLOR & HEAR (v3) ======================= -->
@@ -7429,7 +7918,7 @@ body.no-scroll {
 <div class="overlay" id="gateOverlay">
   <div class="sheet sheet-gate" id="gateSheet">
     <div class="gate-mascot" aria-hidden="true">
-      <svg viewBox="0 0 140 150"><use href="#mascot"></use></svg>
+      <svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg>
     </div>
     <h2 class="gate-title"><span id="gateTitleFa">بخش والدین</span><span class="en-sub" id="gateTitleEn" dir="ltr" lang="en">Parents</span></h2>
     <p class="gate-sub" id="gateSub">برای اطمینان از اینکه بزرگ‌ترها اینجا هستید، جواب حساب را بزنید.</p>
@@ -7548,7 +8037,13 @@ body.no-scroll {
     <!-- v3.7: ذخیره و بازیابی سادهٔ پیشرفت با کد ENGL1:... یا فایل .engl -->
     <div class="pd-card" id="pdBackupCard">
       <h3><span>💾 پشتیبان‌گیری و بازیابی پیشرفت</span><span class="en-sub" dir="ltr" lang="en">Backup &amp; Restore</span></h3>
-      <p class="pd-backup-note">پیشرفت کامل کودک (نام، شکلک، ستاره‌ها، سطح ۱/۲/۳، رنگ‌آمیزی و برچسب‌ها) را با یک کد کوتاه <b dir="ltr">ENGL1:…</b> یا فایل <b dir="ltr">englisino-backup.engl</b> ذخیره کنید و روی گوشی دیگر بازیابی کنید. همه‌چیز کاملاً آفلاین و روی همین گوشی می‌ماند.</p>
+      <p class="pd-backup-note">پیشرفت کامل کودک (نام، شکلک، ستاره‌ها، سطح ۱/۲/۳، رنگ‌آمیزی، باغچه و فروشگاه) را با یک کد کوتاه <b dir="ltr">ENGL1:…</b> یا فایل <b dir="ltr">englisino-backup.engl</b> ذخیره کنید و روی گوشی دیگر بازیابی کنید. همه‌چیز کاملاً آفلاین و روی همین گوشی می‌ماند.</p>
+      <!-- v4.0: کارت تصویری/شماره‌دار ۳ قدمی ذخیره، بازیابی پیشرفت و بازیابی خرید -->
+      <ol class="backup-steps" id="backupSteps">
+        <li><b class="step-num">۱</b><b>ذخیره:</b> روی «📋 ذخیرهٔ پیشرفت» بزنید و فایل <b dir="ltr">.engl</b> را در <b dir="ltr">Download/Englisino</b> یا بله / ایتا / روبیکا / واتساپ / تلگرام نگه دارید.</li>
+        <li><b class="step-num">۲</b><b>بازیابی پیشرفت:</b> روی همان فایل <b dir="ltr">.engl</b> بزنید ← «انگلیسینو» را انتخاب کنید ← کل پیشرفت، ستاره‌ها، باغچه و فروشگاه برمی‌گردد!</li>
+        <li><b class="step-num">۳</b><b>بازیابی خرید:</b> با همان اکانت کافه‌بازار دکمهٔ «🔄 بازیابی خرید» را بزنید.</li>
+      </ol>
       <div class="pd-backup-actions">
         <button class="candy-btn btn-sky" id="pdBackupBtn" type="button"><span class="btn-copy">📋 ذخیرهٔ پیشرفت<span class="en-sub" dir="ltr" lang="en">Save Progress</span></span></button>
         <button class="candy-btn btn-mint" id="pdRestoreBtn" type="button"><span class="btn-copy">📥 بازیابی پیشرفت<span class="en-sub" dir="ltr" lang="en">Restore Progress</span></span></button>
@@ -7577,6 +8072,11 @@ body.no-scroll {
           <button class="btn-yes-danger" id="restoreConfirmYes" type="button">بله، بازیابی کن<span class="en-sub" dir="ltr" lang="en">Yes, Restore</span></button>
           <button class="btn-no" id="restoreConfirmNo" type="button">نه، بی‌خیال<span class="en-sub" dir="ltr" lang="en">Cancel</span></button>
         </div>
+      </div>
+      <!-- v4.0: بازیابی خرید کافه‌بازار (Poolakey bridge در APK) -->
+      <div class="pd-restore-purchase">
+        <button class="candy-btn btn-lav" id="pdRestorePurchaseBtn" type="button"><span class="btn-copy">🔄 بازیابی خرید<span class="en-sub" dir="ltr" lang="en">Restore Purchase</span></span></button>
+        <p class="backup-msg" id="restorePurchaseMsg" role="status" aria-live="polite"></p>
       </div>
     </div>
 
@@ -7617,7 +8117,7 @@ body.no-scroll {
 <div class="overlay" id="onboardOverlay">
   <div class="sheet sheet-onboard" id="onboardSheet">
     <div class="ob-mascot" aria-hidden="true">
-      <svg viewBox="0 0 140 150"><use href="#mascot"></use></svg>
+      <svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg>
     </div>
     <h2 class="ob-title"><span>سلام کوچولو! 👋</span><span class="en-sub" dir="ltr" lang="en">Hello there!</span></h2>
     <p class="ob-sub">اسمت چیه؟ (اختیاری) — یه شکلک هم برات انتخاب کن</p>
@@ -7640,9 +8140,9 @@ body.no-scroll {
       <button class="sheet-close" id="aboutClose" type="button" aria-label="بستن / Close">×</button>
     </div>
     <div class="about-brand">
-      <div class="brand-badge about-logo" aria-hidden="true"><svg viewBox="0 0 140 150"><use href="#mascot"></use></svg></div>
+      <div class="brand-badge about-logo" aria-hidden="true"><svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg></div>
       <div class="about-brand-txt">
-        <b>انگلیسینو</b><span class="about-ver" dir="ltr">v3.9</span>
+        <b>انگلیسینو</b><span class="about-ver" dir="ltr">v4.0</span>
         <span class="en-sub" dir="ltr" lang="en">Englisino · English for Kids</span>
       </div>
     </div>
@@ -7729,6 +8229,7 @@ body.no-scroll {
          هرگز سکه، هرگز پرداخت مرحله‌به‌مرحله، و پس از باز شدن بدون نیاز به اینترنت همیشه باز می‌مانند
          (بازیابی آفلاین؛ هیچ وابستگی به نت برای فعال‌سازی نیست).
      کلید «باز کردن همه (حالت تست)» در داشبورد والدین همچنان برای پیش‌نمایش قفل یا باز کردن موقت کار می‌کند. */
+  /* پیش از بیلد APK کافه‌بازار به true تغییر دهید — در وب‌اپ آزمایشی گیت‌هاب پیجز false می‌ماند */
   var RELEASE_FREEMIUM = false;
 
   /* ---------------------------------------------------------------- v2.3/v3.3: celebratory English praise */
@@ -8394,7 +8895,7 @@ body.no-scroll {
       dir: 'ltr',
       uiLang: 'fa',
       uiDir: 'rtl',
-      version: '3.9',
+      version: '4.0',
       songBase: 'assets/songs/',
       praiseBase: 'assets/praise/',
       praises: PRAISE,
@@ -8459,7 +8960,67 @@ body.no-scroll {
     { id: 'star', sym: 'st-star', name: 'ستاره', en: 'Star', need: 18 },
     { id: 'rocket', sym: 'st-rocket', name: 'موشک', en: 'Rocket', need: 22 },
     { id: 'cake', sym: 'st-cake', name: 'کیک', en: 'Cake', need: 26 },
-    { id: 'swing', sym: 'st-swing', name: 'تاب', en: 'Swing', need: 30 }
+    { id: 'swing', sym: 'st-swing', name: 'تاب', en: 'Swing', need: 30 },
+    /* v4.0: ۱۲ برچسب فروشگاه ستاره‌ای — با ستاره در 🛍️ فروشگاه خریده و در باغچه کاشته می‌شوند */
+    { id: 'unicorn', sym: 'st-unicorn', name: 'یونیکورن', en: 'Unicorn', need: 0, shop: true, price: 5 },
+    { id: 'castle', sym: 'st-castle', name: 'قلعه', en: 'Castle', need: 0, shop: true, price: 6 },
+    { id: 'hotair', sym: 'st-hotair', name: 'بالن', en: 'Hot Air Balloon', need: 0, shop: true, price: 6 },
+    { id: 'penguin', sym: 'st-penguin', name: 'پنگوئن', en: 'Penguin', need: 0, shop: true, price: 7 },
+    { id: 'firetruck', sym: 'st-firetruck', name: 'ماشین آتش‌نشانی', en: 'Fire Truck', need: 0, shop: true, price: 8 },
+    { id: 'fruittree', sym: 'st-fruittree', name: 'درخت میوه', en: 'Fruit Tree', need: 0, shop: true, price: 8 },
+    { id: 'boat', sym: 'st-boat', name: 'قایق', en: 'Boat', need: 0, shop: true, price: 9 },
+    { id: 'dino', sym: 'st-dino', name: 'دایناسور', en: 'Dinosaur', need: 0, shop: true, price: 9 },
+    { id: 'tent', sym: 'st-tent', name: 'چادر', en: 'Tent', need: 0, shop: true, price: 10 },
+    { id: 'nightrainbow', sym: 'st-nightrainbow', name: 'رنگین‌کمان شب', en: 'Night Rainbow', need: 0, shop: true, price: 11 },
+    { id: 'magichat', sym: 'st-magichat', name: 'کلاه جادویی', en: 'Magic Hat', need: 0, shop: true, price: 12 },
+    { id: 'heartballoon', sym: 'st-heartballoon', name: 'بالن قلبی', en: 'Heart Balloon', need: 0, shop: true, price: 12 }
+  ];
+
+  /* v4.0: ۶ اکسسوری مسکات برای فروشگاه ستاره‌ای — SVG دست‌ساز در مختصات ۱۴۰×۱۵۰ مسکات */
+  var ACCESSORIES = [
+    { id: 'crown', sym: 'acc-crown', fa: 'تاج طلایی', en: 'Golden Crown', price: 8 },
+    { id: 'sunglasses', sym: 'acc-sunglasses', fa: 'عینک آفتابی', en: 'Sunglasses', price: 6 },
+    { id: 'partyhat', sym: 'acc-partyhat', fa: 'کلاه تولد', en: 'Birthday Hat', price: 7 },
+    { id: 'bow', sym: 'acc-bow', fa: 'پاپیون', en: 'Bow', price: 5 },
+    { id: 'headphones', sym: 'acc-headphones', fa: 'هدفون', en: 'Headphones', price: 9 },
+    { id: 'cape', sym: 'acc-cape', fa: 'شنل ابرقهرمانی', en: 'Superhero Cape', price: 12 }
+  ];
+
+  /* v4.0: ۵ پس‌زمینهٔ باغچه — «باغ آفتابی» رایگان و پیش‌فرض؛ ۴ تای دیگر با ستاره. لایه‌ها SVG دست‌ساز و آفلاین‌اند. */
+  var THEME_DECO_NIGHT = '<svg viewBox="0 0 400 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    + '<rect width="400" height="292" fill="#0B1D4A" opacity="0.6"></rect>'
+    + '<circle cx="64" cy="46" r="20" fill="#FFF3B0"></circle>'
+    + '<circle cx="56" cy="40" r="17" fill="#FFF7D1" opacity="0.45"></circle>'
+    + '<g fill="#FFF7CC"><circle cx="96" cy="26" r="2"></circle><circle cx="150" cy="50" r="2.4"></circle><circle cx="210" cy="20" r="2"></circle><circle cx="260" cy="62" r="2.6"></circle><circle cx="318" cy="30" r="2"></circle><circle cx="360" cy="74" r="2.2"></circle><circle cx="126" cy="84" r="1.8"></circle><circle cx="284" cy="96" r="1.9"></circle><circle cx="32" cy="96" r="2"></circle><circle cx="380" cy="20" r="1.8"></circle></g>'
+    + '<path d="M0 246 Q100 230 200 242 T400 236 L400 292 L0 292 Z" fill="#081634" opacity="0.55"></path>'
+    + '</svg>';
+  var THEME_DECO_BEACH = '<svg viewBox="0 0 400 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    + '<rect width="400" height="292" fill="#8FDBFF" opacity="0.35"></rect>'
+    + '<circle cx="52" cy="46" r="22" fill="#FFE074"></circle>'
+    + '<g fill="none" stroke="#FFD24D" stroke-width="4" stroke-linecap="round"><path d="M52 12 V2 M52 80 V90 M18 46 H8 M86 46 H96 M28 22 L20 14 M76 70 L84 78 M76 22 L84 14 M28 70 L20 78"></path></g>'
+    + '<rect x="0" y="200" width="400" height="92" fill="#3FB7E8"></rect>'
+    + '<g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.75"><path d="M20 218 Q40 212 60 218 T100 218"></path><path d="M150 232 Q170 226 190 232 T230 232"></path><path d="M280 216 Q300 210 320 216 T360 216"></path><path d="M80 256 Q100 250 120 256 T160 256"></path><path d="M230 264 Q250 258 270 264 T310 264"></path></g>'
+    + '<rect x="0" y="272" width="400" height="20" fill="#FFE3A3"></rect>'
+    + '<path d="M330 170 q10 -8 20 0 M350 178 q8 -6 16 0" fill="none" stroke="#5B6B7A" stroke-width="2.5" stroke-linecap="round"></path>'
+    + '</svg>';
+  var THEME_DECO_SNOW = '<svg viewBox="0 0 400 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    + '<rect width="400" height="292" fill="#EAF6FF" opacity="0.55"></rect>'
+    + '<g fill="#FFFFFF"><circle cx="40" cy="34" r="4"></circle><circle cx="110" cy="58" r="3"></circle><circle cx="180" cy="26" r="4.5"></circle><circle cx="250" cy="64" r="3.5"></circle><circle cx="320" cy="30" r="4"></circle><circle cx="370" cy="80" r="3"></circle><circle cx="70" cy="110" r="3.5"></circle><circle cx="210" cy="112" r="3"></circle><circle cx="300" cy="126" r="2.8"></circle></g>'
+    + '<path d="M0 232 Q100 206 200 228 T400 220 L400 292 L0 292 Z" fill="#FFFFFF" opacity="0.92"></path>'
+    + '<path d="M0 258 Q120 240 240 258 T400 250 L400 292 L0 292 Z" fill="#E3F1FF" opacity="0.9"></path>'
+    + '</svg>';
+  var THEME_DECO_SPRING = '<svg viewBox="0 0 400 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    + '<rect width="400" height="292" fill="#FFE9F1" opacity="0.28"></rect>'
+    + '<g fill="#FFB7D0"><circle cx="34" cy="42" r="10"></circle><circle cx="54" cy="30" r="10"></circle><circle cx="54" cy="54" r="10"></circle><circle cx="74" cy="42" r="10"></circle><circle cx="54" cy="42" r="8" fill="#FFE074"></circle></g>'
+    + '<g fill="#FFD3E2"><circle cx="330" cy="36" r="7"></circle><circle cx="344" cy="28" r="7"></circle><circle cx="344" cy="46" r="7"></circle><circle cx="358" cy="36" r="7"></circle><circle cx="344" cy="36" r="5" fill="#FFD24D"></circle></g>'
+    + '<g fill="#FFC2DA" opacity="0.85"><ellipse cx="120" cy="70" rx="6" ry="4" transform="rotate(30 120 70)"></ellipse><ellipse cx="190" cy="40" rx="5" ry="3.5" transform="rotate(-25 190 40)"></ellipse><ellipse cx="250" cy="86" rx="6" ry="4" transform="rotate(20 250 86)"></ellipse><ellipse cx="300" cy="110" rx="5" ry="3.5" transform="rotate(-15 300 110)"></ellipse><ellipse cx="90" cy="120" rx="5" ry="3.5" transform="rotate(15 90 120)"></ellipse></g>'
+    + '</svg>';
+  var GARDEN_THEMES = [
+    { id: 'sunny', fa: 'باغ آفتابی', en: 'Sunny Garden', price: 0, deco: '' },
+    { id: 'night', fa: 'شب پرستاره', en: 'Starry Night', price: 10, deco: THEME_DECO_NIGHT },
+    { id: 'beach', fa: 'ساحل دریا', en: 'Beach', price: 12, deco: THEME_DECO_BEACH },
+    { id: 'snow', fa: 'سرزمین برفی', en: 'Snowy Land', price: 12, deco: THEME_DECO_SNOW },
+    { id: 'spring', fa: 'پارک بهاری', en: 'Spring Park', price: 12, deco: THEME_DECO_SPRING }
   ];
 
   /* v3.9: جاهای پیش‌فرض باغچه — مرکز برچسب به درصد (x از چپ، y از بالا) تا روی هر اندازهٔ صفحه دقیق بماند */
@@ -8556,6 +9117,37 @@ body.no-scroll {
         + '<path class="clr-deco" d="M138 116 Q143 110 148 116" fill="none" stroke="#3E2C1D" stroke-width="4" stroke-linecap="round" opacity="0.32"></path>'
         + '<path class="clr-deco" d="M172 116 Q177 110 182 116" fill="none" stroke="#3E2C1D" stroke-width="4" stroke-linecap="round" opacity="0.32"></path>'
         + '<path class="clr-deco" d="M146 132 Q160 146 174 132" fill="none" stroke="#3E2C1D" stroke-width="4" stroke-linecap="round" opacity="0.32"></path>'
+    },
+    /* v4.0: دو نقاشی جدید فروشگاه ستاره‌ای — دست‌ساز، انگشت‌پسند و تک‌تکه با نام واقعی اجزا */
+    {
+      id: 'rocket', emoji: '🚀', fa: 'موشک', en: 'rocket', price: 10,
+      svg: '<path class="clr-region clr-part" data-part="flame-outer" d="M160 226 Q196 250 160 288 Q124 250 160 226 Z"></path>'
+        + '<path class="clr-region clr-part" data-part="flame-inner" d="M160 240 Q178 254 160 272 Q142 254 160 240 Z"></path>'
+        + '<path class="clr-region clr-part" data-part="fin-left" d="M126 168 Q92 190 86 238 Q112 226 128 210 Z"></path>'
+        + '<path class="clr-region clr-part" data-part="fin-right" d="M194 168 Q228 190 234 238 Q208 226 192 210 Z"></path>'
+        + '<path class="clr-region clr-part" data-part="body" d="M126 124 H194 V212 Q160 232 126 212 Z"></path>'
+        + '<path class="clr-region clr-part" data-part="nose" d="M126 124 Q118 60 160 18 Q202 60 194 124 Z"></path>'
+        + '<circle class="clr-region clr-part" data-part="window" cx="160" cy="156" r="26"></circle>'
+        + '<circle class="clr-deco" cx="160" cy="156" r="33" fill="none" stroke="#4A3B66" stroke-width="4" opacity="0.35"></circle>'
+        + '<path class="clr-deco" d="M136 196 H184" fill="none" stroke="#4A3B66" stroke-width="4" stroke-linecap="round" opacity="0.25"></path>'
+        + '<circle class="clr-deco" cx="52" cy="54" r="4" fill="#FFD24D" opacity="0.8"></circle>'
+        + '<circle class="clr-deco" cx="272" cy="84" r="3.4" fill="#FFD24D" opacity="0.8"></circle>'
+        + '<circle class="clr-deco" cx="248" cy="36" r="2.6" fill="#FFD24D" opacity="0.8"></circle>'
+    },
+    {
+      id: 'icecream', emoji: '🍦', fa: 'بستنی', en: 'ice cream', price: 8,
+      svg: '<path class="clr-region clr-part" data-part="cone" d="M108 150 H212 L160 286 Z"></path>'
+        + '<rect class="clr-region clr-part" data-part="wafer" x="186" y="128" width="22" height="74" rx="9" transform="rotate(-18 197 165)"></rect>'
+        + '<circle class="clr-region clr-part" data-part="scoop-bottom" cx="160" cy="140" r="44"></circle>'
+        + '<circle class="clr-region clr-part" data-part="scoop-left" cx="124" cy="98" r="34"></circle>'
+        + '<circle class="clr-region clr-part" data-part="scoop-right" cx="196" cy="102" r="34"></circle>'
+        + '<circle class="clr-region clr-part" data-part="scoop-top" cx="160" cy="64" r="32"></circle>'
+        + '<circle class="clr-region clr-part" data-part="cherry" cx="160" cy="22" r="14"></circle>'
+        + '<path class="clr-deco" d="M160 10 Q166 2 174 2" fill="none" stroke="#3FA97A" stroke-width="4" stroke-linecap="round"></path>'
+        + '<path class="clr-deco" d="M118 168 L142 196 M130 160 L154 188 M150 166 L170 186 M172 162 L192 180" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.35"></path>'
+        + '<circle class="clr-deco" cx="126" cy="90" r="4" fill="#FFFFFF" opacity="0.55"></circle>'
+        + '<circle class="clr-deco" cx="196" cy="96" r="5" fill="#FFFFFF" opacity="0.55"></circle>'
+        + '<circle class="clr-deco" cx="162" cy="58" r="4" fill="#FFFFFF" opacity="0.55"></circle>'
     }
   ];
 
@@ -8587,6 +9179,17 @@ body.no-scroll {
       'wing-ul': { en: 'wing', fa: 'بال' }, 'wing-ur': { en: 'wing', fa: 'بال' }, 'wing-ll': { en: 'wing', fa: 'بال' }, 'wing-lr': { en: 'wing', fa: 'بال' },
       'spot-ul': { en: 'spot', fa: 'خال' }, 'spot-ur': { en: 'spot', fa: 'خال' }, 'spot-ll': { en: 'spot', fa: 'خال' }, 'spot-lr': { en: 'spot', fa: 'خال' },
       body: { en: 'body', fa: 'بدن' }, head: { en: 'head', fa: 'سر' }
+    },
+    rocket: {
+      nose: { en: 'nose cone', fa: 'نوک موشک' }, body: { en: 'rocket body', fa: 'بدنهٔ موشک' },
+      window: { en: 'window', fa: 'پنجره' }, 'fin-left': { en: 'fin', fa: 'باله' }, 'fin-right': { en: 'fin', fa: 'باله' },
+      'flame-outer': { en: 'flame', fa: 'شعله' }, 'flame-inner': { en: 'flame', fa: 'شعله' }
+    },
+    icecream: {
+      cone: { en: 'cone', fa: 'قیف' }, wafer: { en: 'wafer', fa: 'ویفر' },
+      'scoop-bottom': { en: 'scoop', fa: 'توپ بستنی' }, 'scoop-left': { en: 'scoop', fa: 'توپ بستنی' },
+      'scoop-right': { en: 'scoop', fa: 'توپ بستنی' }, 'scoop-top': { en: 'scoop', fa: 'توپ بستنی' },
+      cherry: { en: 'cherry', fa: 'گیلاس' }
     }
   };
 
@@ -8616,7 +9219,7 @@ body.no-scroll {
   var TIPS = {
     explore: 'با هر لمس کارت، انگلیسیِ همان سطح (کلمه / دوکلمه‌ای / جمله) خوانده می‌شود؛ کودک لازم نیست بخواند.',
     quiz: 'صدای کلمه یا جمله پخش می‌شود و کودک تصویر درست را لمس می‌کند؛ پاسخ اشتباه فقط یک حرکت بامزه است، نه بوق و تنبیه.',
-    memory: 'حالت پیش‌فرض «تصویر ↔ صدا» است؛ با لمس هر کارت صدایش پخش می‌شود تا کودک ۳–۵ ساله بدون خواندن هم بازی کند.',
+    memory: 'حالت پیش‌فرض «تصویر ↔ صدا» است؛ با لمس هر کارت صدایش پخش می‌شود تا کودک ۳–۵ ساله بدون خواندن هم بازی کند. حالت «تصویر ↔ کلمه» اختیاری (۶–۷ سال) است و با لمس هر کارت کلمه، انگلیسی‌اش با صدای بلند خوانده می‌شود.',
     balloon: 'نام رنگ یا کلمه گفته می‌شود؛ کودک بادکنک درست را پیدا می‌کند و با لمس می‌ترکاند.',
     feed: 'دوست کوچولو اسم خوراکی یا شیء را می‌خواهد؛ کودک گزینهٔ درست را لمس می‌کند تا به سمت او پرواز کند و جایزه بگیرد.',
     say: 'کودک بعد از شنیدن، حدود ۲ ثانیه تکرار می‌کند و صدای خودش را می‌شنود؛ اگر میکروفون در دسترس نباشد، فقط گوش می‌دهد و ستاره می‌گیرد.',
@@ -8641,6 +9244,86 @@ body.no-scroll {
   function emptyLevelArrays() { return { '1': [], '2': [], '3': [] }; }
   function emptyLevelObjects() { return { '1': {}, '2': {}, '3': {} }; }
   function emptyLevelStrings() { return { '1': '', '2': '', '3': '' }; }
+
+  /* v4.0: وضعیت فروشگاه ستاره‌ای — همه‌چیز با ستارهٔ بازی به دست می‌آید، صفر پول واقعی.
+     starAwardsByLevel: هر کلید در هر سطح فقط یک بار ستاره می‌دهد (ضد تکرار/ضد فارمینگ). */
+  function emptyShop() {
+    return {
+      ownedAccessories: [],
+      equippedAccessory: '',
+      ownedStickers: [],
+      ownedThemes: [],
+      activeTheme: 'sunny',
+      ownedDrawings: [],
+      starAwardsByLevel: emptyLevelObjects()
+    };
+  }
+
+  function accessoryById(id) {
+    for (var i = 0; i < ACCESSORIES.length; i++) { if (ACCESSORIES[i].id === id) return ACCESSORIES[i]; }
+    return null;
+  }
+  function themeById(id) {
+    for (var i = 0; i < GARDEN_THEMES.length; i++) { if (GARDEN_THEMES[i].id === id) return GARDEN_THEMES[i]; }
+    return null;
+  }
+  function shopStickerList() {
+    var out = [];
+    STICKERS.forEach(function (st) { if (st.shop === true) out.push(st); });
+    return out;
+  }
+  function shopDrawingList() {
+    var out = [];
+    COLOR_DRAWINGS.forEach(function (d) { if (d.price) out.push(d); });
+    return out;
+  }
+
+  function isStickerOwned(st) {
+    if (!st) return false;
+    if (st.shop) return !!(state.shop && state.shop.ownedStickers && state.shop.ownedStickers.indexOf(st.id) !== -1);
+    return state.stars >= st.need;
+  }
+
+  function applyShopFields(st, p) {
+    if (!st.shop) st.shop = emptyShop();
+    var sh = st.shop;
+    if (!p || typeof p !== 'object') return st;
+    function cleanIds(arr, ok) {
+      var out = [];
+      if (Array.isArray(arr)) {
+        arr.forEach(function (id) { if (typeof id === 'string' && ok(id) && out.indexOf(id) === -1) out.push(id); });
+      }
+      return out;
+    }
+    sh.ownedAccessories = cleanIds(p.ownedAccessories, function (id) { return !!accessoryById(id); });
+    sh.ownedStickers = cleanIds(p.ownedStickers, function (id) { var st = stickerById(id); return !!(st && st.shop); });
+    sh.ownedThemes = cleanIds(p.ownedThemes, function (id) { return id !== 'sunny' && !!themeById(id); });
+    sh.ownedDrawings = cleanIds(p.ownedDrawings, function (id) { var d = drawingById(id); return !!(d && d.price); });
+    if (typeof p.equippedAccessory === 'string' && p.equippedAccessory && sh.ownedAccessories.indexOf(p.equippedAccessory) !== -1) {
+      sh.equippedAccessory = p.equippedAccessory;
+    } else {
+      sh.equippedAccessory = '';
+    }
+    if (typeof p.activeTheme === 'string' && themeById(p.activeTheme) && (p.activeTheme === 'sunny' || sh.ownedThemes.indexOf(p.activeTheme) !== -1)) {
+      sh.activeTheme = p.activeTheme;
+    } else {
+      sh.activeTheme = 'sunny';
+    }
+    sh.starAwardsByLevel = emptyLevelObjects();
+    if (p.starAwardsByLevel && typeof p.starAwardsByLevel === 'object') {
+      LEVEL_KEYS.forEach(function (lk) {
+        var src = p.starAwardsByLevel[lk];
+        if (src && typeof src === 'object') {
+          for (var k in src) {
+            if (src.hasOwnProperty(k) && src[k] === true && typeof k === 'string' && k.length <= 80) {
+              sh.starAwardsByLevel[lk][k] = true;
+            }
+          }
+        }
+      });
+    }
+    return st;
+  }
 
   function defaultState() {
     return {
@@ -8677,7 +9360,9 @@ body.no-scroll {
       nextWorldByLevel: emptyLevelStrings(),
       /* v3.7: کارت‌های دیده‌شده در «کشف کن» برای هر سطح (کشف کن فقط با دیدن هر ۸ کارت کامل می‌شود) */
       exploreSeen: {},
-      exploreByLevel: emptyLevelObjects()
+      exploreByLevel: emptyLevelObjects(),
+      /* v4.0: فروشگاه ستاره‌ای + قفل ستارهٔ تکراری هر سطح */
+      shop: emptyShop()
     };
   }
 
@@ -8866,6 +9551,8 @@ body.no-scroll {
     if (typeof p.profilePrompted === 'boolean') st.profilePrompted = p.profilePrompted;
     if (typeof p.childName === 'string') st.childName = p.childName.replace(/[<>]/g, '').trim().slice(0, 16);
     if (p.childEmoji === '👧' || p.childEmoji === '👦' || p.childEmoji === '🧒') st.childEmoji = p.childEmoji;
+    /* v4.0: فروشگاه ستاره‌ای، اکسسوری/تم/برچسب/نقاشی خریداری‌شده و نقشهٔ ستاره‌های یک‌باره */
+    applyShopFields(st, p.shop);
     /* پیشرفت سطح‌به‌سطح با مهاجرت امن از v3.6 */
     sanitizeJourney(st, p);
     return st;
@@ -8966,7 +9653,7 @@ body.no-scroll {
 
   function unlockedStickers(stars) {
     var out = [];
-    STICKERS.forEach(function (s) { if (stars >= s.need) out.push(s); });
+    STICKERS.forEach(function (s) { if (isStickerOwned(s)) out.push(s); });
     return out;
   }
 
@@ -9995,6 +10682,29 @@ body.no-scroll {
     if (document.getElementById('parentOverlay').classList.contains('open')) renderParent();
   }
 
+  /* v4.0: قفل ستارهٔ تکراری — کلید هر جایزه در هر سطح از state.shop.starAwardsByLevel
+     فقط یک بار true می‌شود. تکرارها همچنان پیام تشویقی و جشن کوچک می‌گیرند ولی ستارهٔ تکراری نه. */
+  function takeStarAward(key) {
+    if (!state.shop) state.shop = emptyShop();
+    if (!state.shop.starAwardsByLevel) state.shop.starAwardsByLevel = emptyLevelObjects();
+    var lk = String(state.level);
+    if (!state.shop.starAwardsByLevel[lk]) state.shop.starAwardsByLevel[lk] = {};
+    var map = state.shop.starAwardsByLevel[lk];
+    if (map[key] === true) return false;
+    map[key] = true;
+    return true;
+  }
+
+  function awardStarOnce(key, n, toastText) {
+    if (takeStarAward(key)) {
+      addStar(n || 1, toastText);
+      return true;
+    }
+    Sfx.sparkle();
+    showToast('<span class="emoji">🎉</span> آفرین! دوباره عالی بود!');
+    return false;
+  }
+
   function markPracticed(itemId) {
     if (state.practiced.indexOf(itemId) === -1) {
       state.practiced.push(itemId);
@@ -10778,11 +11488,19 @@ body.no-scroll {
       syncSongUI(0, true);
     }
     updateSongPlayButton();
-    /* اولین بار که آهنگ یک دنیا کامل شنیده می‌شود: +۱ ستاره (بدون تکرار) */
-    if (song && state.songsPlayed.indexOf(song.id) === -1) {
-      state.songsPlayed.push(song.id);
-      saveState();
-      addStar(1, '<span class="emoji">🎉</span> آهنگ کامل شد! ⭐ +۱ ستاره');
+    /* v4.0: آهنگ هر دنیا در هر سطح فقط بار اول ستاره دارد؛ تکرارها پیام تشویقی + جشن کوچک */
+    if (song) {
+      var freshSong = state.songsPlayed.indexOf(song.id) === -1;
+      if (freshSong) {
+        state.songsPlayed.push(song.id);
+        saveState();
+      }
+      if (takeStarAward('song:' + song.id)) {
+        addStar(1, '<span class="emoji">🎉</span> آهنگ کامل شد! ⭐ +۱ ستاره');
+      } else if (!freshSong) {
+        Sfx.sparkle();
+        showToast('<span class="emoji">🎉</span> آفرین! آهنگ را دوباره کامل شنیدی!');
+      }
     }
     if (song) {
       var songWorld = worldById(song.id);
@@ -10936,7 +11654,7 @@ body.no-scroll {
     var fresh = markPracticed(item.id);
     var seenFresh = markExploreSeen(explore.world, item.id);
     if (fresh) {
-      addStar(1, '<span class="emoji">⭐</span> آفرین! یک کلمهٔ تازه یاد گرفتی');
+      awardStarOnce('explore:' + item.id, 1, '<span class="emoji">⭐</span> آفرین! یک کلمهٔ تازه یاد گرفتی');
     }
     if (fresh || seenFresh) {
       saveState();
@@ -11105,7 +11823,7 @@ body.no-scroll {
       Sfx.match();
       confettiAtEl(btn, 26);
       markPracticed(quiz.target.id);
-      addStar(1);
+      awardStarOnce('quiz:' + quiz.world.id + ':' + quiz.target.id, 1, '<span class="emoji">⭐</span> آفرین! درست بود!');
       renderWorlds();
       if (currentWorld) renderWorldScreen();
       fb.className = 'quiz-feedback ok';
@@ -11138,7 +11856,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('quiz', 'quizFinish', 'screen-quiz');
     confettiFullBurst();
-    addStar(1, '<span class="emoji">🎉</span> دور کامل شد! +۱ <span class="emoji">⭐</span>');
+    awardStarOnce('quizfinish:' + quiz.world.id, 1, '<span class="emoji">🎉</span> دور کامل شد! +۱ <span class="emoji">⭐</span>');
     afterWorldProgress(quiz.world);
   }
 
@@ -11223,12 +11941,17 @@ body.no-scroll {
       if (card.kind === 'sound') {
         Sfx.tap();
         speakItem(card.item, false, 'mem');
+      } else if (card.kind === 'word') {
+        Sfx.tap();
+        /* v4.0: لمس کارت کلمه، انگلیسی‌اش را با صدای بلند می‌خواند تا بچه با گوشش هم جفت کند */
+        Speech.speak('mem-word-' + card.item.id, card.item.word, false, { rate: 0.92 });
       }
       return;
     }
     btn.classList.add('is-open');
     Sfx.pop();
     if (card.kind === 'sound') speakItem(card.item, false, 'mem');
+    else if (card.kind === 'word') Speech.speak('mem-word-' + card.item.id, card.item.word, false, { rate: 0.92 });
     if (!mem.first) {
       mem.first = { btn: btn, card: card };
       return;
@@ -11267,7 +11990,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('memory', 'memoryDone', 'screen-memory');
     confettiFullBurst();
-    addStar(1, '<span class="emoji">🧠</span> آفرین! حافظه‌ات عالی است! +۱ <span class="emoji">⭐</span>');
+    awardStarOnce('memory:' + mem.world.id, 1, '<span class="emoji">🧠</span> آفرین! حافظه‌ات عالی است! +۱ <span class="emoji">⭐</span>');
     document.getElementById('memoryGrid').classList.add('hidden');
     document.getElementById('memHint').classList.add('hidden');
     var done = document.getElementById('memoryDone');
@@ -11354,7 +12077,7 @@ body.no-scroll {
       Sfx.balloonPop();
       confettiAtEl(btn, 28);
       markPracticed(balloon.target.id);
-      addStar(1);
+      awardStarOnce('balloon:' + balloon.world.id + ':' + balloon.target.id, 1, '<span class="emoji">🎈</span> آفرین! بادکنک درست را ترکوندی!');
       balloon.rounds++;
       setTimeout(function () {
         if (balloon.rounds >= balloon.total) finishBalloon();
@@ -11382,7 +12105,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('balloon', 'balloonDone', 'screen-balloon');
     confettiFullBurst();
-    addStar(1, '<span class="emoji">🎈</span> همه را ترکوندی! +۱ <span class="emoji">⭐</span>');
+    awardStarOnce('balloonfinish:' + balloon.world.id, 1, '<span class="emoji">🎈</span> همه را ترکوندی! +۱ <span class="emoji">⭐</span>');
     afterWorldProgress(balloon.world);
   }
 
@@ -11433,7 +12156,12 @@ body.no-scroll {
         + '<span class="fo-fa">' + it.fa1 + '</span></button>';
     }).join('');
     $$('.feed-option', box).forEach(function (b) {
-      b.addEventListener('click', function () { feedPick(b); });
+      b.addEventListener('click', function () {
+        /* v4.0: هر کارت متنی در پازل‌ها با لمس، متن انگلیسی‌اش خوانده می‌شود */
+        var tapIt = itemById(b.getAttribute('data-item-id'));
+        if (tapIt) Speech.speak('feed-word-' + tapIt.id, tapIt.word, false, { rate: 0.92 });
+        feedPick(b);
+      });
     });
     var t = target;
     setTimeout(function () {
@@ -11480,7 +12208,7 @@ body.no-scroll {
         kitty.classList.add('happy');
         confettiAtEl(kitty, 24);
         markPracticed(item.id);
-        addStar(1);
+        awardStarOnce('feed:' + feed.world.id + ':' + item.id, 1, '<span class="emoji">🍎</span> آفرین! نوش جان!');
         feed.rounds++;
         setTimeout(function () {
           kitty.classList.remove('munching');
@@ -11511,7 +12239,7 @@ body.no-scroll {
     Sfx.fanfare();
     celebrateWin('feed', 'feedDone', 'screen-feed');
     confettiFullBurst();
-    addStar(1, '<span class="emoji">🍎</span> نوش جان! +۱ <span class="emoji">⭐</span>');
+    awardStarOnce('feedfinish:' + feed.world.id, 1, '<span class="emoji">🍎</span> نوش جان! +۱ <span class="emoji">⭐</span>');
     afterWorldProgress(feed.world);
   }
 
@@ -11658,7 +12386,7 @@ body.no-scroll {
     say.awarded[item.id] = true;
     Sfx.sparkle();
     markPracticed(item.id);
-    addStar(1, '<span class="emoji">🌟</span> ' + (toastMsg || 'آفرین! صدای قشنگت را شنیدم'));
+    awardStarOnce('say:' + say.world.id + ':' + item.id, 1, '<span class="emoji">🌟</span> ' + (toastMsg || 'آفرین! صدای قشنگت را شنیدم'));
     markWorldGame(say.world, 'say');
     afterWorldProgress(say.world);
     confettiAtEl(document.getElementById('sayMic'), 18);
@@ -11867,21 +12595,7 @@ body.no-scroll {
   function initColorGame() {
     if (colorGame.inited) return;
     colorGame.inited = true;
-    var tabs = document.getElementById('colorTabs');
-    var html = '';
-    COLOR_DRAWINGS.forEach(function (d) {
-      html += '<button class="color-tab" type="button" data-drawing="' + d.id + '" aria-label="' + d.fa + '">'
-        + '<span class="ct-emoji" aria-hidden="true">' + d.emoji + '</span>'
-        + '<span class="ct-name">' + d.fa + '</span>'
-        + '</button>';
-    });
-    tabs.innerHTML = html;
-    $$('.color-tab', tabs).forEach(function (b) {
-      b.addEventListener('click', function () {
-        Sfx.tap();
-        selectColorDrawing(b.getAttribute('data-drawing'));
-      });
-    });
+    renderColorTabs();
     var pal = document.getElementById('colorPalette');
     var ph = '';
     COLOR_ITEMS.forEach(function (c) {
@@ -11902,6 +12616,28 @@ body.no-scroll {
     pickColor(colorGame.color, false);
   }
 
+  /* v4.0: تب‌های ۶ نقاشی — نقاشی‌های فروشگاه تا وقتی با ستاره خریده نشوند قفل‌اند */
+  function renderColorTabs() {
+    var tabs = document.getElementById('colorTabs');
+    if (!tabs) return;
+    var html = '';
+    COLOR_DRAWINGS.forEach(function (d) {
+      var owned = shopOwns('drawing', d.id);
+      html += '<button class="color-tab' + (colorGame.drawing === d.id ? ' active' : '') + (owned ? '' : ' locked') + '" type="button" data-drawing="' + d.id + '" aria-label="' + d.fa + '">'
+        + '<span class="ct-emoji" aria-hidden="true">' + d.emoji + '</span>'
+        + '<span class="ct-name">' + d.fa + '</span>'
+        + (owned ? '' : '<span class="ct-lock">🔒 ⭐ ' + faNum(d.price || 0) + '</span>')
+        + '</button>';
+    });
+    tabs.innerHTML = html;
+    $$('.color-tab', tabs).forEach(function (b) {
+      b.addEventListener('click', function () {
+        Sfx.tap();
+        selectColorDrawing(b.getAttribute('data-drawing'));
+      });
+    });
+  }
+
   function pickColor(colorId, speak) {
     var c = colorById(colorId);
     if (!c) return;
@@ -11918,6 +12654,14 @@ body.no-scroll {
   function selectColorDrawing(drawingId) {
     var d = drawingById(drawingId);
     if (!d) return;
+    if (!shopOwns('drawing', d.id)) {
+      Sfx.boing();
+      showToast('<span class="emoji">🔒</span> این نقاشی در فروشگاه است — با ⭐ ' + faNum(d.price || 0) + ' بازش کن!');
+      shopUi.tab = 'coloring';
+      renderShop();
+      showScreen('shop');
+      return;
+    }
     colorGame.drawing = d.id;
     $$('#colorTabs .color-tab').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-drawing') === d.id);
@@ -11979,9 +12723,12 @@ body.no-scroll {
     if (fresh) {
       state.colorDone.push(d.id);
       saveState();
+    }
+    /* v4.0: هر نقاشی در هر سطح فقط بار اول ستاره دارد؛ رنگ‌آمیزی دوباره جشن می‌گیرد ولی ستارهٔ تکراری نه */
+    if (takeStarAward('color:' + d.id)) {
       addStar(1, '<span class="emoji">🎨</span> آفرین! تصویر ' + d.fa + ' رنگی شد');
     } else {
-      showToast('<span class="emoji">🎨</span> تصویر ' + d.fa + ' دوباره رنگی شد!');
+      showToast('<span class="emoji">🎨</span> ' + (fresh ? 'آفرین! تصویر ' : 'تصویر ') + d.fa + (fresh ? ' رنگی شد!' : ' دوباره رنگی شد!'));
     }
     /* v3.6: رنگ‌آمیزی کامل‌شده بخش «رنگ‌آمیزی» دنیای جاری را تیک می‌زند */
     if (currentWorld) {
@@ -12004,15 +12751,19 @@ body.no-scroll {
   }
 
   function nextColorDrawing() {
+    var owned = [];
+    COLOR_DRAWINGS.forEach(function (d) { if (shopOwns('drawing', d.id)) owned.push(d); });
+    if (!owned.length) return;
     var idx = 0;
-    for (var i = 0; i < COLOR_DRAWINGS.length; i++) {
-      if (COLOR_DRAWINGS[i].id === colorGame.drawing) idx = i;
+    for (var i = 0; i < owned.length; i++) {
+      if (owned[i].id === colorGame.drawing) idx = i;
     }
-    selectColorDrawing(COLOR_DRAWINGS[(idx + 1) % COLOR_DRAWINGS.length].id);
+    selectColorDrawing(owned[(idx + 1) % owned.length].id);
   }
 
   function openColor(fromWorld) {
     initColorGame();
+    renderColorTabs();
     colorGame.returnToWorld = !!fromWorld;
     updateColorProgress();
     showScreen('color');
@@ -12050,7 +12801,10 @@ body.no-scroll {
     flower: 'sway', kitty: 'sway', cake: 'sway', icecream: 'sway',
     rainbow: 'float', butterfly: 'float', balloon: 'float',
     sun: 'twinkle', star: 'twinkle',
-    slide: 'hop', rocket: 'hop', swing: 'hop'
+    slide: 'hop', rocket: 'hop', swing: 'hop',
+    unicorn: 'sway', castle: 'hop', hotair: 'float', penguin: 'sway', firetruck: 'hop',
+    fruittree: 'sway', boat: 'float', dino: 'hop', tent: 'sway', nightrainbow: 'twinkle',
+    magichat: 'sway', heartballoon: 'float'
   };
 
   function gardenAnimClass(id) {
@@ -12089,6 +12843,7 @@ body.no-scroll {
   function renderGarden() {
     var layer = document.getElementById('gardenLayer');
     if (!layer) return;
+    renderGardenTheme();
     var unlocked = unlockedStickers(state.stars);
     var layout = state.gardenLayout || [];
     var html = '';
@@ -12109,11 +12864,12 @@ body.no-scroll {
 
     var tray = '';
     STICKERS.forEach(function (s) {
-      var on = state.stars >= s.need;
+      var on = isStickerOwned(s);
       var placed = !!gardenLayoutOf(s.id);
-      tray += '<button class="tray-sticker' + (on ? '' : ' locked') + (placed ? ' placed' : '') + '" type="button" data-sticker="' + s.id + '">'
+      var lockedCls = on ? '' : (' locked' + (s.shop ? ' shop-locked' : ''));
+      tray += '<button class="tray-sticker' + lockedCls + (placed ? ' placed' : '') + '" type="button" data-sticker="' + s.id + '">'
         + '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#' + s.sym + '"></use></svg>'
-        + (on ? '' : '<span class="ts-lock" aria-hidden="true">🔒</span><span class="ts-need">⭐ ' + faNum(s.need) + '</span>')
+        + (on ? '' : '<span class="ts-lock" aria-hidden="true">' + (s.shop ? '🛍️' : '🔒') + '</span><span class="ts-need">⭐ ' + faNum(s.shop ? s.price : s.need) + '</span>')
         + '<span class="ts-name">' + s.name + '</span>'
         + '</button>';
     });
@@ -12242,12 +12998,13 @@ body.no-scroll {
     var id = btn.getAttribute('data-sticker');
     var st = stickerById(id);
     if (!st) return;
-    if (state.stars < st.need) {
+    if (!isStickerOwned(st)) {
       btn.classList.remove('wiggle');
       void btn.offsetWidth;
       btn.classList.add('wiggle');
       Sfx.boing();
-      showToast('با ⭐ ' + faNum(st.need) + ' ستاره باز می‌شود!');
+      if (st.shop) showToast('<span class="emoji">🛍️</span> ' + st.name + ' در فروشگاه است — با ⭐ ' + faNum(st.price) + ' بخر!');
+      else showToast('با ⭐ ' + faNum(st.need) + ' ستاره باز می‌شود!');
       setTimeout(function () { btn.classList.remove('wiggle'); }, 560);
       return;
     }
@@ -12278,6 +13035,205 @@ body.no-scroll {
     renderGarden();
     showScreen('garden');
     showHint('garden');
+    Sfx.tap();
+  }
+
+
+  /* ================================================================ v4.0: فروشگاه ستاره‌ای + اکسسوری مسکات + تم باغچه */
+  var shopUi = { tab: 'accessories' };
+
+  function shopState() {
+    if (!state.shop) state.shop = emptyShop();
+    if (!state.shop.starAwardsByLevel) state.shop.starAwardsByLevel = emptyLevelObjects();
+    return state.shop;
+  }
+
+  function shopOwns(kind, id) {
+    var sh = shopState();
+    if (kind === 'accessory') return sh.ownedAccessories.indexOf(id) !== -1;
+    if (kind === 'sticker') {
+      var st = stickerById(id);
+      return !!(st && st.shop && sh.ownedStickers.indexOf(id) !== -1);
+    }
+    if (kind === 'theme') return id === 'sunny' || sh.ownedThemes.indexOf(id) !== -1;
+    if (kind === 'drawing') {
+      var d = drawingById(id);
+      return !!(d && (!d.price || sh.ownedDrawings.indexOf(id) !== -1));
+    }
+    return false;
+  }
+
+  function shopNameOf(kind, item) {
+    if (!item) return '';
+    return kind === 'sticker' ? item.name : item.fa;
+  }
+
+  function renderMascotAccessory() {
+    var eq = shopState().equippedAccessory;
+    var acc = eq ? accessoryById(eq) : null;
+    var html = acc ? '<use href="#' + acc.sym + '" width="140" height="150"></use>' : '';
+    $$('.mascot-acc-slot').forEach(function (slot) { slot.innerHTML = html; });
+    var scene = document.querySelector('.hero-scene');
+    if (scene) scene.setAttribute('data-accessory', acc ? acc.id : '');
+  }
+
+  function renderGardenTheme() {
+    var scene = document.getElementById('gardenScene');
+    if (!scene) return;
+    var layer = document.getElementById('gardenThemeLayer');
+    var th = themeById(shopState().activeTheme) || GARDEN_THEMES[0];
+    GARDEN_THEMES.forEach(function (t) { scene.classList.toggle('theme-' + t.id, t.id === th.id); });
+    scene.setAttribute('data-theme', th.id);
+    if (layer) layer.innerHTML = th.deco || '';
+  }
+
+  function renderShop() {
+    var tabs = document.getElementById('shopTabs');
+    if (tabs) {
+      $$('.shop-tab', tabs).forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-tab') === shopUi.tab);
+      });
+    }
+    var panel = document.getElementById('shopPanel');
+    if (!panel) return;
+    var sh = shopState();
+    var html = '';
+    if (shopUi.tab === 'accessories') {
+      ACCESSORIES.forEach(function (a) {
+        var owned = shopOwns('accessory', a.id);
+        var equipped = sh.equippedAccessory === a.id;
+        var act = owned ? (equipped ? 'unequip' : 'equip') : 'buy';
+        var label = owned ? (equipped ? 'برداشتن' : 'پوشیدن') : ('⭐ ' + faNum(a.price) + ' · خرید');
+        var labelEn = owned ? (equipped ? 'Take Off' : 'Wear') : 'Buy';
+        html += '<div class="shop-item' + (owned ? ' owned' : '') + (equipped ? ' active-item' : '') + '" data-kind="accessory" data-id="' + a.id + '">'
+          + '<div class="si-art"><svg viewBox="0 0 140 150" aria-hidden="true"><use href="#mascot"></use><use href="#' + a.sym + '"></use></svg></div>'
+          + '<b class="si-name">' + a.fa + '</b><span class="si-en" dir="ltr" lang="en">' + a.en + '</span>'
+          + (equipped ? '<span class="shop-badge">پوشیده شده ✓</span>' : '')
+          + '<button class="shop-btn' + (equipped ? ' unequip' : (owned ? ' equipped' : '')) + '" type="button" data-shop-action="' + act + '" data-kind="accessory" data-id="' + a.id + '">'
+          + label + '<span class="en-sub" dir="ltr" lang="en">' + labelEn + '</span></button>'
+          + '</div>';
+      });
+    } else if (shopUi.tab === 'stickers') {
+      shopStickerList().forEach(function (s) {
+        var owned = shopOwns('sticker', s.id);
+        html += '<div class="shop-item' + (owned ? ' owned' : '') + '" data-kind="sticker" data-id="' + s.id + '">'
+          + '<div class="si-art sticker-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + s.sym + '"></use></svg></div>'
+          + '<b class="si-name">' + s.name + '</b><span class="si-en" dir="ltr" lang="en">' + s.en + '</span>'
+          + (owned
+            ? '<span class="shop-badge">در باغچه‌ات هست ✓</span><button class="shop-btn go" type="button" data-shop-action="garden" data-kind="sticker" data-id="' + s.id + '">🌷 رفتن به باغچه<span class="en-sub" dir="ltr" lang="en">My Garden</span></button>'
+            : '<button class="shop-btn" type="button" data-shop-action="buy" data-kind="sticker" data-id="' + s.id + '">⭐ ' + faNum(s.price) + ' · خرید<span class="en-sub" dir="ltr" lang="en">Buy</span></button>')
+          + '</div>';
+      });
+    } else if (shopUi.tab === 'themes') {
+      GARDEN_THEMES.forEach(function (t) {
+        var owned = shopOwns('theme', t.id);
+        var active = sh.activeTheme === t.id;
+        var btn;
+        if (!owned) {
+          btn = '<button class="shop-btn" type="button" data-shop-action="buy" data-kind="theme" data-id="' + t.id + '">⭐ ' + faNum(t.price) + ' · خرید<span class="en-sub" dir="ltr" lang="en">Buy</span></button>';
+        } else if (active) {
+          btn = '<button class="shop-btn equipped" type="button" data-shop-action="use" data-kind="theme" data-id="' + t.id + '">در حال استفاده<span class="en-sub" dir="ltr" lang="en">Using</span></button>';
+        } else {
+          btn = '<button class="shop-btn go" type="button" data-shop-action="use" data-kind="theme" data-id="' + t.id + '">انتخاب<span class="en-sub" dir="ltr" lang="en">Use</span></button>';
+        }
+        html += '<div class="shop-item' + (owned ? ' owned' : '') + (active ? ' active-item' : '') + '" data-kind="theme" data-id="' + t.id + '">'
+          + '<div class="si-art"><div class="theme-swatch theme-' + t.id + '" aria-hidden="true"></div></div>'
+          + '<b class="si-name">' + t.fa + '</b><span class="si-en" dir="ltr" lang="en">' + t.en + '</span>'
+          + (active ? '<span class="shop-badge">پس‌زمینهٔ فعال ✓</span>' : '')
+          + btn + '</div>';
+      });
+    } else {
+      shopDrawingList().forEach(function (d) {
+        var owned = shopOwns('drawing', d.id);
+        html += '<div class="shop-item' + (owned ? ' owned' : '') + '" data-kind="drawing" data-id="' + d.id + '">'
+          + '<div class="si-art drawing-art"><svg viewBox="0 0 320 300" aria-hidden="true">' + d.svg + '</svg></div>'
+          + '<b class="si-name">' + d.fa + '</b><span class="si-en" dir="ltr" lang="en">' + d.en + '</span>'
+          + (owned
+            ? '<span class="shop-badge">باز شد ✓</span><button class="shop-btn go" type="button" data-shop-action="color" data-kind="drawing" data-id="' + d.id + '">🎨 رنگ‌آمیزی<span class="en-sub" dir="ltr" lang="en">Color It</span></button>'
+            : '<button class="shop-btn" type="button" data-shop-action="buy" data-kind="drawing" data-id="' + d.id + '">⭐ ' + faNum(d.price) + ' · خرید<span class="en-sub" dir="ltr" lang="en">Buy</span></button>')
+          + '</div>';
+      });
+    }
+    panel.innerHTML = '<div class="shop-grid">' + html + '</div>';
+    $$('[data-shop-action]', panel).forEach(function (b) {
+      b.addEventListener('click', function () {
+        shopAction(b.getAttribute('data-shop-action'), b.getAttribute('data-kind'), b.getAttribute('data-id'));
+      });
+    });
+  }
+
+  function shopBuy(kind, id) {
+    var item = kind === 'accessory' ? accessoryById(id)
+      : (kind === 'sticker' ? stickerById(id) : (kind === 'theme' ? themeById(id) : drawingById(id)));
+    if (!item || shopOwns(kind, id)) return;
+    var price = item.price || 0;
+    if (state.stars < price) {
+      Sfx.boing();
+      showToast('<span class="emoji">⭐</span> ستاره کافی نیست! با بازی کردن ستاره جمع کن (لازم: ⭐ ' + faNum(price) + ')');
+      return;
+    }
+    state.stars -= price;
+    var sh = shopState();
+    if (kind === 'accessory') { sh.ownedAccessories.push(id); sh.equippedAccessory = id; }
+    else if (kind === 'sticker') { sh.ownedStickers.push(id); }
+    else if (kind === 'theme') { sh.ownedThemes.push(id); sh.activeTheme = id; }
+    else if (kind === 'drawing') { sh.ownedDrawings.push(id); }
+    saveState();
+    updateStars();
+    bumpStarPills();
+    Sfx.unlock();
+    renderMascotAccessory();
+    renderGardenTheme();
+    renderGarden();
+    renderColorTabs();
+    renderShop();
+    showToast('<span class="emoji">🎉</span> ' + shopNameOf(kind, item) + ' خریدی! ⭐ ' + faNum(price) + ' ستاره');
+  }
+
+  function shopEquip(id) {
+    var sh = shopState();
+    if (id && sh.ownedAccessories.indexOf(id) === -1) return;
+    sh.equippedAccessory = id || '';
+    saveState();
+    var a = id ? accessoryById(id) : null;
+    renderMascotAccessory();
+    renderShop();
+    Sfx.pop();
+    showToast(a ? '<span class="emoji">✨</span> ' + a.fa + ' پوشیده شد!' : '<span class="emoji">🧢</span> اکسسوری برداشته شد');
+  }
+
+  function shopUseTheme(id) {
+    var t = themeById(id);
+    if (!t) return;
+    var sh = shopState();
+    if (id !== 'sunny' && sh.ownedThemes.indexOf(id) === -1) return;
+    sh.activeTheme = id;
+    saveState();
+    renderGardenTheme();
+    renderShop();
+    Sfx.pop();
+    showToast('<span class="emoji">🌄</span> پس‌زمینهٔ «' + t.fa + '» انتخاب شد!');
+  }
+
+  function shopAction(action, kind, id) {
+    if (action === 'buy') { shopBuy(kind, id); return; }
+    if (action === 'equip') { shopEquip(id); return; }
+    if (action === 'unequip') { shopEquip(''); return; }
+    if (action === 'use') { shopUseTheme(id); return; }
+    if (action === 'garden') { Sfx.tap(); openGarden(); return; }
+    if (action === 'color') {
+      Sfx.tap();
+      var d = drawingById(id);
+      if (d) selectColorDrawing(d.id);
+      openColor(false);
+      return;
+    }
+  }
+
+  function openShop(tab) {
+    if (tab) shopUi.tab = tab;
+    renderShop();
+    showScreen('shop');
     Sfx.tap();
   }
 
@@ -12482,6 +13438,27 @@ body.no-scroll {
     renderChildCard(false);
   }
 
+  /* v4.0: بازیابی خرید — در APK به Poolakey (window.EnglisinoBridge.restorePurchase) وصل است؛ در وب شفاف توضیح می‌دهد */
+  function restorePurchase() {
+    var msg = document.getElementById('restorePurchaseMsg');
+    var bridge = window.EnglisinoBridge;
+    if (bridge && typeof bridge.restorePurchase === 'function') {
+      try { bridge.restorePurchase(); } catch (e) {}
+      if (msg) {
+        msg.className = 'backup-msg ok';
+        msg.textContent = '🔄 درخواست بازیابی خرید به کافه‌بازار فرستاده شد…';
+      }
+      Sfx.tap();
+      return;
+    }
+    if (msg) {
+      msg.className = 'backup-msg';
+      msg.textContent = 'این قابلیت روی نسخهٔ کافه‌بازار فعال است و در APK به Poolakey وصل می‌شود؛ در وب‌اپ همه‌چیز با ستاره باز است و خرید واقعی ندارد.';
+    }
+    showToast('<span class="emoji">🔄</span> بازیابی خرید مخصوص نسخهٔ کافه‌بازار است');
+    Sfx.tap();
+  }
+
   function openParent() {
     kid.editSel = state.childEmoji || '';
     renderParent();
@@ -12499,12 +13476,15 @@ body.no-scroll {
     state.stars = 0;
     state.practiced = [];
     state.garden = [];
+    state.gardenLayout = [];
     state.colorDone = [];
     state.songsPlayed = [];
     state.worldGames = {};
     state.worldColor = {};
     state.worldDone = {};
     state.nextWorld = '';
+    /* v4.0: فروشگاه و اکسسوری/تم/برچسب/نقاشی‌های ستاره‌ای هم با ریست پیشرفت پاک می‌شوند */
+    state.shop = emptyShop();
     /* v3.7: نقشه‌های هر ۳ سطح هم پاک می‌شوند (نام و شکلک کودک دست‌نخورده می‌ماند) */
     state.practicedByLevel = emptyLevelArrays();
     state.gamesByLevel = emptyLevelObjects();
@@ -12517,6 +13497,11 @@ body.no-scroll {
     updateStars();
     renderWorlds();
     if (currentWorld) renderWorldScreen();
+    renderGarden();
+    renderMascotAccessory();
+    renderGardenTheme();
+    renderColorTabs();
+    renderShop();
     renderParent();
     document.getElementById('pdResetConfirm').classList.add('hidden');
     document.getElementById('pdResetBtn').classList.remove('hidden');
@@ -12686,7 +13671,7 @@ body.no-scroll {
     return {
       app: 'englisino',
       kind: 'progress-backup',
-      version: '3.9',
+      version: '4.0',
       exportedAt: new Date().toISOString(),
       state: JSON.parse(JSON.stringify(state))
     };
@@ -12784,6 +13769,17 @@ body.no-scroll {
   function downloadBackupFile() {
     var code = window.__lastBackupCode || encodeBackup();
     window.__lastBackupCode = code;
+    /* v4.0: در APK کافه‌بازار فایل مستقیم در Download/Englisino ذخیره می‌شود (MediaStore، صفر مجوز اضافه) */
+    var bridge = window.EnglisinoBridge;
+    if (bridge && typeof bridge.saveBackupToDownloads === 'function') {
+      try {
+        bridge.saveBackupToDownloads(code, 'englisino-backup.engl');
+        window.__lastDownload = { name: 'englisino-backup.engl', content: code, via: 'bridge' };
+        var mb = document.getElementById('backupMsg');
+        if (mb) { mb.className = 'backup-msg ok'; mb.textContent = '⬇️ فایل englisino-backup.engl در Download/Englisino ذخیره شد.'; }
+        return;
+      } catch (e0) {}
+    }
     try {
       var blob = new window.Blob([code], { type: 'application/json' });
       var url = window.URL.createObjectURL(blob);
@@ -12857,6 +13853,10 @@ body.no-scroll {
     renderGarden();
     renderMuteButtons();
     renderKidBadge();
+    renderMascotAccessory();
+    renderGardenTheme();
+    renderColorTabs();
+    renderShop();
     if (currentWorld) renderWorldScreen();
     renderParent();
   }
@@ -12894,6 +13894,21 @@ body.no-scroll {
     document.getElementById('openColorHomeBtn').addEventListener('click', function () {
       Sfx.tap();
       openColor(false);
+    });
+    /* v4.0: فروشگاه ستاره‌ای */
+    document.getElementById('openShopBtn').addEventListener('click', function () { openShop(); });
+    document.getElementById('shopBack').addEventListener('click', function () {
+      Sfx.tap();
+      showScreen('home');
+      renderWorlds();
+      updateStars();
+    });
+    $$('#shopTabs .shop-tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        shopUi.tab = b.getAttribute('data-tab') || 'accessories';
+        Sfx.tap();
+        renderShop();
+      });
     });
 
     /* v3.7: نشان کودک + خوشامدگویی اختیاری اولین ورود */
@@ -13347,6 +14362,7 @@ body.no-scroll {
 
     /* v3.7: ذخیره و بازیابی پیشرفت */
     document.getElementById('pdBackupBtn').addEventListener('click', function () { Sfx.tap(); openBackupBox(); });
+    document.getElementById('pdRestorePurchaseBtn').addEventListener('click', restorePurchase);
     document.getElementById('backupCopyBtn').addEventListener('click', function () {
       Sfx.tap();
       copyText(window.__lastBackupCode || encodeBackup());
@@ -13356,6 +14372,10 @@ body.no-scroll {
     document.getElementById('backupShareBtn').addEventListener('click', function () {
       Sfx.tap();
       var code = window.__lastBackupCode || encodeBackup();
+      var bridge = window.EnglisinoBridge;
+      if (bridge && typeof bridge.shareBackup === 'function') {
+        try { bridge.shareBackup(code, 'englisino-backup.engl'); return; } catch (e0) {}
+      }
       if (navigator.share) {
         try { navigator.share({ title: 'پشتیبان پیشرفت انگلیسینو', text: code }).catch(function () {}); } catch (e) {}
       }
@@ -13440,6 +14460,9 @@ body.no-scroll {
     renderGarden();
     renderMuteButtons();
     initColorGame();
+    renderMascotAccessory();
+    renderGardenTheme();
+    renderShop();
     renderKidBadge();
     showScreen('home');
     loadLangPack();
@@ -13524,6 +14547,35 @@ body.no-scroll {
         var w = worldById(worldId);
         return w ? { lines: (w.chant || []).slice(), fa: w.chantFa || '' } : null;
       },
+      getShop: function () {
+        return {
+          shop: JSON.parse(JSON.stringify(shopState())),
+          accessories: ACCESSORIES.map(function (a) { return { id: a.id, fa: a.fa, en: a.en, price: a.price }; }),
+          themes: GARDEN_THEMES.map(function (t) { return { id: t.id, fa: t.fa, en: t.en, price: t.price }; }),
+          stickers: shopStickerList().map(function (st) { return { id: st.id, name: st.name, en: st.en, price: st.price }; }),
+          drawings: shopDrawingList().map(function (d) { return { id: d.id, fa: d.fa, en: d.en, price: d.price }; }),
+          tab: shopUi.tab
+        };
+      },
+      getMascotAccessory: function () {
+        var slot = document.getElementById('heroAccessory');
+        var u = slot ? slot.querySelector('use') : null;
+        return {
+          equipped: shopState().equippedAccessory,
+          heroUse: u ? (u.getAttribute('href') || u.getAttribute('xlink:href') || '') : '',
+          slots: $$('.mascot-acc-slot').map(function (el) { return el.innerHTML; })
+        };
+      },
+      getGardenTheme: function () {
+        var scene = document.getElementById('gardenScene');
+        var layer = document.getElementById('gardenThemeLayer');
+        return {
+          id: shopState().activeTheme,
+          classes: scene ? scene.className : '',
+          dataTheme: scene ? (scene.getAttribute('data-theme') || '') : '',
+          layerLen: layer ? layer.innerHTML.length : 0
+        };
+      },
       getColor: function () {
         var regs = colorParts();
         var filled = 0;
@@ -13543,7 +14595,8 @@ body.no-scroll {
           drawings: COLOR_DRAWINGS.map(function (d) { return d.id; }),
           liveEn: (document.getElementById('colorLiveEn') || {}).textContent || '',
           liveFa: (document.getElementById('colorLiveFa') || {}).textContent || '',
-          partInfo: COLOR_PART_INFO
+          partInfo: COLOR_PART_INFO,
+          ownedDrawings: COLOR_DRAWINGS.filter(function (d) { return shopOwns('drawing', d.id); }).map(function (d) { return d.id; })
         };
       },
       SONGS: SONGS,
