@@ -5680,18 +5680,22 @@ body.no-scroll {
 .vart.vart-little .vart-main {
   font-size: 0.6em;
 }
+/* v4.5: نشان‌های گوشهٔ تصویر (مثل 💤/😋) کوچک‌تر و کاملاً داخل کادر تصویر نشستند تا هرگز
+   روی نوشتهٔ زیر تصویر یا روی خودِ تصویر نیفتند */
 .vart-badge {
   position: absolute;
-  left: -0.28em;
-  bottom: -0.08em;
-  font-size: 0.34em;
+  left: -0.02em;
+  top: -0.02em;
+  bottom: auto;
+  font-size: 0.24em;
   line-height: 1;
+  pointer-events: none;
 }
 .vart-badge2 {
   left: auto;
-  right: -0.28em;
+  right: -0.02em;
   bottom: auto;
-  top: -0.06em;
+  top: -0.04em;
 }
 .vart-tint {
   border-radius: 50%;
@@ -5716,6 +5720,13 @@ body.no-scroll {
   display: inline-block;
   font-size: 0.36em;
   line-height: 1.08;
+}
+/* v4.5: لیوان آب SVG در لیست کلمه‌های والدین */
+.pc-emoji svg {
+  width: 1.45em;
+  height: 1.45em;
+  display: inline-block;
+  vertical-align: -0.35em;
 }
 
 /* خوشامدگویی اولین ورود */
@@ -8193,7 +8204,7 @@ body.no-scroll {
 
       <footer class="home-footer">
         <button class="about-link" id="openAboutHomeBtn" type="button">دربارهٔ ما<span class="en-sub" dir="ltr" lang="en">About Us</span></button>
-        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.4</p>
+        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.5</p>
       </footer>
     </section>
 
@@ -9031,7 +9042,7 @@ body.no-scroll {
         <h3><span>ℹ️ دربارهٔ ما و محصولات دیگر</span><span class="en-sub" dir="ltr" lang="en">About Us &amp; More Apps</span></h3>
         <div class="pd-about-now">
           <b>طراح و برنامه‌نویس: مرتضی زیار</b>
-          <span class="pd-about-ver" dir="ltr">زبونک آموز · v4.4</span>
+          <span class="pd-about-ver" dir="ltr">زبونک آموز · v4.5</span>
           <p class="pd-about-trust">📴 ۱۰۰٪ آفلاین · 🚫 بدون تبلیغ · 🔒 بدون ثبت‌نام</p>
           <div class="pd-sisters">
             <span class="pd-sister" id="pdSisterFrancino"><b dir="ltr">FR</b> فرانسینو <small>به‌زودی · French for Kids</small></span>
@@ -9103,7 +9114,7 @@ body.no-scroll {
     <div class="about-brand">
       <div class="brand-badge about-logo" aria-hidden="true"><svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg></div>
       <div class="about-brand-txt">
-        <b>زبونک آموز</b><span class="about-ver" dir="ltr">v4.4</span>
+        <b>زبونک آموز</b><span class="about-ver" dir="ltr">v4.5</span>
         <span class="en-sub" dir="ltr" lang="en">Englisino · English for Kids</span>
       </div>
     </div>
@@ -9212,7 +9223,7 @@ body.no-scroll {
     { file: 'praise-6.mp3', en: 'Oh yeah! You rock!', fa: 'ایول! محشری!' },
     { file: 'praise-7.mp3', en: 'Way to go!', fa: 'آفرین، عالی پیش رفتی!' }
   ];
-  var praiseState = { lastIndex: -1, timer: null, current: null };
+  var praiseState = { lastIndex: -1, timer: null, current: null, fanEnded: null };
 
   function pickPraise() {
     var idx = Math.floor(Math.random() * PRAISE.length);
@@ -10431,7 +10442,7 @@ body.no-scroll {
       dir: 'ltr',
       uiLang: 'fa',
       uiDir: 'rtl',
-      version: '4.4',
+      version: '4.5',
       songBase: 'assets/songs/',
       praiseBase: 'assets/praise/',
       praises: PRAISE,
@@ -10476,7 +10487,7 @@ body.no-scroll {
   function loadLangPack() {
     if (typeof fetch !== 'function' || !window.JSON) return;
     try {
-      fetch('./assets/packs/en/pack.json?v=4.4', { cache: 'no-store' }).then(function (res) {
+      fetch('./assets/packs/en/pack.json?v=4.5', { cache: 'no-store' }).then(function (res) {
         if (!res || !res.ok) return null;
         return res.json();
       }).then(function (p) {
@@ -12142,7 +12153,7 @@ body.no-scroll {
       apple:   { 2: { m: '🍎', b: '😋' }, 3: { count: 2, ch: '🍎' } },
       milk:    { 2: { m: '🥛', b: '❄️' }, 3: { m: '🥛', b: '💬' } },
       bread:   { 2: { m: '🍞', b: '♨️' }, 3: { m: '🍞', b: '🌅' } },
-      water:   { 2: { m: '💧', b: '❄️' }, 3: { m: '💧', b: '💬' } },
+      water:   { 2: { glass: 2 }, 3: { glass: 3 } },
       egg:     { 2: { m: '🥚', b: '♨️' }, 3: { m: '🥚', b: '🍽️' } },
       banana:  { 2: { m: '🍌', b: '😋' }, 3: { m: '🍌', tint: '#FFF3B0' } },
       juice:   { 2: { m: '🧃', tint: '#FFE0B8' }, 3: { m: '🧃', b: '🍊' } },
@@ -12179,14 +12190,14 @@ body.no-scroll {
       blocks: { 2: { m: '🧱', b: '🏗️' }, 3: { m: '🧱', b: '🏰' } }
     },
     numbers: {
-      one:   { 2: { count: 1, ch: '☀️' }, 3: { count: 1, ch: '☀️', b: '👀' } },
-      two:   { 2: { count: 2, ch: '🐱' }, 3: { count: 2, ch: '🐱', b: '👀' } },
-      three: { 2: { count: 3, ch: '🦆' }, 3: { count: 3, ch: '🦆', b: '👀' } },
-      four:  { 2: { count: 4, ch: '⭐' }, 3: { count: 4, ch: '⭐', b: '👀' } },
-      five:  { 2: { count: 5, ch: '☝️' }, 3: { count: 5, ch: '☝️', b: '🙌' } },
-      six:   { 2: { count: 6, ch: '🎈' }, 3: { count: 6, ch: '🎈', b: '🔢' } },
-      seven: { 2: { count: 7, ch: '🍬' }, 3: { count: 7, ch: '🍬', b: '🔢' } },
-      eight: { 2: { count: 8, ch: '🍎' }, 3: { count: 8, ch: '🍎', b: '🔢' } }
+      one:   { 2: { count: 1, ch: '☀️' }, 3: { count: 1, ch: '☀️', tint: '#FFF7D6' } },
+      two:   { 2: { count: 2, ch: '🐱' }, 3: { count: 2, ch: '🐱', tint: '#EAF6FF' } },
+      three: { 2: { count: 3, ch: '🦆' }, 3: { count: 3, ch: '🦆', tint: '#E6F7EE' } },
+      four:  { 2: { count: 4, ch: '⭐' }, 3: { count: 4, ch: '⭐', tint: '#FFF3C4' } },
+      five:  { 2: { count: 5, ch: '☝️' }, 3: { count: 5, ch: '☝️', tint: '#F3ECFF' } },
+      six:   { 2: { count: 6, ch: '🎈' }, 3: { count: 6, ch: '🎈', tint: '#FFEAF0' } },
+      seven: { 2: { count: 7, ch: '🍬' }, 3: { count: 7, ch: '🍬', tint: '#FFF0DE' } },
+      eight: { 2: { count: 8, ch: '🍎' }, 3: { count: 8, ch: '🍎', tint: '#EAF6FF' } }
     },
     clothes: {
       hat:    { 2: { m: '🧢', tint: '#FFD5DA' }, 3: { m: '🧢', tint: '#FFD5DA', b: '✨' } },
@@ -12222,16 +12233,72 @@ body.no-scroll {
     return html;
   }
 
-  function v37CountEmoji(ch, n, badge) {
-    if (n <= 1) return v37VartEmoji(ch, { badge: badge });
+  function v37CountEmoji(ch, n, badge, tint) {
+    if (n <= 1) return v37VartEmoji(ch, { badge: badge, tint: tint });
     var items = '';
     for (var i = 0; i < n; i++) items += '<span class="vart-citem">' + ch + '</span>';
-    return '<span class="vart vart-count-wrap" aria-hidden="true"><span class="vart-count">' + items + '</span>'
+    var cls = 'vart vart-count-wrap' + (tint ? ' vart-tint' : '');
+    var style = tint ? (' style="--vt:' + tint + ';"') : '';
+    return '<span class="' + cls + '"' + style + ' aria-hidden="true"><span class="vart-count">' + items + '</span>'
       + (badge ? '<span class="vart-badge">' + badge + '</span>' : '') + '</span>';
+  }
+
+  /* ================================================================ v4.5: هشت اصلاح تست واقعی آیفون */
+  /* (۱) قطرهٔ رنگ یکدست برای دنیای «رنگ‌ها» در سطح ۱ (تک‌کلمه‌ای) — بچه فقط رنگ را ببیند،
+     نه خرس و تاج و ابر را. White کادر خاکستری نرم دارد، Gold/Silver درخشش فلزی. */
+  function v45Swatch(id, hex, dark, lite, opts) {
+    opts = opts || {};
+    var inner = '<circle cx="50" cy="52" r="39" fill="' + hex + '" stroke="' + (opts.stroke || dark) + '" stroke-width="' + (opts.strokeW || 3.4) + '"/>'
+      + (opts.metal
+        ? '<path d="M17 62 Q50 86 83 60" fill="none" stroke="' + opts.m1 + '" stroke-width="7" stroke-linecap="round" opacity="0.85"/>'
+          + '<path d="M24 40 Q36 22 58 17" fill="none" stroke="' + opts.m2 + '" stroke-width="7" stroke-linecap="round" opacity="0.8"/>'
+          + '<path d="M62 78 Q76 72 84 60" fill="none" stroke="' + opts.m2 + '" stroke-width="5" stroke-linecap="round" opacity="0.6"/>'
+          + '<path d="M24 58 Q34 74 50 80" fill="none" stroke="' + opts.stroke + '" stroke-width="4" stroke-linecap="round" opacity="0.35"/>'
+        : '')
+      + '<ellipse cx="36" cy="34" rx="13" ry="8" fill="' + (opts.lite || lite) + '" opacity="' + (opts.liteOp || 0.55) + '" transform="rotate(-28 36 34)"/>'
+      + (opts.gloss ? '<path d="M20 60 Q50 82 80 58" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.5"/>' : '')
+      + (opts.sparkle ? v37Sparkle(80, 20, 8, '#FFFFFF') + v37Sparkle(22, 78, 6, '#FFFFFF') : '');
+    return v37Svg(inner);
+  }
+
+  var V45_COLOR_SWATCH = {
+    red: v45Swatch('red', '#DC4444', '#A62828', '#FFB0B0'),
+    blue: v45Swatch('blue', '#3E9BFF', '#1F6BC4', '#B8DCFF'),
+    yellow: v45Swatch('yellow', '#FFC928', '#D99A00', '#FFF0A8'),
+    green: v45Swatch('green', '#35B96B', '#1E8A4B', '#A8EFC4'),
+    orange: v45Swatch('orange', '#FF9F43', '#D9741E', '#FFD9B0'),
+    purple: v45Swatch('purple', '#A78BFA', '#7048C8', '#E4D8FF'),
+    pink: v45Swatch('pink', '#F7A1C4', '#C96A92', '#FFDCEA'),
+    black: v45Swatch('black', '#3A3E52', '#22242F', '#8B90A8'),
+    white: v45Swatch('white', '#FFFFFF', '#B9C6D2', '#E7EEF4', { stroke: '#AEBECB', strokeW: 4.2, liteOp: 0.9 }),
+    brown: v45Swatch('brown', '#8A5A34', '#5E3C1F', '#D9B58C'),
+    grey: v45Swatch('grey', '#9AA4AD', '#6B747C', '#D6DCE1'),
+    gold: v45Swatch('gold', '#F5C518', '#B37F00', '#FFF6C8', { metal: true, m1: '#FFE066', m2: '#FFFBE0', stroke: '#B37F00', gloss: true, sparkle: true }),
+    silver: v45Swatch('silver', '#C9D1D9', '#8E9AA6', '#FFFFFF', { metal: true, m1: '#F4F8FB', m2: '#FFFFFF', stroke: '#8E9AA6', gloss: true, sparkle: true }),
+    turquoise: v45Swatch('turquoise', '#40D9C4', '#1BA795', '#A8F5E9'),
+    violet: v45Swatch('violet', '#8C5BD8', '#5F36A8', '#D6C2FF'),
+    beige: v45Swatch('beige', '#EFD9B4', '#C9A97A', '#FFF6E2', { liteOp: 0.7 })
+  };
+
+  /* (۲) پارچ/لیوان آب شفاف بامزه به‌جای قطرهٔ باران 💧 — تا بچه آب را با rain اشتباه نگیرد */
+  function v45WaterGlassSvg(lv) {
+    lv = lv || 1;
+    var inner = '<ellipse cx="50" cy="94" rx="27" ry="5" fill="#BFD9EE" opacity="0.6"/>'
+      + '<path d="M25 20 H75 L68 86 Q67 92 60 92 H40 Q33 92 32 86 Z" fill="#EDF8FF" stroke="#7FB6DD" stroke-width="3.4" stroke-linejoin="round"/>'
+      + '<path d="M28 44 H72 L66 85 Q65.5 89 60.5 89 H39.5 Q34.5 89 34 85 Z" fill="#4FB3FF"/>'
+      + '<path d="M33 50 Q50 56 67 50" fill="none" stroke="#B9E6FF" stroke-width="3" stroke-linecap="round"/>'
+      + '<ellipse cx="50" cy="44" rx="21" ry="6" fill="#8FD0FF" stroke="#5FAEE8" stroke-width="2.6"/>'
+      + '<ellipse cx="50" cy="20" rx="25" ry="5.5" fill="#F7FCFF" stroke="#7FB6DD" stroke-width="3"/>'
+      + '<circle cx="42" cy="64" r="3" fill="#FFFFFF" opacity="0.6"/><circle cx="58" cy="74" r="2.4" fill="#FFFFFF" opacity="0.55"/>'
+      + '<path d="M32 26 L37 80" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity="0.75"/>';
+    if (lv === 2) inner += '<ellipse cx="61" cy="38" rx="6" ry="4.4" fill="#DFF3FF" stroke="#7FB6DD" stroke-width="1.8" transform="rotate(-18 61 38)"/><circle cx="40" cy="36" r="4.2" fill="#DFF3FF" stroke="#7FB6DD" stroke-width="1.6"/>';
+    if (lv === 3) inner += v37Sparkle(82, 16, 7, '#7FD4FF') + v37Sparkle(15, 30, 5, '#FFFFFF');
+    return v37Svg(inner);
   }
 
   function baseItemVisual(item) {
     if (item && item.id === 'sandbox') return v37Svg(v37Sandbox('base'));
+    if (item && item.id === 'water') return v45WaterGlassSvg(1);
     return artInner(item);
   }
 
@@ -12240,14 +12307,14 @@ body.no-scroll {
   /* ================================================================ v4.2: 192 تصویر دست‌ساز SVG برای کلمه‌های درس ۲ و ۳ */
   var V42_ART = {
     colors: {
-      "white": { svg: "<ellipse cx=\"50\" cy=\"48\" rx=\"30\" ry=\"20\" fill=\"#FFFFFF\"/><ellipse cx=\"36\" cy=\"52\" rx=\"16\" ry=\"12\" fill=\"#FFFFFF\"/><ellipse cx=\"64\" cy=\"52\" rx=\"18\" ry=\"13\" fill=\"#FFFFFF\"/><path d=\"M24 62 q10 8 26 8 q16 0 26 -8\" fill=\"none\" stroke=\"#BCD9EC\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"46\" r=\"2.4\" fill=\"#7E9AB0\"/><circle cx=\"60\" cy=\"46\" r=\"2.4\" fill=\"#7E9AB0\"/>", tint: "#FFE3E7" },
+      "white": { svg: "<path d=\"M28 64 Q16 64 16 52 Q16 41 28 40 Q30 25 45 25 Q58 23 64 34 Q79 30 85 43 Q94 48 90 58 Q88 64 78 64 Z\" fill=\"#FFFFFF\" stroke=\"#B6C4D0\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/><ellipse cx=\"40\" cy=\"38\" rx=\"9\" ry=\"5\" fill=\"#F2F7FB\"/><circle cx=\"42\" cy=\"48\" r=\"2.6\" fill=\"#6E8DA6\"/><circle cx=\"60\" cy=\"48\" r=\"2.6\" fill=\"#6E8DA6\"/><path d=\"M42 56 Q50 63 58 56\" fill=\"none\" stroke=\"#9BB4C7\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"54\" r=\"2.6\" fill=\"#FFC2CE\" opacity=\"0.75\"/><circle cx=\"66\" cy=\"54\" r=\"2.6\" fill=\"#FFC2CE\" opacity=\"0.75\"/>", tint: "#EAF4FB" },
       "brown": { svg: "<circle cx=\"28\" cy=\"30\" r=\"12\" fill=\"#8A5A34\"/><circle cx=\"72\" cy=\"30\" r=\"12\" fill=\"#8A5A34\"/><circle cx=\"50\" cy=\"58\" r=\"30\" fill=\"#A66B3E\"/><ellipse cx=\"50\" cy=\"68\" rx=\"15\" ry=\"12\" fill=\"#E9C9A6\"/><circle cx=\"40\" cy=\"52\" r=\"3.4\" fill=\"#3E2C1D\"/><circle cx=\"60\" cy=\"52\" r=\"3.4\" fill=\"#3E2C1D\"/><ellipse cx=\"50\" cy=\"64\" rx=\"5\" ry=\"3.6\" fill=\"#3E2C1D\"/>", tint: "#FFE3E7" },
       "grey": { svg: "<path d=\"M22 76 Q26 44 48 36 Q70 34 80 60 Q84 76 74 82 L28 82 Z\" fill=\"#9AA4AD\"/><path d=\"M40 46 Q52 40 60 46 Q52 54 42 58 Z\" fill=\"#C6CDD3\"/><path d=\"M64 66 Q72 66 74 74 Q66 78 62 72 Z\" fill=\"#7B858D\"/>", tint: "#FFE3E7" },
       "gold": { svg: "<path d=\"M22 72 L26 38 L38 54 L50 30 L62 54 L74 38 L78 72 Z\" fill=\"#F5C518\"/><rect x=\"22\" y=\"72\" width=\"56\" height=\"10\" rx=\"4\" fill=\"#E0A51A\"/><circle cx=\"50\" cy=\"34\" r=\"4\" fill=\"#FFF3B0\"/><circle cx=\"34\" cy=\"62\" r=\"3\" fill=\"#E86A6A\"/><circle cx=\"66\" cy=\"62\" r=\"3\" fill=\"#6AB7E8\"/>", tint: "#FFE3E7" },
       "silver": { svg: "<path d=\"M50 20 Q62 20 64 44 Q68 60 78 68 L22 68 Q32 60 36 44 Q38 20 50 20 Z\" fill=\"#C9D1D9\"/><rect x=\"20\" y=\"68\" width=\"60\" height=\"9\" rx=\"4\" fill=\"#AEB9C4\"/><circle cx=\"50\" cy=\"82\" r=\"6\" fill=\"#8E9AA6\"/><circle cx=\"44\" cy=\"40\" r=\"3\" fill=\"#FFFFFF\" opacity=\"0.7\"/>", tint: "#FFE3E7" },
       "turquoise": { svg: "<path d=\"M30 38 L50 22 L70 38 L60 78 L40 78 Z\" fill=\"#40D9C4\"/><path d=\"M30 38 L50 22 L50 44 Z\" fill=\"#7BEDE0\"/><path d=\"M50 22 L70 38 L50 44 Z\" fill=\"#55E0CD\"/><path d=\"M30 38 L40 78 L50 44 Z\" fill=\"#2FC3AF\"/><path d=\"M70 38 L60 78 L50 44 Z\" fill=\"#38CFBB\"/>", tint: "#FFE3E7" },
       "violet": { svg: "<circle cx=\"50\" cy=\"28\" r=\"6\" fill=\"#6FA85C\"/><path d=\"M42 26 q8 -10 16 0 q-8 6 -16 0z\" fill=\"#7BC46A\"/><circle cx=\"38\" cy=\"50\" r=\"10\" fill=\"#8C5BD8\"/><circle cx=\"58\" cy=\"50\" r=\"10\" fill=\"#9B6BE6\"/><circle cx=\"48\" cy=\"54\" r=\"10\" fill=\"#8C5BD8\"/><circle cx=\"64\" cy=\"64\" r=\"9\" fill=\"#7B4CC6\"/><circle cx=\"36\" cy=\"66\" r=\"9\" fill=\"#7B4CC6\"/><circle cx=\"50\" cy=\"72\" r=\"10\" fill=\"#8C5BD8\"/><circle cx=\"50\" cy=\"84\" r=\"8\" fill=\"#6D40B5\"/>", tint: "#FFE3E7" },
-      "beige": { svg: "<circle cx=\"28\" cy=\"32\" r=\"11\" fill=\"#E3C49B\"/><circle cx=\"72\" cy=\"32\" r=\"11\" fill=\"#E3C49B\"/><circle cx=\"50\" cy=\"58\" r=\"28\" fill=\"#F1DDBB\"/><ellipse cx=\"50\" cy=\"68\" rx=\"14\" ry=\"11\" fill=\"#FFF4DE\"/><circle cx=\"40\" cy=\"52\" r=\"3.2\" fill=\"#6B4A2B\"/><circle cx=\"60\" cy=\"52\" r=\"3.2\" fill=\"#6B4A2B\"/><ellipse cx=\"50\" cy=\"63\" rx=\"4.4\" ry=\"3.2\" fill=\"#6B4A2B\"/>", tint: "#FFE3E7" },
+      "beige": { svg: "<circle cx=\"50\" cy=\"52\" r=\"30\" fill=\"#F1DDBB\" stroke=\"#D4B689\" stroke-width=\"3.5\"/><circle cx=\"50\" cy=\"52\" r=\"22\" fill=\"none\" stroke=\"#E2C9A2\" stroke-width=\"3\" stroke-dasharray=\"2 6\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"34\" r=\"2.8\" fill=\"#C9A77A\"/><circle cx=\"66\" cy=\"34\" r=\"2.8\" fill=\"#C9A77A\"/><circle cx=\"26\" cy=\"56\" r=\"2.8\" fill=\"#C9A77A\"/><circle cx=\"74\" cy=\"56\" r=\"2.8\" fill=\"#C9A77A\"/><ellipse cx=\"38\" cy=\"42\" rx=\"7\" ry=\"4\" fill=\"#FFF6E2\" opacity=\"0.85\"/><circle cx=\"42\" cy=\"60\" r=\"2.8\" fill=\"#8A6A44\"/><circle cx=\"58\" cy=\"60\" r=\"2.8\" fill=\"#8A6A44\"/><path d=\"M42 70 Q50 78 58 70\" fill=\"none\" stroke=\"#8A6A44\" stroke-width=\"3\" stroke-linecap=\"round\"/>", tint: "#FFE3E7" },
       "paint": { svg: "<ellipse cx=\"50\" cy=\"52\" rx=\"34\" ry=\"28\" fill=\"#FFE9C9\"/><circle cx=\"30\" cy=\"50\" r=\"7\" fill=\"#FF7B8A\"/><circle cx=\"42\" cy=\"36\" r=\"7\" fill=\"#FFD24D\"/><circle cx=\"58\" cy=\"34\" r=\"7\" fill=\"#5ED6A0\"/><circle cx=\"70\" cy=\"46\" r=\"7\" fill=\"#5BB8FF\"/><circle cx=\"62\" cy=\"64\" r=\"6\" fill=\"#A78BFA\"/><circle cx=\"36\" cy=\"66\" r=\"8\" fill=\"#FFFFFF\"/>", tint: "#FFE3E7" },
       "crayon": { svg: "<rect x=\"40\" y=\"22\" width=\"20\" height=\"48\" rx=\"5\" fill=\"#FF7B8A\"/><path d=\"M40 70 L50 90 L60 70 Z\" fill=\"#FF9CA8\"/><rect x=\"40\" y=\"34\" width=\"20\" height=\"8\" rx=\"0\" fill=\"#FFF0F2\"/><rect x=\"40\" y=\"52\" width=\"20\" height=\"8\" rx=\"0\" fill=\"#FFF0F2\"/>", tint: "#FFE3E7" },
       "brush": { svg: "<rect x=\"46\" y=\"14\" width=\"8\" height=\"46\" rx=\"4\" fill=\"#C98A52\"/><rect x=\"44\" y=\"58\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#B9C4CE\"/><path d=\"M42 70 Q50 74 58 70 Q60 88 50 92 Q40 88 42 70 Z\" fill=\"#FF7B8A\"/><path d=\"M44 84 Q50 82 56 84 L53 92 L47 92 Z\" fill=\"#6B4A2B\"/>", tint: "#FFE3E7" },
@@ -12265,7 +12332,7 @@ body.no-scroll {
       "pyramid": { svg: "<path d=\"M50 18 L82 76 L18 76 Z\" fill=\"#FFD48A\"/><path d=\"M50 18 L50 76 L18 76 Z\" fill=\"#F0B860\"/><path d=\"M50 18 L66 76 L82 76 Z\" fill=\"#E5A54E\"/>", tint: "#E3EEFF" },
       "line": { svg: "<line x1=\"18\" y1=\"68\" x2=\"82\" y2=\"32\" stroke=\"#5BB8FF\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"68\" r=\"6\" fill=\"#2F8BD4\"/><circle cx=\"82\" cy=\"32\" r=\"6\" fill=\"#2F8BD4\"/>", tint: "#E3EEFF" },
       "zigzag": { svg: "<path d=\"M16 66 L34 40 L50 66 L66 40 L84 66\" fill=\"none\" stroke=\"#FF9F68\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"66\" r=\"4\" fill=\"#E07B3C\"/><circle cx=\"84\" cy=\"66\" r=\"4\" fill=\"#E07B3C\"/>", tint: "#E3EEFF" },
-      "cross": { svg: "<path d=\"M42 20 H58 V42 H80 V58 H58 V80 H42 V58 H20 V42 H42 Z\" fill=\"#FF8FA3\"/><path d=\"M42 20 H50 V42 H50 20 Z\" fill=\"#FFB3C0\" opacity=\"0.6\"/>", tint: "#E3EEFF" },
+      "cross": { svg: "<g transform=\"rotate(45 50 50)\"><path d=\"M42 20 H58 V42 H80 V58 H58 V80 H42 V58 H20 V42 H42 Z\" fill=\"#FF8FA3\"/><path d=\"M42 20 H50 V42 H42 Z\" fill=\"#FFC2CE\" opacity=\"0.8\"/></g>", tint: "#E3EEFF" },
       "round": { svg: "<circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"#9BD8FF\"/><path d=\"M32 50 Q50 62 68 50\" fill=\"none\" stroke=\"#2F7FB8\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"42\" r=\"3\" fill=\"#2F7FB8\"/><circle cx=\"60\" cy=\"42\" r=\"3\" fill=\"#2F7FB8\"/>", tint: "#E3EEFF" },
       "flat": { svg: "<path d=\"M24 34 L64 24 L80 66 L40 78 Z\" fill=\"#FFF3DC\"/><path d=\"M24 34 L64 24 L80 66 L40 78 Z\" fill=\"none\" stroke=\"#E0C9A4\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"36\" y1=\"44\" x2=\"68\" y2=\"36\" stroke=\"#E8D5B5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"56\" x2=\"72\" y2=\"48\" stroke=\"#E8D5B5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>", tint: "#E3EEFF" },
       "sharp": { svg: "<rect x=\"44\" y=\"30\" width=\"12\" height=\"44\" rx=\"2\" fill=\"#FFD24D\"/><path d=\"M44 74 L50 92 L56 74 Z\" fill=\"#F0B860\"/><path d=\"M44 74 L50 92 L50 74 Z\" fill=\"#C98A52\"/><path d=\"M44 30 L56 30 L50 14 Z\" fill=\"#FF8FA3\"/>", tint: "#E3EEFF" },
@@ -12470,6 +12537,7 @@ body.no-scroll {
     /* v4.2: سطح ۴ (مکالمه) همان تصویر تمام‌جزئیات سطح ۳ را نشان می‌دهد */
     var want = (level === 1 || level === 2 || level === 3 || level === 4) ? level : state.level;
     var lv = want === 4 ? 3 : want;
+    if (worldId === 'colors' && want === 1 && V45_COLOR_SWATCH[item.id]) return V45_COLOR_SWATCH[item.id];
     if (V42_ART[worldId] && V42_ART[worldId][item.id]) return v42Svg(V42_ART[worldId][item.id], lv);
     if (worldId === 'colors') {
       var ca = V37_COLOR_ART[item.id];
@@ -12487,7 +12555,8 @@ body.no-scroll {
       var sp = spec[lv];
       if (sp.art) return v37VartArt(sp.art, { badge: sp.b, badge2: sp.b2 });
       if (sp.sandbox) return v37Svg(v37Sandbox(sp.sandbox));
-      if (sp.ch) return v37CountEmoji(sp.ch, sp.count, sp.b);
+      if (sp.ch) return v37CountEmoji(sp.ch, sp.count, sp.b, sp.tint);
+      if (sp.glass) return v45WaterGlassSvg(sp.glass);
       return v37VartEmoji(sp.m, { big: sp.big, little: sp.little, tint: sp.tint, badge: sp.b, badge2: sp.b2 });
     }
     return baseItemVisual(item);
@@ -12844,7 +12913,7 @@ body.no-scroll {
       if (TTS_CLIPS.promise) return TTS_CLIPS.promise;
       if (typeof fetch !== 'function') return null;
       try {
-        TTS_CLIPS.promise = fetch('assets/tts/manifest.json?v=4.4', { cache: 'no-store' })
+        TTS_CLIPS.promise = fetch('assets/tts/manifest.json?v=4.5', { cache: 'no-store' })
           .then(function (res) { return res && res.ok ? res.json() : null; })
           .then(function (j) {
             if (j && j.files && typeof j.files === 'object') {
@@ -13075,7 +13144,7 @@ body.no-scroll {
       var onDone = (opts && typeof opts.onEnded === 'function') ? opts.onEnded : null;
       var synth = window.speechSynthesis;
       if (!synth || typeof window.SpeechSynthesisUtterance === 'undefined') {
-        if (onDone) { try { setTimeout(onDone, 200); } catch (e) {} }
+        if (onDone) { try { aTimer(onDone, 200); } catch (e) {} }
         return false;
       }
       var self = this;
@@ -13141,18 +13210,33 @@ body.no-scroll {
          (نه با قطع نیمه‌کارهٔ سؤال)؛ در حالت TTS قبلی همان زمان‌بندی ۱٫۷۵ ثانیه حفظ شده است. */
       if (TtsClip.fileFor(item.q4)) {
         Speech.speak(speechKey(item) + '-q', item.q4, !!slow, {
-          onEnded: function () { setTimeout(playAnswer, slow ? 500 : 250); }
+          onEnded: function () { aTimer(playAnswer, slow ? 500 : 250); }
         });
         return true;
       }
       Speech.speak(speechKey(item) + '-q', item.q4, !!slow);
-      setTimeout(playAnswer, slow ? 2500 : 1750);
+      aTimer(playAnswer, slow ? 2500 : 1750);
       return true;
     }
     return Speech.speak(speechKey(item), levelText(item), !!slow);
   }
 
-  /* v2.3: نمایش تشویق تصادفی روی صفحهٔ برد + خواندن انگلیسی بعد از صدای جشن (با تأخیر کوتاه) */
+  /* v4.5: پاک‌کردن زمان‌بندی تشویق (تأیمیر ایمن + شنوندهٔ ended فانفر) */
+  function clearPraiseSchedule() {
+    if (praiseState.timer) {
+      try { clearTimeout(praiseState.timer); } catch (e) {}
+      praiseState.timer = null;
+    }
+    if (praiseState.fanEnded) {
+      var fEl = document.getElementById('sfxFanfare');
+      if (fEl) { try { fEl.removeEventListener('ended', praiseState.fanEnded); } catch (e2) {} }
+      praiseState.fanEnded = null;
+    }
+  }
+
+  /* v2.3 → v4.5: نمایش تشویق تصادفی روی صفحهٔ برد + خواندن انگلیسی دقیقاً بعد از پایان صدای فانفر
+     (world-fanfare.mp3 = ۱٫۹ ثانیه؛ قبلاً ۱۰۰۰ms بود و ۰٫۹ ثانیه هم‌پوشانی داشت).
+     حالا با رویداد ended خودِ فایل پخش می‌شود + تایمر ایمن ۲۰۰۰ms (یا وقتی sfxOn خاموش/فانفر پخش نشود). */
   function celebrateWin(prefix, finishId, screenId) {
     var p = pickPraise();
     var enEl = document.getElementById(prefix + 'PraiseEn');
@@ -13160,18 +13244,26 @@ body.no-scroll {
     if (enEl) enEl.textContent = p.en;
     if (faEl) faEl.textContent = p.fa;
     praiseState.current = p;
-    if (praiseState.timer) {
-      try { clearTimeout(praiseState.timer); } catch (e) {}
-      praiseState.timer = null;
-    }
-    praiseState.timer = setTimeout(function () {
-      praiseState.timer = null;
+    clearPraiseSchedule();
+    var fire = function () {
+      clearPraiseSchedule();
       var card = document.getElementById(finishId);
       var scr = document.getElementById(screenId);
       if (!card || card.classList.contains('hidden')) return;
       if (scr && !scr.classList.contains('active')) return;
       playPraise(p);
-    }, 1000);
+    };
+    var fan = document.getElementById('sfxFanfare');
+    if (fan && state.soundOn && state.sfxOn) {
+      var onEnded = function () {
+        if (praiseState.fanEnded === onEnded) praiseState.fanEnded = null;
+        try { fan.removeEventListener('ended', onEnded); } catch (e) {}
+        fire();
+      };
+      praiseState.fanEnded = onEnded;
+      try { fan.addEventListener('ended', onEnded); } catch (e) {}
+    }
+    praiseState.timer = setTimeout(fire, 2000);
   }
 
   /* ---------------------------------------------------------------- v3.3: real recorded praise clips
@@ -13463,7 +13555,51 @@ body.no-scroll {
   /* ---------------------------------------------------------------- screens */
   var currentWorld = null;
 
+  /* v4.5: توقف کامل و مطمئنِ همهٔ صداها — هر دکمهٔ برگشت، تغییر صفحه، ورود به دنیا و مخفی‌شدن اپ */
+  var audioTimers = [];
+  /* هر تأخیرِ گفتار/تشویق/خودخوانی/بازخوردِ صوتی از این تایمر رد می‌شود تا stopAllAudio پاکش کند */
+  function aTimer(fn, ms) {
+    var id = setTimeout(function () {
+      var at = audioTimers.indexOf(id);
+      if (at !== -1) audioTimers.splice(at, 1);
+      try { fn(); } catch (e) {}
+    }, ms);
+    audioTimers.push(id);
+    return id;
+  }
+  function clearAudioTimers() {
+    for (var i = 0; i < audioTimers.length; i++) { try { clearTimeout(audioTimers[i]); } catch (e) {} }
+    audioTimers.length = 0;
+  }
+  function stopAllAudio() {
+    /* ۱) کلیپ‌های Sulafat روی #ttsAudio + هر onEnded/fallback در انتظار */
+    try { if (TtsClip && TtsClip._cleanup) { TtsClip._cleanup(); TtsClip._cleanup = null; } } catch (e) {}
+    try { TtsClip.stop(); } catch (e) {}
+    /* ۲) تشویق (#praiseAudio) + تایمر/شنوندهٔ آن */
+    try { clearPraiseSchedule(); } catch (e) {}
+    try { stopPraiseAudio(); } catch (e) {}
+    /* ۳) گفتار Web Speech */
+    try { Speech.cancelSlow(); } catch (e) {}
+    try { Speech.cancelSafe(); } catch (e) {}
+    /* ۴) همهٔ افکت‌های صوتی #sfx* */
+    try {
+      $$('audio[id^="sfx"]').forEach(function (a) {
+        try { a.pause(); } catch (e) {}
+        try { a.currentTime = 0; } catch (e2) {}
+      });
+    } catch (e) {}
+    /* ۵) آهنگ کارائوکه */
+    try { hardStopSong(); } catch (e) {}
+    /* ۶) تایمرهای معلقِ گفتار/تشویق/خودخوانی/بازخورد */
+    clearAudioTimers();
+    window.__stopAudioCalls = (window.__stopAudioCalls || 0) + 1;
+  }
+
   function showScreen(name) {
+    var prevScr = document.querySelector('.screen.active');
+    var prevName = prevScr ? String(prevScr.id || '').replace(/^screen-/, '') : '';
+    /* v4.5: خروج از هر صفحه/بازی = توقف کامل هر صدای در حال پخش یا در انتظار */
+    if (prevName !== name) stopAllAudio();
     stopSong(true);
     /* v4.3: خروج از صفحهٔ کارائوکه = بستن کامل موسیقی (pause + آزادسازی صوت) */
     if (name !== 'song') hardStopSong();
@@ -13755,6 +13891,7 @@ body.no-scroll {
     return true;
   }
   function returnToWorldMap() {
+    stopAllAudio();
     var wid = mapReturnWorldId || (currentWorld ? currentWorld.id : '');
     showScreen('home');
     renderWorlds();
@@ -13839,15 +13976,8 @@ body.no-scroll {
   /* بعد از هر پیشرفت در یک دنیا: ثبت بخش‌ها، جشن تکمیل و باز‌رسم خانه/دنیا */
   function afterWorldProgress(w) {
     var celebrated = celebrateWorldComplete(w);
-    /* v4.2: اگر درس فعال کامل شد ولی دنیا هنوز درس بعدی دارد، خودکار به اولین درسِ کامل‌نشده می‌رویم */
-    if (w && lessonJourney(w, lessonNo()).completed) {
-      var jj = worldJourney(w);
-      if (!jj.completed) {
-        var nn = lessonCountOf(w);
-        for (var L = 1; L <= nn; L++) { if (!lessonJourney(w, L).completed) { state.lesson = L; break; } }
-        saveState();
-      }
-    }
+    /* v4.5: دیگر خودکار به درس بعدی نمی‌پرد — کودک در همان درسِ کامل‌شده می‌ماند، تیک ✅ درس ۱ را
+       می‌بیند و دکمهٔ «بریم درس ۲» را می‌زند (ترتیب درس‌ها هرگز جا نمی‌افتد). */
     renderWorlds();
     if (currentWorld) renderWorldScreen();
     return celebrated;
@@ -14093,6 +14223,7 @@ body.no-scroll {
   /* v4.2: برگشت از یک بازی به صفحهٔ دنیا — درس فعال همان درس می‌ماند */
   function backToWorld() {
     if (!currentWorld) return;
+    stopAllAudio();
     renderWorldScreen();
     showScreen('world');
   }
@@ -14109,6 +14240,7 @@ body.no-scroll {
     }
     currentWorld = w;
     mapReturnWorldId = w.id;
+    stopAllAudio();
     /* v4.2: ورود به دنیا از اولین درسِ کامل‌نشده شروع می‌شود */
     state.lesson = defaultLessonFor(w);
     saveState();
@@ -14264,21 +14396,34 @@ body.no-scroll {
     if (gnote) gnote.textContent = faNum(sec.gamesCount) + ' از ' + faNum(sec.gamesTotal) + ' بازی';
     var gnoteEn = document.getElementById('gamesCountNoteEn');
     if (gnoteEn) gnoteEn.textContent = sec.gamesCount + ' of ' + sec.gamesTotal + ' Games';
-    worldNextSection = nextKey || 'next-world';
+    /* v4.5: ترتیب درس‌ها در یک دنیا — وقتی ۸ قدمِ درسِ فعال تمام شد ولی درسِ کامل‌نشدهٔ دیگری
+       در همین دنیا مانده، دکمه «بریم درس N» می‌شود؛ «بریم دنیای بعدی» فقط وقتی همهٔ درس‌های دنیا تمام شد. */
+    var nextLesson = 0;
+    if (!nextKey) {
+      var lcN = lessonCountOf(w);
+      for (var lL = lessonNo() + 1; lL <= lcN; lL++) { if (!lessonJourney(w, lL).completed) { nextLesson = lL; break; } }
+      if (!nextLesson) {
+        for (var lL2 = 1; lL2 <= lcN; lL2++) { if (!lessonJourney(w, lL2).completed) { nextLesson = lL2; break; } }
+      }
+      if (nextLesson && worldJourney(w).completed) nextLesson = 0;
+    }
+    worldNextSection = nextKey || (nextLesson ? ('lesson-' + nextLesson) : 'next-world');
     var btn = document.getElementById('nextStepBtn');
     var lbl = document.getElementById('nextStepLabel');
     var enl = document.getElementById('nextStepEn');
     var tgt = document.getElementById('nextStepTarget');
     if (btn) {
-      btn.classList.toggle('all-done', !nextKey);
+      btn.classList.toggle('all-done', !nextKey && !nextLesson);
       btn.setAttribute('data-next', worldNextSection);
-      if (lbl) lbl.textContent = nextKey ? 'بریم قدم بعدی' : 'بریم دنیای بعدی';
-      if (enl) enl.textContent = nextKey ? 'Next Step' : 'Next World';
+      if (lbl) lbl.textContent = nextKey ? 'بریم قدم بعدی' : (nextLesson ? ('بریم درس ' + faNum(nextLesson)) : 'بریم دنیای بعدی');
+      if (enl) enl.textContent = nextKey ? 'Next Step' : (nextLesson ? ('Next Lesson ' + nextLesson) : 'Next World');
       var tgtName = '';
       if (nextKey) {
         LESSON_STEPS.forEach(function (st) { if (st.key === nextKey) tgtName = st.fa; });
       }
-      if (tgt) tgt.textContent = nextKey ? ('قدم پیشنهادی: ' + tgtName) : 'دنیای «' + w.title + '» کامل شد! 🎉';
+      if (tgt) tgt.textContent = nextKey ? ('قدم پیشنهادی: ' + tgtName)
+        : (nextLesson ? ('درس ' + faNum(lessonNo()) + ' کامل شد! بریم درس ' + faNum(nextLesson))
+          : 'دنیای «' + w.title + '» کامل شد! 🎉');
     }
     /* v3.9: دکمهٔ «برگشت به نقشهٔ دنیاها» همیشه زیر دکمهٔ «بریم قدم بعدی / بریم دنیای بعدی» نمایان است */
     var mapBtn = document.getElementById('worldMapBtn');
@@ -14730,8 +14875,10 @@ body.no-scroll {
     setExplorePlaying(true);
     applyWorldVars(document.getElementById('screen-explore'), w);
     document.getElementById('exploreWorldName').textContent = w.title;
-    renderExplore(true);
+    /* v4.5: اول صفحه عوض شود (تا stopAllAudio صفحهٔ قبلی را پاک کند)، بعد تلفظ خودکار برنامه‌ریزی شود */
+    stopAllAudio();
     showScreen('explore');
+    renderExplore(true);
     showHint('explore');
   }
 
@@ -14841,8 +14988,9 @@ body.no-scroll {
          (بدون نیاز به زدن دوبارهٔ «گوش کن» یا «آهسته»)؛ ستاره فقط یک‌بار برای هر کلمه در همان سطح داده می‌شود. */
       awardExplore(item);
       var it = item;
-      setTimeout(function () {
-        if (explore.world === w && explore.index >= 0 && w.items[explore.index] === it && !explore.showB && !explore.finished) {
+      aTimer(function () {
+        if (explore.world === w && explore.index >= 0 && w.items[explore.index] === it && !explore.showB && !explore.finished &&
+            document.getElementById('screen-explore').classList.contains('active')) {
           speakItem(it, false, 'explore');
         }
       }, 320);
@@ -14932,13 +15080,32 @@ body.no-scroll {
     afterWorldProgress(explore.world);
   }
 
+  /* v4.5: هر ۸ کارتِ همین درس و همین سطح دیده/سبز شده؟ و اولین کارتِ تیک‌نخورده کدام است؟ */
+  function exploreAllSeen(w) {
+    if (!w || !w.items.length) return false;
+    var seen = exploreSeenForLevel(w);
+    for (var i = 0; i < w.items.length; i++) { if (seen.indexOf(w.items[i].id) === -1) return false; }
+    return true;
+  }
+  function exploreFirstUnseen(w) {
+    var seen = exploreSeenForLevel(w);
+    for (var i = 0; i < w.items.length; i++) { if (seen.indexOf(w.items[i].id) === -1) return i; }
+    return 0;
+  }
   function exploreStep(delta) {
     if (!explore.world || explore.finished) return;
     var n = explore.world.items.length;
-    /* v4.3: در آیتم آخر (۸ از ۸) دکمهٔ بعدی به آیتم ۱ برنمی‌گردد؛ کارت پایان مرحله می‌آید */
+    /* v4.5: در آیتم آخر (۸ از ۸) فقط اگر هر ۸ کارت سبز باشند کارت پایان می‌آید؛
+       وگرنه به اولین کارتِ تیک‌نخورده می‌پرد تا هیچ کارتی جا نماند */
     if (delta > 0 && explore.index >= n - 1) {
       Sfx.tap();
-      finishExplore();
+      if (exploreAllSeen(explore.world)) {
+        finishExplore();
+      } else {
+        explore.index = exploreFirstUnseen(explore.world);
+        window.__exploreJumpUnseen = (window.__exploreJumpUnseen || 0) + 1;
+        renderExplore(true);
+      }
       return;
     }
     explore.index = (explore.index + delta + n) % n;
@@ -14978,6 +15145,7 @@ body.no-scroll {
 
   function startQuiz() {
     if (!currentWorld) return;
+    stopAllAudio();
     var w = currentWorld;
     quiz.world = w;
     /* v3.8: یک دور کامل از روی هر ۸ کلمهٔ بُر‌خوردهٔ دنیا — هیچ کلمه‌ای تکرار نمی‌شود */
@@ -15029,8 +15197,8 @@ body.no-scroll {
     document.getElementById('quizNext').classList.add('hidden');
 
     if (autoSpeak) {
-      setTimeout(function () {
-        if (quiz.target && !quiz.locked && !quiz.finished) speakItem(quiz.target, false, 'quiz');
+      aTimer(function () {
+        if (quiz.target && !quiz.locked && !quiz.finished && document.getElementById('screen-quiz').classList.contains('active')) speakItem(quiz.target, false, 'quiz');
       }, 320);
     }
   }
@@ -15072,8 +15240,8 @@ body.no-scroll {
       fb.className = 'quiz-feedback try';
       fb.textContent = 'اوه، نزدیک بود! دوباره گوش کن و امتحان کن 😊';
       setTimeout(function () { btn.classList.remove('wrong'); }, 620);
-      setTimeout(function () {
-        if (quiz.target && !quiz.locked && !quiz.finished) speakItem(quiz.target, false, 'quiz');
+      aTimer(function () {
+        if (quiz.target && !quiz.locked && !quiz.finished && document.getElementById('screen-quiz').classList.contains('active')) speakItem(quiz.target, false, 'quiz');
       }, 720);
     }
   }
@@ -15103,6 +15271,7 @@ body.no-scroll {
 
   function startMemory() {
     if (!currentWorld) return;
+    stopAllAudio();
     mem.world = currentWorld;
     mem.mode = state.memMode === 'word' ? 'word' : 'sound';
     renderMemModes();
@@ -15243,6 +15412,7 @@ body.no-scroll {
 
   function startBalloon() {
     if (!currentWorld) return;
+    stopAllAudio();
     balloon.world = currentWorld;
     balloon.pool = unlockedItems(currentWorld);
     /* v3.8: ۵ سؤال یک دور از روی آرایهٔ بُر‌خوردهٔ ۸ کلمه‌ای (بدون تکرار) */
@@ -15294,8 +15464,8 @@ body.no-scroll {
       b.addEventListener('click', function () { balloonPick(b); });
     });
     var t = target;
-    setTimeout(function () {
-      if (!balloon.finished && balloon.target === t) speakItem(t, false, 'balloon');
+    aTimer(function () {
+      if (!balloon.finished && balloon.target === t && document.getElementById('screen-balloon').classList.contains('active')) speakItem(t, false, 'balloon');
     }, 340);
   }
 
@@ -15321,8 +15491,8 @@ body.no-scroll {
       btn.classList.add('wobble');
       Sfx.boing();
       setTimeout(function () { btn.classList.remove('wobble'); }, 640);
-      setTimeout(function () {
-        if (balloon.target && !balloon.locked && !balloon.finished) speakItem(balloon.target, false, 'balloon');
+      aTimer(function () {
+        if (balloon.target && !balloon.locked && !balloon.finished && document.getElementById('screen-balloon').classList.contains('active')) speakItem(balloon.target, false, 'balloon');
       }, 700);
     }
   }
@@ -15346,6 +15516,7 @@ body.no-scroll {
 
   function startFeed() {
     if (!currentWorld) return;
+    stopAllAudio();
     feed.world = currentWorld;
     feed.pool = unlockedItems(currentWorld);
     /* v3.8: ۵ سؤال یک دور از روی آرایهٔ بُر‌خوردهٔ ۸ کلمه‌ای (بدون تکرار) */
@@ -15398,8 +15569,8 @@ body.no-scroll {
       });
     });
     var t = target;
-    setTimeout(function () {
-      if (!feed.finished && feed.target === t && !feed.locked) speakItem(t, false, 'feed');
+    aTimer(function () {
+      if (!feed.finished && feed.target === t && !feed.locked && document.getElementById('screen-feed').classList.contains('active')) speakItem(t, false, 'feed');
     }, 340);
   }
 
@@ -15458,8 +15629,8 @@ body.no-scroll {
       btn.classList.add('wrong');
       Sfx.boing();
       setTimeout(function () { btn.classList.remove('wrong'); }, 600);
-      setTimeout(function () {
-        if (feed.target && !feed.locked && !feed.finished) speakItem(feed.target, false, 'feed');
+      aTimer(function () {
+        if (feed.target && !feed.locked && !feed.finished && document.getElementById('screen-feed').classList.contains('active')) speakItem(feed.target, false, 'feed');
       }, 660);
     }
   }
@@ -15511,8 +15682,10 @@ body.no-scroll {
     var scr = document.getElementById('screen-say');
     applyWorldVars(scr, say.world);
     document.getElementById('sayWorldName').textContent = say.world.title;
-    renderSay(true);
+    /* v4.5: اول صفحه عوض شود (stopAllAudio) بعد تلفظ خودکار */
+    stopAllAudio();
     showScreen('say');
+    renderSay(true);
     showHint('say');
   }
 
@@ -15526,6 +15699,22 @@ body.no-scroll {
     });
     var doneEl = document.getElementById('sayDone');
     if (doneEl) doneEl.classList.toggle('hidden', on);
+  }
+
+  /* v4.5: تیکِ هر مورد در «بگو و بشنو» = همین دور گفته/تکرار شده (say.awarded) */
+  function sayCheckedNow(item) {
+    if (!item) return false;
+    return !!(say.awarded && say.awarded[item.id]);
+  }
+  function sayAllChecked() {
+    if (!say.pool || !say.pool.length) return false;
+    for (var i = 0; i < say.pool.length; i++) { if (!sayCheckedNow(say.pool[i])) return false; }
+    return true;
+  }
+  function sayFirstUnchecked() {
+    if (!say.pool || !say.pool.length) return 0;
+    for (var i = 0; i < say.pool.length; i++) { if (!sayCheckedNow(say.pool[i])) return i; }
+    return 0;
   }
 
   function finishSay() {
@@ -15571,8 +15760,9 @@ body.no-scroll {
     document.getElementById('sayWaves').className = 'say-waves';
     if (autoSpeak) {
       var t = item;
-      setTimeout(function () {
-        if (say.world && say.pool[say.index % say.pool.length] === t) speakItem(t, false, 'say');
+      aTimer(function () {
+        if (say.world && say.pool[say.index % say.pool.length] === t &&
+            document.getElementById('screen-say').classList.contains('active')) speakItem(t, false, 'say');
       }, 340);
     }
   }
@@ -16873,7 +17063,7 @@ body.no-scroll {
         ls.forEach(function (it) {
           var done = state.practiced.indexOf(it.id) !== -1;
           lh += '<span class="pd-chip' + (done ? ' done' : '') + '">'
-            + '<span class="pc-emoji" aria-hidden="true">' + it.emoji + '</span> '
+            + '<span class="pc-emoji" aria-hidden="true">' + (it.id === 'water' ? v45WaterGlassSvg(1) : it.emoji) + '</span> '
             + '<span class="pc-word" dir="ltr" lang="en">' + it.word + '</span>'
             + ' <span class="pc-fa">' + it.fa1 + '</span></span>';
         });
@@ -17147,7 +17337,7 @@ body.no-scroll {
     return {
       app: 'englisino',
       kind: 'progress-backup',
-      version: '4.4',
+      version: '4.5',
       exportedAt: new Date().toISOString(),
       state: JSON.parse(JSON.stringify(state))
     };
@@ -17520,6 +17710,19 @@ body.no-scroll {
       nextStepBtn.addEventListener('click', function () {
         Sfx.tap();
         if (!currentWorld) return;
+        /* v4.5: «بریم درس N» — همان دنیا، درس بعدی */
+        var lm = /^lesson-(\d+)$/.exec(String(worldNextSection || ''));
+        if (lm) {
+          var targetLesson = parseInt(lm[1], 10) || 1;
+          state.lesson = targetLesson;
+          saveState();
+          stopAllAudio();
+          renderWorldScreen();
+          renderWorlds();
+          window.__lessonJump = (window.__lessonJump || 0) + 1;
+          try { window.scrollTo(0, 0); } catch (e) {}
+          return;
+        }
         if (worldNextSection === 'next-world') {
           var nw = nextWorldAfter(currentWorld.id);
           if (nw) { openWorld(nw.id); return; }
@@ -17571,6 +17774,7 @@ body.no-scroll {
       songBackBtn.addEventListener('click', function () {
         Sfx.tap();
         stopSong(true);
+        stopAllAudio();
         showScreen('world');
         if (currentWorld) renderWorldScreen();
       });
@@ -17715,9 +17919,16 @@ body.no-scroll {
       if (!say.world || !say.pool.length || say.finished) return;
       Sfx.tap();
       stopSayRecording();
-      /* v4.3: پس از آیتم ۸ دیگر به آیتم ۱ نمی‌پرد؛ کارت پایان مرحله با «دوباره از اول» و «برگشت به درس» می‌آید */
+      /* v4.5: در آیتم ۸ فقط وقتی هر ۸ مورد تیک خورده باشد (گفته/تمرین شده) کارت پایان می‌آید؛
+         وگرنه خودکار به اولین موردِ تیک‌نخورده می‌رود */
       if (say.index >= say.pool.length - 1) {
-        finishSay();
+        if (sayAllChecked()) {
+          finishSay();
+        } else {
+          say.index = sayFirstUnchecked();
+          window.__sayJumpUnchecked = (window.__sayJumpUnchecked || 0) + 1;
+          renderSay(true);
+        }
         return;
       }
       say.index++;
@@ -17831,7 +18042,7 @@ body.no-scroll {
       state.soundOn = !state.soundOn;
       saveState();
       renderSoundToggle();
-      if (state.soundOn) Sfx.pop(); else { stopSong(true); stopPraiseAudio(); TtsClip.stop(); }
+      if (state.soundOn) Sfx.pop(); else { stopAllAudio(); stopSong(true); stopPraiseAudio(); TtsClip.stop(); }
     });
     document.getElementById('pdReviewBtn').addEventListener('click', openBazaarReview);
     document.getElementById('pdReviewLater').addEventListener('click', dismissBazaarReview);
@@ -17937,8 +18148,9 @@ body.no-scroll {
     });
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) Sfx.resume();
+      else stopAllAudio();
     });
-    window.addEventListener('pagehide', function () { stopSong(false); stopPraiseAudio(); TtsClip.stop(); });
+    window.addEventListener('pagehide', function () { stopSong(false); stopPraiseAudio(); TtsClip.stop(); stopAllAudio(); });
 
     /* v3.3: پایان طبیعی کلیپ تشویق */
     var praiseAudioNode = praiseEl();
@@ -18114,6 +18326,23 @@ body.no-scroll {
         };
       },
       getBuiltinPack: function () { return JSON.parse(BUILTIN_PACK_JSON); },
+      /* v4.5: توقف کامل همهٔ صداها + وضعیت صداها برای تست‌ها */
+      stopAllAudio: function () { stopAllAudio(); },
+      getAudioState: function () {
+        var ids = ['ttsAudio', 'praiseAudio', 'sfxBalloonPop', 'sfxCatEat', 'sfxFanfare', 'sfxMatch', 'sfxTap', 'sfxShopBuy', 'wsAudio'];
+        var out = {};
+        ids.forEach(function (id) {
+          var a = document.getElementById(id);
+          out[id] = a ? { paused: a.paused, currentTime: a.currentTime, src: a.getAttribute('src') || '' } : null;
+        });
+        out.pendingTimers = audioTimers.length;
+        out.praiseTimer = !!praiseState.timer;
+        out.praiseFanEnded = !!praiseState.fanEnded;
+        out.stopCalls = window.__stopAudioCalls || 0;
+        return out;
+      },
+      getExploreAllSeen: function () { return explore.world ? exploreAllSeen(explore.world) : false; },
+      getSayChecked: function () { return say.pool ? say.pool.map(function (it) { return !!sayCheckedNow(it); }) : []; },
       getSong: function () {
         var s = currentSong();
         if (!s) return null;
