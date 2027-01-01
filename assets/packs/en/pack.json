@@ -6,7 +6,7 @@
   "dir": "ltr",
   "uiLang": "fa",
   "uiDir": "rtl",
-  "version": "4.8.1",
+  "version": "4.8.3",
   "songBase": "assets/songs/",
   "praiseBase": "assets/praise/",
   "praises": [
@@ -970,13 +970,13 @@
             "word": "Palette",
             "chunk": "Color palette!",
             "phrase": "Pick a color from the palette!",
-            "fa1": "جعبهٔ رنگ",
-            "fa2": "جعبهٔ رنگ!",
-            "fa3": "یک رنگ از جعبهٔ رنگ بردار!",
+            "fa1": "پالت رنگ",
+            "fa2": "پالت رنگ!",
+            "fa3": "یک رنگ از پالت رنگ بردار!",
             "faPron": "پالِت",
             "q4": "Where do colours live? How do you choose one?",
             "a4": "All my colours are on my palette, and I pick a colour from it to paint my flower.",
-            "fa4": "رنگ‌ها کجا هستن؟ چطور یکی رو انتخاب می‌کنی؟ — همهٔ رنگ‌هام روی جعبهٔ رنگمه و یکی رو از روش برمی‌دارم تا گلم رو رنگ کنم!",
+            "fa4": "رنگ‌ها کجا هستن؟ چطور یکی رو انتخاب می‌کنی؟ — همهٔ رنگ‌هام روی پالتمه و یکی رو از روش برمی‌دارم تا گلم رو رنگ کنم!",
             "en4": "Where do colours live? How do you choose one? All my colours are on my palette, and I pick a colour from it to paint my flower."
           },
           {
@@ -1115,7 +1115,7 @@
             "faPron": "اِستار",
             "q4": "Where do you see a star? Is it in the sky or on the page?",
             "a4": "I see a purple star on the page, and at night I see white stars in the sky.",
-            "fa4": "کجا ستاره می‌بینی؟ توی آسمونه یا روی کاغذ؟ — روی کاغذ یه ستارهٔ بنفش می‌بینم و شب‌ها ستاره‌های سفید توی آسمون!",
+            "fa4": "کجا ستاره می‌بینی؟ توی آسمونه یا روی کاغذ؟ — روی کاغذ یه ستارهٔ بنفش می‌بینم و شب‌ها ستاره‌های سفید توی آسمون می‌بینم!",
             "en4": "Where do you see a star? Is it in the sky or on the page? I see a purple star on the page, and at night I see white stars in the sky."
           },
           {
@@ -1202,12 +1202,12 @@
             "chunk": "Ice cream cone!",
             "phrase": "The cone is a shape!",
             "fa1": "مخروط",
-            "fa2": "مخروط بستنی!",
+            "fa2": "بستنی مخروطی!",
             "fa3": "مخروط یک شکله!",
-            "faPron": "کون",
+            "faPron": "کُوْن",
             "q4": "What shape is an ice cream cone? What flavour do you like?",
             "a4": "An ice cream cone is a cone shape, and I like chocolate and strawberry ice cream.",
-            "fa4": "مخروط بستنی چه شکلیه؟ چه طعمی دوست داری؟ — مخروط بستنی شکل مخروطه و من بستنی شکلاتی و توت‌فرنگی دوست دارم!",
+            "fa4": "بستنی مخروطی چه شکلیه؟ چه طعمی دوست داری؟ — بستنی مخروطی شکل مخروطه و من بستنی شکلاتی و توت‌فرنگی دوست دارم!",
             "en4": "What shape is an ice cream cone? What flavour do you like? An ice cream cone is a cone shape, and I like chocolate and strawberry ice cream."
           },
           {
@@ -1234,7 +1234,7 @@
             "fa1": "کره",
             "fa2": "کرهٔ گرد!",
             "fa3": "توپ یک کره‌ست!",
-            "faPron": "سفیر",
+            "faPron": "اِسفیر",
             "q4": "How is a ball different from a box?",
             "a4": "A ball is a sphere, so it is round and can roll, but a box cannot roll.",
             "fa4": "توپ چه فرقی با جعبه داره؟ — توپ یه کره‌ست، پس گرده و می‌تونه قل بخوره، ولی جعبه نمی‌تونه قل بخوره!",
@@ -1314,7 +1314,7 @@
             "faPron": "راوند",
             "q4": "Tell me three round things around you right now. What shape is a ball?",
             "a4": "My ball is round, and the sun and the moon are round too!",
-            "fa4": "همین حالا سه تا چیز گرد اطرافت بگو. — توپم گرده و خورشید و ماه هم گردن!",
+            "fa4": "همین حالا سه تا چیز گرد اطرافت بگو. توپ چه شکلیه؟ — توپم گرده و خورشید و ماه هم گردن!",
             "en4": "Tell me three round things around you right now. What shape is a ball? My ball is round, and the sun and the moon are round too!"
           },
           {
@@ -1374,7 +1374,7 @@
             "faPron": "شورت",
             "q4": "Compare a short pencil with a long pencil. Which one is shorter?",
             "a4": "This pencil is short, so it is much smaller than my long ruler.",
-            "fa4": "یه مداد کوتاه رو با یه مداد بلند مقایسه کن. — این مداد کوتاهه، پس خیلی کوچک‌تر از خط‌کش بلندمه!",
+            "fa4": "یه مداد کوتاه رو با یه مداد بلند مقایسه کن. کدوم کوتاه‌تره؟ — این مداد کوتاهه، پس خیلی کوچک‌تر از خط‌کش بلندمه!",
             "en4": "Compare a short pencil with a long pencil. Which one is shorter? This pencil is short, so it is much smaller than my long ruler."
           },
           {
@@ -1418,9 +1418,9 @@
             "fa3": "این چه شکلی است؟",
             "faPron": "شِیپ",
             "q4": "Look around the room and tell me about a shape you see. What shape is your book?",
-            "a4": "This window is a rectangle, and the clock on the wall is a circle. What a fun shape!",
-            "fa4": "توی اتاق نگاه کن و از یه شکلی که می‌بینی بگو. — این پنجره مستطیله و ساعت دیوار دایره‌ست. چه شکل باحالی!",
-            "en4": "Look around the room and tell me about a shape you see. What shape is your book? This window is a rectangle, and the clock on the wall is a circle. What a fun shape!"
+            "a4": "My book is a rectangle, and the clock on the wall is a circle. What a fun shape!",
+            "fa4": "توی اتاق نگاه کن و از یه شکلی که می‌بینی بگو. کتابت چه شکلیه؟ — کتابم مستطیله و ساعت دیوار دایره‌ست. چه شکل باحالی!",
+            "en4": "Look around the room and tell me about a shape you see. What shape is your book? My book is a rectangle, and the clock on the wall is a circle. What a fun shape!"
           }
         ]
       ]
@@ -1796,13 +1796,13 @@
             "word": "Chicken",
             "chunk": "Yellow chicken!",
             "phrase": "The chicken says cluck!",
-            "fa1": "جوجه",
-            "fa2": "جوجهٔ زرد!",
-            "fa3": "جوجه می‌گه قدقد!",
+            "fa1": "مرغ",
+            "fa2": "مرغ زرد!",
+            "fa3": "مرغ می‌گه قدقد!",
             "faPron": "چیکِن",
             "q4": "What sound does a chicken make? What does it give us?",
             "a4": "A yellow chicken says cluck cluck, and it gives us eggs every day.",
-            "fa4": "جوجه چه صدایی می‌ده؟ به ما چی می‌ده؟ — جوجهٔ زرد می‌گه ق دو ق دو! و هر روز به ما تخم‌مرغ می‌ده!",
+            "fa4": "مرغ چه صدایی می‌ده؟ به ما چی می‌ده؟ — مرغ زرد می‌گه قدقد! و هر روز به ما تخم‌مرغ می‌ده!",
             "en4": "What sound does a chicken make? What does it give us? A yellow chicken says cluck cluck, and it gives us eggs every day."
           }
         ]
@@ -1973,7 +1973,7 @@
             "faPron": "کوکی",
             "q4": "How does this cookie taste? How many can you eat?",
             "a4": "This cookie is sweet and crunchy! I can eat two cookies after lunch.",
-            "fa4": "این کلوچه چه مزه‌ایه؟ چند تا می‌تونی بخوری؟ — این کلوچه شیرین و تردِ! می‌تونم بعد از ناهار دو تا کلوچه بخورم!",
+            "fa4": "این کلوچه چه مزه‌ایه؟ چند تا می‌تونی بخوری؟ — این کلوچه شیرین و ترده! می‌تونم بعد از ناهار دو تا کلوچه بخورم!",
             "en4": "How does this cookie taste? How many can you eat? This cookie is sweet and crunchy! I can eat two cookies after lunch."
           },
           {
@@ -2155,7 +2155,7 @@
             "faPron": "سوییت",
             "q4": "Which foods are sweet? Which one do you like the best?",
             "a4": "Candy, cake and honey are sweet. I like sweet honey on my bread!",
-            "fa4": "کدوم غذاها شیرینن؟ کدوم رو بیشتر دوست داری؟ — شکلات، کیک و عسل شیرینن. عسل شیرین روی نون رو بیشتر دوست دارم!",
+            "fa4": "کدوم غذاها شیرینن؟ کدوم رو بیشتر دوست داری؟ — آبنبات، کیک و عسل شیرینن. عسل شیرین روی نون رو بیشتر دوست دارم!",
             "en4": "Which foods are sweet? Which one do you like the best? Candy, cake and honey are sweet. I like sweet honey on my bread!"
           },
           {
@@ -2185,7 +2185,7 @@
             "faPron": "درینک",
             "q4": "What do you drink every day? Why is water important?",
             "a4": "I drink water and milk every day. Water is important because our body needs it!",
-            "fa4": "هر روز چی می‌خوری؟ چرا آب مهمه؟ — هر روز آب و شیر می‌خورم. آب مهمه چون بدنمون بهش نیاز داره!",
+            "fa4": "هر روز چی می‌نوشی؟ چرا آب مهمه؟ — هر روز آب و شیر می‌نوشم. آب مهمه چون بدنمون بهش نیاز داره!",
             "en4": "What do you drink every day? Why is water important? I drink water and milk every day. Water is important because our body needs it!"
           }
         ]
@@ -2324,7 +2324,7 @@
             "faPron": "سَندباکس",
             "q4": "What do you build in the sandbox? Who helps you?",
             "a4": "I build a big castle in the sandbox, and my little sister helps me!",
-            "fa4": "توی جعبه‌شنی چی می‌سازی؟ کی کمکت می‌کنه؟ — توی جعبه‌شنی یه قلعهٔ بزرگ می‌سازم و خواهر کوچولوم کمکت می‌کنه!",
+            "fa4": "توی جعبه‌شنی چی می‌سازی؟ کی کمکت می‌کنه؟ — توی جعبه‌شنی یه قلعهٔ بزرگ می‌سازم و خواهر کوچولوم کمکم می‌کنه!",
             "en4": "What do you build in the sandbox? Who helps you? I build a big castle in the sandbox, and my little sister helps me!"
           }
         ],
@@ -2336,8 +2336,8 @@
             "chunk": "Long bench!",
             "phrase": "Sit on the bench!",
             "fa1": "نیمکت",
-            "fa2": "روی نیمکت بشین!",
-            "fa3": "نیمکت بلنده!",
+            "fa2": "نیمکت بلنده!",
+            "fa3": "روی نیمکت بشین!",
             "faPron": "بِنچ",
             "q4": "Who do you sit with on the bench? What do you see?",
             "a4": "Grandma and I sit on the long bench, and we watch the ducks in the pond.",
@@ -2488,8 +2488,8 @@
             "chunk": "Kick the ball!",
             "phrase": "I kick the ball!",
             "fa1": "لگد زدن",
-            "fa2": "توپ رو شوت کن!",
-            "fa3": "من توپ رو شوت می‌کنم!",
+            "fa2": "توپ رو لگد بزن!",
+            "fa3": "من توپ رو لگد می‌زنم!",
             "faPron": "کیک",
             "q4": "Who do you kick the ball with? Where does it go?",
             "a4": "I kick the ball hard with my friend, and it flies into the goal!",
@@ -2533,7 +2533,7 @@
             "chunk": "Hide and seek!",
             "phrase": "Let's hide here!",
             "fa1": "قایم شدن",
-            "fa2": "قایم‌باشک!",
+            "fa2": "قایم‌موشک!",
             "fa3": "بیا اینجا قایم بشیم!",
             "faPron": "هاید",
             "q4": "What is your favourite game? Where do you hide?",
@@ -2617,7 +2617,7 @@
             "faPron": "اِسلیپی",
             "q4": "Why are you sleepy? What do you do before bed?",
             "a4": "I am sleepy because it is late. I brush my teeth and get into bed.",
-            "fa4": "چرا خواب‌آلود‌ی؟ قبل از خواب چی کار می‌کنی؟ — خواب‌آلوده‌م چون دیره. دندون‌هام رو مسواک می‌زنم و می‌رم توی تخت!",
+            "fa4": "چرا خواب‌آلودی؟ قبل از خواب چی کار می‌کنی؟ — خواب‌آلوده‌م چون دیره. دندون‌هام رو مسواک می‌زنم و می‌رم توی تخت!",
             "en4": "Why are you sleepy? What do you do before bed? I am sleepy because it is late. I brush my teeth and get into bed."
           },
           {
@@ -2872,7 +2872,7 @@
             "phrase": "Shout my name!",
             "fa1": "داد زدن",
             "fa2": "داد نزن!",
-            "fa3": "اسم من رو صدا کن!",
+            "fa3": "اسم من رو فریاد بزن!",
             "faPron": "شاوت",
             "q4": "Should you shout in the classroom? Why not?",
             "a4": "No, I should not shout in the classroom. I speak quietly so my friends can listen.",
@@ -2951,7 +2951,7 @@
             "faPron": "میس",
             "q4": "Who do you miss right now? Why?",
             "a4": "I miss my grandpa because he lives far away. I call him to say: “I miss you!”",
-            "fa4": "همین حالا دلت برای کی تنگ شده؟ چرا؟ — دلم برای پدربزرگم تنگ شده چون دور زندگی می‌کنه. بهش زنگ می‌زنم و می‌گم: «دلتنگی‌ام شده!»",
+            "fa4": "همین حالا دلت برای کی تنگ شده؟ چرا؟ — دلم برای پدربزرگم تنگ شده چون دور زندگی می‌کنه. بهش زنگ می‌زنم و می‌گم: «دلم برات تنگ شده!»",
             "en4": "Who do you miss right now? Why? I miss my grandpa because he lives far away. I call him to say: “I miss you!”"
           }
         ]
@@ -3177,7 +3177,7 @@
             "chunk": "Clean bathroom!",
             "phrase": "I wash my hands in the bathroom!",
             "fa1": "حمام",
-            "fa2": "حمام روشن!",
+            "fa2": "حمام تمیز!",
             "fa3": "در حمام دست‌هایم را می‌شویم!",
             "faPron": "بَثروم",
             "q4": "What do you do in the bathroom? How do you keep it clean?",
@@ -3259,7 +3259,7 @@
             "faPron": "اِسپون",
             "q4": "What do you eat with a spoon? Can you use it well?",
             "a4": "I eat soup and ice cream with a little spoon, and yes, I can use it well!",
-            "fa4": "با قاشق چی می‌خوری؟ می‌تونی خوب استفادش کنی؟ — سوپ و بستنی رو با قاشق کوچولو می‌خورم و بله، خوب می‌تونم استفادش کنم!",
+            "fa4": "با قاشق چی می‌خوری؟ می‌تونی خوب استفاده‌اش کنی؟ — سوپ و بستنی رو با قاشق کوچولو می‌خورم و بله، خوب می‌تونم استفاده‌اش کنم!",
             "en4": "What do you eat with a spoon? Can you use it well? I eat soup and ice cream with a little spoon, and yes, I can use it well!"
           },
           {
@@ -3453,12 +3453,12 @@
             "chunk": "Seven candies!",
             "phrase": "I count seven candies!",
             "fa1": "هفت",
-            "fa2": "هفت شکلات!",
-            "fa3": "هفت شکلات می‌شمارم!",
+            "fa2": "هفت آبنبات!",
+            "fa3": "هفت آبنبات می‌شمارم!",
             "faPron": "سِوِن",
             "q4": "How many candies can you count? Do you want to eat one?",
             "a4": "I count seven candies in the jar! Yes, I want to eat one, please.",
-            "fa4": "چند تا شکلات می‌تونی بشمری؟ می‌خوای یکی رو بخوری؟ — هفت تا شکلات توی شیشه می‌شمرم! بله، لطفاً یکی‌ش رو می‌خوام بخورم!",
+            "fa4": "چند تا آبنبات می‌تونی بشمری؟ می‌خوای یکی رو بخوری؟ — هفت تا آبنبات توی شیشه می‌شمرم! بله، لطفاً یکی‌ش رو می‌خوام بخورم!",
             "en4": "How many candies can you count? Do you want to eat one? I count seven candies in the jar! Yes, I want to eat one, please."
           },
           {
@@ -3810,9 +3810,9 @@
             "fa3": "او یه لباس قشنگ پوشیده!",
             "faPron": "دِرِس",
             "q4": "Who wears a pretty dress? When does she wear it?",
-            "a4": "My sister wears a pretty dress on parties, and she looks so happy!",
+            "a4": "My sister wears a pretty dress at parties, and she looks so happy!",
             "fa4": "کی لباس قشنگ می‌پوشه؟ کِی می‌پوشدش؟ — خواهرم توی مهمونی‌ها لباس قشنگ می‌پوشه و خیلی خوشحال به نظر می‌رسه!",
-            "en4": "Who wears a pretty dress? When does she wear it? My sister wears a pretty dress on parties, and she looks so happy!"
+            "en4": "Who wears a pretty dress? When does she wear it? My sister wears a pretty dress at parties, and she looks so happy!"
           },
           {
             "id": "hand",
@@ -4048,15 +4048,15 @@
             "emoji": "🔘",
             "word": "Button",
             "chunk": "Red button!",
-            "phrase": "Press the button!",
+            "phrase": "Button your coat!",
             "fa1": "دکمه",
             "fa2": "دکمهٔ قرمز!",
-            "fa3": "دکمه رو فشار بده!",
+            "fa3": "دکمهٔ پالتوت رو ببند!",
             "faPron": "باتِن",
-            "q4": "What does the button do? Press it and tell me.",
-            "a4": "Press the red button! When you press it, the little lamp turns on.",
-            "fa4": "دکمه چه کار می‌کنه؟ فشارش بده و بگو. — دکمهٔ قرمز رو فشار بده! وقتی فشارش بدی، چراغ کوچولو روشن می‌شه!",
-            "en4": "What does the button do? Press it and tell me. Press the red button! When you press it, the little lamp turns on."
+            "q4": "Do you button your coat by yourself? Show me how!",
+            "a4": "Yes! I button my coat by myself. One, two, three, four red buttons!",
+            "fa4": "خودت دکمه‌های پالتوت رو می‌بندی؟ نشونم بده چطور! — آره! دکمه‌های پالتوم رو خودم می‌بندم. یک، دو، سه، چهار تا دکمهٔ قرمز!",
+            "en4": "Do you button your coat by yourself? Show me how! Yes! I button my coat by myself. One, two, three, four red buttons!"
           },
           {
             "id": "pocket",
@@ -4070,7 +4070,7 @@
             "faPron": "پاکِت",
             "q4": "What do you keep in your pocket? Is it there now?",
             "a4": "The key is in my pocket, and I also keep a small candy there!",
-            "fa4": "توی جیبت چی نگه می‌داری؟ الان اونجاست؟ — کلید توی جیبمه و یه شکلات کوچولو هم اونجا نگه می‌دارم!",
+            "fa4": "توی جیبت چی نگه می‌داری؟ الان اونجاست؟ — کلید توی جیبمه و یه آبنبات کوچولو هم اونجا نگه می‌دارم!",
             "en4": "What do you keep in your pocket? Is it there now? The key is in my pocket, and I also keep a small candy there!"
           },
           {
@@ -4149,7 +4149,7 @@
             "faPron": "دَد",
             "q4": "What do you play with your dad? Tell me about him.",
             "a4": "My dad is strong and funny! We play ball in the park together.",
-            "fa4": "با بابای چی بازی می‌کنی؟ ازش بگو. — بابام قوی و بامزه‌ست! با هم توی پارک توپ‌بازی می‌کنیم!",
+            "fa4": "با بابات چی بازی می‌کنی؟ ازش بگو. — بابام قوی و بامزه‌ست! با هم توی پارک توپ‌بازی می‌کنیم!",
             "en4": "What do you play with your dad? Tell me about him. My dad is strong and funny! We play ball in the park together."
           },
           {
@@ -4164,7 +4164,7 @@
             "faPron": "سیستِر",
             "q4": "What is your sister like? What do you do together?",
             "a4": "My sister is kind and funny. We play with our toys and draw together.",
-            "fa4": "خواهرت چه شکلیه؟ با هم چه کار می‌کنید؟ — خواهرم مهربون و بامزه‌ست. با هم با اسباب‌بازی‌هامون بازی می‌کنیم و نقاشی می‌کشیم!",
+            "fa4": "خواهرت چطوره؟ با هم چه کار می‌کنید؟ — خواهرم مهربون و بامزه‌ست. با هم با اسباب‌بازی‌هامون بازی می‌کنیم و نقاشی می‌کشیم!",
             "en4": "What is your sister like? What do you do together? My sister is kind and funny. We play with our toys and draw together."
           },
           {
@@ -4224,7 +4224,7 @@
             "faPron": "بِیبی",
             "q4": "Who is the baby in your family? What is he doing?",
             "a4": "The little baby is my cousin. He is sleeping now, so we must be quiet!",
-            "fa4": "نوزاد خانواده‌تون کیه؟ چه کار می‌کنه؟ — نوزاد کوچولو پسرخاله‌ممه. الان خوابه، پس باید آروم باشیم!",
+            "fa4": "نوزاد خانواده‌تون کیه؟ چه کار می‌کنه؟ — نوزاد کوچولو پسرخاله‌مه. الان خوابه، پس باید آروم باشیم!",
             "en4": "Who is the baby in your family? What is he doing? The little baby is my cousin. He is sleeping now, so we must be quiet!"
           },
           {
@@ -4256,7 +4256,7 @@
             "faPron": "آنت",
             "q4": "What does your kind aunt do for you? When do you see her?",
             "a4": "My aunt is very kind. She visits us on Fridays and brings us sweets!",
-            "fa4": "عمهٔ مهربونت برات چی کار می‌کنه؟ کِی می‌بینیش؟ — عمه‌ام خیلی مهربونه. جمعه‌ها به دیدنمون می‌آد و برامون شکلات می‌آره!",
+            "fa4": "عمهٔ مهربونت برات چی کار می‌کنه؟ کِی می‌بینیش؟ — عمه‌ام خیلی مهربونه. جمعه‌ها به دیدنمون می‌آد و برامون آبنبات می‌آره!",
             "en4": "What does your kind aunt do for you? When do you see her? My aunt is very kind. She visits us on Fridays and brings us sweets!"
           },
           {
@@ -4280,13 +4280,13 @@
             "word": "Cousin",
             "chunk": "My cousin!",
             "phrase": "I play with my cousin!",
-            "fa1": "پسرخاله",
-            "fa2": "پسرخالهٔ من!",
-            "fa3": "با پسرخاله‌ام بازی می‌کنم!",
+            "fa1": "پسرعمو",
+            "fa2": "پسرعموی من!",
+            "fa3": "با پسرعمویم بازی می‌کنم!",
             "faPron": "کازِن",
             "q4": "Who is your cousin? What do you both like?",
             "a4": "My cousin is Ali. We both like drawing and riding bikes together!",
-            "fa4": "پسرخاله‌ت کیه؟ شما دو نفر چه چیزی دوست دارید؟ — پسرخاله‌م علیه. هر دومون دوست داریم با هم نقاشی کنیم و دوچرخه سوار بشیم!",
+            "fa4": "پسرعموت کیه؟ شما دو نفر چه چیزی دوست دارید؟ — پسرعمویم علیه. هر دومون دوست داریم با هم نقاشی کنیم و دوچرخه سوار بشیم!",
             "en4": "Who is your cousin? What do you both like? My cousin is Ali. We both like drawing and riding bikes together!"
           },
           {
@@ -4301,7 +4301,7 @@
             "faPron": "سان",
             "q4": "Who is the son in your family? Tell me about him.",
             "a4": "My uncle's son is my cousin. He is a little boy and he is very kind.",
-            "fa4": "پسر خانواده‌تون کیه؟ ازش بگو. — پسر عموی من پسرخاله‌مه. یه پسر کوچولو و خیلی مهربونه!",
+            "fa4": "پسر خانواده‌تون کیه؟ ازش بگو. — پسرعموی منه. یه پسر کوچولو و خیلی مهربونه!",
             "en4": "Who is the son in your family? Tell me about him. My uncle's son is my cousin. He is a little boy and he is very kind."
           },
           {
@@ -4378,7 +4378,7 @@
             "faPron": "بِرثدِی",
             "q4": "When is your birthday? What do you do on that day?",
             "a4": "My birthday is in May! On that day we have a party, a cake and balloons.",
-            "fa4": "تولدت کِیه؟ اون روز چی کار می‌کنی؟ — تولدم توی ماه مِیه! اون روز یه مهمونی، کیک و بادکنک داریم!",
+            "fa4": "تولدت کِیه؟ اون روز چی کار می‌کنی؟ — تولدم توی ماه مه‌ست! اون روز یه مهمونی، کیک و بادکنک داریم!",
             "en4": "When is your birthday? What do you do on that day? My birthday is in May! On that day we have a party, a cake and balloons."
           },
           {
@@ -4468,7 +4468,7 @@
             "faPron": "کادِل",
             "q4": "Who do you cuddle with? How does it feel?",
             "a4": "I cuddle my cat and my teddy at night. It feels warm and safe!",
-            "fa4": "با کی خودت رو ناز می‌کنی؟ چه حسی داره؟ — شب‌ها گربه‌ام و خرس عروسکیم رو ناز می‌کنم. حس گرم و امنی داره!",
+            "fa4": "کی رو ناز می‌کنی؟ چه حسی داره؟ — شب‌ها گربه‌ام و خرس عروسکیم رو ناز می‌کنم. حس گرم و امنی داره!",
             "en4": "Who do you cuddle with? How does it feel? I cuddle my cat and my teddy at night. It feels warm and safe!"
           },
           {
@@ -4639,7 +4639,7 @@
             "faPron": "شیپ",
             "q4": "Where does a big ship sail? Have you seen one?",
             "a4": "A big ship sails on the sea. Yes, I saw one near the beach last summer!",
-            "fa4": "کشتی بزرگ کجا بادبان می‌گیره؟ یکی‌ش رو دیدی؟ — یه کشتی بزرگ روی دریا حرکت می‌کنه. بله، تابستون قبل یکی‌ش رو نزدیک ساحل دیدم!",
+            "fa4": "کشتی بزرگ کجا حرکت می‌کنه؟ یکی‌ش رو دیدی؟ — یه کشتی بزرگ روی دریا حرکت می‌کنه. بله، تابستون قبل یکی‌ش رو نزدیک ساحل دیدم!",
             "en4": "Where does a big ship sail? Have you seen one? A big ship sails on the sea. Yes, I saw one near the beach last summer!"
           },
           {
@@ -4740,7 +4740,7 @@
             "phrase": "I ride my scooter!",
             "fa1": "اسکوتر",
             "fa2": "اسکوتر تندرو!",
-            "fa3": "اسکوتری می‌رانم!",
+            "fa3": "اسکوترم رو می‌رونم!",
             "faPron": "اِسکوتِر",
             "q4": "Do you have a scooter? Where do you ride it?",
             "a4": "Yes, I have a fast scooter! I ride it on the path in the park.",
@@ -4806,7 +4806,7 @@
             "faPron": "تیکِت",
             "q4": "Where do you need a ticket? Show me your ticket.",
             "a4": "I need a ticket for the bus and the train. Here is my ticket, look!",
-            "fa4": "کجا بلیت لازم داری؟ بلیطت رو نشونم بده. — برای اتوبوس و قطار بلیت لازم دارم. اینم بلیطم، نگاه کن!",
+            "fa4": "کجا بلیت لازم داری؟ بلیتت رو نشونم بده. — برای اتوبوس و قطار بلیت لازم دارم. اینم بلیتم، نگاه کن!",
             "en4": "Where do you need a ticket? Show me your ticket. I need a ticket for the bus and the train. Here is my ticket, look!"
           },
           {
@@ -4845,9 +4845,9 @@
             "word": "Sail",
             "chunk": "Sail the boat!",
             "phrase": "The boat sails on the water!",
-            "fa1": "بادبان گرفتن",
+            "fa1": "قایق‌رانی کردن",
             "fa2": "قایق را بران!",
-            "fa3": "قایق روی آب بادبان می‌کشد!",
+            "fa3": "قایق روی آب با بادبان حرکت می‌کنه!",
             "faPron": "سِیل",
             "q4": "Can a boat sail without wind? How does it move?",
             "a4": "A boat sails on the water. With wind it sails fast, and with a motor it can sail too.",
@@ -4866,7 +4866,7 @@
             "faPron": "درایو",
             "q4": "Does your dad drive a car? Where do you go?",
             "a4": "Yes, my dad drives the car carefully. He drives me to school and to the park.",
-            "fa4": "بابای چی ماشین می‌رونه؟ کجا می‌ری؟ — بله، بابام ماشین رو با احتیاط می‌رونه. من رو مدرسه و پارک می‌بره!",
+            "fa4": "بابات ماشین می‌رونه؟ کجا می‌ری؟ — بله، بابام ماشین رو با احتیاط می‌رونه. من رو مدرسه و پارک می‌بره!",
             "en4": "Does your dad drive a car? Where do you go? Yes, my dad drives the car carefully. He drives me to school and to the park."
           }
         ]
@@ -4971,7 +4971,7 @@
             "phrase": "The tree is green!",
             "fa1": "درخت",
             "fa2": "درخت بزرگ!",
-            "fa3": "درخته سبزه!",
+            "fa3": "درخت سبزه!",
             "faPron": "تری",
             "q4": "What grows on a tree? Why are trees important?",
             "a4": "Big green trees give us apples and clean air. Birds make their homes in them!",
