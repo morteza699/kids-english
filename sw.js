@@ -1,5 +1,5 @@
 /* انگلیسینو — Service Worker آفلاین‌اول (بدون هیچ درخواست خارجی) */
-const CACHE_NAME = 'kids-english-v4.6';
+const CACHE_NAME = 'kids-english-v4.7';
 const APP_SHELL = [
   './',
   './index.html',
