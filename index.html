@@ -6775,7 +6775,20 @@ body.no-scroll {
 #gardenScene.theme-beach { background: #7FD4FF; }
 #gardenScene.theme-snow { background: #E6F2FF; }
 #gardenScene.theme-spring { background: #D8F3FF; }
-#gardenScene.theme-night .garden-bg-sun { opacity: 0.1; }
+#gardenScene.theme-night .garden-bg-sun,
+#gardenScene.theme-beach .garden-bg-sun,
+#gardenScene.theme-snow .garden-bg-sun,
+#gardenScene.theme-spring .garden-bg-sun { display: none; }
+/* v4.8: باغچهٔ من — لایهٔ تم فقط دکورِ همان تم است و روی کل عرض اسکرولی کشیده می‌شود */
+.garden-theme-layer { overflow: hidden; }
+.garden-theme-layer svg { width: 100%; height: 100%; display: block; }
+/* v4.8: کارت پایان بازی — دکمهٔ پایین «برگشت به دنیا» تکراری است و پنهان می‌شود تا فقط دکمهٔ خود کارت پایان بماند */
+#screen-explore.game-ended #exploreBackBottom,
+#screen-quiz.game-ended #quizBackBottom,
+#screen-memory.game-ended #memoryBackBottom,
+#screen-balloon.game-ended #balloonBackBottom,
+#screen-feed.game-ended #feedBackBottom,
+#screen-say.game-ended #sayBackBottom { display: none !important; }
 .backup-steps {
   list-style: none;
   margin: 0 0 10px;
@@ -8214,7 +8227,7 @@ body.no-scroll {
 
       <footer class="home-footer">
         <button class="about-link" id="openAboutHomeBtn" type="button">دربارهٔ ما<span class="en-sub" dir="ltr" lang="en">About Us</span></button>
-        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.7</p>
+        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.8</p>
       </footer>
     </section>
 
@@ -8760,7 +8773,7 @@ body.no-scroll {
         <button class="shop-tab" data-tab="coloring" type="button">🎨 رنگ‌آمیزی<span class="en-sub" dir="ltr" lang="en">Coloring</span></button>
       </div>
       <div class="shop-panel" id="shopPanel"></div>
-      <p class="shop-note">⭐ ستاره‌ها فقط با بازی کردن به دست می‌آیند — هر بازی، کلمه، رنگ‌آمیزی و آهنگ در هر سطح فقط بار اول ستاره دارد. هیچ پرداخت واقعی در کار نیست!</p>
+      <p class="shop-note">⭐ ستاره‌ها فقط با بازی کردن به دست می‌آیند — هر بازی در هر درس و هر سطح، فقط بار اول ستاره دارد (سطح ۴: نشان افتخاری 🏅 بدون ستاره). هیچ پرداخت واقعی در کار نیست!</p>
     </section>
 
     <!-- ======================= COLOR & HEAR (v3) ======================= -->
@@ -8832,7 +8845,7 @@ body.no-scroll {
       </div>
         <div class="song-done-note hidden" id="songDoneNote">
           <span class="sdn-ico" aria-hidden="true">✅</span>
-          <span>آفرین! این آهنگ را گوش دادی — ستاره‌اش را گرفتی!</span>
+          <span id="songDoneNoteText">آفرین! این آهنگ را گوش دادی — ستاره‌اش را گرفتی!</span>
         </div>
         <!-- دکمهٔ «برگشت به دنیا» در پایین صفحهٔ کارائوکه (همانند «برگشت به درس» در کارت پایان بازی) -->
         <button class="candy-btn btn-sky wide song-back-btn" id="songBackBottom" type="button"><span class="btn-copy">← برگشت به دنیا<span class="en-sub" dir="ltr" lang="en">Back to World</span></span></button>
@@ -9075,7 +9088,7 @@ body.no-scroll {
         <h3><span>ℹ️ دربارهٔ ما و محصولات دیگر</span><span class="en-sub" dir="ltr" lang="en">About Us &amp; More Apps</span></h3>
         <div class="pd-about-now">
           <b>طراح و برنامه‌نویس: مرتضی زیار</b>
-          <span class="pd-about-ver" dir="ltr">زبونک آموز · v4.7</span>
+          <span class="pd-about-ver" dir="ltr">زبونک آموز · v4.8</span>
           <p class="pd-about-trust">📴 ۱۰۰٪ آفلاین · 🚫 بدون تبلیغ · 🔒 بدون ثبت‌نام</p>
           <div class="pd-sisters">
             <span class="pd-sister" id="pdSisterFrancino"><b dir="ltr">FR</b> فرانسینو <small>به‌زودی · French for Kids</small></span>
@@ -9147,7 +9160,7 @@ body.no-scroll {
     <div class="about-brand">
       <div class="brand-badge about-logo" aria-hidden="true"><svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg></div>
       <div class="about-brand-txt">
-        <b>زبونک آموز</b><span class="about-ver" dir="ltr">v4.7</span>
+        <b>زبونک آموز</b><span class="about-ver" dir="ltr">v4.8</span>
         <span class="en-sub" dir="ltr" lang="en">Englisino · English for Kids</span>
       </div>
     </div>
@@ -10475,7 +10488,7 @@ body.no-scroll {
       dir: 'ltr',
       uiLang: 'fa',
       uiDir: 'rtl',
-      version: '4.7',
+      version: '4.8',
       songBase: 'assets/songs/',
       praiseBase: 'assets/praise/',
       praises: PRAISE,
@@ -10520,7 +10533,7 @@ body.no-scroll {
   function loadLangPack() {
     if (typeof fetch !== 'function' || !window.JSON) return;
     try {
-      fetch('./assets/packs/en/pack.json?v=4.7', { cache: 'no-store' }).then(function (res) {
+      fetch('./assets/packs/en/pack.json?v=4.8', { cache: 'no-store' }).then(function (res) {
         if (!res || !res.ok) return null;
         return res.json();
       }).then(function (p) {
@@ -10549,66 +10562,210 @@ body.no-scroll {
     { id: 'cake', sym: 'st-cake', name: 'کیک', en: 'Cake', need: 26, layer: 'ground' },
     { id: 'swing', sym: 'st-swing', name: 'تاب', en: 'Swing', need: 30, layer: 'ground' },
     /* v4.0: ۱۲ برچسب فروشگاه ستاره‌ای — v4.3: قیمت‌های پلکانی متعادل + لایهٔ آسمان/زمین برای قانون هوشمند باغچه */
-    { id: 'unicorn', sym: 'st-unicorn', name: 'یونیکورن', en: 'Unicorn', need: 0, shop: true, price: 15, layer: 'ground' },
-    { id: 'castle', sym: 'st-castle', name: 'قلعه', en: 'Castle', need: 0, shop: true, price: 22, layer: 'ground' },
-    { id: 'hotair', sym: 'st-hotair', name: 'بالن', en: 'Hot Air Balloon', need: 0, shop: true, price: 25, layer: 'sky' },
-    { id: 'penguin', sym: 'st-penguin', name: 'پنگوئن', en: 'Penguin', need: 0, shop: true, price: 30, layer: 'ground' },
-    { id: 'firetruck', sym: 'st-firetruck', name: 'ماشین آتش‌نشانی', en: 'Fire Truck', need: 0, shop: true, price: 36, layer: 'ground' },
-    { id: 'fruittree', sym: 'st-fruittree', name: 'درخت میوه', en: 'Fruit Tree', need: 0, shop: true, price: 42, layer: 'ground' },
-    { id: 'boat', sym: 'st-boat', name: 'قایق', en: 'Boat', need: 0, shop: true, price: 48, layer: 'ground' },
-    { id: 'dino', sym: 'st-dino', name: 'دایناسور', en: 'Dinosaur', need: 0, shop: true, price: 55, layer: 'ground' },
-    { id: 'tent', sym: 'st-tent', name: 'چادر', en: 'Tent', need: 0, shop: true, price: 62, layer: 'ground' },
-    { id: 'nightrainbow', sym: 'st-nightrainbow', name: 'رنگین‌کمان شب', en: 'Night Rainbow', need: 0, shop: true, price: 75, layer: 'sky' },
-    { id: 'magichat', sym: 'st-magichat', name: 'کلاه جادویی', en: 'Magic Hat', need: 0, shop: true, price: 90, layer: 'ground' },
+    { id: 'unicorn', sym: 'st-unicorn', name: 'یونیکورن', en: 'Unicorn', need: 0, shop: true, price: 43, layer: 'ground' },
+    { id: 'castle', sym: 'st-castle', name: 'قلعه', en: 'Castle', need: 0, shop: true, price: 47, layer: 'ground' },
+    { id: 'hotair', sym: 'st-hotair', name: 'بالن', en: 'Hot Air Balloon', need: 0, shop: true, price: 52, layer: 'sky' },
+    { id: 'penguin', sym: 'st-penguin', name: 'پنگوئن', en: 'Penguin', need: 0, shop: true, price: 55, layer: 'ground' },
+    { id: 'firetruck', sym: 'st-firetruck', name: 'ماشین آتش‌نشانی', en: 'Fire Truck', need: 0, shop: true, price: 60, layer: 'ground' },
+    { id: 'fruittree', sym: 'st-fruittree', name: 'درخت میوه', en: 'Fruit Tree', need: 0, shop: true, price: 66, layer: 'ground' },
+    { id: 'boat', sym: 'st-boat', name: 'قایق', en: 'Boat', need: 0, shop: true, price: 72, layer: 'ground' },
+    { id: 'dino', sym: 'st-dino', name: 'دایناسور', en: 'Dinosaur', need: 0, shop: true, price: 78, layer: 'ground' },
+    { id: 'tent', sym: 'st-tent', name: 'چادر', en: 'Tent', need: 0, shop: true, price: 85, layer: 'ground' },
+    { id: 'nightrainbow', sym: 'st-nightrainbow', name: 'رنگین‌کمان شب', en: 'Night Rainbow', need: 0, shop: true, price: 92, layer: 'sky' },
+    { id: 'magichat', sym: 'st-magichat', name: 'کلاه جادویی', en: 'Magic Hat', need: 0, shop: true, price: 98, layer: 'ground' },
     { id: 'heartballoon', sym: 'st-heartballoon', name: 'بالن قلبی', en: 'Heart Balloon', need: 0, shop: true, price: 110, layer: 'sky' }
   ];
 
   /* v4.0: ۶ اکسسوری مسکات برای فروشگاه ستاره‌ای — SVG دست‌ساز در مختصات ۱۴۰×۱۵۰ مسکات */
   var ACCESSORIES = [
-    { id: 'crown', sym: 'acc-crown', fa: 'تاج طلایی', en: 'Golden Crown', price: 45 },
-    { id: 'sunglasses', sym: 'acc-sunglasses', fa: 'عینک آفتابی', en: 'Sunglasses', price: 18 },
-    { id: 'partyhat', sym: 'acc-partyhat', fa: 'کلاه تولد', en: 'Birthday Hat', price: 24 },
-    { id: 'bow', sym: 'acc-bow', fa: 'پاپیون', en: 'Bow', price: 12 },
-    { id: 'headphones', sym: 'acc-headphones', fa: 'هدفون', en: 'Headphones', price: 32 },
-    { id: 'cape', sym: 'acc-cape', fa: 'شنل ابرقهرمانی', en: 'Superhero Cape', price: 60 }
+    { id: 'crown', sym: 'acc-crown', fa: 'تاج طلایی', en: 'Golden Crown', price: 24 },
+    { id: 'sunglasses', sym: 'acc-sunglasses', fa: 'عینک آفتابی', en: 'Sunglasses', price: 15 },
+    { id: 'partyhat', sym: 'acc-partyhat', fa: 'کلاه تولد', en: 'Birthday Hat', price: 17 },
+    { id: 'bow', sym: 'acc-bow', fa: 'پاپیون', en: 'Bow', price: 14 },
+    { id: 'headphones', sym: 'acc-headphones', fa: 'هدفون', en: 'Headphones', price: 20 },
+    { id: 'cape', sym: 'acc-cape', fa: 'شنل ابرقهرمانی', en: 'Superhero Cape', price: 30 }
   ];
 
   /* v4.0: ۵ پس‌زمینهٔ باغچه — «باغ آفتابی» رایگان و پیش‌فرض؛ ۴ تای دیگر با ستاره. لایه‌ها SVG دست‌ساز و آفلاین‌اند. */
-  var THEME_DECO_NIGHT = '<svg viewBox="0 0 400 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-    + '<rect width="400" height="292" fill="#0B1D4A" opacity="0.6"></rect>'
-    + '<circle cx="64" cy="46" r="20" fill="#FFF3B0"></circle>'
-    + '<circle cx="56" cy="40" r="17" fill="#FFF7D1" opacity="0.45"></circle>'
-    + '<g fill="#FFF7CC"><circle cx="96" cy="26" r="2"></circle><circle cx="150" cy="50" r="2.4"></circle><circle cx="210" cy="20" r="2"></circle><circle cx="260" cy="62" r="2.6"></circle><circle cx="318" cy="30" r="2"></circle><circle cx="360" cy="74" r="2.2"></circle><circle cx="126" cy="84" r="1.8"></circle><circle cx="284" cy="96" r="1.9"></circle><circle cx="32" cy="96" r="2"></circle><circle cx="380" cy="20" r="1.8"></circle></g>'
-    + '<path d="M0 246 Q100 230 200 242 T400 236 L400 292 L0 292 Z" fill="#081634" opacity="0.55"></path>'
-    + '</svg>';
-  var THEME_DECO_BEACH = '<svg viewBox="0 0 400 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-    + '<rect width="400" height="292" fill="#8FDBFF" opacity="0.35"></rect>'
-    + '<circle cx="52" cy="46" r="22" fill="#FFE074"></circle>'
-    + '<g fill="none" stroke="#FFD24D" stroke-width="4" stroke-linecap="round"><path d="M52 12 V2 M52 80 V90 M18 46 H8 M86 46 H96 M28 22 L20 14 M76 70 L84 78 M76 22 L84 14 M28 70 L20 78"></path></g>'
-    + '<rect x="0" y="200" width="400" height="92" fill="#3FB7E8"></rect>'
-    + '<g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.75"><path d="M20 218 Q40 212 60 218 T100 218"></path><path d="M150 232 Q170 226 190 232 T230 232"></path><path d="M280 216 Q300 210 320 216 T360 216"></path><path d="M80 256 Q100 250 120 256 T160 256"></path><path d="M230 264 Q250 258 270 264 T310 264"></path></g>'
-    + '<rect x="0" y="272" width="400" height="20" fill="#FFE3A3"></rect>'
-    + '<path d="M330 170 q10 -8 20 0 M350 178 q8 -6 16 0" fill="none" stroke="#5B6B7A" stroke-width="2.5" stroke-linecap="round"></path>'
-    + '</svg>';
-  var THEME_DECO_SNOW = '<svg viewBox="0 0 400 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-    + '<rect width="400" height="292" fill="#EAF6FF" opacity="0.55"></rect>'
-    + '<g fill="#FFFFFF"><circle cx="40" cy="34" r="4"></circle><circle cx="110" cy="58" r="3"></circle><circle cx="180" cy="26" r="4.5"></circle><circle cx="250" cy="64" r="3.5"></circle><circle cx="320" cy="30" r="4"></circle><circle cx="370" cy="80" r="3"></circle><circle cx="70" cy="110" r="3.5"></circle><circle cx="210" cy="112" r="3"></circle><circle cx="300" cy="126" r="2.8"></circle></g>'
-    + '<path d="M0 232 Q100 206 200 228 T400 220 L400 292 L0 292 Z" fill="#FFFFFF" opacity="0.92"></path>'
-    + '<path d="M0 258 Q120 240 240 258 T400 250 L400 292 L0 292 Z" fill="#E3F1FF" opacity="0.9"></path>'
-    + '</svg>';
-  var THEME_DECO_SPRING = '<svg viewBox="0 0 400 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-    + '<rect width="400" height="292" fill="#FFE9F1" opacity="0.28"></rect>'
-    + '<g fill="#FFB7D0"><circle cx="34" cy="42" r="10"></circle><circle cx="54" cy="30" r="10"></circle><circle cx="54" cy="54" r="10"></circle><circle cx="74" cy="42" r="10"></circle><circle cx="54" cy="42" r="8" fill="#FFE074"></circle></g>'
-    + '<g fill="#FFD3E2"><circle cx="330" cy="36" r="7"></circle><circle cx="344" cy="28" r="7"></circle><circle cx="344" cy="46" r="7"></circle><circle cx="358" cy="36" r="7"></circle><circle cx="344" cy="36" r="5" fill="#FFD24D"></circle></g>'
-    + '<g fill="#FFC2DA" opacity="0.85"><ellipse cx="120" cy="70" rx="6" ry="4" transform="rotate(30 120 70)"></ellipse><ellipse cx="190" cy="40" rx="5" ry="3.5" transform="rotate(-25 190 40)"></ellipse><ellipse cx="250" cy="86" rx="6" ry="4" transform="rotate(20 250 86)"></ellipse><ellipse cx="300" cy="110" rx="5" ry="3.5" transform="rotate(-15 300 110)"></ellipse><ellipse cx="90" cy="120" rx="5" ry="3.5" transform="rotate(15 90 120)"></ellipse></g>'
-    + '</svg>';
+  /* v4.0 → v4.8: ۵ پس‌زمینهٔ باغچه — «باغ آفتابی» رایگان و پیش‌فرض؛ ۴ تای دیگر با ستاره.
+     v4.8: هر تم پالت کامل آسمان/تپه/چمن/آب + دکور اختصاصی هم‌عرضِ کل صحنهٔ اسکرولی دارد. */
+  var GARDEN_THEME_BG = {
+    sunny:  { sky: ['#BFE9FF', '#EAF8FF', '#FFF4CC'], hill: ['#9BE7BF', '#63C994'], grass: ['#7BD9A9', '#4FBE87'], pond: ['#A9E3FF', '#6FC4F2'] },
+    night:  { sky: ['#0B1D4A', '#1E3A7A', '#2C4E8E'], hill: ['#27655A', '#184A40'], grass: ['#1F6A52', '#134635'], pond: ['#2C6BA3', '#174674'] },
+    beach:  { sky: ['#5FC7FF', '#BDEBFF', '#FFF1C2'], hill: ['#F9E3A9', '#EFCF88'], grass: ['#F6D691', '#E4BC6E'], pond: ['#57C4F0', '#1E93CC'] },
+    snow:   { sky: ['#C9E4FF', '#E9F5FF', '#FFFFFF'], hill: ['#EAF5FF', '#D2E6FA'], grass: ['#FFFFFF', '#DDECFB'], pond: ['#C7E8FF', '#8FC9EE'] },
+    spring: { sky: ['#B7E6FF', '#E6F8FF', '#FFF0F6'], hill: ['#A9E9C3', '#6FD19A'], grass: ['#8FE2B3', '#55C489'], pond: ['#ACE5FF', '#6FC4F2'] }
+  };
   var GARDEN_THEMES = [
     { id: 'sunny', fa: 'باغ آفتابی', en: 'Sunny Garden', price: 0, deco: '' },
-    { id: 'night', fa: 'شب پرستاره', en: 'Starry Night', price: 35, deco: THEME_DECO_NIGHT },
-    { id: 'beach', fa: 'ساحل دریا', en: 'Beach', price: 45, deco: THEME_DECO_BEACH },
-    { id: 'snow', fa: 'سرزمین برفی', en: 'Snowy Land', price: 50, deco: THEME_DECO_SNOW },
-    { id: 'spring', fa: 'پارک بهاری', en: 'Spring Park', price: 60, deco: THEME_DECO_SPRING }
+    { id: 'night', fa: 'شب پرستاره', en: 'Starry Night', price: 22, deco: 'night' },
+    { id: 'beach', fa: 'ساحل دریا', en: 'Beach', price: 26, deco: 'beach' },
+    { id: 'snow', fa: 'سرزمین برفی', en: 'Snowy Land', price: 36, deco: 'snow' },
+    { id: 'spring', fa: 'پارک بهاری', en: 'Spring Park', price: 39, deco: 'spring' }
   ];
+
+  function v48gRand(n) { var x = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+  function v48gStarPath(cx, cy, r) {
+    var k = r * 0.28; cx = +cx; cy = +cy;
+    return 'M' + cx + ' ' + (cy - r) + ' Q' + (cx + k) + ' ' + (cy - k) + ' ' + (cx + r) + ' ' + cy
+      + ' Q' + (cx + k) + ' ' + (cy + k) + ' ' + cx + ' ' + (cy + r)
+      + ' Q' + (cx - k) + ' ' + (cy + k) + ' ' + (cx - r) + ' ' + cy
+      + ' Q' + (cx - k) + ' ' + (cy - k) + ' ' + cx + ' ' + (cy - r) + ' Z';
+  }
+  function v48gSnowflake(x, y, r, color, w) {
+    var o = '';
+    for (var i = 0; i < 3; i++) {
+      var a = i * Math.PI / 3;
+      var dx = Math.cos(a) * r, dy = Math.sin(a) * r;
+      o += '<line x1="' + (x - dx).toFixed(1) + '" y1="' + (y - dy).toFixed(1) + '" x2="' + (x + dx).toFixed(1) + '" y2="' + (y + dy).toFixed(1) + '"/>';
+    }
+    return '<g stroke="' + color + '" stroke-width="' + w + '" stroke-linecap="round">' + o + '</g>'
+      + '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.22).toFixed(1) + '" fill="' + color + '"/>';
+  }
+  function v48gSnowman(x, y) {
+    return '<circle cx="0" cy="-13" r="13" fill="#FFFFFF" stroke="#9CCBF2" stroke-width="2"/>'
+      + '<circle cx="0" cy="-30" r="9.5" fill="#FFFFFF" stroke="#9CCBF2" stroke-width="2"/>'
+      + '<circle cx="0" cy="-43" r="7.4" fill="#FFFFFF" stroke="#9CCBF2" stroke-width="2"/>'
+      + '<path d="M-8 -31 L-19 -38 M-19 -38 l-4 -3 M-19 -38 l1 -5 M8 -31 L19 -38 M19 -38 l4 -3 M19 -38 l-1 -5" fill="none" stroke="#8A5629" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<circle cx="0" cy="-33" r="1.5" fill="#3E2C1D"/><circle cx="0" cy="-28" r="1.5" fill="#3E2C1D"/>'
+      + '<circle cx="-2.6" cy="-45" r="1.3" fill="#3E2C1D"/><circle cx="2.6" cy="-45" r="1.3" fill="#3E2C1D"/>'
+      + '<path d="M0 -42.5 L9 -41 L0 -40 Z" fill="#FF9438"/>'
+      + '<path d="M-3.4 -39.2 Q0 -37 3.4 -39.2" fill="none" stroke="#3E2C1D" stroke-width="1.5" stroke-linecap="round"/>'
+      + '<rect x="-7" y="-56" width="14" height="12" rx="2.5" fill="#5B6B7A"/><rect x="-10.5" y="-46" width="21" height="4.2" rx="2.1" fill="#5B6B7A"/>'
+      + '<rect x="-8.5" y="-36.5" width="17" height="4.6" rx="2.3" fill="#FF8FA3"/>';
+  }
+  function v48gBlossom(x, y, r, color) {
+    var o = '<g transform="translate(' + x.toFixed(1) + ' ' + y + ')">';
+    for (var i = 0; i < 5; i++) {
+      var a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+      o += '<circle cx="' + (Math.cos(a) * r * 0.6).toFixed(1) + '" cy="' + (Math.sin(a) * r * 0.6).toFixed(1) + '" r="' + (r * 0.52).toFixed(1) + '" fill="' + color + '" stroke="#FFFFFF" stroke-width="1.3"/>';
+    }
+    o += '<circle cx="0" cy="0" r="' + (r * 0.36).toFixed(1) + '" fill="#FFE074"/>';
+    return o + '</g>';
+  }
+  function v48gButterfly(x, y, s, color) {
+    return '<g transform="translate(' + x.toFixed(1) + ' ' + y + ') scale(' + s + ')">'
+      + '<ellipse cx="-6" cy="-3" rx="5.6" ry="4.4" fill="' + color + '" transform="rotate(-28 -6 -3)"/>'
+      + '<ellipse cx="6" cy="-3" rx="5.6" ry="4.4" fill="' + color + '" transform="rotate(28 6 -3)"/>'
+      + '<ellipse cx="-4.6" cy="4" rx="4" ry="3.2" fill="' + color + '" opacity="0.85" transform="rotate(24 -4.6 4)"/>'
+      + '<ellipse cx="4.6" cy="4" rx="4" ry="3.2" fill="' + color + '" opacity="0.85" transform="rotate(-24 4.6 4)"/>'
+      + '<rect x="-1.2" y="-5.4" width="2.4" height="10.4" rx="1.2" fill="#3E2C1D"/>'
+      + '<path d="M0 -5.4 L-3 -9 M0 -5.4 L3 -9" stroke="#3E2C1D" stroke-width="1.2" stroke-linecap="round"/></g>';
+  }
+  function v48gTulip(x, y, s, color) {
+    return '<g transform="translate(' + x.toFixed(1) + ' ' + y + ') scale(' + s + ')">'
+      + '<path d="M0 0 V-12" stroke="#3FA97A" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<path d="M0 -5 Q-6 -8 -6.6 -3 Q-2.4 -1 0 -4 Z" fill="#5ED6A0"/>'
+      + '<path d="M-4.6 -12 Q-5.6 -19 -2.6 -18.6 Q-1.4 -20.4 0 -18.8 Q1.4 -20.4 2.6 -18.6 Q5.6 -19 4.6 -12 Q0 -9.6 -4.6 -12 Z" fill="' + color + '" stroke="#FFFFFF" stroke-width="1.1"/>'
+      + '</g>';
+  }
+  function buildGardenThemeDeco(thId, W) {
+    var g = '', i, fx, x, y, r;
+    if (thId === 'night') {
+      var mx = W * 0.86, my = 66;
+      g += '<circle cx="' + mx + '" cy="' + my + '" r="40" fill="#FFF3B0" opacity="0.16"/>';
+      g += '<circle cx="' + mx + '" cy="' + my + '" r="27" fill="#FFF3B0"/>';
+      g += '<circle cx="' + (mx + 10) + '" cy="' + (my - 6) + '" r="22" fill="#16295c"/>';
+      for (i = 0; i < 46; i++) {
+        fx = (i * 0.173 + 0.02 + v48gRand(i) * 0.05) % 1;
+        x = fx * W; y = 12 + v48gRand(i + 30) * 150; r = 1.1 + v48gRand(i + 60) * 2.2;
+        g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#FFF7CC" opacity="' + (0.55 + v48gRand(i + 90) * 0.4).toFixed(2) + '"/>';
+      }
+      var bigStars = [[0.93, 34, 4.2], [0.77, 92, 3.4], [0.68, 30, 3.2], [0.52, 70, 3.8], [0.37, 40, 3.2], [0.21, 86, 3.6], [0.09, 36, 3.2]];
+      for (i = 0; i < bigStars.length; i++) {
+        g += '<path d="' + v48gStarPath((W * bigStars[i][0]).toFixed(1), bigStars[i][1], bigStars[i][2]) + '" fill="#FFF7CC"/>';
+      }
+      g += '<line x1="' + (W * 0.70) + '" y1="66" x2="' + (W * 0.70 + 34) + '" y2="86" stroke="#FFF7CC" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>';
+      g += '<circle cx="' + (W * 0.70 + 34) + '" cy="86" r="2.8" fill="#FFF7CC"/>';
+      for (i = 0; i < 14; i++) {
+        fx = 0.04 + i * 0.069;
+        x = fx * W; y = 230 + v48gRand(i + 5) * 54;
+        g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="#FFF3A0" opacity="0.22"/>';
+        g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2" fill="#FFF3A0" opacity="0.9"/>';
+      }
+      g += '<path d="M0 292 Q' + (W * 0.08) + ' 278 ' + (W * 0.16) + ' 290 T' + (W * 0.32) + ' 286 T' + (W * 0.48) + ' 292 T' + (W * 0.64) + ' 284 T' + (W * 0.8) + ' 292 T' + W + ' 282 L' + W + ' 320 L0 320 Z" fill="#0A1B3A" opacity="0.42"/>';
+    } else if (thId === 'beach') {
+      var sx = W * 0.87, sy = 58;
+      g += '<circle cx="' + sx + '" cy="' + sy + '" r="42" fill="#FFE074" opacity="0.22"/>';
+      for (i = 0; i < 8; i++) {
+        var ang = i * Math.PI / 4;
+        g += '<line x1="' + (sx + Math.cos(ang) * 34).toFixed(1) + '" y1="' + (sy + Math.sin(ang) * 34).toFixed(1) + '" x2="' + (sx + Math.cos(ang) * 45).toFixed(1) + '" y2="' + (sy + Math.sin(ang) * 45).toFixed(1) + '" stroke="#FFD24D" stroke-width="4.4" stroke-linecap="round"/>';
+      }
+      g += '<circle cx="' + sx + '" cy="' + sy + '" r="27" fill="#FFE074"/>';
+      g += '<circle cx="' + (sx - 8) + '" cy="' + (sy - 3) + '" r="3" fill="#B36A1C"/><circle cx="' + (sx + 8) + '" cy="' + (sy - 3) + '" r="3" fill="#B36A1C"/>';
+      g += '<path d="M' + (sx - 8) + ' ' + (sy + 8) + ' Q' + sx + ' ' + (sy + 18) + ' ' + (sx + 8) + ' ' + (sy + 8) + '" fill="none" stroke="#B36A1C" stroke-width="3" stroke-linecap="round"/>';
+      var gulls = [[0.79, 88], [0.74, 104], [0.69, 78], [0.20, 96], [0.13, 82]];
+      for (i = 0; i < gulls.length; i++) {
+        x = W * gulls[i][0]; y = gulls[i][1];
+        g += '<path d="M' + (x - 9).toFixed(1) + ' ' + y + ' q4.5 -5 9 0 q4.5 -5 9 0" fill="none" stroke="#5B6B7A" stroke-width="2.8" stroke-linecap="round"/>';
+      }
+      for (i = 0; i < 12; i++) {
+        fx = 0.03 + i * 0.081;
+        x = fx * W; y = 262 + ((i * 37) % 34);
+        g += '<path d="M' + x.toFixed(1) + ' ' + y + ' q9 -6 18 0 q9 6 18 0" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity="0.72"/>';
+      }
+      var ux = W * 0.68, uy = 218;
+      g += '<line x1="' + ux + '" y1="' + uy + '" x2="' + (ux + 7) + '" y2="' + (uy + 86) + '" stroke="#B98654" stroke-width="5" stroke-linecap="round"/>';
+      var cols = ['#FF6B7E', '#FFD24D', '#FF6B7E', '#FFD24D', '#FF6B7E'];
+      for (i = 0; i < 5; i++) {
+        var a0 = Math.PI + i * Math.PI / 5, a1 = Math.PI + (i + 1) * Math.PI / 5;
+        g += '<path d="M' + ux + ' ' + uy + ' L' + (ux + Math.cos(a0) * 38).toFixed(1) + ' ' + (uy + Math.sin(a0) * 24).toFixed(1) + ' A38 24 0 0 1 ' + (ux + Math.cos(a1) * 38).toFixed(1) + ' ' + (uy + Math.sin(a1) * 24).toFixed(1) + ' Z" fill="' + cols[i] + '"/>';
+      }
+      g += '<circle cx="' + ux + '" cy="' + (uy - 24) + '" r="4.4" fill="#FFFFFF"/>';
+      g += '<g transform="translate(' + (W * 0.78) + ' 300) scale(1.05)"><path d="M0 -11 L2.8 -3.4 L11 -3.4 L4.4 1.8 L6.8 9.6 L0 5 L-6.8 9.6 L-4.4 1.8 L-11 -3.4 L-2.8 -3.4 Z" fill="#FF8FA3" stroke="#E8503E" stroke-width="1.8" stroke-linejoin="round"/><circle cx="0" cy="-1" r="1.5" fill="#FFE08A"/><circle cx="-3.4" cy="4" r="1" fill="#FFE08A"/><circle cx="3.4" cy="4" r="1" fill="#FFE08A"/></g>';
+      g += '<g transform="translate(' + (W * 0.30) + ' 302) scale(1.1)"><path d="M-9 0 Q-9 -10 0 -10 Q9 -10 9 0 Z" fill="#FFD3B8" stroke="#E8A87C" stroke-width="1.6"/><path d="M-4 0 V-8 M0 0 V-9.4 M4 0 V-8" stroke="#E8A87C" stroke-width="1.4"/></g>';
+      g += '<g transform="translate(' + (W * 0.93) + ' 298) scale(0.95)"><ellipse cx="0" cy="0" rx="11" ry="7.6" fill="#FF6B5E"/><path d="M-9 -5 Q-15 -12 -8 -12 Q-4 -12 -4 -7 M9 -5 Q15 -12 8 -12 Q4 -12 4 -7" fill="#FF6B5E" stroke="#D8483E" stroke-width="1.6"/><circle cx="-3.4" cy="-6" r="2.4" fill="#FFFFFF"/><circle cx="3.4" cy="-6" r="2.4" fill="#FFFFFF"/><circle cx="-3.4" cy="-6" r="1.1" fill="#3E2C1D"/><circle cx="3.4" cy="-6" r="1.1" fill="#3E2C1D"/><path d="M-11 2 L-16 5 M-8 4 L-12 8 M11 2 L16 5 M8 4 L12 8" stroke="#D8483E" stroke-width="2" stroke-linecap="round"/></g>';
+      g += '<g transform="translate(' + (W * 0.14) + ' 298) scale(0.95)"><path d="M0 -11 L2.8 -3.4 L11 -3.4 L4.4 1.8 L6.8 9.6 L0 5 L-6.8 9.6 L-4.4 1.8 L-11 -3.4 L-2.8 -3.4 Z" fill="#FFB74D" stroke="#E08A1E" stroke-width="1.8" stroke-linejoin="round"/><circle cx="0" cy="-1" r="1.5" fill="#FFF3C4"/></g>';
+      g += '<path d="M0 306 Q' + (W * 0.12) + ' 298 ' + (W * 0.24) + ' 306 T' + (W * 0.48) + ' 306 T' + (W * 0.72) + ' 306 T' + W + ' 304 L' + W + ' 320 L0 320 Z" fill="#FFE9B8" opacity="0.55"/>';
+    } else if (thId === 'snow') {
+      for (i = 0; i < 52; i++) {
+        fx = (i * 0.157 + 0.015 + v48gRand(i + 3) * 0.04) % 1;
+        x = fx * W; y = 10 + v48gRand(i + 11) * 220; r = 1.4 + v48gRand(i + 19) * 3;
+        g += '<circle cx="' + (x - 1).toFixed(1) + '" cy="' + (y - 1).toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#BFDCF5" opacity="0.8"/>';
+        g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#FFFFFF"/>';
+      }
+      var flakes = [[0.9, 40, 8], [0.78, 110, 6], [0.65, 52, 7], [0.5, 130, 6.5], [0.34, 44, 7], [0.19, 118, 6], [0.07, 58, 6.5]];
+      for (i = 0; i < flakes.length; i++) {
+        x = W * flakes[i][0]; y = flakes[i][1]; r = flakes[i][2];
+        g += v48gSnowflake(x, y, r, '#FFFFFF', 3.2);
+        g += v48gSnowflake(x, y, r, '#9CCBF2', 1.6);
+      }
+      g += '<path d="M0 296 Q' + (W * 0.07) + ' 282 ' + (W * 0.14) + ' 294 T' + (W * 0.28) + ' 290 T' + (W * 0.42) + ' 296 T' + (W * 0.56) + ' 288 T' + (W * 0.7) + ' 296 T' + (W * 0.84) + ' 290 T' + W + ' 294 L' + W + ' 320 L0 320 Z" fill="#FFFFFF" opacity="0.95"/>';
+      g += '<path d="M0 306 Q' + (W * 0.1) + ' 298 ' + (W * 0.2) + ' 306 T' + (W * 0.4) + ' 304 T' + (W * 0.6) + ' 306 T' + (W * 0.8) + ' 302 T' + W + ' 306 L' + W + ' 320 L0 320 Z" fill="#D6E9FB" opacity="0.85"/>';
+      g += '<g transform="translate(' + (W * 0.81) + ' 300) scale(1.12)">' + v48gSnowman(0, 0) + '</g>';
+      g += '<g transform="translate(' + (W * 0.17) + ' 300) scale(0.82)">' + v48gSnowman(0, 0) + '</g>';
+      var pines = [[0.69, 0.92], [0.28, 0.95], [0.55, 0.58]];
+      for (i = 0; i < pines.length; i++) {
+        x = W * pines[i][0];
+        g += '<g transform="translate(' + x + ' 300) scale(' + pines[i][1] + ')">'
+          + '<rect x="-3.5" y="-14" width="7" height="14" rx="2.5" fill="#8A5629"/>'
+          + '<path d="M0 -48 L-14 -26 H14 Z" fill="#4FAE7C"/><path d="M0 -38 L-17 -14 H17 Z" fill="#5BC08B"/><path d="M0 -25 L-19 -2 H19 Z" fill="#4FAE7C"/>'
+          + '<path d="M0 -48 L-8 -36 Q0 -40 8 -36 Z" fill="#FFFFFF"/><path d="M0 -38 L-10 -26 Q0 -30 10 -26 Z" fill="#FFFFFF"/><path d="M0 -25 L-11 -13 Q0 -17 11 -13 Z" fill="#FFFFFF"/>'
+          + '</g>';
+      }
+    } else if (thId === 'spring') {
+      var blossoms = [[0.95, 44, 11], [0.88, 80, 8.5], [0.79, 40, 10], [0.70, 88, 7.5], [0.60, 46, 9.5], [0.50, 86, 8], [0.40, 42, 10], [0.30, 88, 7.5], [0.20, 46, 9.5], [0.10, 84, 8], [0.03, 40, 9]];
+      for (i = 0; i < blossoms.length; i++) {
+        g += v48gBlossom(W * blossoms[i][0], blossoms[i][1], blossoms[i][2], i % 2 ? '#FFB7D0' : '#FFD3E2');
+      }
+      for (i = 0; i < 28; i++) {
+        fx = (i * 0.137 + 0.03 + v48gRand(i + 41) * 0.04) % 1;
+        x = fx * W; y = 70 + v48gRand(i + 71) * 190;
+        g += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="5.4" ry="3.2" fill="' + (i % 3 ? '#FFC2DA' : '#FFE0EC') + '" transform="rotate(' + (i * 37 % 180).toFixed(0) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" opacity="0.92"/>';
+      }
+      var flies = [[0.80, 168], [0.55, 146], [0.30, 176], [0.12, 150], [0.93, 128]];
+      for (i = 0; i < flies.length; i++) {
+        g += v48gButterfly(W * flies[i][0], flies[i][1], 1, ['#FFD24D', '#FF9FB0', '#C9B8FF', '#8FD6FF', '#FFB74D'][i]);
+      }
+      var tulips = [[0.94, 306, '#FF6B7E'], [0.87, 312, '#FFD24D'], [0.79, 304, '#FF9FB0'], [0.71, 310, '#FFB74D'], [0.62, 305, '#FF6B7E'], [0.53, 311, '#C9B8FF'], [0.44, 305, '#FFD24D'], [0.35, 310, '#FF9FB0'], [0.26, 305, '#FF6B7E'], [0.17, 311, '#FFB74D'], [0.09, 306, '#FF9FB0'], [0.03, 312, '#FFD24D']];
+      for (i = 0; i < tulips.length; i++) {
+        g += v48gTulip(W * tulips[i][0], tulips[i][1], 1.55, tulips[i][2]);
+      }
+      g += '<path d="M0 312 Q' + (W * 0.1) + ' 304 ' + (W * 0.2) + ' 312 T' + (W * 0.4) + ' 310 T' + (W * 0.6) + ' 312 T' + (W * 0.8) + ' 310 T' + W + ' 312 L' + W + ' 320 L0 320 Z" fill="#5ACB8B" opacity="0.5"/>';
+    }
+    return '<svg viewBox="0 0 ' + W + ' 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + g + '</svg>';
+  }
+
 
   /* v3.9: جاهای پیش‌فرض باغچه — مرکز برچسب به درصد (x از چپ، y از بالا) تا روی هر اندازهٔ صفحه دقیق بماند */
   /* v4.2: باغچهٔ اسکرولی ۲.۵ برابر پهن شد — جای‌های پیش‌فرض از سمت راست (بخش دیدنی اولیه در RTL) شروع می‌شوند */
@@ -10708,7 +10865,7 @@ body.no-scroll {
     },
     /* v4.0: دو نقاشی جدید فروشگاه ستاره‌ای — دست‌ساز، انگشت‌پسند و تک‌تکه با نام واقعی اجزا */
     {
-      id: 'rocket', emoji: '🚀', fa: 'موشک', en: 'rocket', price: 40,
+      id: 'rocket', emoji: '🚀', fa: 'موشک', en: 'rocket', price: 33,
       svg: '<path class="clr-region clr-part" data-part="flame-outer" d="M160 226 Q196 250 160 288 Q124 250 160 226 Z"></path>'
         + '<path class="clr-region clr-part" data-part="flame-inner" d="M160 240 Q178 254 160 272 Q142 254 160 240 Z"></path>'
         + '<path class="clr-region clr-part" data-part="fin-left" d="M126 168 Q92 190 86 238 Q112 226 128 210 Z"></path>'
@@ -10723,7 +10880,7 @@ body.no-scroll {
         + '<circle class="clr-deco" cx="248" cy="36" r="2.6" fill="#FFD24D" opacity="0.8"></circle>'
     },
     {
-      id: 'icecream', emoji: '🍦', fa: 'بستنی', en: 'ice cream', price: 28,
+      id: 'icecream', emoji: '🍦', fa: 'بستنی', en: 'ice cream', price: 18,
       svg: '<path class="clr-region clr-part" data-part="cone" d="M108 150 H212 L160 286 Z"></path>'
         + '<rect class="clr-region clr-part" data-part="wafer" x="186" y="128" width="22" height="74" rx="9" transform="rotate(-18 197 165)"></rect>'
         + '<circle class="clr-region clr-part" data-part="scoop-bottom" cx="160" cy="140" r="44"></circle>'
@@ -10843,10 +11000,10 @@ body.no-scroll {
     memory: 'حالت پیش‌فرض «تصویر ↔ صدا» است؛ با لمس هر کارت صدایش پخش می‌شود تا کودک ۳–۵ ساله بدون خواندن هم بازی کند. حالت «تصویر ↔ کلمه» اختیاری (۶–۷ سال) است و با لمس هر کارت کلمه، انگلیسی‌اش با صدای بلند خوانده می‌شود.',
     balloon: 'نام رنگ یا کلمه گفته می‌شود؛ کودک بادکنک درست را پیدا می‌کند و با لمس می‌ترکاند.',
     feed: 'دوست کوچولو اسم خوراکی یا شیء را می‌خواهد؛ کودک گزینهٔ درست را لمس می‌کند تا به سمت او پرواز کند و جایزه بگیرد.',
-    say: 'کودک بعد از شنیدن، حدود ۲ ثانیه تکرار می‌کند و صدای خودش را می‌شنود؛ اگر میکروفون در دسترس نباشد، فقط گوش می‌دهد و ستاره می‌گیرد.',
+    say: 'کودک بعد از شنیدن، با توجه به سطح (۲٫۵ تا ۷٫۵ ثانیه) تکرار می‌کند و صدای خودش را می‌شنود؛ با تمام‌کردن دور کامل درس ستاره می‌گیرد.',
     garden: 'با هر ستاره، برچسب‌های باغچه یکی‌یکی باز می‌شوند؛ کودک برچسب را لمس می‌کند تا در باغچه بپرد و بچیند.',
-    color: 'کودک یک رنگ از پالت برمی‌دارد، روی بخشی از تصویر می‌زند تا رنگ شود و نام رنگ و تصویر را به انگلیسی می‌شنود؛ کامل‌کردن هر تصویر یک ستاره هدیه می‌دهد.',
-    song: 'آهنگ اختصاصی هر دنیا در صفحه‌ای خلوت و آرام پخش می‌شود؛ کودک با دکمهٔ ▶️ پخش می‌کند، خط‌های انگلیسی و فارسی هم‌زمان هایلایت می‌شوند و پس از گوش‌دادن کامل، ستاره می‌گیرد.'
+    color: 'کودک یک رنگ از پالت برمی‌دارد، روی بخشی از تصویر می‌زند تا رنگ شود و نام رنگ و تصویر را به انگلیسی می‌شنود؛ کامل‌کردن اولین تصویرِ هر درس در هر سطح یک ستاره هدیه می‌دهد.',
+    song: 'آهنگ اختصاصی هر دنیا در صفحه‌ای خلوت و آرام پخش می‌شود؛ کودک با دکمهٔ ▶️ پخش می‌کند، خط‌های انگلیسی و فارسی هم‌زمان هایلایت می‌شوند و پس از گوش‌دادن کامل در هر درس و سطح، ستاره (یا در سطح ۴ نشان افتخاری) می‌گیرد.'
   };
 
   /* ---------------------------------------------------------------- state */
@@ -11387,9 +11544,10 @@ body.no-scroll {
     return levelText(item);
   }
 
-  /* v4.2: جایزهٔ ستارهٔ پلکانی هر سطح — ۱: ⭐۱ · ۲: ⭐۱ · ۳: ⭐۲ · ۴: ⭐۳ (قفل ستارهٔ تکراری همچنان فعال) */
+  /* v4.8: جایزهٔ ستارهٔ پلکانی هر سطح — ۱: ⭐۱ · ۲: ⭐۱ · ۳: ⭐۲ · ۴: ⭐۰ (سطح ۴ حالت حرفه‌ای است: نشان افتخاری بدون ستاره)
+     هر بازی در هر درس و هر سطح فقط یک بار ستاره می‌دهد؛ جمع کل سطوح ۱–۳ = ۱۲ دنیا × ۳ درس × ۸ بازی × (۱+۱+۲)/۳ ... دقیقاً ۱۱۵۲⭐ */
   function starReward() {
-    return state.level === 4 ? 3 : (state.level === 3 ? 2 : 1);
+    return state.level === 4 ? 0 : (state.level === 3 ? 2 : 1);
   }
 
   /* v2.2: ترجمهٔ فارسی هم‌سطح — سطح ۱ تک‌کلمه (fa1)، سطح ۲ دوکلمه (fa2)، سطح ۳ جملهٔ کامل (fa3) */
@@ -19190,6 +19348,1177 @@ body.no-scroll {
     }
   };
 
+
+  /* ---- art_00_helpers.js ---- */
+  /* ================================================================ v4.8 — کتابخانهٔ مشترک آیکون‌های بازطراحی‌شدهٔ L1/L2
+     همهٔ آیکون‌ها ۱۰۰٪ SVG درون‌خطی با viewBox="0 0 100 100" هستند؛ بدون id/href/defs/gradient/filter/clipPath/image. */
+  var V48_INK = '#3E2C1D';
+  var V48_SKIN = '#FFD9B8';
+
+  /* دایرهٔ بَج نرم رنگی پشت آیکون تا روی کارت سفید کاملاً واضح و پرکنتراست دیده شود */
+  function v48Bg(fill, ring) {
+    return '<circle cx="50" cy="50" r="46" fill="' + fill + '"' + (ring ? ' stroke="' + ring + '" stroke-width="1.8"' : '') + '/>';
+  }
+  function v48Eye(x, y, r, ink) {
+    r = r || 2.4; ink = ink || V48_INK; x = +x; y = +y;
+    return '<circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r + '" fill="' + ink + '"/>'
+      + '<circle cx="' + (x - r * 0.32).toFixed(2) + '" cy="' + (y - r * 0.34).toFixed(2) + '" r="' + (r * 0.36).toFixed(2) + '" fill="#FFFFFF"/>';
+  }
+  function v48Smile(cx, y, w, sw, ink) {
+    cx = +cx; y = +y;
+    return '<path d="M' + (cx - w).toFixed(1) + ' ' + y.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + (y + w * 0.85).toFixed(1) + ' ' + (cx + w).toFixed(1) + ' ' + y.toFixed(1) + '" fill="none" stroke="' + (ink || '#7A3B18') + '" stroke-width="' + (sw || 2.6) + '" stroke-linecap="round"/>';
+  }
+  function v48OpenMouth(cx, y, w, h) {
+    cx = +cx; y = +y;
+    var d = 'M' + (cx - w).toFixed(1) + ' ' + y.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + (y + w * 0.3).toFixed(1) + ' ' + (cx + w).toFixed(1) + ' ' + y.toFixed(1)
+      + ' Q' + (cx + w * 0.74).toFixed(1) + ' ' + (y + h).toFixed(1) + ' ' + cx.toFixed(1) + ' ' + (y + h).toFixed(1)
+      + ' Q' + (cx - w * 0.74).toFixed(1) + ' ' + (y + h).toFixed(1) + ' ' + (cx - w).toFixed(1) + ' ' + y.toFixed(1) + ' Z';
+    var t = '<path d="M' + (cx - w * 0.46).toFixed(1) + ' ' + (y + h * 0.76).toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + (y + h * 0.5).toFixed(1) + ' ' + (cx + w * 0.46).toFixed(1) + ' ' + (y + h * 0.76).toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + (y + h * 1.0).toFixed(1) + ' ' + (cx - w * 0.46).toFixed(1) + ' ' + (y + h * 0.76).toFixed(1) + ' Z" fill="#FF8FA3"/>';
+    return '<path d="' + d + '" fill="#8A3A2E"/>' + t;
+  }
+  function v48Cheeks(lx, rx, y, r) {
+    r = r || 2.8;
+    return '<circle cx="' + lx + '" cy="' + y + '" r="' + r + '" fill="#FF8FA3" opacity="0.55"/><circle cx="' + rx + '" cy="' + y + '" r="' + r + '" fill="#FF8FA3" opacity="0.55"/>';
+  }
+
+  /* سر کارتونی گویا — style: 'boy' | 'dad' | 'girl' | 'mom' | 'aunt' | 'pony' | 'bob' | 'baby' */
+  function v48Head(cx, cy, r, o) {
+    o = o || {};
+    var skin = o.skin || V48_SKIN;
+    var hair = o.hair || '#5B4B3A';
+    var style = o.style || 'boy';
+    var ink = o.ink || V48_INK;
+    var g = '';
+    if (style === 'girl') {
+      g += '<circle cx="' + (cx - r * 1.08).toFixed(1) + '" cy="' + (cy + r * 0.34).toFixed(1) + '" r="' + (r * 0.46).toFixed(1) + '" fill="' + hair + '"/>'
+        + '<circle cx="' + (cx + r * 1.08).toFixed(1) + '" cy="' + (cy + r * 0.34).toFixed(1) + '" r="' + (r * 0.46).toFixed(1) + '" fill="' + hair + '"/>'
+        + '<circle cx="' + (cx - r * 0.8).toFixed(1) + '" cy="' + (cy + r * 0.04).toFixed(1) + '" r="' + (r * 0.17).toFixed(1) + '" fill="' + (o.tie || '#FF6B7E') + '"/>'
+        + '<circle cx="' + (cx + r * 0.8).toFixed(1) + '" cy="' + (cy + r * 0.04).toFixed(1) + '" r="' + (r * 0.17).toFixed(1) + '" fill="' + (o.tie || '#FF6B7E') + '"/>';
+    }
+    if (style === 'mom' || style === 'aunt' || style === 'pony') {
+      g += '<ellipse cx="' + cx + '" cy="' + (cy + r * 0.22).toFixed(1) + '" rx="' + (r * 1.2).toFixed(1) + '" ry="' + (r * 1.34).toFixed(1) + '" fill="' + hair + '"/>';
+      if (style === 'mom') g += '<circle cx="' + cx + '" cy="' + (cy - r * 1.2).toFixed(1) + '" r="' + (r * 0.44).toFixed(1) + '" fill="' + hair + '"/>';
+      if (style === 'aunt') g += '<circle cx="' + cx + '" cy="' + (cy - r * 1.22).toFixed(1) + '" r="' + (r * 0.5).toFixed(1) + '" fill="' + hair + '"/>';
+      if (style === 'pony') g += '<ellipse cx="' + (cx + r * 1.06).toFixed(1) + '" cy="' + (cy + r * 0.56).toFixed(1) + '" rx="' + (r * 0.42).toFixed(1) + '" ry="' + (r * 0.68).toFixed(1) + '" fill="' + hair + '" transform="rotate(-18 ' + (cx + r * 1.06).toFixed(1) + ' ' + (cy + r * 0.56).toFixed(1) + ')"/>';
+    }
+    if (style === 'bob') {
+      g += '<path d="M' + (cx - r * 1.16).toFixed(1) + ' ' + (cy + r * 0.55).toFixed(1) + ' Q' + (cx - r * 1.3).toFixed(1) + ' ' + (cy - r * 1.1).toFixed(1) + ' ' + cx + ' ' + (cy - r * 1.1).toFixed(1) + ' Q' + (cx + r * 1.3).toFixed(1) + ' ' + (cy - r * 1.1).toFixed(1) + ' ' + (cx + r * 1.16).toFixed(1) + ' ' + (cy + r * 0.55).toFixed(1) + ' Q' + (cx + r * 0.85).toFixed(1) + ' ' + (cy + r * 0.9).toFixed(1) + ' ' + (cx + r * 0.8).toFixed(1) + ' ' + (cy + r * 0.2).toFixed(1) + ' L' + (cx - r * 0.8).toFixed(1) + ' ' + (cy + r * 0.2).toFixed(1) + ' Q' + (cx - r * 0.85).toFixed(1) + ' ' + (cy + r * 0.9).toFixed(1) + ' ' + (cx - r * 1.16).toFixed(1) + ' ' + (cy + r * 0.55).toFixed(1) + ' Z" fill="' + hair + '"/>';
+    }
+    g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + skin + '" stroke="#E8B48C" stroke-width="1.3"/>';
+    if (style === 'boy' || style === 'dad') {
+      g += '<path d="M' + (cx - r * 1.01).toFixed(1) + ' ' + (cy - r * 0.08).toFixed(1) + ' Q' + (cx - r * 1.04).toFixed(1) + ' ' + (cy - r * 1.08).toFixed(1) + ' ' + cx + ' ' + (cy - r * 1.06).toFixed(1) + ' Q' + (cx + r * 1.04).toFixed(1) + ' ' + (cy - r * 1.08).toFixed(1) + ' ' + (cx + r * 1.01).toFixed(1) + ' ' + (cy - r * 0.08).toFixed(1) + ' Q' + (cx + r * 0.5).toFixed(1) + ' ' + (cy - r * 0.52).toFixed(1) + ' ' + (cx + r * 0.12).toFixed(1) + ' ' + (cy - r * 0.34).toFixed(1) + ' Q' + (cx - r * 0.5).toFixed(1) + ' ' + (cy - r * 0.56).toFixed(1) + ' ' + (cx - r * 1.01).toFixed(1) + ' ' + (cy - r * 0.08).toFixed(1) + ' Z" fill="' + hair + '"/>';
+      if (style === 'dad') g += '<path d="M' + (cx - r * 0.42).toFixed(1) + ' ' + (cy - r * 0.86).toFixed(1) + ' Q' + (cx - r * 0.1).toFixed(1) + ' ' + (cy - r * 1.12).toFixed(1) + ' ' + (cx + r * 0.32).toFixed(1) + ' ' + (cy - r * 0.94).toFixed(1) + '" fill="none" stroke="#FFFFFF" stroke-width="' + (r * 0.14).toFixed(1) + '" stroke-linecap="round" opacity="0.35"/>';
+    } else if (style === 'girl' || style === 'bob' || style === 'pony') {
+      g += '<path d="M' + (cx - r * 1.02).toFixed(1) + ' ' + (cy - r * 0.06).toFixed(1) + ' Q' + (cx - r * 1.02).toFixed(1) + ' ' + (cy - r * 1.06).toFixed(1) + ' ' + cx + ' ' + (cy - r * 1.05).toFixed(1) + ' Q' + (cx + r * 1.02).toFixed(1) + ' ' + (cy - r * 1.06).toFixed(1) + ' ' + (cx + r * 1.02).toFixed(1) + ' ' + (cy - r * 0.06).toFixed(1) + ' Q' + (cx + r * 0.5).toFixed(1) + ' ' + (cy - r * 0.4).toFixed(1) + ' ' + (cx + r * 0.16).toFixed(1) + ' ' + (cy - r * 0.24).toFixed(1) + ' Q' + (cx - r * 0.46).toFixed(1) + ' ' + (cy - r * 0.4).toFixed(1) + ' ' + (cx - r * 1.02).toFixed(1) + ' ' + (cy - r * 0.06).toFixed(1) + ' Z" fill="' + hair + '"/>';
+    } else if (style === 'mom' || style === 'aunt') {
+      g += '<path d="M' + (cx - r * 1.02).toFixed(1) + ' ' + (cy - r * 0.06).toFixed(1) + ' Q' + (cx - r * 1.02).toFixed(1) + ' ' + (cy - r * 1.05).toFixed(1) + ' ' + cx + ' ' + (cy - r * 1.03).toFixed(1) + ' Q' + (cx + r * 1.02).toFixed(1) + ' ' + (cy - r * 1.05).toFixed(1) + ' ' + (cx + r * 1.02).toFixed(1) + ' ' + (cy - r * 0.06).toFixed(1) + ' Q' + (cx + r * 0.62).toFixed(1) + ' ' + (cy - r * 0.68).toFixed(1) + ' ' + cx + ' ' + (cy - r * 0.5).toFixed(1) + ' Q' + (cx - r * 0.62).toFixed(1) + ' ' + (cy - r * 0.68).toFixed(1) + ' ' + (cx - r * 1.02).toFixed(1) + ' ' + (cy - r * 0.06).toFixed(1) + ' Z" fill="' + hair + '"/>';
+      if (style === 'aunt') {
+        g += '<circle cx="' + (cx - r * 1.02).toFixed(1) + '" cy="' + (cy + r * 0.62).toFixed(1) + '" r="' + (r * 0.14).toFixed(1) + '" fill="#FFD24D" stroke="#E0A51A" stroke-width="0.8"/>'
+          + '<circle cx="' + (cx + r * 1.02).toFixed(1) + '" cy="' + (cy + r * 0.62).toFixed(1) + '" r="' + (r * 0.14).toFixed(1) + '" fill="#FFD24D" stroke="#E0A51A" stroke-width="0.8"/>';
+      }
+    } else if (style === 'baby') {
+      g += '<path d="M' + (cx - r * 0.36).toFixed(1) + ' ' + (cy - r * 0.94).toFixed(1) + ' Q' + cx + ' ' + (cy - r * 1.34).toFixed(1) + ' ' + (cx + r * 0.42).toFixed(1) + ' ' + (cy - r * 0.9).toFixed(1) + '" fill="none" stroke="' + hair + '" stroke-width="' + (r * 0.22).toFixed(1) + '" stroke-linecap="round"/>';
+    }
+    var ey = cy + r * (o.eyeDy === undefined ? 0.08 : o.eyeDy);
+    var ex = r * (o.eyeDx || 0.36);
+    var er = r * (o.eyeR || 0.17);
+    g += v48Eye(cx - ex, ey, er, ink) + v48Eye(cx + ex, ey, er, ink);
+    if (o.brows) {
+      g += '<path d="M' + (cx - ex - er * 1.2).toFixed(1) + ' ' + (ey - er * 2.2).toFixed(1) + ' q' + (er * 1.2).toFixed(1) + ' -' + (er * 0.8).toFixed(1) + ' ' + (er * 2.4).toFixed(1) + ' 0" fill="none" stroke="' + ink + '" stroke-width="' + (er * 0.62).toFixed(1) + '" stroke-linecap="round" opacity="0.75"/>'
+        + '<path d="M' + (cx + ex - er * 1.2).toFixed(1) + ' ' + (ey - er * 2.2).toFixed(1) + ' q' + (er * 1.2).toFixed(1) + ' -' + (er * 0.8).toFixed(1) + ' ' + (er * 2.4).toFixed(1) + ' 0" fill="none" stroke="' + ink + '" stroke-width="' + (er * 0.62).toFixed(1) + '" stroke-linecap="round" opacity="0.75"/>';
+    }
+    g += v48Cheeks((cx - r * 0.62).toFixed(1), (cx + r * 0.62).toFixed(1), (cy + r * 0.36).toFixed(1), r * 0.16);
+    if (o.openMouth) g += v48OpenMouth(cx, cy + r * 0.4, r * 0.36, r * 0.42);
+    else g += v48Smile(cx, cy + r * 0.38, r * 0.38, Math.max(2.2, r * 0.19));
+    return g;
+  }
+
+  /* نوار زمین سبز نرم */
+  function v48Ground(y, c1, c2) {
+    y = y || 84;
+    return '<path d="M6 ' + y + ' Q50 ' + (y - 6) + ' 94 ' + y + ' V' + (y + 6) + ' Q50 ' + (y + 11) + ' 6 ' + (y + 6) + ' Z" fill="' + (c1 || '#8FE0A8') + '"/>'
+      + '<path d="M30 ' + (y + 4) + ' Q60 ' + (y - 1) + ' 90 ' + (y + 4) + ' Q60 ' + (y + 8) + ' 30 ' + (y + 4) + ' Z" fill="' + (c2 || '#5ED6A0') + '" opacity="0.85"/>';
+  }
+
+  /* توپ کلاسیک ساحلی با دورخط واضح */
+  function v48Ball(x, y, r) {
+    var g = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#FFFFFF" stroke="#3E6FCC" stroke-width="2"/>';
+    g += '<path d="M' + (x - r * 0.16).toFixed(1) + ' ' + (y - r * 0.98).toFixed(1) + ' Q' + (x - r * 0.78).toFixed(1) + ' ' + (y - r * 0.3).toFixed(1) + ' ' + (x - r * 0.78).toFixed(1) + ' ' + y + ' Q' + (x - r * 0.78).toFixed(1) + ' ' + (y + r * 0.3).toFixed(1) + ' ' + (x - r * 0.16).toFixed(1) + ' ' + (y + r * 0.98).toFixed(1) + ' Q' + (x - r * 0.4).toFixed(1) + ' ' + (y + r * 0.4).toFixed(1) + ' ' + (x - r * 0.4).toFixed(1) + ' ' + y + ' Q' + (x - r * 0.4).toFixed(1) + ' ' + (y - r * 0.4).toFixed(1) + ' ' + (x - r * 0.16).toFixed(1) + ' ' + (y - r * 0.98).toFixed(1) + ' Z" fill="#FF6B6B"/>';
+    g += '<path d="M' + (x + r * 0.16).toFixed(1) + ' ' + (y - r * 0.98).toFixed(1) + ' Q' + (x + r * 0.78).toFixed(1) + ' ' + (y - r * 0.3).toFixed(1) + ' ' + (x + r * 0.78).toFixed(1) + ' ' + y + ' Q' + (x + r * 0.78).toFixed(1) + ' ' + (y + r * 0.3).toFixed(1) + ' ' + (x + r * 0.16).toFixed(1) + ' ' + (y + r * 0.98).toFixed(1) + ' Q' + (x + r * 0.4).toFixed(1) + ' ' + (y + r * 0.4).toFixed(1) + ' ' + (x + r * 0.4).toFixed(1) + ' ' + y + ' Q' + (x + r * 0.4).toFixed(1) + ' ' + (y - r * 0.4).toFixed(1) + ' ' + (x + r * 0.16).toFixed(1) + ' ' + (y - r * 0.98).toFixed(1) + ' Z" fill="#5BB8FF"/>';
+    g += '<path d="M' + x + ' ' + (y - r).toFixed(1) + ' Q' + (x - r * 0.32).toFixed(1) + ' ' + (y - r * 0.5).toFixed(1) + ' ' + (x - r * 0.32).toFixed(1) + ' ' + y + ' Q' + (x - r * 0.32).toFixed(1) + ' ' + (y + r * 0.5).toFixed(1) + ' ' + x + ' ' + (y + r).toFixed(1) + ' Q' + (x + r * 0.32).toFixed(1) + ' ' + (y + r * 0.5).toFixed(1) + ' ' + (x + r * 0.32).toFixed(1) + ' ' + y + ' Q' + (x + r * 0.32).toFixed(1) + ' ' + (y - r * 0.5).toFixed(1) + ' ' + x + ' ' + (y - r).toFixed(1) + ' Z" fill="#FFD24D"/>';
+    g += '<ellipse cx="' + (x - r * 0.36).toFixed(1) + '" cy="' + (y - r * 0.5).toFixed(1) + '" rx="' + (r * 0.2).toFixed(1) + '" ry="' + (r * 0.11).toFixed(1) + '" fill="#FFFFFF" opacity="0.9" transform="rotate(-32 ' + (x - r * 0.36).toFixed(1) + ' ' + (y - r * 0.5).toFixed(1) + ')"/>';
+    g += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="#3E6FCC" stroke-width="2"/>';
+    return g;
+  }
+
+  /* ---- art_10_p1.js ---- */
+  /* ================================================================ v4.8 — Priority 1 (آیکون‌های بازطراحی‌شدهٔ L1/L2) */
+
+  /* ---------- P1-1: numbers/seven L2 و numbers/eight L2 (جایگزین SVG برای V37_SPEC_count که سرریز می‌کرد) ---------- */
+  function v48Lollipop(x, y, color) {
+    var g = '<path d="M' + x + ' ' + (y + 6) + ' V' + (y + 19) + '" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>';
+    g += '<path d="M' + x + ' ' + (y + 6) + ' V' + (y + 19) + '" stroke="#D8C6B0" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>';
+    g += '<circle cx="' + x + '" cy="' + y + '" r="7.4" fill="' + color + '" stroke="#FFFFFF" stroke-width="1.8"/>';
+    g += '<path d="M' + (x - 4.6).toFixed(1) + ' ' + (y + 1.2).toFixed(1) + ' Q' + x + ' ' + (y + 5.2).toFixed(1) + ' ' + (x + 4.6).toFixed(1) + ' ' + (y + 0.2).toFixed(1) + ' Q' + x + ' ' + (y - 3.2).toFixed(1) + ' ' + (x - 4.6).toFixed(1) + ' ' + (y + 1.2).toFixed(1) + ' Z" fill="#FFFFFF" opacity="0.55"/>';
+    g += '<circle cx="' + (x - 2.8).toFixed(1) + '" cy="' + (y - 2.8).toFixed(1) + '" r="1.5" fill="#FFFFFF" opacity="0.9"/>';
+    return g;
+  }
+  function v48SevenL2() {
+    var g = v48Bg('#FFF1F6', '#FFD3E4');
+    var cols = ['#FF6B8A', '#FFB84D', '#5BB8FF', '#5ED6A0', '#B48CFF', '#FF8F5E', '#FF6B8A'];
+    var pos = [[20, 22], [40, 22], [60, 22], [80, 22], [30, 56], [50, 56], [70, 56]];
+    for (var i = 0; i < pos.length; i++) g += v48Lollipop(pos[i][0], pos[i][1], cols[i]);
+    return g;
+  }
+  function v48AppleIcon(x, y) {
+    var g = '<circle cx="' + x + '" cy="' + y + '" r="7.2" fill="#E8503E" stroke="#B83A2C" stroke-width="1.6"/>';
+    g += '<path d="M' + x + ' ' + (y - 6.4).toFixed(1) + ' Q' + (x + 0.6) + ' ' + (y - 10).toFixed(1) + ' ' + (x + 2.8) + ' ' + (y - 10.6).toFixed(1) + '" fill="none" stroke="#8A5629" stroke-width="1.8" stroke-linecap="round"/>';
+    g += '<ellipse cx="' + (x + 5.2).toFixed(1) + '" cy="' + (y - 9.4).toFixed(1) + '" rx="3.4" ry="2" fill="#5ED6A0" stroke="#3FAE7C" stroke-width="1" transform="rotate(-28 ' + (x + 5.2).toFixed(1) + ' ' + (y - 9.4).toFixed(1) + ')"/>';
+    g += '<ellipse cx="' + (x - 2.6).toFixed(1) + '" cy="' + (y - 2.6).toFixed(1) + '" rx="1.9" ry="1" fill="#FFFFFF" opacity="0.75" transform="rotate(-32 ' + (x - 2.6).toFixed(1) + ' ' + (y - 2.6).toFixed(1) + ')"/>';
+    return g;
+  }
+  function v48EightL2() {
+    var g = v48Bg('#FFF1F0', '#FFD0CC');
+    var pos = [[19, 28], [40, 28], [61, 28], [82, 28], [19, 62], [40, 62], [61, 62], [82, 62]];
+    for (var i = 0; i < pos.length; i++) g += v48AppleIcon(pos[i][0], pos[i][1]);
+    return g;
+  }
+
+  /* ---------- P1-5: nature/summer L1 & L2 — خورشید خندان با عینک آفتابی واضح ---------- */
+  function v48SummerSun(cx, cy, r) {
+    var k = r / 22;
+    var g = '<g transform="translate(' + cx + ' ' + cy + ') scale(' + k.toFixed(3) + ')">';
+    /* پرتوها */
+    for (var i = 0; i < 8; i++) {
+      var a = i * Math.PI / 4;
+      g += '<line x1="' + (Math.cos(a) * 27.4).toFixed(1) + '" y1="' + (Math.sin(a) * 27.4).toFixed(1) + '" x2="' + (Math.cos(a) * 35.4).toFixed(1) + '" y2="' + (Math.sin(a) * 35.4).toFixed(1) + '" stroke="#FFB61E" stroke-width="3.8" stroke-linecap="round"/>';
+    }
+    /* صورت خورشید */
+    g += '<circle cx="0" cy="0" r="22" fill="#FFD24D" stroke="#F2B01E" stroke-width="2"/>';
+    /* عینک آفتابی: دو شیشهٔ تیره + پل + دسته‌ها + برق شیشه */
+    g += '<rect x="-15.6" y="-6.2" width="13.8" height="10.8" rx="5.2" fill="#243150"/>';
+    g += '<rect x="1.8" y="-6.2" width="13.8" height="10.8" rx="5.2" fill="#243150"/>';
+    g += '<path d="M-1.8 -2.2 Q0 -4.6 1.8 -2.2" fill="none" stroke="#243150" stroke-width="3" stroke-linecap="round"/>';
+    g += '<path d="M-15.6 -3.4 L-20.4 -5.2 M15.6 -3.4 L20.4 -5.2" fill="none" stroke="#243150" stroke-width="3" stroke-linecap="round"/>';
+    g += '<path d="M-12.4 -3 L-8.6 -4.2 M5.4 -3 L9.2 -4.2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85"/>';
+    g += '<circle cx="-5" cy="-1.6" r="1.1" fill="#FFFFFF" opacity="0.8"/><circle cx="10.6" cy="-1.6" r="1.1" fill="#FFFFFF" opacity="0.8"/>';
+    /* لپ‌های صورتی و لبخند شاد باز */
+    g += '<circle cx="-12.6" cy="6.4" r="3" fill="#FF8F7A" opacity="0.55"/><circle cx="12.6" cy="6.4" r="3" fill="#FF8F7A" opacity="0.55"/>';
+    g += v48OpenMouth(0, 6.4, 8.2, 8.2);
+    g += '</g>';
+    return g;
+  }
+  function v48Waves(y, c1, c2) {
+    return '<path d="M12 ' + y + ' q8 -6 16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="' + (c1 || '#4AA9F0') + '" stroke-width="4" stroke-linecap="round"/>'
+      + '<path d="M22 ' + (y + 6.4) + ' q7 -5 14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="' + (c2 || '#9BD8FF') + '" stroke-width="3" stroke-linecap="round"/>';
+  }
+  function v48SummerL1() {
+    var g = v48Bg('#FFF6D6', '#FFE08A');
+    g += v48SummerSun(50, 45, 22.5);
+    g += v48Waves(86);
+    return g;
+  }
+  function v48SummerL2() {
+    var g = v48Bg('#FFEFC2', '#FFD97A');
+    g += v48SummerSun(50, 42, 21);
+    g += v48Waves(85);
+    /* قطره‌های عرق از گرمای تابستان */
+    g += '<path transform="translate(83 24) scale(0.95)" d="M0 -7 C4 -2 5 1 5 3.4 A5 5 0 1 1 -5 3.4 C-5 1 -4 -2 0 -7 Z" fill="#6FC4F2" stroke="#FFFFFF" stroke-width="1.3"/>';
+    g += '<path transform="translate(73 15) scale(0.62)" d="M0 -7 C4 -2 5 1 5 3.4 A5 5 0 1 1 -5 3.4 C-5 1 -4 -2 0 -7 Z" fill="#6FC4F2" stroke="#FFFFFF" stroke-width="1.4"/>';
+    return g;
+  }
+
+  /* ---------- P1-6..P1-10: family ---------- */
+  function v48ParentsL1(m) {
+    var g = v48Bg('#FFE9DC', '#F3C9B0');
+    /* شانه‌ها */
+    g += '<path d="M9 83 Q11 62 31 60 Q51 62 53 83 Z" fill="#FF8FA3" stroke="#E0687F" stroke-width="2"/>';
+    g += '<path d="M47 83 Q49 60 69 58 Q89 60 91 83 Z" fill="#5BB8FF" stroke="#2F8BD4" stroke-width="2"/>';
+    /* گردن‌ها */
+    g += '<rect x="27.4" y="50" width="7.2" height="11" rx="3.4" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.2"/>';
+    g += '<rect x="65.4" y="48" width="7.2" height="11" rx="3.4" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.2"/>';
+    /* مامان و بابا */
+    g += v48Head(31, 41, 15, { style: 'mom', hair: '#6B4326', brows: true });
+    g += v48Head(69, 39, 15, { style: 'dad', hair: '#3E2E22', brows: true });
+    /* یقه‌های لباس */
+    g += '<path d="M44 65 Q48 70 52 65" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>';
+    g += '<path d="M62 62 Q69 70 76 62" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>';
+    if (m === 2) g += v46Heart(50, 19, 0.85, '#FF5C74', 0);
+    return g;
+  }
+  function v48ChildrenL1(m) {
+    var g = v48Bg('#FFF0DC', '#F3D3B4');
+    g += '<path d="M7 84 Q9 62 29 60 Q49 62 51 84 Z" fill="#FF9F68" stroke="#E07A3E" stroke-width="2"/>';
+    g += '<path d="M49 84 Q51 62 71 60 Q91 62 93 84 Z" fill="#5BB8FF" stroke="#2F8BD4" stroke-width="2"/>';
+    g += '<rect x="25.4" y="49" width="7.2" height="11" rx="3.4" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.2"/>';
+    g += '<rect x="67.4" y="48" width="7.2" height="11" rx="3.4" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.2"/>';
+    g += v48Head(29, 40, 15, { style: 'girl', hair: '#6B4326', tie: '#FF6B7E', openMouth: true, brows: true });
+    g += v48Head(71, 39, 15, { style: 'boy', hair: '#3E2E22', openMouth: true, brows: true });
+    if (m === 2) {
+      g += v46Heart(50, 16, 0.72, '#FF5C74', 0);
+      g += v46Heart(13, 34, 0.42, '#FF9FB0', -12) + v46Heart(87, 32, 0.42, '#FF9FB0', 12);
+    }
+    return g;
+  }
+  function v48TogetherL1(m) {
+    var g = v48Bg('#FFEEDC', '#F3D3B4');
+    g += '<ellipse cx="50" cy="86.4" rx="38" ry="4" fill="#3E2C1D" opacity="0.1"/>';
+    /* پاها و بدن‌ها */
+    g += '<path d="M26 72 V84 M34 72 V84" stroke="#3E4C74" stroke-width="6" stroke-linecap="round"/>';
+    g += '<ellipse cx="24.4" cy="85.4" rx="4.4" ry="2.4" fill="#3E2C1D"/><ellipse cx="35.6" cy="85.4" rx="4.4" ry="2.4" fill="#3E2C1D"/>';
+    g += '<path d="M66 72 V84 M74 72 V84" stroke="#3E4C74" stroke-width="6" stroke-linecap="round"/>';
+    g += '<ellipse cx="64.4" cy="85.4" rx="4.4" ry="2.4" fill="#3E2C1D"/><ellipse cx="75.6" cy="85.4" rx="4.4" ry="2.4" fill="#3E2C1D"/>';
+    g += '<rect x="20" y="52" width="19" height="24" rx="8.4" fill="#FFD24D" stroke="#E0A51A" stroke-width="2"/>';
+    g += '<rect x="61" y="52" width="19" height="24" rx="8.4" fill="#B48CFF" stroke="#8A63D8" stroke-width="2"/>';
+    g += '<rect x="25.4" y="42" width="7" height="10" rx="3.2" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.2"/>';
+    g += '<rect x="67.6" y="41" width="7" height="10" rx="3.2" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.2"/>';
+    /* دست‌های به هم رسیده در مرکز */
+    g += '<path d="M38 58 Q44 64 47.4 68" fill="none" stroke="#FFD24D" stroke-width="5.4" stroke-linecap="round"/>';
+    g += '<path d="M62 58 Q56 64 52.6 68" fill="none" stroke="#B48CFF" stroke-width="5.4" stroke-linecap="round"/>';
+    g += '<circle cx="47.6" cy="68.6" r="3.4" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.1"/><circle cx="52.4" cy="68.6" r="3.4" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.1"/>';
+    /* سرها */
+    g += v48Head(29, 34, 13, { style: 'girl', hair: '#6B4326', tie: '#FF6B7E', openMouth: true, brows: true });
+    g += v48Head(71, 33, 13, { style: 'boy', hair: '#3E2E22', openMouth: true, brows: true });
+    /* قلب بالای سرشان */
+    g += v46Heart(50, 15, 0.92, '#FF5C74', 0);
+    if (m === 2) {
+      g += v48Ball(50, 82.4, 6.6);
+      g += v46Heart(15, 24, 0.42, '#FF9FB0', -12) + v46Heart(85, 22, 0.42, '#FF9FB0', 12);
+    }
+    return g;
+  }
+  function v48CuddleL1(m) {
+    var g = v48Bg('#FFEFD9', '#F3C9A0');
+    if (m === 2) g += '<ellipse cx="50" cy="86" rx="34" ry="6.4" fill="#FFC9A0" opacity="0.65"/>';
+    g += '<ellipse cx="50" cy="87" rx="28" ry="4.2" fill="#3E2C1D" opacity="0.1"/>';
+    /* بدن خرس بزرگ */
+    g += '<ellipse cx="50" cy="70" rx="22" ry="17" fill="#D9A066" stroke="#B0743E" stroke-width="2"/>';
+    g += '<ellipse cx="50" cy="73" rx="12" ry="10" fill="#F7E3C4"/>';
+    /* خرس کوچولوی در آغوش */
+    g += '<circle cx="41" cy="62" r="4.2" fill="#E8B96B" stroke="#C98A52" stroke-width="1.4"/><circle cx="59" cy="62" r="4.2" fill="#E8B96B" stroke="#C98A52" stroke-width="1.4"/>';
+    g += '<circle cx="50" cy="69" r="9.6" fill="#E8B96B" stroke="#C98A52" stroke-width="1.6"/>';
+    g += '<ellipse cx="50" cy="71.6" rx="4.8" ry="3.6" fill="#FFF1DC"/>';
+    g += '<ellipse cx="50" cy="70.4" rx="1.7" ry="1.3" fill="#3E2C1D"/>';
+    g += v48Smile(50, 72.8, 2.2, 1.4, '#7A4B2A');
+    g += v48Eye(46.2, 67.2, 1.6) + v48Eye(53.8, 67.2, 1.6);
+    g += v48Cheeks(43.2, 56.8, 70.4, 1.6);
+    /* سر خرس بزرگ */
+    g += '<circle cx="32" cy="24" r="9" fill="#D9A066" stroke="#B0743E" stroke-width="2"/><circle cx="32" cy="24" r="4.4" fill="#F3CE9A"/>';
+    g += '<circle cx="68" cy="24" r="9" fill="#D9A066" stroke="#B0743E" stroke-width="2"/><circle cx="68" cy="24" r="4.4" fill="#F3CE9A"/>';
+    g += '<circle cx="50" cy="36" r="21" fill="#D9A066" stroke="#B0743E" stroke-width="2"/>';
+    g += '<ellipse cx="50" cy="43" rx="11" ry="8" fill="#F7E3C4"/>';
+    g += '<ellipse cx="50" cy="39.4" rx="3.4" ry="2.5" fill="#3E2C1D"/>';
+    g += '<path d="M44.6 44 Q50 48.4 55.4 44" fill="none" stroke="#3E2C1D" stroke-width="2.2" stroke-linecap="round"/>';
+    g += v48Eye(40.6, 33.4, 3) + v48Eye(59.4, 33.4, 3);
+    g += '<circle cx="35.2" cy="40.6" r="3.4" fill="#FF8FA3" opacity="0.5"/><circle cx="64.8" cy="40.6" r="3.4" fill="#FF8FA3" opacity="0.5"/>';
+    /* دست‌های واقعی خرس که خرس کوچولو را در آغوش گرفته‌اند */
+    var armL = 'M31 57 Q20 67 27 76 Q33 82 42 79';
+    var armR = 'M69 57 Q80 67 73 76 Q67 82 58 79';
+    g += '<path d="' + armL + '" fill="none" stroke="#B0743E" stroke-width="12.4" stroke-linecap="round"/>';
+    g += '<path d="' + armR + '" fill="none" stroke="#B0743E" stroke-width="12.4" stroke-linecap="round"/>';
+    g += '<path d="' + armL + '" fill="none" stroke="#D9A066" stroke-width="8.8" stroke-linecap="round"/>';
+    g += '<path d="' + armR + '" fill="none" stroke="#D9A066" stroke-width="8.8" stroke-linecap="round"/>';
+    g += '<circle cx="42" cy="79" r="4.6" fill="#F3CE9A" stroke="#B0743E" stroke-width="1.5"/><circle cx="58" cy="79" r="4.6" fill="#F3CE9A" stroke="#B0743E" stroke-width="1.5"/>';
+    if (m === 2) g += v46Heart(81, 24, 0.5, '#FF5C74', 8) + v46Heart(18, 32, 0.42, '#FF5C74', -8);
+    return g;
+  }
+  function v48AuntL1(m) {
+    var g = v48Bg('#FFE9F0', '#F3C0D0');
+    /* شانه‌ها و لباس */
+    g += '<path d="M13 84 Q15 64 50 59 Q85 64 87 84 Z" fill="#FF8FA3" stroke="#E0687F" stroke-width="2"/>';
+    g += '<path d="M38 63 Q50 73 62 63" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>';
+    g += '<rect x="45.4" y="52" width="9.2" height="12" rx="4.2" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.2"/>';
+    /* پرترهٔ گرم عمه — بدون پرانتز شناور */
+    g += v48Head(50, 41, 19, { style: 'aunt', hair: '#6B4326', brows: true, openMouth: false });
+    if (m === 2) {
+      g += v46Heart(82, 26, 0.5, '#FF5C74', 8) + v46Heart(17, 31, 0.42, '#FF5C74', -10);
+    }
+    return g;
+  }
+  function v48GuestL1(m) {
+    var g = v48Bg('#FFF0DC', '#F3D3B4');
+    g += '<path d="M8 86 Q50 80 92 86" fill="none" stroke="#E8C8A0" stroke-width="5" stroke-linecap="round"/>';
+    /* درِ خانه */
+    g += '<rect x="63" y="13" width="26" height="73" rx="5" fill="#C98A52" stroke="#A9743E" stroke-width="2.2"/>';
+    g += '<rect x="67" y="19" width="18" height="22" rx="2.4" fill="#E0A868" stroke="#A9743E" stroke-width="1.4"/>';
+    g += '<rect x="67" y="47" width="18" height="26" rx="2.4" fill="#E0A868" stroke="#A9743E" stroke-width="1.4"/>';
+    g += '<circle cx="68.4" cy="58" r="2.4" fill="#FFD24D" stroke="#D99A1E" stroke-width="0.8"/>';
+    /* مهمان: پاها و کفش */
+    g += '<path d="M27 74 V84 M37 74 V84" stroke="#3E4C74" stroke-width="6.4" stroke-linecap="round"/>';
+    g += '<ellipse cx="25.6" cy="85.4" rx="4.6" ry="2.4" fill="#3E2C1D"/><ellipse cx="38.4" cy="85.4" rx="4.6" ry="2.4" fill="#3E2C1D"/>';
+    /* تنه */
+    g += '<rect x="20" y="47" width="24" height="30" rx="9" fill="#5BB8FF" stroke="#2F8BD4" stroke-width="2"/>';
+    g += '<rect x="28.4" y="39" width="7.2" height="11" rx="3.4" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.2"/>';
+    g += v48Head(32, 30, 12.5, { style: 'boy', hair: '#5B4B3A', brows: true });
+    /* دست تکان‌دادن */
+    g += '<path d="M21 53 Q13 47 11 39" fill="none" stroke="#5BB8FF" stroke-width="5.6" stroke-linecap="round"/>';
+    g += '<circle cx="10.6" cy="37.6" r="3.4" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.1"/>';
+    /* جعبهٔ کادو در دست دیگر */
+    g += '<rect x="39" y="55" width="18" height="15" rx="3" fill="#FF6B7E" stroke="#D8485E" stroke-width="1.6"/>';
+    g += '<rect x="46.6" y="55" width="3.4" height="15" fill="#FFD24D"/>';
+    g += '<rect x="39" y="60.8" width="18" height="3.4" fill="#FFD24D"/>';
+    g += '<path d="M48 55 Q41 48.6 44 47 Q47.6 46.6 48 55 Z M48 55 Q55.4 48.6 52.4 47 Q48.8 46.6 48 55 Z" fill="#FFD24D" stroke="#E0A51A" stroke-width="0.9"/>';
+    g += '<path d="M42 53 Q46.4 55.4 47.2 59.6" fill="none" stroke="#5BB8FF" stroke-width="5" stroke-linecap="round"/>';
+    g += '<circle cx="47.4" cy="60.4" r="3.1" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.1"/>';
+    if (m === 2) {
+      g += v46Heart(50, 15, 0.55, '#FF5C74', 0);
+      g += '<rect x="12" y="82.4" width="46" height="5" rx="2.5" fill="#FFD3A8" stroke="#E0A878" stroke-width="1.2"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P1-2: park/swing L1 ---------- */
+  function v48SwingL1() {
+    var g = v48Bg('#FFF1C2', '#FFE3A3');
+    g += v48Ground(83);
+    /* چارچوب تاب */
+    g += '<path d="M19 22 L10 82 M81 22 L90 82" stroke="#E8503E" stroke-width="4.6" stroke-linecap="round" fill="none"/>';
+    g += '<path d="M20 22 H80" stroke="#E8503E" stroke-width="5.4" stroke-linecap="round"/>';
+    g += '<path d="M16 40 L24 40 M76 40 L84 40" stroke="#C94332" stroke-width="3" stroke-linecap="round"/>';
+    /* طناب‌ها */
+    g += '<path d="M37 24 V57 M63 24 V57" stroke="#8A6B4A" stroke-width="2.8" stroke-linecap="round"/>';
+    /* کودک روی تاب */
+    g += '<path d="M46 57 L43 71 M54 57 L57 71" stroke="#3E4C74" stroke-width="5.2" stroke-linecap="round"/>';
+    g += '<ellipse cx="42" cy="72.4" rx="4" ry="2.2" fill="#3E2C1D"/><ellipse cx="58" cy="72.4" rx="4" ry="2.2" fill="#3E2C1D"/>';
+    g += '<rect x="42" y="44" width="16" height="14" rx="6.4" fill="#FFD24D" stroke="#E0A51A" stroke-width="1.8"/>';
+    g += v48Head(50, 35, 9.2, { style: 'boy', hair: '#5B4B3A', openMouth: false });
+    g += '<path d="M43.4 47.4 L37.6 43.4 M56.6 47.4 L62.4 43.4" stroke="#FFD24D" stroke-width="4.4" stroke-linecap="round"/>';
+    g += '<circle cx="37.2" cy="43.2" r="3" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.1"/><circle cx="62.8" cy="43.2" r="3" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.1"/>';
+    /* نشیمن */
+    g += '<rect x="32" y="55.6" width="36" height="7.4" rx="3.7" fill="#5BB8FF" stroke="#2F8BD4" stroke-width="2"/>';
+    return g;
+  }
+
+  /* ---------- P1-3: park/seesaw L1 ---------- */
+  function v48SeesawL1() {
+    var g = v48Bg('#FFF2C4', '#FFE3A3');
+    g += v48Ground(84);
+    /* تکیه‌گاه مثلثی */
+    g += '<path d="M50 60 L37 84 H63 Z" fill="#FFB74D" stroke="#E08A1E" stroke-width="2.2" stroke-linejoin="round"/>';
+    /* تختهٔ الاکلنگ */
+    g += '<g transform="rotate(-12 50 62)">'
+      + '<rect x="8" y="57" width="84" height="8.4" rx="4.2" fill="#5BB8FF" stroke="#2F8BD4" stroke-width="2.2"/>'
+      + '<rect x="20.6" y="47.6" width="4.4" height="11" rx="2.2" fill="#E8503E"/><circle cx="22.8" cy="46.4" r="3.2" fill="#E8503E"/>'
+      + '<rect x="73" y="47.6" width="4.4" height="11" rx="2.2" fill="#E8503E"/><circle cx="75.2" cy="46.4" r="3.2" fill="#E8503E"/>'
+      + '</g>';
+    /* کودک سرِ پایین (چپ) */
+    g += '<path d="M13 68 L9 78 M21 67 L24 77" stroke="#3E4C74" stroke-width="5.2" stroke-linecap="round"/>';
+    g += '<ellipse cx="8.4" cy="79.4" rx="4" ry="2.2" fill="#3E2C1D"/><ellipse cx="24.6" cy="78.4" rx="4" ry="2.2" fill="#3E2C1D"/>';
+    g += '<rect x="9.6" y="55" width="15" height="14" rx="6.2" fill="#FFD24D" stroke="#E0A51A" stroke-width="1.8"/>';
+    g += v48Head(17, 46, 8.8, { style: 'boy', hair: '#5B4B3A', openMouth: true });
+    g += '<path d="M23 58 Q26.6 55.4 27.6 52.4" fill="none" stroke="#FFD24D" stroke-width="4.2" stroke-linecap="round"/>';
+    /* کودک سرِ بالا (راست) */
+    g += '<path d="M78 51 L75 61 M85 50 L89 59" stroke="#7C6BD6" stroke-width="5.2" stroke-linecap="round"/>';
+    g += '<ellipse cx="74.4" cy="62.4" rx="4" ry="2.2" fill="#3E2C1D"/><ellipse cx="89.6" cy="60.4" rx="4" ry="2.2" fill="#3E2C1D"/>';
+    g += '<rect x="74.4" y="38" width="15" height="13.6" rx="6.2" fill="#FF8FA3" stroke="#E0687F" stroke-width="1.8"/>';
+    g += v48Head(81.6, 29.4, 8.8, { style: 'girl', hair: '#6B4326', tie: '#FF6B7E', openMouth: true });
+    g += '<path d="M77.4 41 Q74.4 43 74.8 46" fill="none" stroke="#FF8FA3" stroke-width="4.2" stroke-linecap="round"/>';
+    g += '<circle cx="75" cy="46.6" r="2.8" fill="#FFD9B8" stroke="#E8B48C" stroke-width="1.1"/>';
+    return g;
+  }
+
+  /* ---------- P1-4: home/blocks L1 & L2 ---------- */
+  function v48Block(x, y, s, c, dk, label) {
+    var g = '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="' + (s * 0.16).toFixed(1) + '" fill="' + c + '" stroke="' + dk + '" stroke-width="2"/>';
+    g += '<rect x="' + (x + s * 0.13).toFixed(1) + '" y="' + (y + s * 0.1).toFixed(1) + '" width="' + (s * 0.74).toFixed(1) + '" height="' + (s * 0.2).toFixed(1) + '" rx="' + (s * 0.08).toFixed(1) + '" fill="#FFFFFF" opacity="0.32"/>';
+    g += '<text x="' + (x + s / 2).toFixed(1) + '" y="' + (y + s * 0.7).toFixed(1) + '" text-anchor="middle" font-size="' + (s * 0.56).toFixed(1) + '" font-weight="900" fill="#FFFFFF" font-family="Vazirmatn, Tahoma, sans-serif">' + label + '</text>';
+    return g;
+  }
+  function v48BlocksL1(m) {
+    var g = v48Bg('#FFEAD9', '#F3D3B4');
+    g += '<ellipse cx="50" cy="79" rx="31" ry="4.4" fill="#3E2C1D" opacity="0.1"/>';
+    if (m === 1) {
+      g += v48Block(21, 55, 21, '#FF8F5E', '#D96A3A', 'A');
+      g += v48Block(45, 55, 21, '#5BB8FF', '#2F8BD4', 'B');
+      g += v48Block(33, 31, 21, '#5ED6A0', '#3FAE7C', 'C');
+    } else {
+      g += v48Block(13, 58, 20, '#FF8F5E', '#D96A3A', 'A');
+      g += v48Block(36, 58, 20, '#FFD24D', '#D99A1E', 'B');
+      g += v48Block(59, 58, 20, '#5BB8FF', '#2F8BD4', 'C');
+      g += v48Block(24.5, 36, 20, '#B48CFF', '#8A63D8', 'D');
+      g += v48Block(47.5, 36, 20, '#5ED6A0', '#3FAE7C', 'E');
+      g += v48Block(34, 14, 20, '#FF6B7E', '#D8485E', 'F');
+    }
+    return g;
+  }
+
+  /* ---------- P1-12: animals/zebra L1 & L2 ---------- */
+  function v48ZebraL1(m) {
+    var g = v48Bg('#EEF4FF', '#C9D8F0');
+    /* بدن/گردن با راه‌راه مورب */
+    g += '<rect x="33" y="66" width="34" height="20" rx="10" fill="#FFFFFF" stroke="#9FB3CC" stroke-width="2"/>';
+    g += '<path d="M36.4 73.4 l9 -4.4 M35.4 80.4 l12 -6 M38.6 86.4 l10.4 -5.4 M60 70.4 l-5 4" stroke="#3B3A47" stroke-width="4" stroke-linecap="round" opacity="0.92"/>';
+    /* گوش‌ها */
+    g += '<path d="M32 26 Q28 8 38 11 Q44 15 41.6 28 Z" fill="#FFFFFF" stroke="#9FB3CC" stroke-width="2" stroke-linejoin="round"/>';
+    g += '<path d="M68 26 Q72 8 62 11 Q56 15 58.4 28 Z" fill="#FFFFFF" stroke="#9FB3CC" stroke-width="2" stroke-linejoin="round"/>';
+    g += '<path d="M35.4 23 Q34.4 15 37.6 15.4 Q40 18 38.8 24 Z" fill="#FFB7C5"/><path d="M64.6 23 Q65.6 15 62.4 15.4 Q60 18 61.2 24 Z" fill="#FFB7C5"/>';
+    /* یال کاکلی */
+    g += '<path d="M41 19 L44 8 L47 16 L50 5 L53 16 L56 8 L59 19 Q50 14 41 19 Z" fill="#3B3A47"/>';
+    /* سر و پوزه */
+    g += '<path d="M50 20 Q68 20 68 40 Q68 60 50 66 Q32 60 32 40 Q32 20 50 20 Z" fill="#FFFFFF" stroke="#9FB3CC" stroke-width="2"/>';
+    g += '<path d="M47.2 20.4 Q50 26.6 52.8 20.4 Q50 18.8 47.2 20.4 Z" fill="#3B3A47"/>';
+    g += '<path d="M31.6 29.4 Q35.4 29.4 37.2 31.6 Q34.4 33.8 32 32 Z M68.4 29.4 Q64.6 29.4 62.8 31.6 Q65.6 33.8 68 32 Z" fill="#3B3A47"/>';
+    g += '<path d="M32.8 46.6 Q38.2 45.6 40.8 48 Q37.6 50.8 33.4 49.6 Z M67.2 46.6 Q61.8 45.6 59.2 48 Q62.4 50.8 66.6 49.6 Z" fill="#3B3A47"/>';
+    g += '<ellipse cx="50" cy="53" rx="13" ry="10.4" fill="#F2F6FB" stroke="#9FB3CC" stroke-width="1.8"/>';
+    g += '<ellipse cx="44.6" cy="51" rx="1.8" ry="1.3" fill="#3E2C1D"/><ellipse cx="55.4" cy="51" rx="1.8" ry="1.3" fill="#3E2C1D"/>';
+    g += v48Smile(50, 55.4, 5.4, 2.2, '#3E2C1D');
+    /* چشم‌ها */
+    g += v48Eye(39.2, 40.4, 2.8) + v48Eye(60.8, 40.4, 2.8);
+    g += v48Cheeks(36.4, 63.6, 46, 2.4);
+    if (m === 2) {
+      g += v46Heart(84, 22, 0.45, '#FF5C74', 8);
+      g += '<path d="M12 24 q4 -2 8 0 M8 32 q4 -2 8 0" fill="none" stroke="#9FB3CC" stroke-width="2.2" stroke-linecap="round"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P1-13: animals/bee L1 & L2 ---------- */
+  function v48BeeL1(m) {
+    var g = v48Bg('#FFF6D0', '#FFE08A');
+    /* بال‌های نیمه‌شفاف */
+    g += '<ellipse cx="53" cy="31" rx="14" ry="9" fill="#DFF4FF" stroke="#7FC8F0" stroke-width="2" opacity="0.92" transform="rotate(-22 53 31)"/>';
+    g += '<ellipse cx="66" cy="37" rx="10.4" ry="7" fill="#EAF8FF" stroke="#7FC8F0" stroke-width="2" opacity="0.9" transform="rotate(14 66 37)"/>';
+    g += '<path d="M47 30 Q53 27 59 29 M62 36 Q66 34 70 36" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>';
+    /* نیش */
+    g += '<path d="M73 54 L79 52.6 L74.6 57.4 Z" fill="#3E2C1D"/>';
+    /* بدن راه‌راه */
+    g += '<ellipse cx="53" cy="54" rx="21" ry="14.4" fill="#FFD24D" stroke="#E0A51A" stroke-width="2.2"/>';
+    g += '<path d="M47.6 43 Q45.6 54 47.6 65" fill="none" stroke="#3E2C1D" stroke-width="5.2" stroke-linecap="round"/>';
+    g += '<path d="M58.4 41.8 Q56.4 54 58.4 66.2" fill="none" stroke="#3E2C1D" stroke-width="5.2" stroke-linecap="round"/>';
+    /* پاهای کوچک */
+    g += '<path d="M46 66 L42 73 M54 68 L54 75 M62 66 L66 73" stroke="#3E2C1D" stroke-width="2.4" stroke-linecap="round"/>';
+    /* سر و صورت خندان */
+    g += '<circle cx="31" cy="52" r="12" fill="#FFD24D" stroke="#E0A51A" stroke-width="2.2"/>';
+    g += '<path d="M28 42 Q25 35 21.4 32.6 M35 42 Q38 35 41.6 32.6" fill="none" stroke="#3E2C1D" stroke-width="2.4" stroke-linecap="round"/>';
+    g += '<circle cx="20.6" cy="31.8" r="2.8" fill="#3E2C1D"/><circle cx="42.4" cy="31.8" r="2.8" fill="#3E2C1D"/>';
+    g += v48Eye(27.4, 50.4, 2.6) + v48Eye(35.4, 50.4, 2.6);
+    g += v48Smile(31.2, 55, 3.6, 2, '#7A3B18');
+    g += v48Cheeks(24.4, 38.2, 54.4, 2.2);
+    if (m === 2) {
+      g += '<path d="M80 42 Q88 36 86 28 Q84 22 90 18" fill="none" stroke="#E0A51A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 5" opacity="0.9"/>';
+      g += '<circle cx="84" cy="74" r="3.4" fill="#FFB7D0" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="76" cy="78" r="2.6" fill="#FFD24D" stroke="#FFFFFF" stroke-width="1.2"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P1-14: park/catch L1 & L2 ---------- */
+  function v48CatchL1(m) {
+    var g = v48Bg('#FFF2C4', '#FFE3A3');
+    g += v48Ground(84);
+    g += v46Shadow(50, 85, 20, 3);
+    /* کودک با دست‌های باز، منتظر توپ */
+    g += v46cKid(50, 85, 0.74, { pose: 'catch', topColor: '#FF9F68', bottom: 'shorts', bottomColor: '#3E4C74', sock: '#FFFFFF', hair: '#5B4B3A' });
+    /* توپ کلاسیک بالای دست‌ها */
+    g += v48Ball(50, 30, 11);
+    /* خط‌های حرکت و پرش توپ */
+    g += '<path d="M36 14 Q30 24 33 34 M64 14 Q70 24 67 34" fill="none" stroke="#FFB61E" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 5"/>';
+    if (m === 2) {
+      g += '<path d="M18 60 l-5 -2 M82 60 l5 -2 M22 52 l-5 -4 M78 52 l5 -4" stroke="#FFB61E" stroke-width="2.6" stroke-linecap="round"/>';
+      g += v46Star(85, 20, 3.2, '#FFD24D');
+    }
+    return g;
+  }
+
+  /* ---------- P1-15: park/skip L1 ---------- */
+  function v48SkipL1() {
+    var g = v48Bg('#FFF0E0', '#FFD9B8');
+    g += v48Ground(86);
+    /* طناب کامل دور کودک */
+    g += '<path d="M33 55 Q15 30 50 8 Q85 30 67 55 Q85 78 50 90 Q15 78 33 55 Z" fill="none" stroke="#A78BFA" stroke-width="3.8" stroke-linecap="round"/>';
+    g += v46Shadow(50, 86, 17, 2.6);
+    g += v46cKid(50, 85, 0.72, { pose: 'jump', topColor: '#5ED6A0', bottom: 'shorts', bottomColor: '#3E7BD9', sock: '#FFFFFF', hair: '#6B4326' });
+    /* دسته‌های قرمز طناب در دو دست */
+    g += '<rect x="31" y="48" width="5.6" height="13" rx="2.8" fill="#E8503E" stroke="#B83A2C" stroke-width="1.3" transform="rotate(14 33.8 54.5)"/>';
+    g += '<rect x="63.4" y="48" width="5.6" height="13" rx="2.8" fill="#E8503E" stroke="#B83A2C" stroke-width="1.3" transform="rotate(-14 66.2 54.5)"/>';
+    return g;
+  }
+
+  /* ---------- P1-16: park/chase L1 ---------- */
+  function v48DogRun(x, y, s) {
+    var c1 = '#C98A52', c2 = '#A9743E', bl = '#F3CE9A';
+    var g = '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">';
+    g += '<path d="M-13 -19 Q-24 -27 -21 -36" fill="none" stroke="' + c1 + '" stroke-width="5.4" stroke-linecap="round"/>';
+    g += '<circle cx="-21" cy="-37" r="3.2" fill="' + c2 + '"/>';
+    g += '<path d="M-8 -9 L-15 -2 L-19 2 M1 -9 L4 -1 L2 3 M9 -10 L16 -3 L13 2 M14 -15 L24 -10 L29 -14" fill="none" stroke="' + c1 + '" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>';
+    g += '<ellipse cx="0" cy="-17" rx="16" ry="10" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1.8"/>';
+    g += '<ellipse cx="1" cy="-14" rx="9" ry="5.6" fill="' + bl + '"/>';
+    g += '<circle cx="13" cy="-27" r="10" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1.8"/>';
+    g += '<ellipse cx="6" cy="-34" rx="4.2" ry="7.4" fill="' + c2 + '" transform="rotate(32 6 -34)"/>';
+    g += '<ellipse cx="20" cy="-22" rx="6.4" ry="4.8" fill="' + bl + '"/>';
+    g += '<ellipse cx="24.4" cy="-23.4" rx="2.2" ry="1.8" fill="' + V48_INK + '"/>';
+    g += v48Eye(10.6, -29.4, 2.2, V48_INK);
+    g += '<path d="M16 -20 Q19 -17 22 -20" fill="none" stroke="' + V48_INK + '" stroke-width="1.8" stroke-linecap="round"/>';
+    g += '<path d="M19 -18 Q19.4 -13.4 22 -14 Q23.6 -15 22.4 -18.4 Z" fill="#FF8FA3"/>';
+    g += '<rect x="7" y="-22.4" width="14" height="3.6" rx="1.8" fill="#5BB8FF" stroke="#2F8BD4" stroke-width="0.8"/>';
+    g += '<circle cx="12.4" cy="-32.4" r="1.4" fill="#FF8FA3" opacity="0.6"/>';
+    return g + '</g>';
+  }
+  function v48CatRun(x, y, s) {
+    var c1 = '#FFA65C', c2 = '#E07A3E', bl = '#FFE3C6';
+    var g = '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">';
+    g += '<path d="M-11 -15 Q-23 -24 -20 -34 Q-19 -38 -16 -36" fill="none" stroke="' + c1 + '" stroke-width="5" stroke-linecap="round"/>';
+    g += '<path d="M-7 -8 L-13 -2 L-17 1 M1 -8 L3 -1 L1 3 M8 -9 L14 -3 L12 1 M12 -13 L21 -9 L26 -12" fill="none" stroke="' + c1 + '" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>';
+    g += '<ellipse cx="0" cy="-15" rx="12.6" ry="8.4" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1.8"/>';
+    g += '<path d="M-5 -19 q1.6 3 0 6 M1 -21 q1.6 3 0 6 M7 -19 q1.6 3 0 6" fill="none" stroke="' + c2 + '" stroke-width="2" stroke-linecap="round"/>';
+    g += '<circle cx="11" cy="-25" r="8.6" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1.8"/>';
+    g += '<path d="M4 -31 L4.8 -40 L10.6 -34 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1.2" stroke-linejoin="round"/>';
+    g += '<path d="M12 -34 L18.4 -39.4 L19.6 -30 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1.2" stroke-linejoin="round"/>';
+    g += v48Eye(8.2, -26, 2.1, V48_INK) + v48Eye(14.6, -26, 2.1, V48_INK);
+    g += '<path d="M11.4 -22 L11.4 -21" stroke="' + V48_INK + '" stroke-width="1.4"/>';
+    g += '<path d="M11.4 -21 Q9.6 -19 8.2 -20.6 M11.4 -21 Q13.2 -19 14.6 -20.6" fill="none" stroke="' + V48_INK + '" stroke-width="1.4" stroke-linecap="round"/>';
+    g += '<path d="M5 -24.4 L-1 -25.6 M5 -22.4 L-1 -21 M17.6 -24.4 L23 -25.6 M17.6 -22.4 L23 -21" stroke="' + V48_INK + '" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>';
+    g += '<circle cx="7" cy="-21.4" r="1.6" fill="#FF8FA3" opacity="0.6"/>';
+    return g + '</g>';
+  }
+  function v48ChaseL1() {
+    var g = v48Bg('#FFF1C2', '#FFE3A3');
+    g += v48Ground(84);
+    /* خط سرعت پشت سر سگ */
+    g += '<path d="M8 46 H20 M5 54 H18 M10 62 H20" stroke="#FFB61E" stroke-width="2.8" stroke-linecap="round"/>';
+    g += v48DogRun(34, 77, 0.92);
+    g += v48CatRun(73, 69, 0.86);
+    /* گرد و خاک زیر پاها */
+    g += '<circle cx="14" cy="79" r="3.6" fill="#FFFFFF" opacity="0.8"/><circle cx="21" cy="81" r="2.4" fill="#FFFFFF" opacity="0.7"/><circle cx="88" cy="76" r="2.8" fill="#FFFFFF" opacity="0.7"/>';
+    return g;
+  }
+
+  /* ---- art_20_p2_contrast.js ---- */
+  /* ================================================================ v4.8 — Priority 2 (کنتراست/وضوح روی کارت سفید)
+     هر آیکون با بَج رنگی نرم + رنگ‌های پررنگ‌تر + دورخط واضح بازطراحی شده است. */
+
+  /* ---------- P2-17a: shapes/flat L1 & L2 ---------- */
+  function v48FlatL1(m) {
+    var g = v48Bg('#FFF4E0', '#F0D7B0');
+    if (m === 2) {
+      g += '<path d="M18 60 L60 43 L84 60 L42 78 Z" fill="#F0DCBA" stroke="#C98A52" stroke-width="2" stroke-linejoin="round"/>';
+      g += '<path d="M18 53 L60 36 L84 53 L42 71 Z" fill="#FFF8E6" stroke="#C98A52" stroke-width="2.6" stroke-linejoin="round"/>';
+      g += '<path d="M69 40.4 L84 53 L76 56.4 Z" fill="#FFE2B8" stroke="#C98A52" stroke-width="1.8" stroke-linejoin="round"/>';
+      g += '<path d="M32 52.4 L55 43.4 M38 58 L63 47.6" stroke="#D9B98A" stroke-width="2.4" stroke-linecap="round"/>';
+    } else {
+      g += '<path d="M16 62 L58 42 L86 62 L44 82 Z" fill="#F0DCBA" stroke="#C98A52" stroke-width="2" stroke-linejoin="round"/>';
+      g += '<path d="M16 55 L58 35 L86 55 L44 75 Z" fill="#FFF8E6" stroke="#C98A52" stroke-width="2.8" stroke-linejoin="round"/>';
+      g += '<path d="M72 41.6 L86 55 L78 58.4 Z" fill="#FFE2B8" stroke="#C98A52" stroke-width="1.8" stroke-linejoin="round"/>';
+      g += '<path d="M31 55 L54 45.4 M37 60.6 L62 49.8" stroke="#D9B98A" stroke-width="2.6" stroke-linecap="round"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-17b: food/cheese L1 & L2 ---------- */
+  function v48CheeseL1(m) {
+    var g = v48Bg('#FFF8D6', '#F2D27A');
+    if (m === 2) {
+      /* گوهٔ بزرگ پنیر + تکهٔ مکعبی کوچک */
+      g += '<path d="M12 66 Q10 70 15 71 L66 71 Q71 71 69 66 L44 30 Q41 26 38 30 Z" fill="#FFD24D" stroke="#D99A1E" stroke-width="2.8" stroke-linejoin="round"/>';
+      g += '<circle cx="44" cy="52" r="5.6" fill="#F0B41E"/><circle cx="32" cy="62" r="3.6" fill="#F0B41E"/><circle cx="52" cy="64" r="4.4" fill="#F0B41E"/><circle cx="43" cy="39" r="2.8" fill="#F0B41E"/>';
+      g += '<path d="M20 63 Q26 58 34 56" fill="none" stroke="#FFF3B0" stroke-width="2.6" stroke-linecap="round"/>';
+      g += '<rect x="68" y="58" width="16" height="14" rx="3" fill="#FFE066" stroke="#D99A1E" stroke-width="2.2"/>';
+      g += '<circle cx="74" cy="64" r="2.4" fill="#F0B41E"/><circle cx="80" cy="67" r="1.7" fill="#F0B41E"/>';
+    } else {
+      g += '<path d="M14 68 Q12 72 17 72 L83 72 Q88 72 85 68 L54 34 Q52 31 49 34 Z" fill="#FFD24D" stroke="#D99A1E" stroke-width="2.8" stroke-linejoin="round"/>';
+      g += '<circle cx="58" cy="58" r="5.6" fill="#F0B41E"/><circle cx="40" cy="63" r="4" fill="#F0B41E"/><circle cx="70" cy="65" r="3.2" fill="#F0B41E"/><circle cx="52" cy="46" r="3" fill="#F0B41E"/>';
+      g += '<path d="M24 66 Q32 61 40 58" fill="none" stroke="#FFF3B0" stroke-width="2.6" stroke-linecap="round"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-17c: food/rice L1 & L2 (برنج سفید کوهی در کاسهٔ آبی — متمایز از سوپ) ---------- */
+  function v48RiceL1(m) {
+    var g = v48Bg('#EAF4FF', '#BBD8F0');
+    g += v46Steam(50, 32, 0.95, '#8FA9C4');
+    g += '<path d="M16 60 Q18 82 50 82 Q82 82 84 60 Z" fill="#4FA9F0" stroke="#2378B8" stroke-width="2.4"/>';
+    g += '<ellipse cx="50" cy="60" rx="34" ry="8" fill="#8FD0FF" stroke="#2378B8" stroke-width="2.4"/>';
+    g += '<ellipse cx="50" cy="53" rx="28" ry="15" fill="#FFFFFF" stroke="#6B95B8" stroke-width="2.4"/>';
+    g += '<path d="M31 56 q3 -2 6 0 M41 50 q3 -2 6 0 M51 55 q3 -2 6 0 M60 49 q3 -2 6 0 M42 60 q3 -2 6 0 M56 60 q3 -2 6 0 M35 48 q2.4 -1.6 4.8 0 M50 45 q2.4 -1.6 4.8 0" fill="none" stroke="#9DB6CC" stroke-width="2" stroke-linecap="round"/>';
+    g += '<path d="M22 67 Q50 74 78 67" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>';
+    if (m === 2) {
+      g += '<circle cx="72" cy="42" r="3.6" fill="#FF8F5E" stroke="#D96A3A" stroke-width="1.2"/><circle cx="78" cy="48" r="2.8" fill="#5ED6A0" stroke="#3FAE7C" stroke-width="1"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-17d: food/thirsty L1 ---------- */
+  function v48ThirstyL1() {
+    var g = v48Bg('#E8F6FF', '#A9D8F5');
+    g += '<path d="M31 24 H69 L64 78 Q63.4 82 59 82 H41 Q36.6 82 36 78 Z" fill="#F4FBFF" stroke="#2F8BD4" stroke-width="2.6" stroke-linejoin="round"/>';
+    g += '<path d="M34.4 42 H65.6 L62.2 77.4 Q61.6 80 58.6 80 H41.4 Q38.4 80 37.8 77.4 Z" fill="#4FB2F5"/>';
+    g += '<ellipse cx="50" cy="42" rx="15.6" ry="4" fill="#8FD6FF" stroke="#2F8BD4" stroke-width="1.8"/>';
+    g += '<rect x="39.6" y="48" width="9.4" height="9.4" rx="2" fill="#EAF8FF" stroke="#7FC8F0" stroke-width="1.6" transform="rotate(-12 44.3 52.7)"/>';
+    g += '<rect x="51.4" y="55" width="8.4" height="8.4" rx="2" fill="#EAF8FF" stroke="#7FC8F0" stroke-width="1.6" transform="rotate(14 55.6 59.2)"/>';
+    g += '<path d="M36.4 30 L37.6 42" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.95"/>';
+    g += '<path transform="translate(83 26) scale(0.95)" d="M0 -7 C4 -2 5 1 5 3.4 A5 5 0 1 1 -5 3.4 C-5 1 -4 -2 0 -7 Z" fill="#6FC4F2" stroke="#FFFFFF" stroke-width="1.3"/>';
+    g += '<path transform="translate(75 15) scale(0.62)" d="M0 -7 C4 -2 5 1 5 3.4 A5 5 0 1 1 -5 3.4 C-5 1 -4 -2 0 -7 Z" fill="#6FC4F2" stroke="#FFFFFF" stroke-width="1.4"/>';
+    return g;
+  }
+
+  /* ---------- P2-17e: food/salty L1 ---------- */
+  function v48SaltyL1() {
+    var g = v48Bg('#EAF4FF', '#BBD8F0');
+    g += '<path d="M34 38 H66 Q68 38 68 42 L64 78 Q63.4 82 59 82 H41 Q36.6 82 36 78 L32 42 Q32 38 34 38 Z" fill="#FFFFFF" stroke="#3E6F9E" stroke-width="2.6"/>';
+    g += '<path d="M34 38 Q34 24 50 24 Q66 24 66 38 Z" fill="#8FA9C4" stroke="#3E6F9E" stroke-width="2.4"/>';
+    g += '<circle cx="44" cy="32" r="1.9" fill="#284A68"/><circle cx="50" cy="29.4" r="1.9" fill="#284A68"/><circle cx="56" cy="32" r="1.9" fill="#284A68"/><circle cx="47" cy="35" r="1.5" fill="#284A68"/><circle cx="53" cy="35" r="1.5" fill="#284A68"/>';
+    g += '<rect x="35" y="47" width="30" height="18" rx="4.4" fill="#5BB8FF" stroke="#2F8BD4" stroke-width="1.8"/>';
+    g += '<text x="50" y="59.6" text-anchor="middle" font-size="9.6" font-weight="900" fill="#FFFFFF" font-family="Vazirmatn, Tahoma, sans-serif">SALT</text>';
+    g += '<circle cx="79" cy="49" r="2" fill="#FFFFFF" stroke="#6B95B8" stroke-width="1.2"/><circle cx="85" cy="58" r="2.2" fill="#FFFFFF" stroke="#6B95B8" stroke-width="1.2"/><circle cx="79" cy="67" r="1.8" fill="#FFFFFF" stroke="#6B95B8" stroke-width="1.2"/><circle cx="86" cy="73" r="1.6" fill="#FFFFFF" stroke="#6B95B8" stroke-width="1.2"/>';
+    return g;
+  }
+
+  /* ---------- P2-17f: park/fence L1 & L2 ---------- */
+  function v48FenceL1(m) {
+    var g = v48Bg('#EAF7EA', '#A9DCB8');
+    g += '<path d="M8 82 Q50 76 92 82" fill="none" stroke="#5ED6A0" stroke-width="5" stroke-linecap="round"/>';
+    g += '<rect x="8" y="46" width="80" height="6.4" rx="3.2" fill="#F2F8FD" stroke="#5E86AC" stroke-width="2.2"/>';
+    g += '<rect x="8" y="62" width="80" height="6.4" rx="3.2" fill="#F2F8FD" stroke="#5E86AC" stroke-width="2.2"/>';
+    var xs = [11, 30.4, 49.8, 69.2];
+    for (var i = 0; i < xs.length; i++) {
+      var x = xs[i], w = 14;
+      g += '<path d="M' + x + ' 83 V36 Q' + (x + w / 2) + ' 22.4 ' + (x + w) + ' 36 V83 Z" fill="#FFFFFF" stroke="#5E86AC" stroke-width="2.6" stroke-linejoin="round"/>';
+      g += '<path d="M' + (x + 3.4) + ' 38 V78" stroke="#DDE8F2" stroke-width="2" stroke-linecap="round"/>';
+    }
+    g += '<path d="M16 83 q2 -6 4 0 M74 83 q2 -6 4 0 M46 84 q2 -5 4 0" fill="none" stroke="#3FAE7C" stroke-width="2.2" stroke-linecap="round"/>';
+    if (m === 2) {
+      g += '<circle cx="86" cy="76" r="4" fill="#FFB7D0" stroke="#E0688A" stroke-width="1.4"/><circle cx="86" cy="76" r="1.7" fill="#FFD24D"/>';
+      g += '<circle cx="12" cy="74" r="3.4" fill="#FFD24D" stroke="#D99A1E" stroke-width="1.3"/><circle cx="12" cy="74" r="1.4" fill="#FF8F5E"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-17g: home/bathroom L1 ---------- */
+  function v48BathroomL1() {
+    var g = v48Bg('#DFF4FA', '#A9DCEA');
+    g += '<rect x="20" y="78" width="8" height="7" rx="2" fill="#7B93A8"/><rect x="72" y="78" width="8" height="7" rx="2" fill="#7B93A8"/>';
+    g += '<path d="M12 56 H88 V62 Q88 80 70 80 H30 Q12 80 12 62 Z" fill="#FFFFFF" stroke="#2378B8" stroke-width="2.6"/>';
+    g += '<rect x="8" y="50" width="84" height="10" rx="5" fill="#EAF8FF" stroke="#2378B8" stroke-width="2.4"/>';
+    g += '<path d="M22 67 Q50 74 78 67" fill="none" stroke="#8FD0FF" stroke-width="2.6" stroke-linecap="round"/>';
+    g += '<path d="M74 50 V22 Q74 16 68 16 H58" fill="none" stroke="#3E6F9E" stroke-width="4.4" stroke-linecap="round"/>';
+    g += '<path d="M48 12 Q62 12 62 24 H38 Q40 12 48 12 Z" fill="#8FA9C4" stroke="#3E6F9E" stroke-width="2.2"/>';
+    g += '<path transform="translate(44 31) scale(0.62)" d="M0 -7 C4 -2 5 1 5 3.4 A5 5 0 1 1 -5 3.4 C-5 1 -4 -2 0 -7 Z" fill="#4FB2F5"/><path transform="translate(52 36) scale(0.5)" d="M0 -7 C4 -2 5 1 5 3.4 A5 5 0 1 1 -5 3.4 C-5 1 -4 -2 0 -7 Z" fill="#4FB2F5"/><path transform="translate(56 29) scale(0.55)" d="M0 -7 C4 -2 5 1 5 3.4 A5 5 0 1 1 -5 3.4 C-5 1 -4 -2 0 -7 Z" fill="#4FB2F5"/>';
+    g += '<circle cx="28" cy="47" r="5.4" fill="#FFFFFF" stroke="#4FA9E8" stroke-width="1.8"/><circle cx="39" cy="42" r="7" fill="#FFFFFF" stroke="#4FA9E8" stroke-width="1.8"/><circle cx="52" cy="46" r="4.8" fill="#FFFFFF" stroke="#4FA9E8" stroke-width="1.8"/>';
+    g += '<path d="M35 39 Q38 37 41 38" fill="none" stroke="#BFE4FA" stroke-width="1.8" stroke-linecap="round"/>';
+    return g;
+  }
+
+  /* ---------- P2-17h: home/mirror L1 & L2 ---------- */
+  function v48MirrorL1(m) {
+    var g = v48Bg('#E8F3FF', '#B8D4F0');
+    g += '<path d="M50 80 V86 M37 87.4 H63" stroke="#A9743E" stroke-width="4.4" stroke-linecap="round"/>';
+    g += '<ellipse cx="50" cy="47" rx="27" ry="34" fill="#FFD24D" stroke="#A9743E" stroke-width="2.8"/>';
+    g += '<ellipse cx="50" cy="47" rx="20" ry="27" fill="#BFE8FF" stroke="#3E8FC4" stroke-width="2.4"/>';
+    g += '<path d="M39 44 L52 28 M44 54 L59 36" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" opacity="0.92"/>';
+    g += '<circle cx="58" cy="58" r="2.6" fill="#FFFFFF" opacity="0.85"/>';
+    if (m === 2) {
+      g += '<path d="M40 61 L58 39" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>';
+      g += '<circle cx="50" cy="14" r="3.4" fill="#FFFFFF" stroke="#C9B27A" stroke-width="1.4"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-17i: home/spoon L1 & L2 ---------- */
+  function v48SpoonL1(m) {
+    var g = v48Bg('#FFF2E0', '#F0D0A8');
+    if (m === 2) {
+      /* کاسهٔ کوچک پشت قاشق */
+      g += '<path d="M52 66 Q56 84 78 84 Q90 84 92 66 Z" fill="#FFD3E0" stroke="#C9486E" stroke-width="2.4"/>';
+      g += '<ellipse cx="72" cy="66" rx="20" ry="5.4" fill="#FFE9F0" stroke="#C9486E" stroke-width="2.2"/>';
+    }
+    var tf = m === 2 ? 'translate(-4 -2) rotate(-14 46 55) scale(0.92)' : 'translate(0 0)';
+    g += '<g transform="' + tf + '">';
+    g += '<rect x="45.4" y="44" width="9.2" height="44" rx="4.6" fill="#D7E2EE" stroke="#4A6E92" stroke-width="2.6"/>';
+    g += '<ellipse cx="50" cy="30" rx="15.4" ry="20.4" fill="#F2F8FD" stroke="#4A6E92" stroke-width="2.8"/>';
+    g += '<ellipse cx="50" cy="31" rx="10.2" ry="14.4" fill="#FFFFFF" stroke="#9FB8D0" stroke-width="1.8"/>';
+    g += '<path d="M43 25 Q44.6 18 50 15.4" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>';
+    g += '</g>';
+    return g;
+  }
+
+  /* ---------- P2-17j: home/fork L1 & L2 ---------- */
+  function v48ForkL1(m) {
+    var g = v48Bg('#FFF2E0', '#F0D0A8');
+    if (m === 2) {
+      g += '<ellipse cx="50" cy="79" rx="33" ry="9" fill="#FFFFFF" stroke="#2F8BD4" stroke-width="2.6"/>';
+      g += '<ellipse cx="50" cy="78.4" rx="22" ry="5.4" fill="#F1F8FD" stroke="#7FB8E0" stroke-width="1.8"/>';
+    }
+    var tf = m === 2 ? 'translate(0 -3)' : 'translate(0 0)';
+    g += '<g transform="' + tf + '">';
+    g += '<rect x="46.2" y="46" width="7.6" height="42" rx="3.8" fill="#D7E2EE" stroke="#4A6E92" stroke-width="2.6"/>';
+    g += '<path d="M36.4 42 Q36.4 33 42.4 31 H57.6 Q63.6 33 63.6 42 Q50 47 36.4 42 Z" fill="#D7E2EE" stroke="#4A6E92" stroke-width="2.6" stroke-linejoin="round"/>';
+    g += '<rect x="36.6" y="10.4" width="6.2" height="24" rx="3.1" fill="#E8EEF5" stroke="#4A6E92" stroke-width="2.2"/>';
+    g += '<rect x="46.9" y="8" width="6.2" height="26.4" rx="3.1" fill="#E8EEF5" stroke="#4A6E92" stroke-width="2.2"/>';
+    g += '<rect x="57.2" y="10.4" width="6.2" height="24" rx="3.1" fill="#E8EEF5" stroke="#4A6E92" stroke-width="2.2"/>';
+    g += '<path d="M49.2 50 V84" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>';
+    g += '</g>';
+    return g;
+  }
+
+  /* ---------- P2-17k: home/cup L1 & L2 ---------- */
+  function v48CupL1(m) {
+    var g = v48Bg('#EAF4FF', '#B8D8F0');
+    g += '<ellipse cx="47" cy="78" rx="32" ry="6.6" fill="#FFE3C4" stroke="#C97B3C" stroke-width="2.4"/>';
+    g += '<path d="M67 46 Q85 46 85 56 Q85 66 67 64" fill="none" stroke="#C97B3C" stroke-width="7.4" stroke-linecap="round"/>';
+    g += '<path d="M67 46 Q85 46 85 56 Q85 66 67 64" fill="none" stroke="#FFA24D" stroke-width="4.2" stroke-linecap="round"/>';
+    g += '<path d="M24 40 H68 V62 Q68 74 56 76 H36 Q24 74 24 62 Z" fill="#FFFFFF" stroke="#C97B3C" stroke-width="2.8"/>';
+    g += '<ellipse cx="46" cy="40" rx="22" ry="5.4" fill="#C97B3C" stroke="#A9612A" stroke-width="2"/>';
+    g += v46Heart(46, 57, 0.78, '#FF6B7E', 0);
+    g += '<path d="M37 32 q-4.6 -6 0 -11.4 M49 30 q-4.6 -6 0 -11.4" fill="none" stroke="#8FA9C4" stroke-width="2.8" stroke-linecap="round"/>';
+    if (m === 2) {
+      g += '<path d="M57 31 q-4 -5 0 -9.4" fill="none" stroke="#8FA9C4" stroke-width="2.4" stroke-linecap="round"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-17l: home/plate L1 & L2 ---------- */
+  function v48PlateL1(m) {
+    var g = v48Bg('#FFEAD9', '#F0C9A8');
+    g += '<ellipse cx="50" cy="54" rx="36" ry="27" fill="#FFFFFF" stroke="#2378B8" stroke-width="3"/>';
+    g += '<ellipse cx="50" cy="53" rx="25" ry="17" fill="#F1F8FD" stroke="#6FB0DC" stroke-width="2.2"/>';
+    g += '<path d="M25 49 Q29 37 43 32" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>';
+    g += '<path d="M58 36 Q68 39 73 47" fill="none" stroke="#C9E4F5" stroke-width="3" stroke-linecap="round"/>';
+    if (m === 2) {
+      g += '<circle cx="50" cy="53" r="4" fill="#EAF6FF" stroke="#6FB0DC" stroke-width="1.6"/>';
+      g += '<path d="M28 66 Q50 74 72 66" fill="none" stroke="#D5E9F7" stroke-width="2.6" stroke-linecap="round"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-17m: home/soap L1 & L2 ---------- */
+  function v48SoapL1(m) {
+    var g = v48Bg('#FFE9F2', '#F0B8CE');
+    g += '<g transform="rotate(-8 47 63)">'
+      + '<rect x="17" y="50" width="60" height="26" rx="13" fill="#FF9FC0" stroke="#C44878" stroke-width="2.8"/>'
+      + '<path d="M26 58 Q35 53 47 52.6" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.85"/>'
+      + '</g>';
+    g += '<circle cx="29" cy="37" r="6.6" fill="#EAF8FF" stroke="#3E9EDC" stroke-width="2.4"/>';
+    g += '<circle cx="47" cy="29" r="8.6" fill="#EAF8FF" stroke="#3E9EDC" stroke-width="2.4"/>';
+    g += '<circle cx="65" cy="31" r="6" fill="#EAF8FF" stroke="#3E9EDC" stroke-width="2.4"/>';
+    g += '<circle cx="78" cy="43" r="4.6" fill="#EAF8FF" stroke="#3E9EDC" stroke-width="2.2"/>';
+    g += '<path d="M42 25 Q44 22.4 47 21.6 M25 34 Q27 32 29.4 31.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>';
+    if (m === 2) {
+      g += '<circle cx="58" cy="43" r="3.6" fill="#EAF8FF" stroke="#3E9EDC" stroke-width="2"/>';
+      g += '<circle cx="88" cy="26" r="2.8" fill="#EAF8FF" stroke="#3E9EDC" stroke-width="1.8"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-17n: clothes/pyjamas L1 & L2 ---------- */
+  function v48PyjamasL1(m) {
+    var g = v48Bg('#E8ECFF', '#B8C4F0');
+    g += '<rect x="26" y="48" width="21" height="36" rx="7" fill="#5B8DEF" stroke="#2F5FBF" stroke-width="2.4"/>';
+    g += '<rect x="53" y="48" width="21" height="36" rx="7" fill="#5B8DEF" stroke="#2F5FBF" stroke-width="2.4"/>';
+    g += '<rect x="25" y="44" width="50" height="9.6" rx="4.6" fill="#7EA8FF" stroke="#2F5FBF" stroke-width="2.2"/>';
+    g += '<path d="M36 16 Q50 22.4 64 16 L78 22 L73 34 L68 32 V42 H32 V32 L27 34 L22 22 Z" fill="#7EA8FF" stroke="#2F5FBF" stroke-width="2.6" stroke-linejoin="round"/>';
+    g += '<path d="M44 17 Q50 23 56 17" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>';
+    g += v46Star(38, 34, 3.2, '#FFE08A') + v46Star(61, 31, 2.8, '#FFE08A');
+    g += v46Star(36.6, 60, 3.6, '#FFE08A') + v46Star(62, 70, 3, '#FFE08A');
+    if (m === 2) {
+      g += '<path d="M50 26 A7.4 7.4 0 1 0 57 37 A5.8 5.8 0 1 1 50 26 Z" fill="#FFE08A" stroke="#D99A1E" stroke-width="1"/>';
+      g += v46Star(54, 62, 2.6, '#FFE08A') + v46Star(42, 74, 2.4, '#FFE08A');
+    }
+    return g;
+  }
+
+  /* ---------- P2-17o: family/story L1 & L2 ---------- */
+  function v48StoryL1(m) {
+    var g = v48Bg('#FFF0DC', '#F0D0A8');
+    g += '<path d="M11 46 Q30 36 50 44 Q70 36 89 46 V75 Q70 67 50 75 Q30 67 11 75 Z" fill="#FF8A65" stroke="#B84A2E" stroke-width="2.6" stroke-linejoin="round"/>';
+    g += '<path d="M15.6 44 Q32 36.6 48.6 42.6 V70.6 Q32 64.6 15.6 70.6 Z" fill="#FFFFFF" stroke="#B98654" stroke-width="2" stroke-linejoin="round"/>';
+    g += '<path d="M84.4 44 Q68 36.6 51.4 42.6 V70.6 Q68 64.6 84.4 70.6 Z" fill="#FFFDF8" stroke="#B98654" stroke-width="2" stroke-linejoin="round"/>';
+    g += '<path d="M21.6 49 Q31.6 45.4 42.6 48.4 M21.6 55 Q31.6 51.4 42.6 54.4 M21.6 61 Q31.6 57.4 42.6 60.4 M57.4 48.4 Q68.4 45.4 78.4 49 M57.4 54.4 Q68.4 51.4 78.4 55 M57.4 60.4 Q68.4 57.4 78.4 61" fill="none" stroke="#C9B8A8" stroke-width="2" stroke-linecap="round"/>';
+    if (m === 1) {
+      g += v46Star(50, 22, 10.4, '#FFD24D') + v46Star(50, 22, 5.2, '#FFE08A');
+      g += v46Star(27, 24, 4, '#FFD24D') + v46Star(74, 22, 3.6, '#FFD24D');
+    } else {
+      /* قصهٔ شب: ماه و ستاره */
+      g += '<path d="M66 12 A12.4 12.4 0 1 0 66 34 A9.4 9.4 0 1 1 66 12 Z" fill="#FFE08A" stroke="#D99A1E" stroke-width="1.6"/>';
+      g += v46Star(30, 20, 5, '#FFD24D') + v46Star(42, 12, 3.4, '#FFE08A') + v46Star(82, 20, 3.4, '#FFE08A');
+    }
+    return g;
+  }
+
+  /* ---------- P2-17p: transport/van L1 & L2 ---------- */
+  function v48VanL1(m) {
+    var g = v48Bg('#E4F1FF', '#B8D4F0');
+    g += '<ellipse cx="50" cy="80" rx="38" ry="4.2" fill="#3E2C1D" opacity="0.12"/>';
+    g += '<path d="M12 42 Q12 36 18 36 H56 V72 H12 Z" fill="#FFFFFF" stroke="#2F5FBF" stroke-width="2.6" stroke-linejoin="round"/>';
+    g += '<path d="M56 44 H70 Q74 44 76 48 L84 58 Q86 60 86 64 V72 H56 Z" fill="#5BB8FF" stroke="#2F5FBF" stroke-width="2.6" stroke-linejoin="round"/>';
+    g += '<path d="M62 48 H70 L80 60 H62 Z" fill="#DFF4FF" stroke="#2F5FBF" stroke-width="1.8" stroke-linejoin="round"/>';
+    g += '<rect x="14" y="52" width="40" height="7" fill="#5BB8FF" opacity="0.9"/>';
+    g += '<circle cx="84" cy="65" r="3" fill="#FFE074" stroke="#D99A1E" stroke-width="1.4"/>';
+    g += '<circle cx="28" cy="72" r="10" fill="#3E2C1D" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="28" cy="72" r="4.4" fill="#C9D6E3"/><circle cx="28" cy="72" r="2" fill="#7B858D"/>';
+    g += '<circle cx="70" cy="72" r="10" fill="#3E2C1D" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="70" cy="72" r="4.4" fill="#C9D6E3"/><circle cx="70" cy="72" r="2" fill="#7B858D"/>';
+    if (m === 2) g += v46Star(40, 44, 3.4, '#FFE08A') + v46Star(30, 42.6, 2.4, '#FFE08A');
+    return g;
+  }
+
+  /* ---------- P2-17q: transport/ambulance L1 & L2 ---------- */
+  function v48AmbulanceL1(m) {
+    var g = v48Bg('#FFE9E6', '#F3B8B0');
+    g += '<ellipse cx="50" cy="80" rx="38" ry="4.2" fill="#3E2C1D" opacity="0.12"/>';
+    if (m === 2) {
+      g += '<path d="M4 46 H13 M2 54 H11 M5 62 H13" stroke="#FFB61E" stroke-width="2.8" stroke-linecap="round"/>';
+    }
+    g += '<rect x="10" y="34" width="48" height="38" rx="4" fill="#FFFFFF" stroke="#2F5FBF" stroke-width="2.6"/>';
+    g += '<path d="M58 44 H72 Q76 44 78 48 L86 58 Q88 60 88 64 V72 H58 Z" fill="#FFFFFF" stroke="#2F5FBF" stroke-width="2.6" stroke-linejoin="round"/>';
+    g += '<path d="M64 48 H72 L80 59 H64 Z" fill="#DFF4FF" stroke="#2F5FBF" stroke-width="1.8" stroke-linejoin="round"/>';
+    g += '<rect x="12" y="58" width="44" height="7" fill="#E8503E"/>';
+    g += '<circle cx="34" cy="48" r="11.4" fill="#FFFFFF" stroke="#E8503E" stroke-width="2.2"/>';
+    g += '<rect x="31.4" y="41" width="5.2" height="14" rx="1.6" fill="#E8503E"/><rect x="26.8" y="45.6" width="14.4" height="5.2" rx="1.6" fill="#E8503E"/>';
+    g += '<rect x="42" y="26" width="14" height="8" rx="3" fill="#5BB8FF" stroke="#2F7DC0" stroke-width="2"/>';
+    g += '<circle cx="84" cy="65" r="3" fill="#FFE074" stroke="#D99A1E" stroke-width="1.4"/>';
+    g += '<circle cx="24" cy="72" r="10" fill="#3E2C1D" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="24" cy="72" r="4.4" fill="#C9D6E3"/><circle cx="24" cy="72" r="2" fill="#7B858D"/>';
+    g += '<circle cx="68" cy="72" r="10" fill="#3E2C1D" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="68" cy="72" r="4.4" fill="#C9D6E3"/><circle cx="68" cy="72" r="2" fill="#7B858D"/>';
+    return g;
+  }
+
+  /* ---------- P2-17r: transport/ship L1 & L2 ---------- */
+  function v48ShipL1(m) {
+    var g = v48Bg('#DFF2FF', '#A9D4F0');
+    g += '<circle cx="18" cy="16" r="6" fill="#FFE074" stroke="#D99A1E" stroke-width="1.8"/>';
+    g += '<path d="M24 14 H38 M28 20 H42" stroke="#FFB61E" stroke-width="2.6" stroke-linecap="round"/>';
+    g += '<rect x="34" y="44" width="30" height="20" rx="3" fill="#FFFFFF" stroke="#2F5FBF" stroke-width="2.4"/>';
+    g += '<circle cx="42" cy="54" r="3" fill="#5BB8FF" stroke="#2F5FBF" stroke-width="1.4"/><circle cx="50" cy="54" r="3" fill="#5BB8FF" stroke="#2F5FBF" stroke-width="1.4"/><circle cx="58" cy="54" r="3" fill="#5BB8FF" stroke="#2F5FBF" stroke-width="1.4"/>';
+    g += '<rect x="42" y="28" width="10" height="16" rx="2" fill="#FFD24D" stroke="#D99A1E" stroke-width="2"/><rect x="40" y="26" width="14" height="5" rx="2" fill="#E8503E" stroke="#B83A2C" stroke-width="1.4"/>';
+    g += '<circle cx="46" cy="20" r="4" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="1.4"/><circle cx="54" cy="14" r="3" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="1.2"/>';
+    g += '<path d="M72 44 V24" stroke="#8A5629" stroke-width="2.6" stroke-linecap="round"/><path d="M72 24 L84 28 L72 32 Z" fill="#FFD24D" stroke="#D99A1E" stroke-width="1.4"/>';
+    g += '<path d="M12 64 H88 L80 82 H22 Z" fill="#E8503E" stroke="#B83A2C" stroke-width="2.6" stroke-linejoin="round"/>';
+    g += '<path d="M18 70 H82" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85"/>';
+    g += '<path d="M6 80 q9 -7 18 0 t18 0 t18 0 t18 0 t16 0" fill="none" stroke="#2378B8" stroke-width="4.4" stroke-linecap="round"/>';
+    g += '<path d="M14 89 q8 -6 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#6FB8EC" stroke-width="3.4" stroke-linecap="round"/>';
+    if (m === 2) {
+      g += '<path d="M74 12 q4 -3 8 0 M80 18 q3 -2 6 0" fill="none" stroke="#5B6B7A" stroke-width="2.2" stroke-linecap="round"/>';
+      g += '<rect x="66" y="46" width="8" height="14" rx="2" fill="#FFD24D" stroke="#D99A1E" stroke-width="1.8"/>';
+    }
+    return g;
+  }
+
+  /* ---- art_30_p2_other.js ---- */
+  /* ================================================================ v4.8 — Priority 2 (بازطراحی معنایی/شکل) */
+
+  /* ---------- P2-18: home/lamp L1 & L2 — آباژور دنج رومیزی ---------- */
+  function v48LampL1(m) {
+    var g = v48Bg('#FFF4D2', '#F0D890');
+    if (m === 2) {
+      for (var i = 0; i < 8; i++) {
+        var a = i * Math.PI / 4 + Math.PI / 8;
+        g += '<line x1="' + (50 + Math.cos(a) * 30).toFixed(1) + '" y1="' + (54 + Math.sin(a) * 22).toFixed(1) + '" x2="' + (50 + Math.cos(a) * 40).toFixed(1) + '" y2="' + (54 + Math.sin(a) * 30).toFixed(1) + '" stroke="#FFC94D" stroke-width="3" stroke-linecap="round" opacity="0.85"/>';
+      }
+    }
+    g += '<ellipse cx="50" cy="84" rx="21" ry="5.6" fill="#C98A52" stroke="#8A5A36" stroke-width="2.4"/>';
+    g += '<rect x="46.4" y="48" width="7.2" height="34" rx="3.6" fill="#D9A066" stroke="#8A5A36" stroke-width="2.2"/>';
+    g += '<ellipse cx="50" cy="55" rx="19" ry="4.6" fill="#FFF3B0" opacity="0.85"/>';
+    g += '<path d="M33 22 Q35 17 40 17 H60 Q65 17 67 22 L75 45 Q76 50 71 50 H29 Q24 50 25 45 Z" fill="#FFD24D" stroke="#C98A1A" stroke-width="2.8" stroke-linejoin="round"/>';
+    g += '<path d="M40 20 L36 49 M60 20 L64 49" stroke="#F2B01E" stroke-width="1.8" opacity="0.75"/>';
+    g += '<path d="M29 45 H71" stroke="#FFE08A" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>';
+    if (m === 2) g += '<circle cx="50" cy="62" r="5.4" fill="#FFE074" opacity="0.55"/>';
+    return g;
+  }
+
+  /* ---------- P2-19: animals/elephant L1 ---------- */
+  function v48ElephantL1() {
+    var g = v48Bg('#E2F0FA', '#A9C8E8');
+    g += '<ellipse cx="23" cy="40" rx="15.4" ry="19.4" fill="#B7C9E6" stroke="#5E7CA6" stroke-width="2.6"/>';
+    g += '<ellipse cx="77" cy="40" rx="15.4" ry="19.4" fill="#B7C9E6" stroke="#5E7CA6" stroke-width="2.6"/>';
+    g += '<ellipse cx="25.4" cy="40" rx="8.6" ry="11.6" fill="#DFE9F7"/><ellipse cx="74.6" cy="40" rx="8.6" ry="11.6" fill="#DFE9F7"/>';
+    g += '<ellipse cx="50" cy="41" rx="24" ry="22" fill="#B7C9E6" stroke="#5E7CA6" stroke-width="2.6"/>';
+    /* خرطوم واقعی و خمیده */
+    g += '<path d="M50 53 Q45 64 47.4 75 Q50 84 60.6 82.4 Q67 80.6 67 74" fill="none" stroke="#5E7CA6" stroke-width="13.6" stroke-linecap="round"/>';
+    g += '<path d="M50 53 Q45 64 47.4 75 Q50 84 60.6 82.4 Q67 80.6 67 74" fill="none" stroke="#B7C9E6" stroke-width="9" stroke-linecap="round"/>';
+    g += '<ellipse cx="67" cy="73" rx="3.4" ry="2.4" fill="#5E7CA6"/>';
+    g += '<path d="M38.6 54.4 Q35 60 37.4 66.6 Q41 61.4 42 55.4 Z" fill="#FFFFFF" stroke="#9FB3CC" stroke-width="1.4"/>';
+    g += '<path d="M61.4 54.4 Q65 60 62.6 66.6 Q59 61.4 58 55.4 Z" fill="#FFFFFF" stroke="#9FB3CC" stroke-width="1.4"/>';
+    g += v48Eye(39.2, 38.2, 3.4) + v48Eye(60.8, 38.2, 3.4);
+    g += '<path d="M34.6 32.4 Q39.2 30 43.4 32.2 M65.4 32.4 Q60.8 30 56.6 32.2" fill="none" stroke="#5E7CA6" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>';
+    g += v48Cheeks(33.4, 66.6, 47, 3.2);
+    /* لبخند مهربان کنار خرطوم */
+    g += '<path d="M36.8 53.6 Q40.6 56.8 44.6 54.2" fill="none" stroke="#3E4E68" stroke-width="2.4" stroke-linecap="round"/>';
+    return g;
+  }
+
+  /* ---------- P2-20a: animals/monkey L1 & L2 ---------- */
+  function v48MonkeyL1(m) {
+    var g = v48Bg('#FFF3E0', '#F0D0A8');
+    g += '<circle cx="21" cy="42" r="12" fill="#B57A4E" stroke="#7E4F2C" stroke-width="2.4"/><circle cx="79" cy="42" r="12" fill="#B57A4E" stroke="#7E4F2C" stroke-width="2.4"/>';
+    g += '<circle cx="22" cy="42" r="6.4" fill="#F3D2B0"/><circle cx="78" cy="42" r="6.4" fill="#F3D2B0"/>';
+    g += '<circle cx="50" cy="44" r="25" fill="#B57A4E" stroke="#7E4F2C" stroke-width="2.6"/>';
+    g += '<path d="M50 17 Q46 10 41.6 12.4 Q46 16.4 43.6 21 Q48 18.6 50 22.6 Q52 18.6 56.4 21 Q54 16.4 58.4 12.4 Q54 10 50 17 Z" fill="#7E4F2C"/>';
+    g += '<ellipse cx="50" cy="50" rx="19" ry="17" fill="#F7DFC4" stroke="#C99A6E" stroke-width="1.8"/>';
+    g += v48Eye(40.6, 42.4, 3.3) + v48Eye(59.4, 42.4, 3.3);
+    g += '<path d="M36.4 38.4 Q40.6 36.4 44.4 38 M63.6 38.4 Q59.4 36.4 55.6 38" fill="none" stroke="#7E4F2C" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>';
+    g += '<ellipse cx="46.8" cy="49" rx="2" ry="1.4" fill="#7E4F2C"/><ellipse cx="53.2" cy="49" rx="2" ry="1.4" fill="#7E4F2C"/>';
+    g += v48OpenMouth(50, 51.6, 7.6, 7.4);
+    g += '<circle cx="34.4" cy="52" r="3.2" fill="#FF8FA3" opacity="0.55"/><circle cx="65.6" cy="52" r="3.2" fill="#FF8FA3" opacity="0.55"/>';
+    if (m === 2) {
+      /* موز خوشمزه در دست میمون */
+      g += '<path d="M72 62 Q86 66 80 80 Q74 88 62 84 Q72 80 74 72 Q74 66 70 64 Z" fill="#FFD24D" stroke="#C98A1A" stroke-width="2.2" stroke-linejoin="round"/>';
+      g += '<path d="M72 62 L76 58" stroke="#8A5630" stroke-width="2.6" stroke-linecap="round"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-20b: animals/giraffe L1 & L2 ---------- */
+  function v48GiraffeL1(m) {
+    var g = v48Bg('#FFF6D6', '#F0D890');
+    /* بدن پایین (L2) */
+    if (m === 2) g += '<ellipse cx="50" cy="87" rx="23" ry="8.6" fill="#FFD35C" stroke="#C98A1A" stroke-width="2.4"/>';
+    /* گردن بلند */
+    g += '<rect x="43" y="38" width="14" height="50" rx="7" fill="#FFD35C" stroke="#C98A1A" stroke-width="2.4"/>';
+    /* لکه‌های گردن */
+    g += '<ellipse cx="48" cy="54" rx="3.4" ry="4.4" fill="#C98A52"/><ellipse cx="53.4" cy="63" rx="3.8" ry="4.6" fill="#C98A52"/><ellipse cx="47.4" cy="72" rx="3.4" ry="4.4" fill="#C98A52"/><ellipse cx="53" cy="81" rx="4" ry="4.6" fill="#C98A52"/>';
+    /* یال پشت گردن */
+    g += '<path d="M43 46 l-5 2.6 l5 2.6 Z M43 55 l-5 2.6 l5 2.6 Z M43 64 l-5 2.6 l5 2.6 Z M43 73 l-5 2.6 l5 2.6 Z" fill="#C98A52"/>';
+    /* سر */
+    g += '<ellipse cx="50" cy="31" rx="15.4" ry="13.4" fill="#FFD35C" stroke="#C98A1A" stroke-width="2.4"/>';
+    /* شاخک‌ها */
+    g += '<path d="M44.4 21 L42.4 12 M55.6 21 L57.6 12" stroke="#C98A1A" stroke-width="3" stroke-linecap="round"/>';
+    g += '<circle cx="42" cy="11" r="3.4" fill="#C98A52" stroke="#8A5A36" stroke-width="1.4"/><circle cx="58" cy="11" r="3.4" fill="#C98A52" stroke="#8A5A36" stroke-width="1.4"/>';
+    /* گوش‌ها */
+    g += '<ellipse cx="32.4" cy="25.4" rx="6.4" ry="3.8" fill="#FFD35C" stroke="#C98A1A" stroke-width="2" transform="rotate(-28 32.4 25.4)"/>';
+    g += '<ellipse cx="67.6" cy="25.4" rx="6.4" ry="3.8" fill="#FFD35C" stroke="#C98A1A" stroke-width="2" transform="rotate(28 67.6 25.4)"/>';
+    /* پوزه با لبخند */
+    g += '<ellipse cx="50" cy="40" rx="9.4" ry="6.8" fill="#FFE9B0" stroke="#C98A1A" stroke-width="1.8"/>';
+    g += '<ellipse cx="46.8" cy="38" rx="1.7" ry="1.2" fill="#8A5A36"/><ellipse cx="53.2" cy="38" rx="1.7" ry="1.2" fill="#8A5A36"/>';
+    g += v48Smile(50, 41.4, 4.4, 2, '#7A4B2A');
+    g += v48Eye(42.2, 29.4, 2.9) + v48Eye(57.8, 29.4, 2.9);
+    g += v48Cheeks(36.6, 63.4, 34.6, 2.4);
+    if (m === 2) {
+      /* جوانهٔ برگ کنار سر */
+      g += '<path d="M66 38 Q74 30 82 34 Q76 42 66 38 Z" fill="#5ED6A0" stroke="#3FAE7C" stroke-width="1.6"/>';
+      g += '<path d="M66 38 Q74 34 80 34" fill="none" stroke="#3FAE7C" stroke-width="1.4" stroke-linecap="round"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-20c: animals/sheep L1 & L2 ---------- */
+  function v48SheepL1(m) {
+    var g = v48Bg('#E6F7EC', '#A9DCBC');
+    g += '<rect x="34.4" y="70" width="6.6" height="15" rx="3.2" fill="#5B4A42"/><rect x="59" y="70" width="6.6" height="15" rx="3.2" fill="#5B4A42"/>';
+    g += '<ellipse cx="37.6" cy="85.6" rx="5" ry="2.6" fill="#3E2C1D"/><ellipse cx="62.4" cy="85.6" rx="5" ry="2.6" fill="#3E2C1D"/>';
+    /* پشم‌های پفی با دورخط */
+    g += '<circle cx="31" cy="45" r="13" fill="#FFFFFF" stroke="#8FA8C4" stroke-width="2.2"/>';
+    g += '<circle cx="43" cy="32" r="14.6" fill="#FFFFFF" stroke="#8FA8C4" stroke-width="2.2"/>';
+    g += '<circle cx="60" cy="32" r="14" fill="#FFFFFF" stroke="#8FA8C4" stroke-width="2.2"/>';
+    g += '<circle cx="70" cy="45" r="12.4" fill="#FFFFFF" stroke="#8FA8C4" stroke-width="2.2"/>';
+    g += '<circle cx="67" cy="59" r="12" fill="#FFFFFF" stroke="#8FA8C4" stroke-width="2.2"/>';
+    g += '<circle cx="34" cy="59" r="11.4" fill="#FFFFFF" stroke="#8FA8C4" stroke-width="2.2"/>';
+    g += '<circle cx="50" cy="62" r="12.6" fill="#FFFFFF" stroke="#8FA8C4" stroke-width="2.2"/>';
+    /* گوش‌ها و صورت */
+    g += '<ellipse cx="31.4" cy="50" rx="7.4" ry="3.8" fill="#7A6258" stroke="#4E3E36" stroke-width="1.8" transform="rotate(-22 31.4 50)"/>';
+    g += '<ellipse cx="68.6" cy="50" rx="7.4" ry="3.8" fill="#7A6258" stroke="#4E3E36" stroke-width="1.8" transform="rotate(22 68.6 50)"/>';
+    g += '<ellipse cx="50" cy="53" rx="13.4" ry="14" fill="#7A6258" stroke="#4E3E36" stroke-width="2.2"/>';
+    g += '<circle cx="44.6" cy="50.6" r="3.4" fill="#FFFFFF"/><circle cx="44.8" cy="50.8" r="1.9" fill="#3E2C1D"/>';
+    g += '<circle cx="55.4" cy="50.6" r="3.4" fill="#FFFFFF"/><circle cx="55.2" cy="50.8" r="1.9" fill="#3E2C1D"/>';
+    g += v48Smile(50, 57.4, 4.8, 2.2, '#FFFFFF');
+    g += '<circle cx="40.6" cy="57.4" r="2.4" fill="#FF8FA3" opacity="0.7"/><circle cx="59.4" cy="57.4" r="2.4" fill="#FF8FA3" opacity="0.7"/>';
+    g += '<circle cx="45" cy="39.6" r="4.6" fill="#FFFFFF" stroke="#8FA8C4" stroke-width="1.8"/><circle cx="54" cy="39.6" r="4.4" fill="#FFFFFF" stroke="#8FA8C4" stroke-width="1.8"/>';
+    if (m === 2) {
+      g += '<circle cx="14" cy="70" r="4" fill="#FFB7D0" stroke="#D9608A" stroke-width="1.4"/><circle cx="14" cy="70" r="1.7" fill="#FFD24D"/>';
+      g += '<path d="M14 73 V84" stroke="#3FAE7C" stroke-width="2.4" stroke-linecap="round"/>';
+      g += '<path d="M85 30 q3 -3 6 0 M88 36 q3 -3 6 0" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-20d: animals/horse L1 ---------- */
+  function v48HorseL1() {
+    var g = v48Bg('#FFF0DC', '#F0D0A8');
+    /* گردن و سینه */
+    g += '<path d="M28 88 Q28 56 44 40 L66 40 Q58 58 60 88 Z" fill="#C98A52" stroke="#7E4F2C" stroke-width="2.6" stroke-linejoin="round"/>';
+    /* سر رو به راست */
+    g += '<path d="M44 42 Q40 30 48 24 Q55 19 64 22 L80 33 Q85 37 83 43 Q81 48 74 48 L58 49 Q50 49 44 42 Z" fill="#D9A066" stroke="#7E4F2C" stroke-width="2.6" stroke-linejoin="round"/>';
+    /* پوزهٔ روشن + لبخند و سوراخ بینی */
+    g += '<ellipse cx="77" cy="41" rx="8" ry="6.4" fill="#F3CE9A" stroke="#7E4F2C" stroke-width="1.8"/>';
+    g += '<ellipse cx="80.4" cy="39.6" rx="1.5" ry="1.2" fill="#5B3A22"/>';
+    g += '<path d="M71.6 44.4 Q75 47.4 78.6 44.6" fill="none" stroke="#7E4F2C" stroke-width="1.8" stroke-linecap="round"/>';
+    /* گوش و کاکل */
+    g += '<path d="M46.4 25 L41.4 10.4 Q48 12.4 52.4 21.4 Z" fill="#D9A066" stroke="#7E4F2C" stroke-width="2.2" stroke-linejoin="round"/>';
+    g += '<path d="M46.4 22.4 L44.4 14.4 Q47.6 16 49.4 20.4 Z" fill="#FFB7C5"/>';
+    g += '<path d="M52.4 21.4 Q57 17 62.4 20.6 Q57.6 22.4 53.4 25.4 Z" fill="#5B4B3A"/>';
+    /* یال تیرهٔ پشت گردن */
+    g += '<path d="M46 22 Q33 30 30.6 46 Q26.6 52 28 62 Q31 52 35 48 Q35 39 39.4 34 Q42 28 47.6 25.4 Z" fill="#5B4B3A"/>';
+    /* چشم */
+    g += v48Eye(60.6, 33.4, 3.2);
+    g += '<path d="M55.6 29 Q60.4 27.4 64.4 30" fill="none" stroke="#7E4F2C" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>';
+    g += '<circle cx="64.4" cy="40.6" r="3" fill="#FF8FA3" opacity="0.5"/>';
+    return g;
+  }
+
+  /* ---------- P2-21: park/fountain L1 & L2 — فوارهٔ سنگی پلکانی با جت‌های آب ---------- */
+  function v48FountainL1(m) {
+    var g = v48Bg('#D8F0FF', '#A9D4F0');
+    /* حوض پایه */
+    g += '<ellipse cx="50" cy="77" rx="35" ry="11.6" fill="#C9D6E3" stroke="#5E7CA6" stroke-width="2.6"/>';
+    g += '<ellipse cx="50" cy="75.6" rx="27" ry="7.8" fill="#5BB8FF" stroke="#2378B8" stroke-width="2"/>';
+    /* ستون میانی */
+    g += '<rect x="45" y="56" width="10" height="18" rx="3" fill="#B8C9DA" stroke="#5E7CA6" stroke-width="2.2"/>';
+    /* کاسهٔ میانی */
+    g += '<path d="M29 56 Q29 65 50 67 Q71 65 71 56 Z" fill="#C9D6E3" stroke="#5E7CA6" stroke-width="2.4" stroke-linejoin="round"/>';
+    g += '<ellipse cx="50" cy="56" rx="21" ry="4.6" fill="#E8F0F8" stroke="#5E7CA6" stroke-width="2"/>';
+    /* ستون و کاسهٔ بالایی */
+    g += '<rect x="47.4" y="34" width="5.2" height="15" rx="2.4" fill="#B8C9DA" stroke="#5E7CA6" stroke-width="1.8"/>';
+    g += '<path d="M40 34 Q40 40 50 41.6 Q60 40 60 34 Z" fill="#C9D6E3" stroke="#5E7CA6" stroke-width="2.2"/>';
+    g += '<ellipse cx="50" cy="34" rx="10" ry="2.8" fill="#E8F0F8" stroke="#5E7CA6" stroke-width="1.8"/>';
+    g += '<circle cx="50" cy="27.4" r="4.4" fill="#C9D6E3" stroke="#5E7CA6" stroke-width="2"/>';
+    /* جت‌های قوسی آب */
+    g += '<path d="M50 27 Q34 18 27 48 M50 27 Q66 18 73 48" fill="none" stroke="#3E9EE8" stroke-width="3.4" stroke-linecap="round"/>';
+    g += '<path d="M50 27 Q41 13 50 10 Q59 13 50 27" fill="none" stroke="#3E9EE8" stroke-width="3" stroke-linecap="round"/>';
+    g += '<path d="M32 55 Q17 52 13 70 M68 55 Q83 52 87 70" fill="none" stroke="#3E9EE8" stroke-width="3" stroke-linecap="round"/>';
+    /* قطره‌ها */
+    g += '<circle cx="31" cy="36" r="2" fill="#8FD6FF" stroke="#2378B8" stroke-width="1"/><circle cx="69" cy="36" r="2" fill="#8FD6FF" stroke="#2378B8" stroke-width="1"/>';
+    g += '<circle cx="41" cy="19" r="1.8" fill="#8FD6FF" stroke="#2378B8" stroke-width="1"/><circle cx="59" cy="19" r="1.8" fill="#8FD6FF" stroke="#2378B8" stroke-width="1"/>';
+    g += '<circle cx="22" cy="62" r="1.8" fill="#8FD6FF" stroke="#2378B8" stroke-width="1"/><circle cx="78" cy="62" r="1.8" fill="#8FD6FF" stroke="#2378B8" stroke-width="1"/>';
+    if (m === 2) {
+      g += '<circle cx="26" cy="28" r="1.6" fill="#8FD6FF"/><circle cx="74" cy="28" r="1.6" fill="#8FD6FF"/><circle cx="17" cy="76" r="1.6" fill="#8FD6FF"/><circle cx="83" cy="76" r="1.6" fill="#8FD6FF"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-22: nature/autumn L1 — برگ افرایی پاییزی با برگ‌های در حال چرخش ---------- */
+  function v48Maple(x, y, s, rot, color, stroke) {
+    var d = 'M0 -20 L4 -9 L13 -13 L10 -3 L19 2 L9 5 L11 14 L3 9 L0 18 L-3 9 L-11 14 L-9 5 L-19 2 L-10 -3 L-13 -13 L-4 -9 Z';
+    return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')">'
+      + '<path d="' + d + '" fill="' + color + '" stroke="' + (stroke || '#B83A2C') + '" stroke-width="2" stroke-linejoin="round"/>'
+      + '<path d="M0 -17 V16 M0 -2 L-9 1 M0 -2 L9 1 M0 4 L-6 11 M0 4 L6 11" fill="none" stroke="' + (stroke || '#B83A2C') + '" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>'
+      + '</g>';
+  }
+  function v48AutumnL1() {
+    var g = v48Bg('#FFF0DC', '#F0D0A8');
+    /* خطوط چرخش باد */
+    g += '<path d="M10 28 Q22 21 30 29 Q35 36 26 39 M86 66 Q74 70 70 62 Q68 55 77 53" fill="none" stroke="#C9B8FF" stroke-width="2.8" stroke-linecap="round"/>';
+    /* برگ‌های کوچک در حال سقوط */
+    g += v48Maple(21, 44, 0.56, -32, '#FFD24D', '#C98A1A');
+    g += v48Maple(80, 86, 0.52, 38, '#E8503E', '#A83024');
+    g += v48Maple(74, 22, 0.46, 52, '#FFB74D', '#C97A1E');
+    /* برگ افرای بزرگ */
+    g += '<path d="M50 70 Q52 79 50 87" fill="none" stroke="#8A5629" stroke-width="3.2" stroke-linecap="round"/>';
+    g += v48Maple(49, 48, 1.36, 0, '#FF8F3E', '#A83024');
+    g += '<path d="M49 38 Q44 30 38 28" fill="none" stroke="#FFE0B8" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>';
+    return g;
+  }
+
+  /* ---------- P2-23: feelings/miss L1 & L2 — چهرهٔ دلتنگ با ابر فکر و قلب ---------- */
+  function v48MissL1(m) {
+    var g = v48Bg('#EFE9FF', '#C9B8F0');
+    /* ابر فکر با قلب */
+    g += '<path d="M60 36 q-4 1 -4 -3 q0 -3 3.4 -3.4 q0.4 -4.8 5.4 -4.8 q3.4 0 4.6 2.4 q2 -1.6 4.6 -1.6 q5.4 0 5.4 5 q3 0.4 3 3.4 q0 3.4 -3.6 3.4 H64 Z" fill="#FFFFFF" stroke="#7E8FC4" stroke-width="2.2" stroke-linejoin="round"/>';
+    g += v46Heart(71.6, 28.6, 0.62, '#FF6B7E', 0);
+    g += '<circle cx="58" cy="43.4" r="2.4" fill="#FFFFFF" stroke="#7E8FC4" stroke-width="1.6"/><circle cx="54.6" cy="48.4" r="1.6" fill="#FFFFFF" stroke="#7E8FC4" stroke-width="1.4"/>';
+    /* صورت گرد زرد */
+    g += '<circle cx="42" cy="56" r="24" fill="#FFE08A" stroke="#C98A1A" stroke-width="2.6"/>';
+    /* ابروهای غمگین-دلتنگ */
+    g += '<path d="M31 47.4 Q35.4 45 39.4 46.6 M52.6 46.6 Q48.6 45 44.6 47.4" fill="none" stroke="#7A4B1E" stroke-width="2.2" stroke-linecap="round"/>';
+    g += v48Eye(34.6, 52.6, 3.2, '#3E2C1D') + v48Eye(48.4, 52.6, 3.2, '#3E2C1D');
+    /* دهان کوچک دلتنگ */
+    g += '<path d="M38.4 64.4 Q41.6 61.4 44.8 64.4" fill="none" stroke="#7A4B1E" stroke-width="2.6" stroke-linecap="round"/>';
+    g += v48Cheeks(28.4, 55.4, 60.6, 3.2);
+    if (m === 2) {
+      g += '<path d="M46 66.4 Q42 76 45 84" fill="none" stroke="#C9B8F0" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 5" opacity="0.8"/>';
+      g += '<circle cx="84" cy="44" r="3.4" fill="#FFFFFF" stroke="#7E8FC4" stroke-width="1.6"/><circle cx="88" cy="52" r="2.4" fill="#FFFFFF" stroke="#7E8FC4" stroke-width="1.4"/>';
+    }
+    return g;
+  }
+
+  /* ---------- P2-24: transport/stop L1 & L2 — هشت‌ضلعی قرمز با متن واضح STOP ---------- */
+  function v48StopL1(m) {
+    var g = v48Bg('#E6F4FF', '#B8D4F0');
+    var oct = 'M83.25 63.77 L63.77 83.25 L36.23 83.25 L16.75 63.77 L16.75 36.23 L36.23 16.75 L63.77 16.75 L83.25 36.23 Z';
+    g += '<path d="' + oct + '" fill="#E8503E" stroke="#9E2A1E" stroke-width="3" stroke-linejoin="round"/>';
+    g += '<path d="' + oct + '" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" transform="translate(50 50) scale(0.86) translate(-50 -50)"/>';
+    g += '<text x="50" y="57.2" text-anchor="middle" font-size="18.6" font-weight="900" fill="#FFFFFF" font-family="Vazirmatn, Arial, Tahoma, sans-serif" letter-spacing="0.6">STOP</text>';
+    if (m === 2) {
+      /* توقف کامل: خط ایست کوتاه زیر علامت */
+      g += '<path d="M20 89 H80" stroke="#9E2A1E" stroke-width="2.4" stroke-linecap="round" opacity="0.35"/>';
+    }
+    return g;
+  }
+
+  /* ---- art_99_registry.js ---- */
+  /* ================================================================ v4.8 — رجیستری افزودنی بازطراحی‌های L1/L2
+     هر مدخل فقط s1/s2 را روی V46_SCENE_ART اضافه/به‌روز می‌کند؛ s3/s4 و بقیهٔ اقلام دست‌نخورده می‌مانند. */
+  var V48_SCENE_ART = {
+    numbers: {
+      seven: { s2: v48SevenL2() },
+      eight: { s2: v48EightL2() }
+    },
+    /* ---------------- Priority 1 ---------------- */
+    park: {
+      swing: { s1: v48SwingL1() },
+      seesaw: { s1: v48SeesawL1() },
+      catch: { s1: v48CatchL1(1), s2: v48CatchL1(2) },
+      skip: { s1: v48SkipL1() },
+      chase: { s1: v48ChaseL1() },
+      fence: { s1: v48FenceL1(1), s2: v48FenceL1(2) },
+      fountain: { tint: '#D8F0FF', anim: 'float', s1: v48FountainL1(1), s2: v48FountainL1(2) }
+    },
+    home: {
+      blocks: { s1: v48BlocksL1(1), s2: v48BlocksL1(2) },
+      bathroom: { s1: v48BathroomL1() },
+      mirror: { s1: v48MirrorL1(1), s2: v48MirrorL1(2) },
+      spoon: { s1: v48SpoonL1(1), s2: v48SpoonL1(2) },
+      fork: { s1: v48ForkL1(1), s2: v48ForkL1(2) },
+      cup: { s1: v48CupL1(1), s2: v48CupL1(2) },
+      plate: { s1: v48PlateL1(1), s2: v48PlateL1(2) },
+      soap: { tint: '#FFE9F2', anim: 'float', s1: v48SoapL1(1), s2: v48SoapL1(2) },
+      lamp: { tint: '#FFF4D2', anim: 'twinkle', s1: v48LampL1(1), s2: v48LampL1(2) }
+    },
+    nature: {
+      summer: { s1: v48SummerL1(), s2: v48SummerL2() },
+      autumn: { s1: v48AutumnL1() }
+    },
+    family: {
+      parents: { tint: '#FFE9DC', anim: 'sway', s1: v48ParentsL1(1), s2: v48ParentsL1(2) },
+      children: { s1: v48ChildrenL1(1), s2: v48ChildrenL1(2) },
+      together: { s1: v48TogetherL1(1), s2: v48TogetherL1(2) },
+      cuddle: { tint: '#FFEFD9', anim: 'pulse', s1: v48CuddleL1(1), s2: v48CuddleL1(2) },
+      aunt: { tint: '#FFE9F0', anim: 'sway', s1: v48AuntL1(1), s2: v48AuntL1(2) },
+      guest: { s1: v48GuestL1(1), s2: v48GuestL1(2) },
+      story: { s1: v48StoryL1(1), s2: v48StoryL1(2) }
+    },
+    animals: {
+      zebra: { tint: '#EEF4FF', anim: 'bounce', s1: v48ZebraL1(1), s2: v48ZebraL1(2) },
+      bee: { s1: v48BeeL1(1), s2: v48BeeL1(2) },
+      elephant: { s1: v48ElephantL1() },
+      monkey: { s1: v48MonkeyL1(1), s2: v48MonkeyL1(2) },
+      giraffe: { tint: '#FFF6D6', anim: 'sway', s1: v48GiraffeL1(1), s2: v48GiraffeL1(2) },
+      sheep: { s1: v48SheepL1(1), s2: v48SheepL1(2) },
+      horse: { s1: v48HorseL1() }
+    },
+    food: {
+      cheese: { tint: '#FFF8D6', anim: 'pulse', s1: v48CheeseL1(1), s2: v48CheeseL1(2) },
+      rice: { s1: v48RiceL1(1), s2: v48RiceL1(2) },
+      thirsty: { s1: v48ThirstyL1() },
+      salty: { s1: v48SaltyL1() }
+    },
+    shapes: {
+      flat: { tint: '#FFF4E0', anim: 'sway', s1: v48FlatL1(1), s2: v48FlatL1(2) }
+    },
+    clothes: {
+      pyjamas: { s1: v48PyjamasL1(1), s2: v48PyjamasL1(2) }
+    },
+    transport: {
+      van: { tint: '#E4F1FF', anim: 'bounce', s1: v48VanL1(1), s2: v48VanL1(2) },
+      ambulance: { tint: '#FFE9E6', anim: 'bounce', s1: v48AmbulanceL1(1), s2: v48AmbulanceL1(2) },
+      ship: { tint: '#DFF2FF', anim: 'float', s1: v48ShipL1(1), s2: v48ShipL1(2) },
+      stop: { s1: v48StopL1(1), s2: v48StopL1(2) }
+    },
+    feelings: {
+      miss: { s1: v48MissL1(1), s2: v48MissL1(2) }
+    }
+  };
+
+  (function mergeV48SceneArt() {
+    for (var vw in V48_SCENE_ART) {
+      if (!V48_SCENE_ART.hasOwnProperty(vw)) continue;
+      if (!V46_SCENE_ART[vw]) V46_SCENE_ART[vw] = {};
+      for (var vi in V48_SCENE_ART[vw]) {
+        if (!V48_SCENE_ART[vw].hasOwnProperty(vi)) continue;
+        var patch = V48_SCENE_ART[vw][vi];
+        if (!V46_SCENE_ART[vw][vi]) V46_SCENE_ART[vw][vi] = patch;
+        else {
+          for (var pk in patch) { if (patch.hasOwnProperty(pk)) V46_SCENE_ART[vw][vi][pk] = patch[pk]; }
+        }
+      }
+    }
+  })();
+
+
   /* v4.7: اگر برای این آیتم صحنهٔ اختصاصیِ همین سطح تعریف شده باشد آن را برمی‌گرداند؛ وگرنه '' (ادامهٔ مسیر قبلی) */
   function v46SceneSvg(worldId, item, level) {
     var w = V46_SCENE_ART[worldId];
@@ -19591,7 +20920,7 @@ body.no-scroll {
       if (TTS_CLIPS.promise) return TTS_CLIPS.promise;
       if (typeof fetch !== 'function') return null;
       try {
-        TTS_CLIPS.promise = fetch('assets/tts/manifest.json?v=4.7', { cache: 'no-store' })
+        TTS_CLIPS.promise = fetch('assets/tts/manifest.json?v=4.8', { cache: 'no-store' })
           .then(function (res) { return res && res.ok ? res.json() : null; })
           .then(function (j) {
             if (j && j.files && typeof j.files === 'object') {
@@ -20180,11 +21509,19 @@ body.no-scroll {
     return false;
   }
 
-  /* v4.2: هر جایزه در سطح فعال، به اندازهٔ ستارهٔ پلکانی همان سطح (۱/۱/۲/۳) ستاره می‌دهد */
+  /* v4.8: هر بازی با «تمام‌کردن» در هر دنیا×درس×سطح فقط یک بار ستاره می‌دهد (کلیدها در finish هر بازی).
+     سطح ۴ ستاره ندارد → نشان افتخاری 🏅 بدون نمایش «+۰ ستاره». */
   function awardStarAuto(key, toastText) {
     var n = starReward();
     if (takeStarAward(key)) {
-      addStar(n, toastText + ' ⭐ +' + faNum(n) + ' ستاره');
+      if (n > 0) {
+        addStar(n, toastText + ' ⭐ +' + faNum(n) + ' ستاره');
+      } else {
+        saveState();
+        Sfx.sparkle();
+        showToast(toastText + ' <span class="emoji">🏅</span> نشان افتخاری!');
+        window.__honorAwardCount = (window.__honorAwardCount || 0) + 1;
+      }
       return true;
     }
     Sfx.sparkle();
@@ -20271,6 +21608,13 @@ body.no-scroll {
     /* ۶) تایمرهای معلقِ گفتار/تشویق/خودخوانی/بازخورد */
     clearAudioTimers();
     window.__stopAudioCalls = (window.__stopAudioCalls || 0) + 1;
+  }
+
+  /* v4.8: وضعیت «کارت پایان» هر بازی — با روشن‌شدن، دکمهٔ پایین «برگشت به دنیا» با CSS پنهان می‌شود
+     و با شروع دوباره/ورود مجدد به بازی، دکمه دوباره دیده می‌شود. */
+  function setGameEnded(game, ended) {
+    var scr = document.getElementById('screen-' + game);
+    if (scr) scr.classList.toggle('game-ended', !!ended);
   }
 
   function showScreen(name) {
@@ -21143,6 +22487,10 @@ body.no-scroll {
     var done = worldGameComplete(currentWorld, 'song');
     var note = document.getElementById('songDoneNote');
     if (note) note.classList.toggle('hidden', !done);
+    var noteTxt = document.getElementById('songDoneNoteText');
+    if (noteTxt) noteTxt.textContent = state.level === 4
+      ? 'آفرین! این آهنگ را گوش دادی — نشان افتخاری 🏅 گرفتی!'
+      : 'آفرین! این آهنگ را گوش دادی — ستاره‌اش را گرفتی!';
     var box = document.getElementById('worldSong');
     if (box) box.classList.toggle('done', done);
     var chk = document.getElementById('wsCheck');
@@ -21509,7 +22857,15 @@ body.no-scroll {
       }
       if (takeStarAward('song:' + sKey)) {
         var songStars = starReward();
-        addStar(songStars, '<span class="emoji">🎉</span> آهنگ کامل شد! ⭐ +' + faNum(songStars) + ' ستاره');
+        if (songStars > 0) {
+          addStar(songStars, '<span class="emoji">🎉</span> آهنگ کامل شد! ⭐ +' + faNum(songStars) + ' ستاره');
+        } else {
+          /* v4.8: سطح ۴ ستاره ندارد — نشان افتخاری بدون «+۰ ستاره» */
+          saveState();
+          Sfx.sparkle();
+          showToast('<span class="emoji">🎉</span> آهنگ کامل شد! <span class="emoji">🏅</span> نشان افتخاری!');
+          window.__honorAwardCount = (window.__honorAwardCount || 0) + 1;
+        }
       } else if (!freshSong) {
         Sfx.sparkle();
         showToast('<span class="emoji">🎉</span> آفرین! آهنگ را دوباره کامل شنیدی!');
@@ -21677,11 +23033,10 @@ body.no-scroll {
   }
 
   function awardExplore(item) {
+    /* v4.8: ستارهٔ «کشف کن» فقط با تمام‌کردن درس (finishExplore → explorefinish) داده می‌شود.
+       markPracticed فقط برای پیگیری پیشرفت می‌ماند و دیگر جلوی ستارهٔ سطح‌های ۱/۲/۳ را نمی‌گیرد. */
     var fresh = markPracticed(item.id);
     var seenFresh = markExploreSeen(explore.world, item.id);
-    if (fresh) {
-      awardStarAuto('explore:' + item.id, '<span class="emoji">⭐</span> آفرین! یک کلمهٔ تازه یاد گرفتی');
-    }
     if (fresh || seenFresh) {
       saveState();
       renderExploreDots();
@@ -21742,6 +23097,8 @@ body.no-scroll {
     });
     var doneEl = document.getElementById('exploreDone');
     if (doneEl) doneEl.classList.toggle('hidden', on);
+    /* v4.8: روی کارت پایان «کشف کن» دکمهٔ پایین برگشت تکراری است → پنهان */
+    setGameEnded('explore', !on);
   }
 
   function finishExplore() {
@@ -21783,6 +23140,8 @@ body.no-scroll {
   }
   function exploreStep(delta) {
     if (!explore.world || explore.finished) return;
+    /* v4.8: پاک‌کردن کامل صدای کارت قبلی/تایمرهای معلق تا تپ سریع قبلی/بعدی با autoSpeak یا تشویق تداخل نکند */
+    stopAllAudio();
     var n = explore.world.items.length;
     /* v4.6: وقتی از کارت آخر به کارت دیده‌نشده برگشتیم (moppingUp)، دکمه بعدی مستقیم
        به کارت دیده‌نشده بعدی می‌رود و اگر همه دیده شده باشند همان‌جا کارت پایان می‌آید */
@@ -21856,6 +23215,7 @@ body.no-scroll {
     quiz.order = quiz.pool.map(function (_, i) { return i; });
     quiz.qIndex = 0;
     quiz.finished = false;
+    setGameEnded('quiz', false);
     var scr = document.getElementById('screen-quiz');
     applyWorldVars(scr, w);
     document.getElementById('quizWorldName').textContent = w.title;
@@ -21927,7 +23287,7 @@ body.no-scroll {
       Sfx.match();
       confettiAtEl(btn, 26);
       markPracticed(quiz.target.id);
-      awardStarAuto('quiz:' + worldKey(quiz.world) + ':' + quiz.target.id, '<span class="emoji">⭐</span> آفرین! درست بود!');
+      /* v4.8: ستارهٔ «بشنو و بزن» فقط یک بار با تمام‌کردن دور کامل درس (finishQuiz → quizfinish) داده می‌شود */
       /* v4.3: بازسازی سنگین نقشه/صفحهٔ دنیا از مسیر بازخورد فوری حذف شد (تأخیر لحظه‌ای صفر) */
       fb.className = 'quiz-feedback ok';
       fb.innerHTML = 'آفرین! درست بود! <span class="emoji">⭐</span>';
@@ -21952,6 +23312,7 @@ body.no-scroll {
   function finishQuiz() {
     quiz.finished = true;
     quiz.locked = true;
+    setGameEnded('quiz', true);
     markWorldGame(quiz.world, 'quiz');
     document.getElementById('quizPlay').classList.add('hidden');
     document.getElementById('quizFinish').classList.remove('hidden');
@@ -21978,6 +23339,7 @@ body.no-scroll {
     mem.world = currentWorld;
     mem.mode = state.memMode === 'word' ? 'word' : 'sound';
     renderMemModes();
+    setGameEnded('memory', false);
     var scr = document.getElementById('screen-memory');
     applyWorldVars(scr, mem.world);
     document.getElementById('memoryWorldName').textContent = mem.world.title;
@@ -22092,6 +23454,7 @@ body.no-scroll {
 
   function memoryComplete() {
     if (mem.lock) return;
+    setGameEnded('memory', true);
     markWorldGame(mem.world, 'memory');
     Sfx.fanfare();
     celebrateWin('memory', 'memoryDone', 'screen-memory');
@@ -22125,6 +23488,7 @@ body.no-scroll {
     balloon.rounds = 0;
     balloon.finished = false;
     balloon.locked = false;
+    setGameEnded('balloon', false);
     var scr = document.getElementById('screen-balloon');
     applyWorldVars(scr, balloon.world);
     document.getElementById('balloonWorldName').textContent = balloon.world.title;
@@ -22184,7 +23548,7 @@ body.no-scroll {
       Sfx.balloonPop();
       confettiAtEl(btn, 28);
       markPracticed(balloon.target.id);
-      awardStarAuto('balloon:' + worldKey(balloon.world) + ':' + balloon.target.id, '<span class="emoji">🎈</span> آفرین! بادکنک درست را ترکوندی!');
+      /* v4.8: ستارهٔ «بادکنک» فقط یک بار با تمام‌کردن ۵ دور (finishBalloon → balloonfinish) داده می‌شود */
       balloon.rounds++;
       setTimeout(function () {
         if (balloon.rounds >= balloon.total) finishBalloon();
@@ -22206,6 +23570,7 @@ body.no-scroll {
     if (balloon.finished) return;
     balloon.finished = true;
     balloon.locked = true;
+    setGameEnded('balloon', true);
     markWorldGame(balloon.world, 'balloon');
     document.getElementById('balloonPlay').classList.add('hidden');
     document.getElementById('balloonDone').classList.remove('hidden');
@@ -22230,6 +23595,7 @@ body.no-scroll {
     feed.rounds = 0;
     feed.finished = false;
     feed.locked = false;
+    setGameEnded('feed', false);
     var scr = document.getElementById('screen-feed');
     applyWorldVars(scr, feed.world);
     document.getElementById('feedWorldName').textContent = feed.world.title;
@@ -22321,7 +23687,7 @@ body.no-scroll {
         kitty.classList.add('happy');
         confettiAtEl(kitty, 24);
         markPracticed(item.id);
-        awardStarAuto('feed:' + worldKey(feed.world) + ':' + item.id, '<span class="emoji">🍎</span> آفرین! نوش جان!');
+        /* v4.8: ستارهٔ «غذا بده» فقط یک بار با تمام‌کردن ۵ دور (finishFeed → feedfinish) داده می‌شود */
         feed.rounds++;
         setTimeout(function () {
           if (feed.finished) return;
@@ -22347,6 +23713,7 @@ body.no-scroll {
     if (feed.finished) return;
     feed.finished = true;
     feed.locked = true;
+    setGameEnded('feed', true);
     markWorldGame(feed.world, 'feed');
     document.getElementById('feedPlay').classList.add('hidden');
     document.getElementById('feedDone').classList.remove('hidden');
@@ -22409,6 +23776,8 @@ body.no-scroll {
     });
     var doneEl = document.getElementById('sayDone');
     if (doneEl) doneEl.classList.toggle('hidden', on);
+    /* v4.8: روی کارت پایان «بگو و بشنو» دکمهٔ پایین برگشت تکراری است → پنهان */
+    setGameEnded('say', !on);
   }
 
   /* v4.5: تیکِ هر مورد در «بگو و بشنو» = همین دور گفته/تکرار شده (say.awarded) */
@@ -22561,7 +23930,8 @@ body.no-scroll {
     say.awarded[item.id] = true;
     Sfx.sparkle();
     markPracticed(item.id);
-    awardStarAuto('say:' + worldKey(say.world) + ':' + item.id, '<span class="emoji">🌟</span> ' + (toastMsg || 'آفرین! صدای قشنگت را شنیدم'));
+    /* v4.8: هر مورد فقط تشویق و تیک می‌گیرد؛ ستارهٔ «بگو و بشنو» یک بار با تمام‌کردن دور کامل (finishSay → sayfinish) داده می‌شود */
+    showToast('<span class="emoji">🌟</span> ' + (toastMsg || 'آفرین! صدای قشنگت را شنیدم'));
     markWorldGame(say.world, 'say');
     afterWorldProgress(say.world);
     confettiAtEl(document.getElementById('sayMic'), 18);
@@ -22678,6 +24048,30 @@ body.no-scroll {
     return '';
   }
 
+  /* v4.8: مدت ضبط میکروفون پویا بر اساس سطح — L1: ۲۵۰۰ · L2: ۳۵۰۰ · L3: ۵۰۰۰ میلی‌ثانیه؛
+     L4: بین ۶۵۰۰ تا ۷۵۰۰ میلی‌ثانیه بر اساس تعداد کلمات جمله (جملهٔ کوتاه‌تر ۶۵۰۰، هر کلمهٔ بیشتر ۲۰۰ms تا سقف ۷۵۰۰). */
+  function sayRecordDurationMs(item, lvOverride) {
+    var lv = lvOverride || state.level;
+    if (lv === 1) return 2500;
+    if (lv === 2) return 3500;
+    if (lv === 3) return 5000;
+    var txt = '';
+    try {
+      if (item) {
+        if (item.a4) txt = item.a4;
+        else if (item.phrase) txt = item.phrase;
+        else if (item.q4) txt = item.q4;
+        else txt = levelText(item);
+      }
+    } catch (e) { txt = ''; }
+    var words = String(txt || '').replace(/[^A-Za-z\u0600-\u06FF0-9' -]+/g, ' ').trim().split(/\s+/).filter(function (w) { return !!w; }).length;
+    /* طول جملهٔ L4 بین ۱۱ تا ۲۰ کلمه است: ۱۱ کلمه = ۶۵۰۰ms و هر کلمهٔ بیشتر ۱۱۰ms تا سقف ۷۵۰۰ms */
+    var ms = 6500 + Math.max(0, words - 11) * 110;
+    if (ms > 7500) ms = 7500;
+    if (ms < 6500) ms = 6500;
+    return ms;
+  }
+
   function startSayRecording() {
     if (!say.world || !say.pool.length) return;
     var item = say.pool[say.index % say.pool.length];
@@ -22719,7 +24113,8 @@ body.no-scroll {
         else rec.ondataavailable = onData;
         rec.onstop = function () { finishSayRecording(item); };
         rec.start();
-        say.timer = setTimeout(function () { stopSayRecording(); }, 2500);
+        /* v4.8: مدت ضبط پویا (L1/L2/L3 = ۲۵۰۰/۳۵۰۰/۵۰۰۰ · L4 = ۶۵۰۰–۷۵۰۰ بر اساس طول جمله) */
+        say.timer = setTimeout(function () { stopSayRecording(); }, sayRecordDurationMs(item));
         setSayStatus('🎙️ دارم گوش می‌دم… بگو: ' + levelText(item), 'info');
       } catch (e) {
         sayMicFallback('error', item);
@@ -22907,10 +24302,22 @@ body.no-scroll {
     if (fresh) state.colorDoneByKey.push(key);
     if (state.colorDone.indexOf(d.id) === -1) state.colorDone.push(d.id);
     saveState();
-    /* v4.3: ستارهٔ رنگ‌آمیزی هم به ازای هر دنیا+درس+سطح مستقل است */
-    if (takeStarAward('color:' + colorCtxKey(w) + ':' + d.id)) {
-      var colorStars = starReward();
-      addStar(colorStars, '<span class="emoji">🎨</span> آفرین! تصویر ' + d.fa + ' رنگی شد ⭐ +' + faNum(colorStars) + ' ستاره');
+    /* v4.8: ستارهٔ رنگ‌آمیزی فقط یک بار به ازای هر دنیا×درس×سطح (نخستین نقاشیِ کامل‌شده) داده می‌شود؛
+       رنگ‌آمیزی آزاد از فروشگاه بدون دنیا/درس (color:free) ستاره ندارد. */
+    if (w) {
+      if (takeStarAward('color:' + colorCtxKey(w))) {
+        var colorStars = starReward();
+        if (colorStars > 0) {
+          addStar(colorStars, '<span class="emoji">🎨</span> آفرین! تصویر ' + d.fa + ' رنگی شد ⭐ +' + faNum(colorStars) + ' ستاره');
+        } else {
+          saveState();
+          Sfx.sparkle();
+          showToast('<span class="emoji">🎨</span> آفرین! تصویر ' + d.fa + ' رنگی شد <span class="emoji">🏅</span> نشان افتخاری!');
+          window.__honorAwardCount = (window.__honorAwardCount || 0) + 1;
+        }
+      } else {
+        showToast('<span class="emoji">🎨</span> ' + (fresh ? 'آفرین! تصویر ' : 'تصویر ') + d.fa + (fresh ? ' رنگی شد!' : ' دوباره رنگی شد!'));
+      }
     } else {
       showToast('<span class="emoji">🎨</span> ' + (fresh ? 'آفرین! تصویر ' : 'تصویر ') + d.fa + (fresh ? ' رنگی شد!' : ' دوباره رنگی شد!'));
     }
@@ -23287,6 +24694,8 @@ body.no-scroll {
   function openGarden() {
     renderGarden();
     showScreen('garden');
+    /* v4.8: بعد از نمایان‌شدن صفحه، دکور تم با عرض واقعی صحنه دوباره ساخته می‌شود */
+    renderGardenTheme();
     if (!gardenUi.leftHintBound) {
       gardenUi.leftHintBound = true;
       var gscEl = document.getElementById('gardenScroll');
@@ -23336,6 +24745,25 @@ body.no-scroll {
     if (scene) scene.setAttribute('data-accessory', acc ? acc.id : '');
   }
 
+  /* v4.8: اعمال تم باغچه — پالت آسمان/تپه/چمن/آبِ پس‌زمینهٔ پایه + دکور اختصاصی هم‌عرض با کل صحنهٔ اسکرولی */
+  function applyGardenPalette(thId) {
+    var pal = GARDEN_THEME_BG[thId] || GARDEN_THEME_BG.sunny;
+    function setStops(gid, arr) {
+      var g = document.getElementById(gid);
+      if (!g) return;
+      var ss = g.querySelectorAll('stop');
+      for (var i = 0; i < ss.length && i < arr.length; i++) ss[i].setAttribute('stop-color', arr[i]);
+    }
+    setStops('gSky', pal.sky); setStops('gHill', pal.hill); setStops('gGrass', pal.grass); setStops('gPond', pal.pond);
+  }
+
+  function gardenSceneW() {
+    var sc = document.getElementById('gardenScene');
+    var w = sc ? sc.clientWidth : 0;
+    if (!w || w < 100) w = 2500; /* صفحهٔ پنهان: عرض طراحی پیش‌فرض (بعد از نمایش دوباره رندر می‌شود) */
+    return Math.max(820, Math.round(w));
+  }
+
   function renderGardenTheme() {
     var scene = document.getElementById('gardenScene');
     if (!scene) return;
@@ -23343,7 +24771,8 @@ body.no-scroll {
     var th = themeById(shopState().activeTheme) || GARDEN_THEMES[0];
     GARDEN_THEMES.forEach(function (t) { scene.classList.toggle('theme-' + t.id, t.id === th.id); });
     scene.setAttribute('data-theme', th.id);
-    if (layer) layer.innerHTML = th.deco || '';
+    applyGardenPalette(th.id);
+    if (layer) layer.innerHTML = (th.id === 'sunny') ? '' : buildGardenThemeDeco(th.id, gardenSceneW());
   }
 
   function renderShop() {
@@ -23726,7 +25155,9 @@ body.no-scroll {
       + '<div class="pd-lp-item"><span class="pl-ico" aria-hidden="true">📚</span><b>' + faNum(st.words) + ' از ' + faNum(st.wordsTotal) + '</b><span>کلمهٔ تمرین‌شده<span class="en-sub" dir="ltr" lang="en">Words Practiced</span></span></div>'
       + '<div class="pd-lp-item"><span class="pl-ico" aria-hidden="true">🎮</span><b>' + faNum(st.stepsDone) + ' از ' + faNum(st.stepsTotal) + '</b><span>بازی تکمیل‌شده<span class="en-sub" dir="ltr" lang="en">Games Done</span></span></div>'
       + '</div>'
-      + '<p class="pd-lp-note">ستاره‌های این سطح: ⭐ ' + (lvN === 4 ? '۳' : (lvN === 3 ? '۲' : '۱')) + ' برای هر جایزه · کیف پول، فروشگاه و باغچه بین همهٔ سطح‌ها مشترک است.</p>';
+      + '<p class="pd-lp-note">' + (lvN === 4
+        ? 'سطح ۴ (مکالمه) ستاره ندارد — با تمام‌کردن هر بازی نشان افتخاری 🏅 می‌گیری · کیف پول، فروشگاه و باغچه بین همهٔ سطح‌ها مشترک است.'
+        : 'ستاره‌های این سطح: ⭐ ' + (lvN === 3 ? '۲' : '۱') + ' برای هر بازیِ کامل‌شده در هر درس · کیف پول، فروشگاه و باغچه بین همهٔ سطح‌ها مشترک است.') + '</p>';
     window.__pdLevelStats = st;
   }
 
@@ -24056,7 +25487,7 @@ body.no-scroll {
     return {
       app: 'englisino',
       kind: 'progress-backup',
-      version: '4.7',
+      version: '4.8',
       exportedAt: new Date().toISOString(),
       state: JSON.parse(JSON.stringify(state))
     };
@@ -24414,6 +25845,7 @@ body.no-scroll {
       clearColorDrawing();
     });
     document.getElementById('colorNext').addEventListener('click', function () {
+      stopAllAudio();
       Sfx.tap();
       nextColorDrawing();
     });
@@ -24510,6 +25942,7 @@ body.no-scroll {
       try { if (game === 'balloon') { balloon.finished = true; balloon.locked = true; } } catch (e) {}
       try { if (game === 'feed') { feed.finished = true; feed.locked = true; } } catch (e) {}
       try { if (game === 'memory') { mem.lock = true; mem.first = null; } } catch (e) {}
+      setGameEnded(game, false);
       stopAllAudio();
       if (currentWorld) {
         backToWorld();
@@ -24559,6 +25992,8 @@ body.no-scroll {
     document.getElementById('quizReplayBtn').addEventListener('click', function () { quizReplay(false); });
     document.getElementById('quizSlowBtn').addEventListener('click', function () { quizReplay(true); });
     document.getElementById('quizNext').addEventListener('click', function () {
+      /* v4.8: توقف کامل صدای سؤال قبلی/تایمرها پیش از سؤال بعدی */
+      stopAllAudio();
       Sfx.tap();
       if (!quiz.world) return;
       if (quiz.qIndex >= quiz.pool.length - 1) {
@@ -24663,6 +26098,8 @@ body.no-scroll {
     document.getElementById('sayReplaySelf').addEventListener('click', sayReplaySelf);
     document.getElementById('sayNext').addEventListener('click', function () {
       if (!say.world || !say.pool.length || say.finished) return;
+      /* v4.8: توقف کامل صدای آیتم/تایمرهای قبلی پیش از رفتن به کارت بعدی */
+      stopAllAudio();
       Sfx.tap();
       stopSayRecording();
       /* v4.6: وقتی از آیتم آخر به مورد تیک‌نخورده برگشتیم (moppingUp)، دکمه بعدی مستقیم
@@ -24951,6 +26388,7 @@ body.no-scroll {
 
     window.addEventListener('resize', function () {
       if (Confetti.parts && Confetti.parts.length) Confetti.resize();
+      try { renderGardenTheme(); } catch (e) {}
     });
 
     /* read-only test / debug hook */
@@ -25168,6 +26606,8 @@ body.no-scroll {
       getFeed: function () {
         return feed.target ? { targetId: feed.target.id, ask: levelAskText(feed.target), rounds: feed.rounds, finished: feed.finished } : null;
       },
+      /* v4.8: قلاب تست مدت ضبط پویا بر اساس آیتم و سطح */
+      sayRecordMsFor: function (itemId, level) { return sayRecordDurationMs(itemById(itemId), level); },
       getSay: function () {
         if (!say.world || !say.pool.length) return null;
         var vol = say.volume || { peak: 0, frames: 0, metered: false };
