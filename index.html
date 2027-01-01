@@ -8227,7 +8227,7 @@ body.no-scroll {
 
       <footer class="home-footer">
         <button class="about-link" id="openAboutHomeBtn" type="button">دربارهٔ ما<span class="en-sub" dir="ltr" lang="en">About Us</span></button>
-        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.8</p>
+        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.8.1</p>
       </footer>
     </section>
 
@@ -9088,7 +9088,7 @@ body.no-scroll {
         <h3><span>ℹ️ دربارهٔ ما و محصولات دیگر</span><span class="en-sub" dir="ltr" lang="en">About Us &amp; More Apps</span></h3>
         <div class="pd-about-now">
           <b>طراح و برنامه‌نویس: مرتضی زیار</b>
-          <span class="pd-about-ver" dir="ltr">زبونک آموز · v4.8</span>
+          <span class="pd-about-ver" dir="ltr">زبونک آموز · v4.8.1</span>
           <p class="pd-about-trust">📴 ۱۰۰٪ آفلاین · 🚫 بدون تبلیغ · 🔒 بدون ثبت‌نام</p>
           <div class="pd-sisters">
             <span class="pd-sister" id="pdSisterFrancino"><b dir="ltr">FR</b> فرانسینو <small>به‌زودی · French for Kids</small></span>
@@ -9160,7 +9160,7 @@ body.no-scroll {
     <div class="about-brand">
       <div class="brand-badge about-logo" aria-hidden="true"><svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg></div>
       <div class="about-brand-txt">
-        <b>زبونک آموز</b><span class="about-ver" dir="ltr">v4.8</span>
+        <b>زبونک آموز</b><span class="about-ver" dir="ltr">v4.8.1</span>
         <span class="en-sub" dir="ltr" lang="en">Englisino · English for Kids</span>
       </div>
     </div>
@@ -10488,7 +10488,7 @@ body.no-scroll {
       dir: 'ltr',
       uiLang: 'fa',
       uiDir: 'rtl',
-      version: '4.8',
+      version: '4.8.1',
       songBase: 'assets/songs/',
       praiseBase: 'assets/praise/',
       praises: PRAISE,
@@ -10533,7 +10533,7 @@ body.no-scroll {
   function loadLangPack() {
     if (typeof fetch !== 'function' || !window.JSON) return;
     try {
-      fetch('./assets/packs/en/pack.json?v=4.8', { cache: 'no-store' }).then(function (res) {
+      fetch('./assets/packs/en/pack.json?v=4.8.1', { cache: 'no-store' }).then(function (res) {
         if (!res || !res.ok) return null;
         return res.json();
       }).then(function (p) {
@@ -11107,6 +11107,43 @@ body.no-scroll {
     return c;
   }
 
+  /* v4.8.1: مهاجرت قفل ستارهٔ رنگ‌آمیزی از v4.7
+     در v4.7 هر نقاشی کلید جدا داشت: color:<ctx>:<drawingId>؛ در v4.8 یک ستاره برای هر درس×سطح با کلید color:<ctx> است.
+     برای جلوگیری از ستارهٔ دوباره (تا +۱۴۴⭐) هر ctx که در v4.7 ستاره یا نقاشیِ کامل‌شده داشته، در نقشهٔ تازه هم قفل می‌شود. */
+  function migrateV481ColorAwards(st, p) {
+    if (!st.shop || !st.shop.starAwardsByLevel) return;
+    var raw = (p && p.shop && p.shop.starAwardsByLevel) || {};
+    function lockCtx(ctx) {
+      if (!ctx) return;
+      var m = /^(.*)@L([1-4])$/.exec(ctx);
+      if (!m || !m[1] || m[1] === 'free') return;
+      var lk = m[2];
+      var map = st.shop.starAwardsByLevel[lk] || (st.shop.starAwardsByLevel[lk] = {});
+      map['color:' + ctx] = true;
+    }
+    for (var lk in raw) {
+      if (!raw.hasOwnProperty(lk)) continue;
+      var src = raw[lk];
+      if (!src || typeof src !== 'object') continue;
+      for (var k in src) {
+        if (!src.hasOwnProperty(k) || src[k] !== true) continue;
+        var mm = /^color:(.+):([^:]+)$/.exec(k);
+        if (mm) lockCtx(mm[1]);
+      }
+    }
+    var done = (p && Array.isArray(p.colorDoneByKey)) ? p.colorDoneByKey : [];
+    for (var i = 0; i < done.length; i++) {
+      var ck = String(done[i] || '');
+      var j = ck.lastIndexOf('|');
+      if (j > 0) lockCtx(ck.slice(0, j));
+    }
+    for (var i2 = 0; i2 < (st.colorDoneByKey || []).length; i2++) {
+      var ck2 = String(st.colorDoneByKey[i2] || '');
+      var j2 = ck2.lastIndexOf('|');
+      if (j2 > 0) lockCtx(ck2.slice(0, j2));
+    }
+  }
+
   /* v4.2: مهاجرت خودکار پیشرفت v4.1 → v4.2 — کلیدهای درس ۱ هر دنیا همان کلیدهای قبلی‌اند (صفر درصد خطا)،
      فقط درس فعال اضافه می‌شود و نقشه‌های تازهٔ درس ۲ و ۳ خالی شروع می‌کنند. */
   function migrateV42Progress(st, p) {
@@ -11224,6 +11261,7 @@ body.no-scroll {
       schemaVersion: STORAGE_VERSION,
       v41Migrated: true,
       v43Migrated: true,
+      v481Migrated: true,
       stars: 0,
       practiced: [],
       soundOn: true,
@@ -11498,6 +11536,9 @@ body.no-scroll {
     if (p.childEmoji === '👧' || p.childEmoji === '👦' || p.childEmoji === '🧒') st.childEmoji = p.childEmoji;
     /* v4.0: فروشگاه ستاره‌ای، اکسسوری/تم/برچسب/نقاشی خریداری‌شده و نقشهٔ ستاره‌های یک‌باره */
     applyShopFields(st, p.shop);
+    /* v4.8.1: قفل ستارهٔ رنگ‌آمیزی نسخهٔ 4.7 را به کلید تازهٔ v4.8 منتقل کن تا ستارهٔ تکراری داده نشود */
+    if (p.v481Migrated !== true) migrateV481ColorAwards(st, p);
+    st.v481Migrated = true;
     /* پیشرفت سطح‌به‌سطح با مهاجرت امن از v3.6 */
     sanitizeJourney(st, p);
     return st;
@@ -20920,16 +20961,22 @@ body.no-scroll {
       if (TTS_CLIPS.promise) return TTS_CLIPS.promise;
       if (typeof fetch !== 'function') return null;
       try {
-        TTS_CLIPS.promise = fetch('assets/tts/manifest.json?v=4.8', { cache: 'no-store' })
-          .then(function (res) { return res && res.ok ? res.json() : null; })
+        TTS_CLIPS.promise = fetch('assets/tts/manifest.json?v=4.8.1', { cache: 'no-store' })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error('tts manifest http ' + (res ? res.status : 'fail'));
+            return res.json();
+          })
           .then(function (j) {
-            if (j && j.files && typeof j.files === 'object') {
-              TTS_CLIPS.files = j.files;
-              TTS_CLIPS.loaded = true;
-            }
+            if (!j || !j.files || typeof j.files !== 'object') throw new Error('tts manifest invalid');
+            TTS_CLIPS.files = j.files;
+            TTS_CLIPS.loaded = true;
             return TTS_CLIPS.files;
           })
-          .catch(function () { return TTS_CLIPS.files; });
+          .catch(function () {
+            /* v4.8.1: شکست بارگذاری، promise را برای همیشه قفل نمی‌کند؛ تلاش بعدی دوباره fetch می‌کند */
+            TTS_CLIPS.promise = null;
+            return TTS_CLIPS.files;
+          });
       } catch (e) { TTS_CLIPS.promise = null; }
       return TTS_CLIPS.promise;
     },
@@ -21093,6 +21140,8 @@ body.no-scroll {
       if (songState.playing) stopSong(true);
       if (typeof text === 'undefined' || text === null || text === '') { text = key; key = null; }
       /* v4.4: اول کلپ ضبط‌شدهٔ Sulafat از assets/tts/manifest.json (اگر برای همین متن موجود باشد) */
+      /* v4.8.1: اگر بارگذاری manifest قبلاً شکست خورده باشد، هر تلاش گفتار دوباره بارگذاری را امتحان می‌کند */
+      if (!TTS_CLIPS.loaded) { try { TtsClip.load(); } catch (e) {} }
       if (TtsClip.fileFor(text)) {
         this.cancelSafe();
         this.cancelSlow();
@@ -21607,6 +21656,9 @@ body.no-scroll {
     try { hardStopSong(); } catch (e) {}
     /* ۶) تایمرهای معلقِ گفتار/تشویق/خودخوانی/بازخورد */
     clearAudioTimers();
+    /* ۷) v4.8.1: صدای «صدای من» (تایمرهای 4200/5200) و ضبط فعال میکروفون را هم قطع کن */
+    try { stopSayVoice(); } catch (e) {}
+    try { abortSayRecording(); } catch (e) {}
     window.__stopAudioCalls = (window.__stopAudioCalls || 0) + 1;
   }
 
@@ -23728,7 +23780,7 @@ body.no-scroll {
   /* ---------------------------------------------------------------- say & compare */
   /* v3.9: سنسور حجم صدای میکروفون (AnalyserNode، آفلاین) — اگر صدای واقعی شنیده نشد، ستاره/تشویق نده */
   var SAY_VOLUME_MIN = 0.012;
-  var say = { world: null, pool: [], index: 0, recording: false, recorder: null, stream: null, chunks: [], timer: null, lastUrl: null, audio: null, awarded: {}, recMime: '', meter: null, volume: { peak: 0, frames: 0, metered: false }, finished: false, moppingUp: false, louderCount: 0 };
+  var say = { world: null, pool: [], index: 0, recording: false, recorder: null, stream: null, chunks: [], timer: null, lastUrl: null, audio: null, voiceTimer: null, voiceCancel: null, awarded: {}, recMime: '', meter: null, volume: { peak: 0, frames: 0, metered: false }, finished: false, moppingUp: false, louderCount: 0 };
 
   function setSayStatus(msg, cls) {
     var el = document.getElementById('sayStatus');
@@ -23835,7 +23887,7 @@ body.no-scroll {
     /* v3.8: با رفتن به کلمهٔ بعد، ضبط قبلی پاک و دکمهٔ «▶️ صدای من» غیرفعال می‌شود */
     if (say.lastUrl && window.URL && window.URL.revokeObjectURL) { try { window.URL.revokeObjectURL(say.lastUrl); } catch (e) {} }
     say.lastUrl = null;
-    say.audio = null;
+    stopSayVoice();
     say.recording = false;
     say.chunks = [];
     stopSayMeter();
@@ -23955,8 +24007,41 @@ body.no-scroll {
     finishSayAttempt(item, true, 'آفرین! خوب گوش کردی و تکرار کردی');
   }
 
+  /* v4.8.1: قطع صدای پخش‌شدهٔ «صدای من» + پاک‌کردن تایمرهای 4200/5200ms آن */
+  function stopSayVoice() {
+    if (say.voiceTimer) { try { clearTimeout(say.voiceTimer); } catch (e) {} say.voiceTimer = null; }
+    if (say.voiceCancel) { try { say.voiceCancel(); } catch (e) {} say.voiceCancel = null; }
+    var audio = say.audio;
+    say.audio = null;
+    if (audio) {
+      try { audio.onended = null; } catch (e) {}
+      try { audio.onerror = null; } catch (e) {}
+      try { audio.pause(); } catch (e) {}
+      try { audio.currentTime = 0; } catch (e) {}
+    }
+  }
+
+  /* v4.8.1: توقف بی‌صدا و کامل ضبط فعال میکروفون (بدون پردازش/پخش/جایزه) — برای stopAllAudio و pagehide */
+  function abortSayRecording() {
+    if (say.timer) { try { clearTimeout(say.timer); } catch (e) {} say.timer = null; }
+    var rec = say.recorder;
+    say.recorder = null;
+    if (rec) {
+      try { rec.onstop = null; } catch (e) {}
+      if (rec.state !== 'inactive') { try { rec.stop(); } catch (e) {} }
+    }
+    try { stopSayMeter(); } catch (e) {}
+    try { stopSayStream(); } catch (e) {}
+    say.chunks = [];
+    if (say.recording) {
+      say.recording = false;
+      try { var mb = document.getElementById('sayMic'); if (mb) mb.classList.remove('recording'); } catch (e) {}
+    }
+  }
+
   function playSayAudio(item, award) {
     if (!say.lastUrl) { sayMicFallback('empty', item); return; }
+    stopSayVoice();
     var waves = document.getElementById('sayWaves');
     setSayStatus('🎉 صدای قشنگت رو شنیدی!', 'good');
     waves.className = 'say-waves on you';
@@ -23964,11 +24049,15 @@ body.no-scroll {
     var afterKid = function () {
       if (finished) return;
       finished = true;
+      if (say.voiceTimer) { try { clearTimeout(say.voiceTimer); } catch (e) {} say.voiceTimer = null; }
+      if (say.voiceCancel === cancelVoice) say.voiceCancel = null;
       waves.className = 'say-waves';
       /* v3.8: پس از ضبط فقط صدای خود بچه پخش می‌شود + زنگ تشویق و ستاره.
          صدای مربی دیگر خودکار تکرار نمی‌شود (دکمهٔ «گوش کن» برای مقایسه همان بالا هست). */
       finishSayAttempt(item, award);
     };
+    var cancelVoice = function () { finished = true; };
+    say.voiceCancel = cancelVoice;
     try {
       var audio = new window.Audio(say.lastUrl);
       say.audio = audio;
@@ -23976,7 +24065,7 @@ body.no-scroll {
       audio.onerror = afterKid;
       var pr = audio.play();
       if (pr && pr.catch) pr.catch(function () { afterKid(); });
-      setTimeout(function () { if (!finished) afterKid(); }, 4200);
+      say.voiceTimer = setTimeout(function () { say.voiceTimer = null; if (!finished) afterKid(); }, 4200);
     } catch (e) {
       afterKid();
     }
@@ -24049,7 +24138,7 @@ body.no-scroll {
   }
 
   /* v4.8: مدت ضبط میکروفون پویا بر اساس سطح — L1: ۲۵۰۰ · L2: ۳۵۰۰ · L3: ۵۰۰۰ میلی‌ثانیه؛
-     L4: بین ۶۵۰۰ تا ۷۵۰۰ میلی‌ثانیه بر اساس تعداد کلمات جمله (جملهٔ کوتاه‌تر ۶۵۰۰، هر کلمهٔ بیشتر ۲۰۰ms تا سقف ۷۵۰۰). */
+     L4: بین ۶۵۰۰ تا ۷۵۰۰ میلی‌ثانیه بر اساس تعداد کلمات جمله (جملهٔ کوتاه‌تر ۶۵۰۰، هر کلمهٔ بیشتر ۱۱۰ms تا سقف ۷۵۰۰). */
   function sayRecordDurationMs(item, lvOverride) {
     var lv = lvOverride || state.level;
     if (lv === 1) return 2500;
@@ -24135,12 +24224,15 @@ body.no-scroll {
     }
     var waves = document.getElementById('sayWaves');
     Sfx.tap();
+    stopSayVoice();
     setSayStatus('▶️ صدای خودت رو می‌شنوی…', 'info');
     waves.className = 'say-waves on you';
     var finished = false;
     var cleanup = function (ok) {
       if (finished) return;
       finished = true;
+      if (say.voiceTimer) { try { clearTimeout(say.voiceTimer); } catch (e) {} say.voiceTimer = null; }
+      if (say.voiceCancel === cancelVoice) say.voiceCancel = null;
       waves.className = 'say-waves';
       if (ok) {
         setSayStatus('🎉 صدای قشنگت رو شنیدی!', 'good');
@@ -24149,6 +24241,8 @@ body.no-scroll {
         setSayStatus('صدای ضبط‌شده قابل پخش نبود 😕 دوباره با 🎤 ضبط کن!', 'info');
       }
     };
+    var cancelVoice = function () { finished = true; };
+    say.voiceCancel = cancelVoice;
     try {
       var audio = new window.Audio(say.lastUrl);
       say.audio = audio;
@@ -24156,7 +24250,7 @@ body.no-scroll {
       audio.onerror = function () { cleanup(false); };
       var pr = audio.play();
       if (pr && pr.catch) pr.catch(function () { cleanup(false); });
-      setTimeout(function () { if (!finished) cleanup(true); }, 5200);
+      say.voiceTimer = setTimeout(function () { say.voiceTimer = null; if (!finished) cleanup(true); }, 5200);
     } catch (e) {
       cleanup(false);
     }
@@ -25487,7 +25581,7 @@ body.no-scroll {
     return {
       app: 'englisino',
       kind: 'progress-backup',
-      version: '4.8',
+      version: '4.8.1',
       exportedAt: new Date().toISOString(),
       state: JSON.parse(JSON.stringify(state))
     };
@@ -26015,8 +26109,8 @@ body.no-scroll {
 
     /* memory */
     document.getElementById('memoryBack').addEventListener('click', function () {
-      Sfx.tap();
-      if (currentWorld) backToWorld();
+      /* v4.8.1: همان خروج تمیز دکمهٔ پایین — قفل/پایان‌یافته را پیش از رفتن ست می‌کند تا تایمر تکمیل معلق اجرا نشود */
+      leaveGameToWorld('memory');
     });
     $$('.mode-pill').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -26040,8 +26134,8 @@ body.no-scroll {
 
     /* balloon */
     document.getElementById('balloonBack').addEventListener('click', function () {
-      Sfx.tap();
-      if (currentWorld) backToWorld();
+      /* v4.8.1: خروج تمیز با finished/locked تا تایمر ۸۲۰ms پایان دور پس از خروج اجرا نشود */
+      leaveGameToWorld('balloon');
     });
     document.getElementById('balloonReplay').addEventListener('click', function () {
       if (balloon.target && !balloon.finished) {
@@ -26061,8 +26155,8 @@ body.no-scroll {
 
     /* feed */
     document.getElementById('feedBack').addEventListener('click', function () {
-      Sfx.tap();
-      if (currentWorld) backToWorld();
+      /* v4.8.1: خروج تمیز با finished/locked تا تایمر ۵۴۰ms و ۱۱۰۰ms خوردن غذا پس از خروج اجرا نشود */
+      leaveGameToWorld('feed');
     });
     document.getElementById('feedReplay').addEventListener('click', function () {
       if (feed.target && !feed.finished) {
@@ -26536,6 +26630,10 @@ body.no-scroll {
         out.praiseTimer = !!praiseState.timer;
         out.praiseFanEnded = !!praiseState.fanEnded;
         out.stopCalls = window.__stopAudioCalls || 0;
+        /* v4.8.1: وضعیت ضبط و تایمر صدای «صدای من» برای تست‌های پاک‌سازی */
+        out.sayVoiceTimer = !!say.voiceTimer;
+        out.sayRecording = !!say.recording;
+        out.sayAudioPaused = say.audio ? !!say.audio.paused : true;
         return out;
       },
       getExploreAllSeen: function () { return explore.world ? exploreAllSeen(explore.world) : false; },
@@ -26787,6 +26885,8 @@ body.no-scroll {
         };
       },
       ttsFileFor: function (text) { return TtsClip.fileFor(text); },
+      /* v4.8.1: تلاش دوبارهٔ بارگذاری manifest کلیپ‌ها پس از شکست (برای تست و استفادهٔ داخلی) */
+      retryTts: function () { return TtsClip.load(); },
       getPdView: function () {
         var hub = document.getElementById('pdHub');
         var pg = document.getElementById('pdViewProgress');

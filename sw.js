@@ -1,5 +1,5 @@
 /* انگلیسینو — Service Worker آفلاین‌اول (بدون هیچ درخواست خارجی) */
-const CACHE_NAME = 'kids-english-v4.8';
+const CACHE_NAME = 'kids-english-v4.8.1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -117,16 +117,20 @@ self.addEventListener('fetch', (event) => {
   // باعث ناهماهنگی متن آهنگ یا تایم‌کدهای کارائوکه نشود؛ آفلاین از کش برمی‌گردند.
   const path = url.pathname;
   if (path.endsWith('/assets/packs/en/pack.json') || path.endsWith('/assets/songs/songs.json') || path.endsWith('/assets/tts/manifest.json')) {
+    /* v4.8.1: کلید کش بدون query (?v=) تا با پیش‌کش هم‌کلید باشد؛ جست‌وجوی آفلاین هم query را نادیده می‌گیرد
+       تا نخستین بارگذاری آفلاین (با یا بدون ?v=4.8.1) از همان کش بخواند. */
+    const cacheKey = url.origin + path;
     event.respondWith(
       fetch(req, { cache: 'no-store' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() => caches.match(req, { ignoreSearch: true })
+          .then((r) => r || caches.match(cacheKey)))
     );
     return;
   }
