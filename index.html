@@ -5190,7 +5190,7 @@ body.no-scroll {
     margin-left: auto;
     margin-right: auto;
   }
-  .color-count, .color-actions, .world-song {
+  .color-count, .color-actions, .world-song, .song-back-btn {
     max-width: 620px;
     margin-left: auto;
     margin-right: auto;
@@ -7195,6 +7195,9 @@ body.no-scroll {
 .song-page .world-song {
   margin-top: 4px;
 }
+.song-back-btn {
+  margin-top: 12px;
+}
 .song-done-note {
   display: -webkit-box;
   display: -webkit-flex;
@@ -8204,7 +8207,7 @@ body.no-scroll {
 
       <footer class="home-footer">
         <button class="about-link" id="openAboutHomeBtn" type="button">دربارهٔ ما<span class="en-sub" dir="ltr" lang="en">About Us</span></button>
-        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.5</p>
+        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.6</p>
       </footer>
     </section>
 
@@ -8803,6 +8806,8 @@ body.no-scroll {
           <span class="sdn-ico" aria-hidden="true">✅</span>
           <span>آفرین! این آهنگ را گوش دادی — ستاره‌اش را گرفتی!</span>
         </div>
+        <!-- دکمهٔ «برگشت به دنیا» در پایین صفحهٔ کارائوکه (همانند «برگشت به درس» در کارت پایان بازی) -->
+        <button class="candy-btn btn-sky wide song-back-btn" id="songBackBottom" type="button"><span class="btn-copy">← برگشت به دنیا<span class="en-sub" dir="ltr" lang="en">Back to World</span></span></button>
       </div>
     </section>
 
@@ -9042,7 +9047,7 @@ body.no-scroll {
         <h3><span>ℹ️ دربارهٔ ما و محصولات دیگر</span><span class="en-sub" dir="ltr" lang="en">About Us &amp; More Apps</span></h3>
         <div class="pd-about-now">
           <b>طراح و برنامه‌نویس: مرتضی زیار</b>
-          <span class="pd-about-ver" dir="ltr">زبونک آموز · v4.5</span>
+          <span class="pd-about-ver" dir="ltr">زبونک آموز · v4.6</span>
           <p class="pd-about-trust">📴 ۱۰۰٪ آفلاین · 🚫 بدون تبلیغ · 🔒 بدون ثبت‌نام</p>
           <div class="pd-sisters">
             <span class="pd-sister" id="pdSisterFrancino"><b dir="ltr">FR</b> فرانسینو <small>به‌زودی · French for Kids</small></span>
@@ -9114,7 +9119,7 @@ body.no-scroll {
     <div class="about-brand">
       <div class="brand-badge about-logo" aria-hidden="true"><svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg></div>
       <div class="about-brand-txt">
-        <b>زبونک آموز</b><span class="about-ver" dir="ltr">v4.5</span>
+        <b>زبونک آموز</b><span class="about-ver" dir="ltr">v4.6</span>
         <span class="en-sub" dir="ltr" lang="en">Englisino · English for Kids</span>
       </div>
     </div>
@@ -9314,7 +9319,7 @@ body.no-scroll {
         [
           { id: 'white', emoji: '⚪', word: 'White', chunk: 'White cloud!', phrase: 'The cloud is white!', fa1: 'سفید', fa2: 'ابر سفید!', fa3: 'ابر سفیده!', faPron: 'وایت', q4: 'What colour is the cloud in the sky, and how is the weather?', a4: 'The cloud is white and fluffy, and the weather is cool today.', fa4: 'ابر توی آسمون چه رنگیه و هوا چطوره؟ — ابر سفید و پفکیه و امروز هوا خنکه!', en4: 'What colour is the cloud in the sky, and how is the weather? The cloud is white and fluffy, and the weather is cool today.' },
           { id: 'brown', emoji: '🟤', word: 'Brown', chunk: 'Brown bear!', phrase: 'The bear is brown!', fa1: 'قهوه‌ای', fa2: 'خرس قهوه‌ای!', fa3: 'خرس قهوه‌ای‌ه!', faPron: 'براون', q4: 'What colour is the bear in your storybook? Do you like it?', a4: 'The bear in my storybook is brown, and I like it very much — it is kind!', fa4: 'خرسِ کتاب قصه‌ات چه رنگیه؟ دوستش داری؟ — خرسِ کتاب قصه‌م قهوه‌ایه و خیلی دوستش دارم — مهربونه!', en4: 'What colour is the bear in your storybook? Do you like it? The bear in my storybook is brown, and I like it very much — it is kind!' },
-          { id: 'grey', emoji: '🪨', word: 'Grey', chunk: 'Grey rock!', phrase: 'The rock is grey!', fa1: 'خاکستری', fa2: 'سنگ خاکستری!', fa3: 'سنگ خاکستری‌ه!', faPron: 'گِری', q4: 'Where do you see a grey rock? What is near it?', a4: 'I see a grey rock by the river, and there are little flowers next to it.', fa4: 'کجا یه سنگ خاکستری می‌بینی؟ کنارش چیه؟ — کنار رودخانه یه سنگ خاکستری می‌بینم و کنارش گل‌های کوچولو هستن!', en4: 'Where do you see a grey rock? What is near it? I see a grey rock by the river, and there are little flowers next to it.' },
+          { id: 'grey', emoji: '🪨', word: 'Grey', chunk: 'Grey rock!', phrase: 'The rock is grey!', fa1: 'خاکستری', fa2: 'سنگ خاکستری!', fa3: 'سنگ خاکستری‌ه!', faPron: 'گِرِی', q4: 'Where do you see a grey rock? What is near it?', a4: 'I see a grey rock by the river, and there are little flowers next to it.', fa4: 'کجا یه سنگ خاکستری می‌بینی؟ کنارش چیه؟ — کنار رودخانه یه سنگ خاکستری می‌بینم و کنارش گل‌های کوچولو هستن!', en4: 'Where do you see a grey rock? What is near it? I see a grey rock by the river, and there are little flowers next to it.' },
           { id: 'gold', emoji: '🏅', word: 'Gold', chunk: 'Gold crown!', phrase: 'The crown is gold!', fa1: 'طلایی', fa2: 'تاج طلایی!', fa3: 'تاج طلایی‌ه!', faPron: 'گُلد', q4: 'Who wears a gold crown in the story? Tell me about it.', a4: 'A king wears a gold crown in the story, and it shines in the sun!', fa4: 'توی قصه کی تاج طلایی سرش می‌ذاره؟ ازش بگو. — توی قصه یه پادشاه تاج طلایی می‌ذاره که زیر آفتاب می‌درخشه!', en4: 'Who wears a gold crown in the story? Tell me about it. A king wears a gold crown in the story, and it shines in the sun!' },
           { id: 'silver', emoji: '🔔', word: 'Silver', chunk: 'Silver bell!', phrase: 'The bell is silver!', fa1: 'نقره‌ای', fa2: 'زنگ نقره‌ای!', fa3: 'زنگ نقره‌ای‌ه!', faPron: 'سیلوِر', q4: 'What colour is the bell, and what sound does it make?', a4: 'The bell is silver, and it makes a pretty sound: ding-dong, ding-dong!', fa4: 'زنگ چه رنگیه و چه صدایی می‌ده؟ — زنگ نقره‌ایه و یه صدای قشنگ می‌ده: دینگ‌دانگ، دینگ‌دانگ!', en4: 'What colour is the bell, and what sound does it make? The bell is silver, and it makes a pretty sound: ding-dong, ding-dong!' },
           { id: 'turquoise', emoji: '💎', word: 'Turquoise', chunk: 'Turquoise gem!', phrase: 'The gem is turquoise!', fa1: 'فیروزه‌ای', fa2: 'جواهر فیروزه‌ای!', fa3: 'جواهر فیروزه‌ای‌ه!', faPron: 'تِرکوُیز', q4: 'Have you ever seen a turquoise sea? Tell me about it.', a4: 'Yes! The sea near my village is turquoise, and the water looks so clean.', fa4: 'تا حالا دریای فیروزه‌ای دیدی؟ ازش بگو. — بله! دریای نزدیک روستای ما فیروزه‌ایه و آبش خیلی تمیز به نظر می‌رسه!', en4: 'Have you ever seen a turquoise sea? Tell me about it. Yes! The sea near my village is turquoise, and the water looks so clean.' },
@@ -9405,7 +9410,7 @@ body.no-scroll {
         ],
         [
           { id: 'frog', emoji: '🐸', word: 'Frog', chunk: 'Green frog!', phrase: 'The frog can jump!', fa1: 'قورباغه', fa2: 'قورباغهٔ سبز!', fa3: 'قورباغه می‌تونه بپره!', faPron: 'فراگ', q4: 'What can a frog do? Where do frogs live?', a4: 'A green frog can jump very high, and it lives near the pond.', fa4: 'قورباغه چه کار می‌تونه بکنه؟ قورباغه‌ها کجا زندگی می‌کنن؟ — قورباغهٔ سبز می‌تونه خیلی بالا بپره و نزدیک برکه زندگی می‌کنه!', en4: 'What can a frog do? Where do frogs live? A green frog can jump very high, and it lives near the pond.' },
-          { id: 'snake', emoji: '🐍', word: 'Snake', chunk: 'Long snake!', phrase: 'The snake is long!', fa1: 'مار', fa2: 'مار بلند!', fa3: 'مار بلنده!', faPron: 'اِسنیک', q4: 'How is the snake? Should you touch it?', a4: 'The snake is long and has no legs. No, I should never touch a snake!', fa4: 'مار چطوره؟ باید لمسش کنی؟ — مار بلنده و پا نداره. نه، من هیچ‌وقت نباید مار رو لمس کنم!', en4: 'How is the snake? Should you touch it? The snake is long and has no legs. No, I should never touch a snake!' },
+          { id: 'snake', emoji: '🐍', word: 'Snake', chunk: 'Long snake!', phrase: 'The snake is long!', fa1: 'مار', fa2: 'مار بلند!', fa3: 'مار بلنده!', faPron: 'اِسنِیک', q4: 'How is the snake? Should you touch it?', a4: 'The snake is long and has no legs. No, I should never touch a snake!', fa4: 'مار چطوره؟ باید لمسش کنی؟ — مار بلنده و پا نداره. نه، من هیچ‌وقت نباید مار رو لمس کنم!', en4: 'How is the snake? Should you touch it? The snake is long and has no legs. No, I should never touch a snake!' },
           { id: 'turtle', emoji: '🐢', word: 'Turtle', chunk: 'Slow turtle!', phrase: 'The turtle walks slowly!', fa1: 'لاک‌پشت', fa2: 'لاک‌پشت آرام!', fa3: 'لاک‌پشت آرام راه می‌ره!', faPron: 'تِرتل', q4: 'How does a turtle walk? Where does it hide?', a4: 'A turtle walks slowly and carries its house on its back. It hides inside its shell.', fa4: 'لاک‌پشت چطور راه می‌ره؟ کجا قایم می‌شه؟ — لاک‌پشت آروم راه می‌ره و خونه‌ش رو پشتش داره. داخل لاکش قایم می‌شه!', en4: 'How does a turtle walk? Where does it hide? A turtle walks slowly and carries its house on its back. It hides inside its shell.' },
           { id: 'spider', emoji: '🕷️', word: 'Spider', chunk: 'Little spider!', phrase: 'The spider has eight legs!', fa1: 'عنکبوت', fa2: 'عنکبوت کوچولو!', fa3: 'عنکبوت هشت پا داره!', faPron: 'اِسپایدر', q4: 'How many legs does a spider have? What can it make?', a4: 'A little spider has eight legs, and it can make a web to catch flies.', fa4: 'عنکبوت چند تا پا داره؟ چه چیزی می‌تونه بسازه؟ — یه عنکبوت کوچولو هشت تا پا داره و می‌تونه تار بزنه تا مگس بگیره!', en4: 'How many legs does a spider have? What can it make? A little spider has eight legs, and it can make a web to catch flies.' },
           { id: 'bee', emoji: '🐝', word: 'Bee', chunk: 'Busy bee!', phrase: 'The bee can fly!', fa1: 'زنبور', fa2: 'زنبور سخت‌کوش!', fa3: 'زنبور می‌تونه پرواز کنه!', faPron: 'بی', q4: 'What does a busy bee do all day? What does it make?', a4: 'A busy bee flies from flower to flower, and it makes sweet honey for us.', fa4: 'زنبورِ کارگر تمام روز چه کار می‌کنه؟ چی درست می‌کنه؟ — زنبور از گلی به گلی دیگه پرواز می‌کنه و عسل شیرین برای ما می‌سازه!', en4: 'What does a busy bee do all day? What does it make? A busy bee flies from flower to flower, and it makes sweet honey for us.' },
@@ -9575,7 +9580,7 @@ body.no-scroll {
           { id: 'cup', emoji: '☕', word: 'Cup', chunk: 'My cup!', phrase: 'Drink from the cup!', fa1: 'فنجان', fa2: 'فنجان من!', fa3: 'از فنجان بنوش!', faPron: 'کاپ', q4: 'What is in your cup? Who washes it?', a4: 'There is warm milk in my cup! I drink it, and then my mom washes it.', fa4: 'توی فنجونت چیه؟ کی می‌شوریش؟ — شیر گرم توی فنجونمه! می‌خورمش و بعد مامانم می‌شوریش!', en4: 'What is in your cup? Who washes it? There is warm milk in my cup! I drink it, and then my mom washes it.' },
           { id: 'plate', emoji: '🍽️', word: 'Plate', chunk: 'Clean plate!', phrase: 'Put it on the plate!', fa1: 'بشقاب', fa2: 'بشقاب تمیز!', fa3: 'بذارش روی بشقاب!', faPron: 'پلِیت', q4: 'What is on your plate? Do you clean it?', a4: 'There is rice and chicken on my clean plate, and yes, I eat it all!', fa4: 'توی بشقابت چیه؟ تمیزش می‌کنی؟ — برنج و مرغ توی بشقاب تمیزمه و بله، همش رو می‌خورم!', en4: 'What is on your plate? Do you clean it? There is rice and chicken on my clean plate, and yes, I eat it all!' },
           { id: 'towel', emoji: '🧻', word: 'Towel', chunk: 'Soft towel!', phrase: 'Dry with the towel!', fa1: 'حوله', fa2: 'حولهٔ نرم!', fa3: 'با حوله خشک کن!', faPron: 'تاوِل', q4: 'When do you use a towel? Where is it?', a4: 'I dry my hands and face with a soft towel after I wash them.', fa4: 'کِی حوله استفاده می‌کنی؟ کجاست؟ — بعد از شستن دست و صورتم، با حولهٔ نرم خشکشون می‌کنم!', en4: 'When do you use a towel? Where is it? I dry my hands and face with a soft towel after I wash them.' },
-          { id: 'soap', emoji: '🧼', word: 'Soap', chunk: 'Clean soap!', phrase: 'Wash with soap!', fa1: 'صابون', fa2: 'صابون تمیز!', fa3: 'با صابون بشور!', faPron: 'سُپ', q4: 'Why do you wash with soap? What does it do?', a4: 'I wash my hands with soap and water, because soap kills the bad germs and keeps me healthy.', fa4: 'چرا با صابون می‌شویی؟ چه کار می‌کنه؟ — دست‌هام رو با صابون و آب می‌شورم، چون صابون میکروب‌های بد رو از بین می‌بره و سالم نگهم می‌داره!', en4: 'Why do you wash with soap? What does it do? I wash my hands with soap and water, because soap kills the bad germs and keeps me healthy.' },
+          { id: 'soap', emoji: '🧼', word: 'Soap', chunk: 'Clean soap!', phrase: 'Wash with soap!', fa1: 'صابون', fa2: 'صابون تمیز!', fa3: 'با صابون بشور!', faPron: 'سُوپ', q4: 'Why do you wash with soap? What does it do?', a4: 'I wash my hands with soap and water, because soap kills the bad germs and keeps me healthy.', fa4: 'چرا با صابون می‌شویی؟ چه کار می‌کنه؟ — دست‌هام رو با صابون و آب می‌شورم، چون صابون میکروب‌های بد رو از بین می‌بره و سالم نگهم می‌داره!', en4: 'Why do you wash with soap? What does it do? I wash my hands with soap and water, because soap kills the bad germs and keeps me healthy.' },
         ]
       ]
     },
@@ -10442,7 +10447,7 @@ body.no-scroll {
       dir: 'ltr',
       uiLang: 'fa',
       uiDir: 'rtl',
-      version: '4.5',
+      version: '4.6',
       songBase: 'assets/songs/',
       praiseBase: 'assets/praise/',
       praises: PRAISE,
@@ -10487,7 +10492,7 @@ body.no-scroll {
   function loadLangPack() {
     if (typeof fetch !== 'function' || !window.JSON) return;
     try {
-      fetch('./assets/packs/en/pack.json?v=4.5', { cache: 'no-store' }).then(function (res) {
+      fetch('./assets/packs/en/pack.json?v=4.6', { cache: 'no-store' }).then(function (res) {
         if (!res || !res.ok) return null;
         return res.json();
       }).then(function (p) {
@@ -12913,7 +12918,7 @@ body.no-scroll {
       if (TTS_CLIPS.promise) return TTS_CLIPS.promise;
       if (typeof fetch !== 'function') return null;
       try {
-        TTS_CLIPS.promise = fetch('assets/tts/manifest.json?v=4.5', { cache: 'no-store' })
+        TTS_CLIPS.promise = fetch('assets/tts/manifest.json?v=4.6', { cache: 'no-store' })
           .then(function (res) { return res && res.ok ? res.json() : null; })
           .then(function (j) {
             if (j && j.files && typeof j.files === 'object') {
@@ -14850,7 +14855,7 @@ body.no-scroll {
   }
 
   /* ---------------------------------------------------------------- explore */
-  var explore = { world: null, index: 0, showB: false, finished: false };
+  var explore = { world: null, index: 0, showB: false, finished: false, moppingUp: false };
 
   function setExploreFace(which) {
     var a = document.getElementById('faceA');
@@ -14872,6 +14877,7 @@ body.no-scroll {
     explore.index = i;
     explore.showB = false;
     explore.finished = false;
+    explore.moppingUp = false;
     setExplorePlaying(true);
     applyWorldVars(document.getElementById('screen-explore'), w);
     document.getElementById('exploreWorldName').textContent = w.title;
@@ -15092,9 +15098,32 @@ body.no-scroll {
     for (var i = 0; i < w.items.length; i++) { if (seen.indexOf(w.items[i].id) === -1) return i; }
     return 0;
   }
+  /* v4.6: در حالت جمع‌کردن کارت‌های جاافتاده، اولین کارت دیده‌نشده بعد از ایندکس فعلی (با چرخش کامل) */
+  function exploreNextUnseenAfter(w, from) {
+    var seen = exploreSeenForLevel(w);
+    var n = w.items.length;
+    for (var k = 1; k <= n; k++) {
+      var j = (from + k) % n;
+      if (seen.indexOf(w.items[j].id) === -1) return j;
+    }
+    return -1;
+  }
   function exploreStep(delta) {
     if (!explore.world || explore.finished) return;
     var n = explore.world.items.length;
+    /* v4.6: وقتی از کارت آخر به کارت دیده‌نشده برگشتیم (moppingUp)، دکمه بعدی مستقیم
+       به کارت دیده‌نشده بعدی می‌رود و اگر همه دیده شده باشند همان‌جا کارت پایان می‌آید */
+    if (delta > 0 && explore.moppingUp) {
+      Sfx.tap();
+      if (exploreAllSeen(explore.world)) {
+        finishExplore();
+      } else {
+        var nextUnseen = exploreNextUnseenAfter(explore.world, explore.index);
+        if (nextUnseen >= 0) explore.index = nextUnseen;
+        renderExplore(true);
+      }
+      return;
+    }
     /* v4.5: در آیتم آخر (۸ از ۸) فقط اگر هر ۸ کارت سبز باشند کارت پایان می‌آید؛
        وگرنه به اولین کارتِ تیک‌نخورده می‌پرد تا هیچ کارتی جا نماند */
     if (delta > 0 && explore.index >= n - 1) {
@@ -15103,6 +15132,7 @@ body.no-scroll {
         finishExplore();
       } else {
         explore.index = exploreFirstUnseen(explore.world);
+        explore.moppingUp = true;
         window.__exploreJumpUnseen = (window.__exploreJumpUnseen || 0) + 1;
         renderExplore(true);
       }
@@ -15652,7 +15682,7 @@ body.no-scroll {
   /* ---------------------------------------------------------------- say & compare */
   /* v3.9: سنسور حجم صدای میکروفون (AnalyserNode، آفلاین) — اگر صدای واقعی شنیده نشد، ستاره/تشویق نده */
   var SAY_VOLUME_MIN = 0.012;
-  var say = { world: null, pool: [], index: 0, recording: false, recorder: null, stream: null, chunks: [], timer: null, lastUrl: null, audio: null, awarded: {}, recMime: '', meter: null, volume: { peak: 0, frames: 0, metered: false }, finished: false, louderCount: 0 };
+  var say = { world: null, pool: [], index: 0, recording: false, recorder: null, stream: null, chunks: [], timer: null, lastUrl: null, audio: null, awarded: {}, recMime: '', meter: null, volume: { peak: 0, frames: 0, metered: false }, finished: false, moppingUp: false, louderCount: 0 };
 
   function setSayStatus(msg, cls) {
     var el = document.getElementById('sayStatus');
@@ -15677,6 +15707,7 @@ body.no-scroll {
     say.index = 0;
     say.awarded = {};
     say.finished = false;
+    say.moppingUp = false;
     setSayPlaying(true);
     stopSayStream();
     var scr = document.getElementById('screen-say');
@@ -15715,6 +15746,15 @@ body.no-scroll {
     if (!say.pool || !say.pool.length) return 0;
     for (var i = 0; i < say.pool.length; i++) { if (!sayCheckedNow(say.pool[i])) return i; }
     return 0;
+  }
+  /* v4.6: در حالت جمع‌کردن موردهای جاافتاده، اولین مورد تیک‌نخورده بعد از ایندکس فعلی (با چرخش کامل) */
+  function sayNextUncheckedAfter(from) {
+    var n = say.pool.length;
+    for (var k = 1; k <= n; k++) {
+      var j = (from + k) % n;
+      if (!sayCheckedNow(say.pool[j])) return j;
+    }
+    return -1;
   }
 
   function finishSay() {
@@ -17337,7 +17377,7 @@ body.no-scroll {
     return {
       app: 'englisino',
       kind: 'progress-backup',
-      version: '4.5',
+      version: '4.6',
       exportedAt: new Date().toISOString(),
       state: JSON.parse(JSON.stringify(state))
     };
@@ -17768,17 +17808,18 @@ body.no-scroll {
         else if (game === 'color') openColor(true);
       });
     });
-    /* v4.2: صفحهٔ اختصاصی آهنگ — برگشت به دنیا */
-    var songBackBtn = document.getElementById('songBack');
-    if (songBackBtn) {
-      songBackBtn.addEventListener('click', function () {
-        Sfx.tap();
-        stopSong(true);
-        stopAllAudio();
-        showScreen('world');
-        if (currentWorld) renderWorldScreen();
-      });
+    /* v4.2: صفحهٔ اختصاصی آهنگ — برگشت به دنیا (دکمهٔ بالای صفحه و دکمهٔ پایین صفحه: همان هندلر) */
+    function leaveSongToWorld() {
+      Sfx.tap();
+      stopSong(true);
+      stopAllAudio();
+      showScreen('world');
+      if (currentWorld) renderWorldScreen();
     }
+    ['songBack', 'songBackBottom'].forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', leaveSongToWorld);
+    });
 
     /* explore */
     document.getElementById('exploreBack').addEventListener('click', function () {
@@ -17919,6 +17960,18 @@ body.no-scroll {
       if (!say.world || !say.pool.length || say.finished) return;
       Sfx.tap();
       stopSayRecording();
+      /* v4.6: وقتی از آیتم آخر به مورد تیک‌نخورده برگشتیم (moppingUp)، دکمه بعدی مستقیم
+         به مورد تیک‌نخورده بعدی می‌رود و اگر همه تیک خورده باشند همان‌جا کارت پایان می‌آید */
+      if (say.moppingUp) {
+        if (sayAllChecked()) {
+          finishSay();
+        } else {
+          var nextUnchecked = sayNextUncheckedAfter(say.index);
+          if (nextUnchecked >= 0) say.index = nextUnchecked;
+          renderSay(true);
+        }
+        return;
+      }
       /* v4.5: در آیتم ۸ فقط وقتی هر ۸ مورد تیک خورده باشد (گفته/تمرین شده) کارت پایان می‌آید؛
          وگرنه خودکار به اولین موردِ تیک‌نخورده می‌رود */
       if (say.index >= say.pool.length - 1) {
@@ -17926,6 +17979,7 @@ body.no-scroll {
           finishSay();
         } else {
           say.index = sayFirstUnchecked();
+          say.moppingUp = true;
           window.__sayJumpUnchecked = (window.__sayJumpUnchecked || 0) + 1;
           renderSay(true);
         }
