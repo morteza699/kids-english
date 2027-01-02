@@ -34,7 +34,7 @@ input, textarea {
   user-select: text;
 }
 /* =====================================================================
-   انگلیسینو — نسخهٔ ۳.۲ (v3.2) — ۵ برگ برندهٔ کافه‌بازار + ۸ آهنگ اختصاصی کارائوکهٔ آفلاین
+   زبونک آموز — نسخهٔ ۴.۸.۴ (v4.8.4) — وب‌اپ آفلاین آموزش انگلیسی کودکان
    استایل کتاب‌قصه‌ای کودکانه، راست‌به‌چپ، موبایل‌اول و تبلت‌محور
    سازگار با Android 9 (WebView/Chrome 69+):
    - کارت‌ها با fade + pop/scale (بدون چرخش سه‌بعدی، سازگار با Safari آیفون)
@@ -8242,7 +8242,7 @@ body.no-scroll {
       <footer class="home-footer">
         <button class="about-link" id="openAboutHomeBtn" type="button">دربارهٔ ما<span class="en-sub" dir="ltr" lang="en">About Us</span></button>
         <p class="home-suitable">مناسب برای یادگیری همهٔ کودکان از ۳ سال به بالا و حتی بزرگسالان، به لطف گستردگی واژه‌ها و جمله‌های کاربردی.</p>
-        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.8.3</p>
+        <p class="credit-subtle">طراح و برنامه‌نویس: مرتضی زیار · v4.8.4</p>
       </footer>
     </section>
 
@@ -9034,14 +9034,14 @@ body.no-scroll {
     <div class="pd-view hidden" id="pdViewBackup" data-pd-view="backup">
       <button class="pd-back-btn" id="pdBackupBack" type="button"><span class="pd-back-arrow" aria-hidden="true">›</span> بازگشت به منوی والدین<span class="en-sub" dir="ltr" lang="en">Back to Parents Menu</span></button>
 
-      <!-- v3.7: ذخیره و بازیابی سادهٔ پیشرفت با کد ENGL1:... یا فایل .engl -->
+      <!-- v3.7: ذخیره و بازیابی سادهٔ پیشرفت با کد ZBK1:... یا فایل .zbk (سازگار با ENGL1:/.engl قدیمی) -->
       <div class="pd-card" id="pdBackupCard">
         <h3><span>💾 پشتیبان‌گیری و بازیابی پیشرفت</span><span class="en-sub" dir="ltr" lang="en">Backup &amp; Restore</span></h3>
-        <p class="pd-backup-note">پیشرفت کامل کودک (نام، شکلک، ستاره‌ها، سطح‌های ۱ تا ۴، رنگ‌آمیزی، باغچه و فروشگاه) را با یک کد کوتاه <b dir="ltr">ENGL1:…</b> یا فایل <b dir="ltr">englisino-backup.engl</b> ذخیره کنید و روی گوشی دیگر بازیابی کنید. همه‌چیز کاملاً آفلاین و روی همین گوشی می‌ماند.</p>
+        <p class="pd-backup-note">پیشرفت کامل کودک (نام، شکلک، ستاره‌ها، سطح‌های ۱ تا ۴، رنگ‌آمیزی، باغچه و فروشگاه) را با یک کد کوتاه <b dir="ltr">ZBK1:…</b> یا فایل <b dir="ltr">zaboonak-backup.zbk</b> ذخیره کنید و روی گوشی دیگر بازیابی کنید. همه‌چیز کاملاً آفلاین و روی همین گوشی می‌ماند.</p>
         <!-- v4.0: کارت تصویری/شماره‌دار ۳ قدمی ذخیره، بازیابی پیشرفت و بازیابی خرید -->
         <ol class="backup-steps" id="backupSteps">
-          <li><b class="step-num">۱</b><b>ذخیره:</b> روی «📋 ذخیرهٔ پیشرفت» بزنید و فایل <b dir="ltr">.engl</b> را در <b dir="ltr">Download/Englisino</b> یا بله / ایتا / روبیکا / واتساپ / تلگرام نگه دارید.</li>
-          <li><b class="step-num">۲</b><b>بازیابی پیشرفت:</b> روی همان فایل <b dir="ltr">.engl</b> بزنید ← «زبونک آموز» را انتخاب کنید ← کل پیشرفت، ستاره‌ها، باغچه و فروشگاه برمی‌گردد!</li>
+          <li><b class="step-num">۱</b><b>ذخیره:</b> روی «📋 ذخیرهٔ پیشرفت» بزنید و فایل <b dir="ltr">.zbk</b> را در <b dir="ltr">Download/Zaboonak</b> یا بله / ایتا / روبیکا / واتساپ / تلگرام نگه دارید.</li>
+          <li><b class="step-num">۲</b><b>بازیابی پیشرفت:</b> روی همان فایل <b dir="ltr">.zbk</b> (یا <b dir="ltr">.engl</b> قدیمی) بزنید ← «زبونک آموز» را انتخاب کنید ← کل پیشرفت، ستاره‌ها، باغچه و فروشگاه برمی‌گردد!</li>
           <li><b class="step-num">۳</b><b>بازیابی خرید:</b> با همان اکانت کافه‌بازار از منوی والدین دکمهٔ «🔄 بازیابی خرید» را بزنید.</li>
         </ol>
         <div class="pd-backup-actions">
@@ -9054,14 +9054,14 @@ body.no-scroll {
           <div class="backup-btns">
             <button class="soft-btn" id="backupCopyBtn" type="button"><span class="btn-copy">📋 کپی دوباره<span class="en-sub" dir="ltr" lang="en">Copy</span></span></button>
             <button class="soft-btn" id="backupShareBtn" type="button"><span class="btn-copy">📤 اشتراک‌گذاری<span class="en-sub" dir="ltr" lang="en">Share</span></span></button>
-            <button class="soft-btn" id="backupDownloadBtn" type="button"><span class="btn-copy">⬇️ دانلود englisino-backup.engl<span class="en-sub" dir="ltr" lang="en">Download File</span></span></button>
+            <button class="soft-btn" id="backupDownloadBtn" type="button"><span class="btn-copy">⬇️ دانلود zaboonak-backup.zbk<span class="en-sub" dir="ltr" lang="en">Download File</span></span></button>
           </div>
           <p class="backup-msg" id="backupMsg" role="status" aria-live="polite"></p>
         </div>
         <div class="restore-box hidden" id="restoreBox">
-          <label class="backup-label" for="restoreInput">کد <b dir="ltr">ENGL1:…</b> را اینجا بچسبانید یا فایل <b dir="ltr">.engl</b> را انتخاب کنید:</label>
-          <textarea class="backup-code" id="restoreInput" rows="3" placeholder="ENGL1:..." aria-label="کد یا محتوای فایل پشتیبان"></textarea>
-          <input class="restore-file" id="restoreFile" type="file" accept=".engl,.json,.txt,application/json,text/plain" aria-label="انتخاب فایل پشتیبان">
+          <label class="backup-label" for="restoreInput">کد <b dir="ltr">ZBK1:…</b> را اینجا بچسبانید یا فایل <b dir="ltr">.zbk</b> (یا <b dir="ltr">.engl</b> قدیمی) را انتخاب کنید:</label>
+          <textarea class="backup-code" id="restoreInput" rows="3" placeholder="ZBK1:..." aria-label="کد یا محتوای فایل پشتیبان"></textarea>
+          <input class="restore-file" id="restoreFile" type="file" accept=".zbk,.engl,.json,.txt,application/json,text/plain" aria-label="انتخاب فایل پشتیبان">
           <div class="backup-btns">
             <button class="candy-btn btn-butter" id="restoreCheckBtn" type="button"><span class="btn-copy">✅ بررسی و بازیابی<span class="en-sub" dir="ltr" lang="en">Check &amp; Restore</span></span></button>
             <button class="btn-no" id="restoreCloseBtn" type="button">بستن<span class="en-sub" dir="ltr" lang="en">Close</span></button>
@@ -9103,7 +9103,7 @@ body.no-scroll {
         <h3><span>ℹ️ دربارهٔ ما و محصولات دیگر</span><span class="en-sub" dir="ltr" lang="en">About Us &amp; More Apps</span></h3>
         <div class="pd-about-now">
           <b>طراح و برنامه‌نویس: مرتضی زیار</b>
-          <span class="pd-about-ver" dir="ltr">زبونک آموز · v4.8.3</span>
+          <span class="pd-about-ver" dir="ltr">زبونک آموز · v4.8.4</span>
           <p class="pd-about-trust">📴 ۱۰۰٪ آفلاین · 🚫 بدون تبلیغ · 🔒 بدون ثبت‌نام</p>
           <p class="about-suitable">مناسب برای یادگیری همهٔ کودکان از ۳ سال به بالا و حتی بزرگسالان، به لطف گستردگی واژه‌ها و جمله‌های کاربردی.</p>
           <div class="pd-sisters">
@@ -9132,7 +9132,7 @@ body.no-scroll {
         <div class="rv-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
         <p class="rv-text">مامان یا بابای عزیز! اگه کوچولوتون با «زبونک آموز» ذوق کرد، یه ۵ ستارهٔ خوشگل توی کافه‌بازار مهمونمون نمی‌کنید؟ ⭐⭐⭐⭐⭐</p>
         <div class="rv-actions">
-          <button class="candy-btn btn-mint wide" id="pdReviewBtn" type="button" data-bazaar-app="bazaar://details?id=ir.ziyar.kidsenglish" data-bazaar-web="https://cafebazaar.ir"><span class="btn-copy">⭐ حتماً! ثبت نظر<span class="en-sub" dir="ltr" lang="en">Rate Us</span></span></button>
+          <button class="candy-btn btn-mint wide" id="pdReviewBtn" type="button" data-bazaar-app="bazaar://details?id=ir.ziyar.zaboonak" data-bazaar-web="https://cafebazaar.ir"><span class="btn-copy">⭐ حتماً! ثبت نظر<span class="en-sub" dir="ltr" lang="en">Rate Us</span></span></button>
           <button class="rv-later" id="pdReviewLater" type="button">الان نه، بعداً<span class="en-sub" dir="ltr" lang="en">Not Now</span></button>
         </div>
       </div>
@@ -9176,8 +9176,8 @@ body.no-scroll {
     <div class="about-brand">
       <div class="brand-badge about-logo" aria-hidden="true"><svg viewBox="0 0 140 150"><use href="#mascot"></use><g class="mascot-acc-slot" aria-hidden="true"></g></svg></div>
       <div class="about-brand-txt">
-        <b>زبونک آموز</b><span class="about-ver" dir="ltr">v4.8.3</span>
-        <span class="en-sub" dir="ltr" lang="en">Englisino · English for Kids</span>
+        <b>زبونک آموز</b><span class="about-ver" dir="ltr">v4.8.4</span>
+        <span class="en-sub" dir="ltr" lang="en">Zaboonak · English for Kids</span>
       </div>
     </div>
     <p class="about-credit">طراح و برنامه‌نویس: مرتضی زیار</p>
@@ -9254,7 +9254,7 @@ body.no-scroll {
   }, {passive:false});
 })();
 /* =====================================================================
-   انگلیسینو — نسخهٔ ۳.۲ (v3.2) — کارائوکهٔ ۸ آهنگ اختصاصی آفلاین
+   زبونک آموز — نسخهٔ ۴.۸.۴ (v4.8.4) — منطق وب‌اپ آفلاین + کارائوکه
    منطق بازی (vanilla JS، بدون هیچ کتابخانهٔ خارجی)
    سازگار با Android 9 WebView (ES2015/ES2019-safe) — بدون متغیرهای جست‌وجوی پیشرفته
    ===================================================================== */
@@ -9849,7 +9849,7 @@ body.no-scroll {
     }
   ];
 
-  /* v3.2: ۸ آهنگ اختصاصی ۱۰۰٪ اصلی انگلیسینو — عیناً همان دادهٔ assets/songs/songs.json (آفلاین، بدون هیچ فچ/شبکه) */
+  /* v3.2: ۸ آهنگ اختصاصی ۱۰۰٪ اصلی زبونک آموز — عیناً همان دادهٔ assets/songs/songs.json (آفلاین، بدون هیچ فچ/شبکه) */
   var SONGS = [
    {
     "id": "colors",
@@ -10505,7 +10505,7 @@ body.no-scroll {
       dir: 'ltr',
       uiLang: 'fa',
       uiDir: 'rtl',
-      version: '4.8.3',
+      version: '4.8.4',
       songBase: 'assets/songs/',
       praiseBase: 'assets/praise/',
       praises: PRAISE,
@@ -10550,7 +10550,7 @@ body.no-scroll {
   function loadLangPack() {
     if (typeof fetch !== 'function' || !window.JSON) return;
     try {
-      fetch('./assets/packs/en/pack.json?v=4.8.3', { cache: 'no-store' }).then(function (res) {
+      fetch('./assets/packs/en/pack.json?v=4.8.4', { cache: 'no-store' }).then(function (res) {
         if (!res || !res.ok) return null;
         return res.json();
       }).then(function (p) {
@@ -11760,7 +11760,7 @@ body.no-scroll {
   }
 
   /* ================================================================ v3.7: تصویر اختصاصی هر آیتم برای هر سطح */
-  /* همهٔ SVGهای این بخش ۱۰۰٪ دست‌ساز و اورجینال انگلیسینو هستند (بدون هیچ دانلود/تصویر/CDN بیرونی).
+  /* همهٔ SVGهای این بخش ۱۰۰٪ دست‌ساز و اورجینال زبونک آموز هستند (بدون هیچ دانلود/تصویر/CDN بیرونی).
      itemVisualHtml(worldId, item, level) برای هر ۶۴ کلمه × ۳ سطح (۱۹۲ آیتم) تصویر منطبق با همان سطح می‌سازد:
        • دنیای رنگ‌ها: هر ۲۴ تصویر SVG اختصاصی (قلم‌موی رنگی، توپ قرمز، ستارهٔ آبی، خورشید زرد، سیب سبز و …)
        • دنیای اعداد: تصویر شمارشی دقیق (دو گربه، سه اردک، چهار ستاره، هفت شکلات و …)
@@ -11891,7 +11891,7 @@ body.no-scroll {
   }
 
   /* ================================================================ v4.1: هنر دست‌ساز دنیاهای تازه */
-  /* همهٔ SVGهای این بخش ۱۰۰٪ دست‌ساز و اورژینال انگلیسینو هستند (viewBox 0 0 100 100، بدون هیچ فایل بیرونی).
+  /* همهٔ SVGهای این بخش ۱۰۰٪ دست‌ساز و اورجینال زبونک آموز هستند (viewBox 0 0 100 100، بدون هیچ فایل بیرونی).
      • رنگ‌ها (colors): فقط ۸ رنگ — قلم‌موی رنگی (سطح ۱) + شیء هم‌رنگ (سطح ۲/۳)؛ هیچ شکلی در این دنیا نیست.
      • شکل‌ها (shapes): فقط ۸ شکل هندسی — هر شکل رنگ متمایز خودش را دارد (هیچ‌کدام قرمز نیست).
      • خانواده، وسایل نقلیه و طبیعت: هر کلمه ۳ تصویر SVG دست‌ساز منحصربه‌فرد. */
@@ -23905,7 +23905,7 @@ body.no-scroll {
       if (TTS_CLIPS.promise) return TTS_CLIPS.promise;
       if (typeof fetch !== 'function') return null;
       try {
-        TTS_CLIPS.promise = fetch('assets/tts/manifest.json?v=4.8.3', { cache: 'no-store' })
+        TTS_CLIPS.promise = fetch('assets/tts/manifest.json?v=4.8.4', { cache: 'no-store' })
           .then(function (res) {
             if (!res || !res.ok) throw new Error('tts manifest http ' + (res ? res.status : 'fail'));
             return res.json();
@@ -25309,7 +25309,7 @@ body.no-scroll {
     w.items.forEach(function (it, i) { if (isLocked(wi, i)) lockedCount++; });
     var lockNote = lockedCount > 0
       ? (faNum(lockedCount) + ' کلمه با 🔒 قفل است — با یک باز کردن یک‌باره باز می‌شود')
-      : (state.unlockAll && wi > 1 ? 'همهٔ کلمه‌ها باز است (حالت تست)' : 'همهٔ کلمه‌ها رایگان است');
+      : (state.unlockAll && wi > 1 ? (RELEASE_FREEMIUM ? 'همهٔ کلمه‌ها باز است ✅' : 'همهٔ کلمه‌ها باز است (حالت تست)') : 'همهٔ کلمه‌ها رایگان است');
     var banner = document.getElementById('worldBanner');
     banner.innerHTML =
       '<span class="wb-orb" aria-hidden="true">' + w.emoji + '</span>'
@@ -27435,7 +27435,7 @@ body.no-scroll {
   /* ---------------------------------------------------------------- sticker garden (v3.9: تعاملی و زنده) */
   /* v3.9: باغچهٔ من حالا واقعاً قابل چیدن است — بچه هر برچسب بازشده را از سینی برمی‌دارد،
      داخل باغچه می‌گذارد، با انگشت جابه‌جا می‌کند (مختصات درصدی x%, y%)، با دوبار لمس یا × به سینی برمی‌گرداند
-     و چیدمانش خودکار در state.gardenLayout (و پشتیبان .engl) ذخیره می‌شود. */
+     و چیدمانش خودکار در state.gardenLayout (و پشتیبان .zbk) ذخیره می‌شود. */
   var gardenUi = { selected: null, lastTapId: null, lastTapAt: 0, drag: null };
   var GARDEN_ANIM_BY_ID = {
     flower: 'sway', kitty: 'sway', cake: 'sway', icecream: 'sway',
@@ -28211,7 +28211,9 @@ body.no-scroll {
     var sw = document.getElementById('pdUnlockAll');
     sw.setAttribute('aria-checked', state.unlockAll ? 'true' : 'false');
     document.getElementById('pdUnlockState').textContent = state.unlockAll
-      ? 'روشن — همهٔ ۱۲ دنیا، هر ۳ درس و ۲۸۸ کلمه برای تست باز است' + (RELEASE_FREEMIUM ? '.' : ' (پیش‌فرض حالت تست).')
+      ? (RELEASE_FREEMIUM
+        ? 'روشن — نسخهٔ کامل فعال است؛ همهٔ ۱۲ دنیا، هر ۳ درس و ۲۸۸ کلمه باز است.'
+        : 'روشن — همهٔ ۱۲ دنیا، هر ۳ درس و ۲۸۸ کلمه برای تست باز است (پیش‌فرض حالت تست).')
       : (RELEASE_FREEMIUM
         ? 'خاموش — نسخهٔ کافه‌بازار: دنیاهای ۱ تا ۳ رایگان‌اند و دنیاهای ۴ تا ۱۲ با یک باز کردن یک‌باره باز می‌شوند.'
         : 'خاموش — پیش‌نمایش تست: دنیاهای ۱ تا ۴ رایگان‌اند؛ ۵ تا ۸ با تکمیل ۴ دنیای اول و ۹ تا ۱۲ با تکمیل ۸ دنیای اول باز می‌شوند.');
@@ -28282,10 +28284,10 @@ body.no-scroll {
     renderChildCard(false);
   }
 
-  /* v4.0: بازیابی خرید — در APK به Poolakey (window.EnglisinoBridge.restorePurchase) وصل است؛ در وب شفاف توضیح می‌دهد */
+  /* v4.0: بازیابی خرید — در APK به Poolakey (window.ZaboonakBridge.restorePurchase) وصل است؛ در وب شفاف توضیح می‌دهد */
   function restorePurchase() {
     var msg = document.getElementById('restorePurchaseMsg');
-    var bridge = window.EnglisinoBridge;
+    var bridge = window.ZaboonakBridge;
     if (bridge && typeof bridge.restorePurchase === 'function') {
       try { bridge.restorePurchase(); } catch (e) {}
       if (msg) {
@@ -28364,7 +28366,7 @@ body.no-scroll {
   }
 
   /* cafe bazaar 5-star card */
-  var BAZAAR_APP_URL = 'bazaar://details?id=ir.ziyar.kidsenglish';
+  var BAZAAR_APP_URL = 'bazaar://details?id=ir.ziyar.zaboonak';
   var BAZAAR_WEB_URL = 'https://cafebazaar.ir';
 
   function openBazaarReview() {
@@ -28376,7 +28378,10 @@ body.no-scroll {
     var opened = null;
     try { opened = window.open(BAZAAR_APP_URL, '_blank'); } catch (e) { opened = null; }
     if (!opened) {
-      try { window.open(BAZAAR_WEB_URL, '_blank'); } catch (e) {}
+      /* v4.8.4: در Android WebView پنجرهٔ جدید باز نمی‌شود؛ location.href را shouldOverrideUrlLoading با Intent باز می‌کند */
+      try { location.href = BAZAAR_APP_URL; } catch (e) {
+        try { location.href = BAZAAR_WEB_URL; } catch (e2) {}
+      }
     }
     showToast('ممنون از ۵ ستارهٔ شما! 🌟');
   }
@@ -28497,8 +28502,9 @@ body.no-scroll {
     Sfx.pop();
   }
 
-  /* ================================================================ v3.7: ذخیره و بازیابی پیشرفت (ENGL1: + فایل .engl) */
-  var BACKUP_PREFIX = 'ENGL1:';
+  /* ================================================================ v3.7: ذخیره و بازیابی پیشرفت (v4.8.4: ZBK1: + فایل .zbk؛ سازگار با ENGL1:/.engl قدیمی) */
+  var BACKUP_PREFIX = 'ZBK1:';
+  var LEGACY_BACKUP_PREFIX = 'ENGL1:';
 
   function utf8ToB64(str) {
     if (window.TextEncoder && window.btoa) {
@@ -28523,9 +28529,9 @@ body.no-scroll {
   function backupPayload() {
     storeLevelMaps(state);
     return {
-      app: 'englisino',
+      app: 'zaboonak',
       kind: 'progress-backup',
-      version: '4.8.3',
+      version: '4.8.4',
       exportedAt: new Date().toISOString(),
       state: JSON.parse(JSON.stringify(state))
     };
@@ -28538,17 +28544,21 @@ body.no-scroll {
   /* اعتبارسنجی کامل و بدون کرش هر کد/فایل ورودی — خروجی: {ok, error, summary, state} */
   function parseBackup(raw) {
     var txt = String(raw === null || typeof raw === 'undefined' ? '' : raw).trim();
-    if (!txt) return { ok: false, error: 'کدی وارد نشده است. کد ENGL1:… را بچسبانید یا فایل .engl را انتخاب کنید.' };
+    if (!txt) return { ok: false, error: 'کدی وارد نشده است. کد ZBK1:… را بچسبانید یا فایل .zbk (یا .engl قدیمی) را انتخاب کنید.' };
     var jsonStr = '';
     try {
-      if (txt.indexOf(BACKUP_PREFIX) === 0) {
-        var b64 = txt.slice(BACKUP_PREFIX.length).replace(/\s+/g, '');
-        if (!b64) return { ok: false, error: 'کد پشتیبان ناقص است؛ بعد از ENGL1: باید حروف کد باشد.' };
+      /* v4.8.4: پیشوند جدید ZBK1: تولید می‌شود؛ ENGL1: قدیمی هم برای سازگاری خوانده می‌شود */
+      var pref = '';
+      if (txt.indexOf(BACKUP_PREFIX) === 0) pref = BACKUP_PREFIX;
+      else if (txt.indexOf(LEGACY_BACKUP_PREFIX) === 0) pref = LEGACY_BACKUP_PREFIX;
+      if (pref) {
+        var b64 = txt.slice(pref.length).replace(/\s+/g, '');
+        if (!b64) return { ok: false, error: 'کد پشتیبان ناقص است؛ بعد از ' + pref + ' باید حروف کد باشد.' };
         jsonStr = b64ToUtf8(b64);
       } else if (txt.charAt(0) === '{') {
         jsonStr = txt;
       } else {
-        return { ok: false, error: 'این کد معتبر نیست — کد پشتیبان باید با ENGL1: شروع شود یا فایل .engl معتبر باشد.' };
+        return { ok: false, error: 'این کد معتبر نیست — کد پشتیبان باید با ZBK1: شروع شود یا فایل .zbk معتبر باشد.' };
       }
     } catch (e) {
       return { ok: false, error: 'کد یا فایل پشتیبان خوانده نشد؛ به نظر می‌رسد خراب یا ناقص است.' };
@@ -28556,7 +28566,7 @@ body.no-scroll {
     var obj;
     try { obj = JSON.parse(jsonStr); } catch (e2) { return { ok: false, error: 'محتوای پشتیبان JSON معتبر نیست؛ فایل یا کد خراب است.' }; }
     if (!obj || typeof obj !== 'object') return { ok: false, error: 'ساختار فایل پشتیبان معتبر نیست.' };
-    if (obj.app && obj.app !== 'englisino') return { ok: false, error: 'این فایل مربوط به زبونک آموز نیست.' };
+    if (obj.app && obj.app !== 'zaboonak' && obj.app !== 'englisino') return { ok: false, error: 'این فایل مربوط به زبونک آموز نیست.' };
     var src = (obj.state && typeof obj.state === 'object') ? obj.state : obj;
     if (!src || typeof src !== 'object' || typeof src.stars !== 'number' || !isFinite(src.stars) || src.stars < 0) {
       return { ok: false, error: 'این فایل، پیشرفت زبونک آموز نیست یا اطلاعات لازم (ستاره‌ها) را ندارد.' };
@@ -28623,14 +28633,14 @@ body.no-scroll {
   function downloadBackupFile() {
     var code = window.__lastBackupCode || encodeBackup();
     window.__lastBackupCode = code;
-    /* v4.0: در APK کافه‌بازار فایل مستقیم در Download/Englisino ذخیره می‌شود (MediaStore، صفر مجوز اضافه) */
-    var bridge = window.EnglisinoBridge;
+    /* v4.0: در APK کافه‌بازار فایل مستقیم در Download/Zaboonak ذخیره می‌شود (MediaStore، صفر مجوز اضافه) */
+    var bridge = window.ZaboonakBridge;
     if (bridge && typeof bridge.saveBackupToDownloads === 'function') {
       try {
-        bridge.saveBackupToDownloads(code, 'englisino-backup.engl');
-        window.__lastDownload = { name: 'englisino-backup.engl', content: code, via: 'bridge' };
+        bridge.saveBackupToDownloads(code, 'zaboonak-backup.zbk');
+        window.__lastDownload = { name: 'zaboonak-backup.zbk', content: code, via: 'bridge' };
         var mb = document.getElementById('backupMsg');
-        if (mb) { mb.className = 'backup-msg ok'; mb.textContent = '⬇️ فایل englisino-backup.engl در Download/Englisino ذخیره شد.'; }
+        if (mb) { mb.className = 'backup-msg ok'; mb.textContent = '⬇️ فایل zaboonak-backup.zbk در Download/Zaboonak ذخیره شد.'; }
         return;
       } catch (e0) {}
     }
@@ -28639,10 +28649,10 @@ body.no-scroll {
       var url = window.URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.setAttribute('download', 'englisino-backup.engl');
+      a.setAttribute('download', 'zaboonak-backup.zbk');
       document.body.appendChild(a);
       a.click();
-      window.__lastDownload = { name: 'englisino-backup.engl', content: code };
+      window.__lastDownload = { name: 'zaboonak-backup.zbk', content: code };
       setTimeout(function () {
         if (a.parentNode) a.parentNode.removeChild(a);
         try { window.URL.revokeObjectURL(url); } catch (e) {}
@@ -28650,7 +28660,7 @@ body.no-scroll {
       var msg = document.getElementById('backupMsg');
       if (msg) {
         msg.className = 'backup-msg ok';
-        msg.textContent = '⬇️ فایل englisino-backup.engl دانلود شد — می‌توانید آن را در بله، ایتا یا واتساپ بفرستید.';
+        msg.textContent = '⬇️ فایل zaboonak-backup.zbk دانلود شد — می‌توانید آن را در بله، ایتا یا واتساپ بفرستید.';
       }
     } catch (e) {
       var msg2 = document.getElementById('backupMsg');
@@ -28990,6 +29000,34 @@ body.no-scroll {
         updateStars();
       }
     }
+    /* v4.8.4: پل دکمهٔ برگشت سخت‌افزاری اندروید — همان مسیرهای امن داخلی (بدون خروج ناگهانی از اپ) */
+    window.__zaboonakLeaveGame = leaveGameToWorld;
+    window.__zaboonakBack = function () {
+      try {
+        var ovs = document.querySelectorAll('.overlay.open');
+        if (ovs.length) {
+          var top = ovs[ovs.length - 1];
+          if (top.id === 'onboardOverlay') {
+            var skip = document.getElementById('obSkip');
+            if (skip) { skip.click(); return true; }
+          }
+          closeOverlay(top.id);
+          return true;
+        }
+        var scr = document.querySelector('.screen.active');
+        var name = scr ? String(scr.id || '').replace(/^screen-/, '') : '';
+        if (!name || name === 'home') return false;
+        var games = { explore: 1, quiz: 1, memory: 1, balloon: 1, feed: 1, say: 1 };
+        if (games[name]) { leaveGameToWorld(name); return true; }
+        var byId = { world: 'worldBack', garden: 'gardenBack', shop: 'shopBack', song: 'songBack', color: 'colorBack' };
+        if (byId[name]) {
+          var b = document.getElementById(byId[name]);
+          if (b) { b.click(); return true; }
+        }
+        return false;
+      } catch (e) { return false; }
+    };
+
     [['exploreBackBottom', 'explore'], ['quizBackBottom', 'quiz'], ['memoryBackBottom', 'memory'],
       ['balloonBackBottom', 'balloon'], ['feedBackBottom', 'feed'], ['sayBackBottom', 'say'], ['colorBackBottom', 'color']
     ].forEach(function (pair) {
@@ -29263,7 +29301,7 @@ body.no-scroll {
       renderWorlds();
       if (currentWorld) renderWorldScreen();
       renderParent();
-      showToast(state.unlockAll ? 'همهٔ دنیاها و کلمه‌ها باز شد (حالت تست)' : 'پیش‌نمایش قفل فری‌میوم روشن شد');
+      showToast(state.unlockAll ? (RELEASE_FREEMIUM ? 'همهٔ دنیاها و کلمه‌ها باز شد' : 'همهٔ دنیاها و کلمه‌ها باز شد (حالت تست)') : 'پیش‌نمایش قفل فری‌میوم روشن شد');
     });
     $$('#pdLevelTabs .pd-lt').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -29318,9 +29356,9 @@ body.no-scroll {
     document.getElementById('backupShareBtn').addEventListener('click', function () {
       Sfx.tap();
       var code = window.__lastBackupCode || encodeBackup();
-      var bridge = window.EnglisinoBridge;
+      var bridge = window.ZaboonakBridge;
       if (bridge && typeof bridge.shareBackup === 'function') {
-        try { bridge.shareBackup(code, 'englisino-backup.engl'); return; } catch (e0) {}
+        try { bridge.shareBackup(code, 'zaboonak-backup.zbk'); return; } catch (e0) {}
       }
       if (navigator.share) {
         try { navigator.share({ title: 'پشتیبان پیشرفت زبونک آموز', text: code }).catch(function () {}); } catch (e) {}
@@ -29418,7 +29456,12 @@ body.no-scroll {
     if (state.profilePrompted !== true) openOnboarding();
 
     /* service worker (فقط روی https یا localhost برای تست آفلاین) */
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    /* v4.8.4: در Android WebView (WebViewAssetLoader روی appassets.androidplatform.net یا پل ZaboonakBridge)
+       سرویس‌ورکر ثبت نمی‌شود؛ درخواست‌های SW از shouldInterceptRequest عبور نمی‌کنند و تداخل می‌سازند. */
+    if ('serviceWorker' in navigator &&
+        location.hostname !== 'appassets.androidplatform.net' &&
+        !window.ZaboonakBridge &&
+        (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       try {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
       } catch (e) {}
@@ -29428,6 +29471,17 @@ body.no-scroll {
       if (Confetti.parts && Confetti.parts.length) Confetti.resize();
       try { renderGardenTheme(); } catch (e) {}
     });
+
+    /* v4.8.4: توقف کامل صدا/ضبط/گفتار هنگام رفتن اپ اندروید به پس‌زمینه (MainActivity.onPause) */
+    window.__zaboonakStopAudio = function () {
+      try {
+        stopSong(false);
+        stopPraiseAudio();
+        TtsClip.stop();
+        stopAllAudio();
+        return true;
+      } catch (e) { return false; }
+    };
 
     /* read-only test / debug hook */
     window.KidsEnglish = {
